@@ -1,0 +1,157 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Universal Vertices and Diameter in Random Threshold Digraphs}{Universal Vertices and Diameter in Random Threshold Digraphs}
+\paperabstract{For the random threshold digraph of Reilly, Scheinerman and Zhang, we prove that the underlying graph has a universal vertex with probability \(1-\Theta(n^{-1/2})\). Conditional on strong connectivity, the probability of diameter four tends to \(\frac89\log 2-\frac13\). These results prove Conjecture 28 and disprove Conjecture 32 of the same paper.}{threshold digraph, diameter, universal vertex}
+
+\section{Introduction}
+
+Reilly, Scheinerman and Zhang~\cite{ref1,ref2}~\cite{ref3,ref4} assign independent uniform random variables \(f_i,g_i\) on \([0,1]\) to each vertex \(i\). For \(i\ne j\) there is an arc \(i\to j\) if and only if \(f_i+g_j\ge1\). Both directions may occur. The underlying graph contains \(ij\) whenever either arc occurs. Write \(D\) for the directed diameter and \(S\) for the event of strong connectivity.
+
+\begin{theorem}
+The probability that the underlying graph has no universal vertex is \(\Theta(n^{-1/2})\). Moreover,
+\[
+\Pr(D=3\mid S)\longrightarrow\frac43-\frac89\log2,\qquad
+\Pr(D=4\mid S)\longrightarrow\frac89\log2-\frac13.
+\]
+\end{theorem}
+
+Thus Conjecture 28 holds, whereas the probabilities \(3/4\) and \(1/4\) proposed in Conjecture 32 do not. Our proof also recovers the known limit \(\Pr(S)\to1/4\).
+
+\section{Universal-Vertex Conjecture}
+
+For vertex $i$ set its threshold point $T_{i}=(1-g_{i},\allowbreak 1-f_{i})$. A distinct vertex $j$ is nonadjacent in the underlying graph if and only if its original point $(f_{j},\allowbreak g_{j})$ is coordinatewise strictly less than $T_{i}$. All equalities occur with probability zero.
+
+Partition the square by the coordinate midlines. Call the upper-right quadrant HH (both coordinates $>\frac{1}{2}$), lower-left LL, and the other two mixed. Transform each HH point to $T_{i}$ in the lower-left quadrant; leave each LL point at its original position. Let $M$ be the combined size. Then $M\sim$Bin$(n,\allowbreak \frac{1}{2})$, and conditional on $M$ (and which labels belong to the combined set), these $M$ points are iid uniform on the lower-left square, with iid independent fair marks HH/LL.
+
+Every HH vertex is universal if and only if its transformed point is not strictly northeast of an LL point, since any nonneighbor must be \(\mathrm{LL}\). Thus there is no HH universal if and only if every coordinatewise minimal point of the combined configuration has mark \(\mathrm{LL}\). Indeed a minimal HH point is universal; an HH point not southwest-dominated by any LL point has some coordinatewise-minimal point below it, necessarily \(\mathrm{HH}\). Sort the $M$ points by $x$. Minimal points are exactly the running lower records in $y$. The number $R_{M}$ has the same distribution as the number of records in a uniform random permutation, with independent record indicators of probabilities $1/j,\allowbreak j=1,\allowbreak \cdots$,M. To see this, the successive ranks of the $j$-th item among the first $j$ are independent and uniform on $[j]$, by the unique insertion-rank representation of permutations. Consequently
+
+$c_{M}=$P(no HH universal $| M)=E 2^{(-R_{M})}=\prod _{j=1}^{M}(1-1/(2j))=\binom{2M}{M}/4^{M}$.
+
+The empty product is 1 when $M=0$. By Stirling $c_{M}=\Theta ((M+1)^{-1}/2)$. Since $M$ is between $\frac{n}{3}$ and $2n/3$ with probability $1-\exp (-\Omega (n))$, P(no universal$)\le E c_{M}=O(n^{-1}/2$).
+
+For a matching lower bound let $F$ be the event that all combined minimal points are \(\mathrm{LL}\). Given combined size $M$, and mixed-quadrant counts $a,\allowbreak b (M+a+b=n)$, the coordinate-wise minimum $x$ and minimum $y$ of the combined sample remain independent with their original order-statistic distributions, even conditional on F. Precisely, for a continuous iid uniform-square sample each axis' sorted values are independent of its random rank permutation; the two axes' sorted arrays and permutations are independent, and the marks are independent of all coordinates; $F$ depends only on permutations and marks. On $F$ each coordinate minimum occurs at an LL point. A mixed vertex with threshold first coordinate $>\frac{1}{2}$ and second coordinate $<\frac{1}{2}$ is nonadjacent to the LL point with minimum second coordinate provided its small threshold coordinate exceeds this minimum. The symmetric statement applies to the other mixed quadrant. Those small threshold coordinates are iid $U[0,\allowbreak \frac{1}{2}]$ independent of the combined sample conditional on quadrant memberships. Hence the conditional probability that all mixed vertices are so blocked is exactly $M/(M+a)$ times $M/(M+b)$ (compare independent minima, ties a null event), at least $(M/n)^{2}$. The precise association between a and $b$ and axes is immaterial. Finally, if there are at least two LL vertices then every LL vertex has another LL nonneighbor, since both its threshold coordinates exceed 1/2. The event fewer than two LL vertices has unconditional probability $\exp (-\Omega (n))$, since LL count is Bin$(n,\allowbreak \frac{1}{4})$. Therefore
+
+P(no universal$)\ge E[1_{M\in [\frac{n}{3},\allowbreak 2n/3]} c_{M}(M/n)^{2}]-\exp (-\Omega (n))=\Omega (n^{-1}/2$).
+
+This proves the two-sided result. The expectation of the number of universal vertices is incidentally exactly $H_{n}$, integrating $n(1-xy)^{n-1}$ over the two uniform threshold coordinates $x,\allowbreak y$. Explicitly integrate over $y$ first, obtaining $\int [1-(1-x)^{n}]/x dx=\sum _{i=1}^{n} 1/i$.
+
+\section{Diameter Conjecture}
+
+Let $A=\min _{i} f_{i},\allowbreak B=\min _{i} g_{i}$, and their unique minimizers $u,\allowbreak v$. These two minima are independent; their indices are independent uniform and independent of the respective minima. Thus $u\ne v$ with probability $1-1/n,\allowbreak A+B<1$ whp, and (nA,nB) converge jointly in law to independent Exp(1) variables. Work on $u\ne v$ and $A+B<1$, an event with probability $1-o(1)$.
+
+Let $W$ be the out-neighbors of $u$, and $Z$ the in-neighbors of $v$. They lie outside $\{u,\allowbreak v\}$: $u\to v$ fails since $A+B<1$, and no loops. Given $A=a,\allowbreak B=b$ and the minimizer indices, the remaining $n-2$ vertices have independent $f_{i}$ uniform on $[a,\allowbreak 1],\allowbreak g_{i}$ uniform on $[b,\allowbreak 1]$ (this is the elementary conditional density of iid coordinates given their minimum). For $i$ outside $\{u,\allowbreak v\}$, membership conditions are
+
+$i\in W$ if and only if $g_{i}\ge 1-a,\allowbreak i\in Z$ if and only if $f_{i}\ge 1-b$.
+
+Thus $W,\allowbreak Z$ are independent random subsets with each membership probability $a/(1-b),\allowbreak b/(1-a)$, respectively. Their sizes $X,\allowbreak Y$ converge in law jointly to independent geometric variables on 0,1,... with P$(X=k)=$P$(Y=k)=2^{-k-1}$. \emph{Proof.} conditional binomial limits are Poisson with asymptotic parameters nA,nB; binomial rare-event convergence uniform for these parameters in compact sets, and nA,nB are tight. Mixing the Poisson parameter with Exp(1) yields $\int  e^{-}\lambda  \lambda ^{k}/k! e^{-}\lambda  d\lambda =2^{-}k-1$. Also P$(W\cap Z\ne \varnothing )=o(1)$, by restricting nA,nB $\le C$ first (probability tending to 1 as $C\to \infty$) where expected intersection size $O(C^{2}/n)$.
+
+On $W,\allowbreak Z$ disjoint and both nonempty, let $F=\max _{w\in W} f_{w},\allowbreak H=\max _{z\in Z} g_{z}$. Given the two actual membership sets, all coordinates of remaining vertices are independently truncated uniforms according to their membership. For $w\in W,\allowbreak f_{w}$ is uniform on [$a,\allowbreak 1-b$), and for $z\in Z,\allowbreak g_{z}$ is uniform on [$b,\allowbreak 1-a$). These two lists are independent conditional on $A,\allowbreak B$, sets. Consequently conditional on $X,\allowbreak Y\ge 1, (F,\allowbreak H)$ converge in law to iid variables with distribution function
+
+$Q(s)=\sum _{k\ge 1}2^{-}k s^{k}=s/(2-s),\allowbreak 0\le s\le 1$,
+
+by first conditioning on the two sizes in any fixed finite range and then using tightness. In particular the limiting joint law has a density, so P$(F+H=1)$ in the limit is zero.
+
+The following deterministic and probabilistic implications justify interpreting these variables as the diameter. If $W$ or $Z$ empty there is a sink or source, so not strong. If both nonempty and $F+H\ge 1$, choose $w$ in $W,\allowbreak z$ in $Z$ reaching maxima. They are distinct on the disjointness event. Since $f_{x}\ge a$ for every vertex $x$ and $g_{y}\ge b$ for every $y$, any ordered distinct pair $x,\allowbreak y$ can use the route $x\to w\to z\to y$, omitting the first or last step if its endpoints coincide and shortening repeated vertices by deleting closed subwalks. Every remaining arc is valid by monotonicity of $f,\allowbreak g$. Hence the graph is strong and diameter $\le 3$. But $u,\allowbreak v$ have neither direct arc nor a common intermediary ($W\cap Z$ empty); so diameter exactly 3.
+
+If $W,\allowbreak Z$ both nonempty but $F+H<1$, then $u,\allowbreak v$ have no route of length $\le 3$: a hypothetical 3-step path would have its first intermediary in $W$, second in $Z$, and the arc between them would require $f_{w}+g_{z}\ge 1$. We show that except with unconditional probability $o(1)$ on $W,\allowbreak Z$ nonempty there still is a bridge $w\to j\to z$ for maximizing $w,\allowbreak z$ and $j$ outside $W\cup Z\cup \{u,\allowbreak v\}$. Fix $\eta >0$. Except for limiting probability $O(\eta ),\allowbreak F,\allowbreak H\ge \eta$ conditional on $W,\allowbreak Z$ nonempty, by the just-proved convergence of the maxima. Also $a,\allowbreak b<\eta /2$ and $X+Y<\frac{n}{2}$ whp. For every remaining vertex $j$ outside those sets and $\{u,\allowbreak v\}$, conditional on $A,\allowbreak B$, sets and all $f_{w},\allowbreak g_{z}$, its coordinates independently uniform on [$a,\allowbreak 1-b$) and [$b,\allowbreak 1-a$). For $a,\allowbreak b<\eta /2$, each such $j$ has probability at least $(\eta /2)^{2}$ of $f_{j},\allowbreak g_{j}\ge 1-\eta$; all these trials independent. There are $\ge \frac{n}{2}-2$ such $j$, so probability of no bridge point $\le (1-\eta ^{2}/4)^{(\frac{n}{2}-2)}$. Each bridge gives all pair paths of length $\le 4$ via $x\to w\to j\to z\to y$ (again omit loops at endpoints, shorten repeats). Let $\eta \downarrow 0$ after taking large $n$. Hence $W,\allowbreak Z$ nonempty is asymptotically equivalent to strong connectivity, whose probability tends to $(\frac{1}{2})^{2}=\frac{1}{4}$; in the $F+H<1$ case (apart from negligible errors) diameter exactly 4.
+
+It remains to integrate for the conditional limit. For iid maxima $F,\allowbreak H$ with CDF $Q$, P$(F+H<1)=$
+
+$\int _{0}^{1} Q(1-s)Q'(s)$ ds
+
+$=\int _{0}^{1} 2(1-s)/[(1+s)(2-s)^{2}]$ ds
+
+$=\int _{0}^{1} [(\frac{4}{9})/(1+s)+(\frac{4}{9})/(2-s)-(\frac{2}{3})/(2-s)^{2}]$ ds
+
+$=(\frac{8}{9})$ ln $2-\frac{1}{3}$.
+
+The complement is the limiting diameter-3 probability. Conjecture $32's \frac{1}{4}$ is incorrect. For an exact sign check, ln $2>\frac{2}{3} ($e.g. the first positive term of the atanh(1/3) expansion), hence (8/9)ln $2-\frac{1}{3}>\frac{7}{27}>\frac{1}{4}$.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.37236/4050}{doi:10.37236/4050}.
+\bibitem{ref2} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v21i2p48}.
+\bibitem{ref3} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v21i2p48/pdf/}.
+\bibitem{ref4} \url{https://pdfs.semanticscholar.org/1c31/d3167a46e080fcc8f98f3caed6f8bd0ca38a.pdf}.
+\end{thebibliography}
+\end{document}

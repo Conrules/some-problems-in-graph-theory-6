@@ -1,0 +1,148 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Weighted Realization of Finite Sets of Distances}{Weighted Realization of Finite Sets of Distances}
+\paperabstract{We decide unrestricted weighted set distance realization in polynomial time by computing the greatest feasible metric.}{graph realization, finite metric}
+
+\section{Introduction}
+
+Bar-Noy, Peleg, Perry and Rawitz~\cite{ref1,ref2} asked for the complexity of realizing sets of distances by an unrestricted weighted graph. For each unordered pair \(i,j\) of distinct vertices in \([n]\), the input specifies a finite list \(D_{ij}\) of allowed positive distances. We permit the value \(\infty\) for pairs in different components. To require a connected realization, simply remove \(\infty\) from every list. Zero can always be discarded since every edge has positive length.
+
+\textbf{Theorem.} In deterministic polynomial time one can decide whether the lists admit a realization. Whenever they do, the algorithm returns the coordinatewise greatest feasible distance matrix and a graph realizing it on the given vertices. The result holds for positive integer lengths and, more generally, for positive rational lengths encoded in binary.
+
+\section{The Greatest Feasible Distance Matrix}
+
+We use the metric criterion of Hakimi and Yau. A symmetric matrix \(d\), with zero diagonal and positive off-diagonal entries possibly equal to infinity, is realizable precisely when it satisfies all triangle inequalities. Necessity follows by concatenating paths. For sufficiency, join each pair at finite distance by an edge of length \(d_{ij}\). Repeated application of the triangle inequality shows that no path is shorter than the prescribed distance and that no finite path joins a pair at infinite distance.
+
+Reject an empty list. Otherwise put \(x_{ij}=\max D_{ij}\) for \(i\ne j\), with one coordinate for each unordered pair. Whenever \(x_{ij}>x_{ik}+x_{kj}\), replace \(x_{ij}\) by the largest member of \(D_{ij}\) at most \(x_{ik}+x_{kj}\). Reject if this set is empty.
+
+Every feasible matrix \(d\) satisfies \(d\le x\) initially. If this holds before an update, then
+
+\[ d_{ij}\le d_{ik}+d_{kj}\le x_{ik}+x_{kj}. \]
+
+Since \(d_{ij}\in D_{ij}\), the new coordinate exists and is at least \(d_{ij}\). Thus a rejection rules out every feasible matrix. Each update strictly decreases one coordinate, so at most \(\sum_{i<j}(|D_{ij}|-1)\) updates are possible. At termination the metric criterion gives a realization of \(x\), and the invariant proves maximality in every coordinate, regardless of the order of updates.
+
+\section{Running Time and Construction}
+
+Put \(K=\sum_{i<j}|D_{ij}|\). Sort the lists and maintain a queue containing initially the three inequalities for each triple. Whenever a coordinate changes, add the at most \(3(n-2)\) inequalities involving it. At termination every inequality has been checked since the last change of any of its coordinates. There are \(O(n^3+nK)\) checks and \(O(K)\) predecessor queries by binary search. A pending bit for each inequality avoids duplicate entries. This gives \(O(n^3+K)\) space and \(O(n^3+nK+K\log K)\) comparisons and additions. All operands are input values or sums of two input values, so the bit complexity is polynomial.
+
+The graph in the metric criterion takes \(O(n^2)\) time to construct. To minimize the number of edges, omit each finite pair \(i,j\) for which \(x_{ij}=x_{ik}+x_{kj}\) for some third vertex \(k\). The two terms on the right are strictly smaller, so induction on the finite distances shows that all omitted pairs still have the required distances. Every other finite pair must be an edge, since any shortest path with an internal vertex would give such an equality.
+
+\section{Validation}
+
+The companion Python script checks all cases of nonempty subsets of $\{1,\allowbreak 2,\allowbreak 3,\allowbreak \infty \}$ on three labeled pairs, plus independent random finite sets and empty sets on up to five vertices, including binary-rational analogues. It compares the algorithm against Cartesian-product exhaustive metric enumeration, verifies greatest solutions when feasible, and checks shortest paths in the returned graph by independent Floyd–Warshall computation. This is a regression check, not a substitute for the arbitrary-$n$ proof.
+
+\section{Separate Star Threshold Question (k=3 and 5)}
+
+The same MFCS \S 6 lists weighted star Set-DR complexity $k=3,\allowbreak 4,\allowbreak 5$ as unsettled (Theorems 3 and 5 prove $k=2$ polynomial and $k=6$ NP-hard, respectively; \S 3.2 heading clearly identifies 6 despite a single introductory 5 typo). For a fixed potential center $r$, leaf edge weights $x_{i}$ belong to $D_{ri}$, and every pair of distinct leaves $i,\allowbreak j$ must satisfy $x_{i}+x_{j}\in D_{ij}$. This equivalence includes $n=1,\allowbreak 2$ by the direct finite checks. We prove the following new boundaries.
+
+\subsection{3-Set-DR is Polynomial}
+
+For every center, use finite-domain branch-and-restrict. A node's active list $A_{i}\subseteq D_{ri}$ records all values still permitted by already fixed choices. Reject empty lists. If all lists have at most two entries, the existing source's binary 2-SAT construction decides: for each forbidden value pair assert that the two values cannot be chosen simultaneously, and encode fixed singleton values by units. This takes $O(n^{2})$ time.
+
+Otherwise fix a variable $i$ with $|A_{i}|=3$, branching on its three possible values $x$. In each branch shrink every other list $A_{j}$ to $A_{j}\cap (D_{ij}-x)$ and fix $A_{i}=\{x\}$. Each other list of size 3 can remain of size 3 in \textbf{at most one} branch: if it remains in a branch, $x+A_{j}$ is a $3$-element subset of $D_{ij}$, hence equals $D_{ij}$. Distinct translations of a nonempty finite subset of the reals cannot be equal (compare their least elements). No smaller list can grow. Write $h$ for the number of ternary lists at a node. The sum of the $h$-values of the three children is therefore at most $h-1$. By induction the entire branching tree has at most the initial $h$ internal nodes and at most $2h+1$ leaves (if some children reject early the bound only improves). Thus each center requires $O(n^{3})$ arithmetic operations, using $O(n^{2})$ for each leaf 2-SAT instance and $O(n)$ for each restriction; trying $n$ centers takes $O(n^{4})$ and binary bit complexity polynomial. As in the main theorem, infinity can be deleted because a star is connected and zero is disallowed on edges.
+
+\subsection{5-Set-DR is Strongly NP-Complete}
+
+Reduce 3-SAT (clauses have exactly three literals, repetition is harmless since we create separate occurrence leaves). Construct vertices $r,\allowbreak a,\allowbreak b$ and force $D_{ra}=D_{rb}=\{1\},\allowbreak D_{ab}=\{2\}$. In any positively weighted star their triangle equality forces $r$ to lie on the a–$b$ geodesic and hence be the center. Each remaining vertex is a leaf.
+
+For every Boolean variable create a leaf with allowed center-distance $\{10,\allowbreak 12\}$; interpret 10 as false, 12 as true. Create a separate occurrence leaf with the same two possible values for every literal in every clause. For each clause create a clause leaf with possible values $\{10,\allowbreak 11,\allowbreak 12\}$, interpreted as choosing the first, second, or third literal as a witness. For each occurrence prescribe the pair sum with its primary variable leaf to be either $\{20,\allowbreak 24\}$ (forces equal Boolean values) or $\{22\}$ (forces opposite Boolean values). Choose equality/opposition so that the occurrence's value when its literal is false is 10 in positions 1 and 2, and 12 in position 3. Negated literals and positive literals are handled by these independent choices. Thus literal truth is unambiguously represented in each occurrence leaf even though the coding can be reversed.
+
+For each clause leaf and its first occurrence leaf, prescribe allowed distances $\{21,\allowbreak 22,\allowbreak 23,\allowbreak 24\}$. Sum 20 is attained only by clause value 10 and occurrence value 10, so selecting option one forces that literal true. For the second occurrence prescribe $\{20,\allowbreak 22,\allowbreak 23,\allowbreak 24\}$: sum 21 is attained uniquely by clause value 11 and occurrence value 10. For the third occurrence prescribe $\{20,\allowbreak 21,\allowbreak 22,\allowbreak 23\}$: sum 24 is attained uniquely by clause value 12 and occurrence value 12. Consequently each selected clause option is legal exactly when its corresponding literal is true; other two pairs are unrestricted for the chosen option. For all not-yet-specified pairs of non-anchor leaves set the allowed distances to all possible sums of their two center-distance lists. These are subsets of $\{20,\allowbreak 21,\allowbreak 22,\allowbreak 23,\allowbreak 24\}$, so cardinality at most five. For pairs involving a or $b$ and a non-anchor leaf use one plus that leaf's center-distance list. All pairs have been specified.
+
+A satisfying truth assignment determines variable and occurrence values, and a true literal in each clause determines a permitted clause value: all pair constraints then hold. Conversely any realizing star has center $r$, and all variable/occurrence consistency constraints force a common truth assignment. Each clause choice enforces its selected literal to be true; hence the assignment satisfies the source. The output has polynomially many vertices and quadratic matrix entries; values are absolute constants at most 24. Membership in NP follows by guessing the center and all leaf edge weights from the given lists and checking all pair sums. This gives strong NP-completeness already at $k=5$, also for every fixed $k\ge 5$ by inclusion. $k=4$ is not settled by this reduction.
+
+\subsection{K=4 Quasipolynomial Upper Bound (Not a P/NP-Hard Classification)}
+
+For two active lists $A_{i},\allowbreak A_{j}$ of size $\ge 3$, their sumset has at least $|A_{i}|+|A_{j}|-1\ge 5$ distinct numbers: exhibit an increasing chain using all entries of the first while fixing the least of the second, then all remaining entries of the second while fixing the greatest of the first. Thus not all choices are mutually compatible if $|D_{ij}|\le 4$. Given $h$ lists of size $\ge 3$, fix one such $i$; across its at most four values there is some value $x$ which forbids at least one value in at least $(h-1)/4$ other large lists. Branch on assigning $x$, or deleting $x$. In the assignment branch some of these other lists may have size four, so measure $M=\Sigma  \max (0,|A_{j}|-2)$, rather than just $h$. Assignment decreases $M$ by at least ($h-1)/4+1\ge \frac{M}{8}$ (since $h\ge \frac{M}{2}$); deletion decreases $M$ by one. For $M>0$ the recurrence $T(M)\le T(M-1)+T(\lfloor 7M/8\rfloor )$ holds after rounding (the actual loss is at least $\frac{M}{8}$). It gives $T(M)\le M^{O(\log  M)}$: every root-to-leaf path has $O(\log  M)$ assignment branches and at most $M$ deletion branches, and the number of paths is bounded by the number of positions of $O(\log  M)$ assignment steps among $O(M)$ steps. At $M=0$ invoke 2-SAT. This is a quasipolynomial decision algorithm, not a full complexity boundary.
+
+\subsection{Prior-Tool Observation: Binary Range-DR on Weighted Stars}
+
+MFCS2022 Theorem 6 used a generic integer-programming-with-two-variables-per-inequality result requiring polynomially bounded range endpoints. Its actual constraints are stronger: integer $x_{i}$ with $l_{i}\le x_{i}\le u_{i}$ and $l_{ij}\le x_{i}+x_{j}\le u_{ij}$, all unit coefficients. The prior Lahiri–Musuvathi 2005 UTVPI algorithm (~\cite{ref3}) applies directly, strongly polynomial arithmetic time, so binary endpoints are not an obstacle. Alternatively obtain any rational LP feasible solution $x$ and restrict each entry to floor/ceil. If an integer feasible $y$ exists, choose floor when $y_{i}\le x_{i}$ and ceil otherwise (at integer $x_{i}$ fix it). Any integer sum-bound violation after rounding can only occur if both fractional coordinates rounded in the unfavorable direction, since $L\le x_{i}+x_{j}\le U$ and $L,\allowbreak U$ integral. In that case $y_{i}+y_{j}$ would also violate the bound by the choice of directions. Unary constraints preserved. Hence floor/ceil binary constraints have a feasible 2-SAT assignment if and only if integer system feasible.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol241-mfcs2022/LIPIcs.MFCS.2022.13/LIPIcs.MFCS.2022.13.pdf}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S0304397524004274}.
+\bibitem{ref3} \url{https://www.microsoft.com/en-us/research/publication/an-efficient-decision-procedure-for-utvpi-constraints/}.
+\end{thebibliography}
+\end{document}

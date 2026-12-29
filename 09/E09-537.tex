@@ -1,0 +1,202 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Strongly Polynomial Algorithm for Integer Buffer Assignment}{A Strongly Polynomial Algorithm for Integer Buffer Assignment}
+\paperabstract{We solve weighted min-max buffer assignment in strongly polynomial time, including permanent bounds.}{buffer assignment, integer programming}
+
+\section{Introduction}
+
+Boros, Hammer, Hartmann and Shamir~\cite{ref1,ref2,ref3} asked at the end of Section 5 for a strongly polynomial algorithm for the weighted integer buffer assignment problem. Each arc \(e=(u,v)\) has a nonnegative integral length \(w_e\). A feasible assignment consists of potentials \(d_v\) and nonnegative integer buffers \(x_e\) satisfying
+
+\[ d_u-d_v=w_e+x_e. \]
+
+For a specified subset \(F\) of arcs with positive weights \(q_e\), the objective is to minimize \(\max_{e\in F}q_ex_e\). The potentials may be taken integral, since their differences are integral and we may normalize one potential to zero in each weak component.
+
+\begin{theorem}
+The weighted integer buffer assignment problem has an exact strongly polynomial algorithm, allowing arbitrary \(F\), rational positive \(q_e\) and binary integer lengths \(w_e\). The algorithm also allows permanent integral bounds on potential differences and detects infeasibility. With the parametric Bellman–Ford procedure below, the number of arithmetic operations is \(O(n^2(m+1)^3)\), where \(m\) includes the permanent constraints. The classical continuous ratio-cycle algorithm cited by Boros et al. gives a further improvement.
+\end{theorem}
+
+We use exact rational arithmetic, comparisons, and floor/ceiling integer division as elementary operations (the original paper's Lemma 5.2 and Corollary 5.3 use rounding of rationals). Intermediate integer/rational bit lengths are polynomial in the binary input length. No search loop is controlled by the magnitude or bit size of an input weight.
+
+\section{Integer Feasibility Oracle and the Strict-Below Oracle}
+
+For a proposed threshold $z\ge 0$, the objective constraints become
+
+\[ w_e\le d_u-d_v\le w_e+\lfloor z/q_e\rfloor\qquad(e\in F). \]
+
+The arc constraints outside $F$ and permanent lower/upper bounds are unaffected. This is a difference-constraint system with integer constants. Write each constraint $d_{v}\le d_{u}+c$ as an arc $u\to v$ of weight $c$. With a new conceptual zero-source to all vertices, Bellman–Ford detects a negative cycle if and only if infeasible; otherwise shortest-path potentials solve the system and are integral. $O(nm)$ arithmetic operations.
+
+Call this oracle $I(z)$. For the strict threshold objective $<z$, replace $\lfloor z/q_{e}\rfloor$ by $\lceil z/q_{e}\rceil -1$. This is exact because $x_{e}$ is integral. Call that oracle $I_{<}(z)$. In particular, if $I(z)$ succeeds and $I_{<}(z)$ fails, $z$ is exactly the optimum and the returned potential vector is an optimal assignment.
+
+The optimum is attained: a permanent-feasible integral assignment supplies a finite upper bound $W$, and there are only finitely many possible objective values in $[0,\allowbreak W]$, each zero or one of the positive $q_{e}$ times a nonnegative integer. Therefore the least feasible threshold exists.
+
+All monotone feasibility claims below refer to this \textbf{original} weighted integer problem. The continuous auxiliary problems are explicitly different relaxations.
+
+\section{A Continuous Lower Bound After Freezing Some Arcs}
+
+Maintain a strict bracket
+
+\[ L<\operatorname{OPT}<U, \]
+
+and a frozen set $H$ subset F. For each $h$ in $H$, store an integer $b_{h}$ such that $\lfloor z/q_{h}\rfloor =b_{h}$ for every real $z$ in $(L,\allowbreak U)$. Thus on that interval its objective constraint is exactly the fixed integral bound $d_{u}-d_{v}\le w_{h}+b_{h}$.
+
+Initialize: first check permanent feasibility, using difference constraints without objective bounds (for the original DAG with nonnegative lengths feasibility follows from longest path potentials). If infeasible, report. If $F$ empty, return any feasible solution with objective zero. If $I(0)$ succeeds, return threshold zero and witness. Otherwise $L=0$; a permanent-feasible integral potential vector gives some finite feasible objective $W$, and choose $U=W+1$. $H$ is initially empty.
+
+At each iteration, suppose $R=F-H$ is nonempty. Let $q=\max _{e in R}q_{e}$ and choose an arc \(e_0\) in $R$ attaining $q$. Solve the following real-valued potential problem exactly:
+
+Minimize \(z\) over \(L\le z\le U\), retaining all permanent constraints and lower buffer bounds and imposing
+
+\[
+d_u-d_v\le
+\begin{cases}
+w_e+b_e,& e=(u,v)\in H,\\
+w_e+z/q_e,& e=(u,v)\in R.
+\end{cases}
+\]
+
+The original integer optimal solution with threshold OPT in $(L,\allowbreak U)$ satisfies this relaxation, so it is feasible and its optimum $z*$ exists with $L\le z*\le$ OPT$<U$.
+
+Let $d*$ be a real optimal potential vector. Round every component down, $d'_{v}=\lfloor d*_{v}\rfloor$. For any real $a,\allowbreak b$,
+
+\[ \lfloor a\rfloor-\lfloor b\rfloor\in\{\lfloor a-b\rfloor,\lceil a-b\rceil\}, \]
+
+so it differs from $a-b$ by strictly less than one. All fixed integer difference inequalities survive this rounding, including both lower and upper permanent bounds and all frozen upper bounds. The resulting buffers on all arcs are integral and nonnegative. For every $e$ in $R$ the rounded weighted buffer cost is strictly less than $z*+q_{e}\le z*+q$.
+
+\section{Shrinking and Freezing}
+
+Test $I(z*)$. If feasible, $z*=$OPT follows from the continuous lower bound. Return its witness. Otherwise $z*<$OPT and $L$ can be increased to $z*$.
+
+Set $U'=\min (U,\allowbreak z*+q)$. Then OPT$<U$'. If $U'=U$ this is the previous invariant. If $U'<U$, the rounded vector above is a feasible original solution at some threshold $z$ strictly between $\max (L_{old}$, its largest remaining weighted buffer cost) and $U'$. Such a $z$ exists: $L_{old}\le z*<U$', every remaining cost$<U$', and all frozen upper bounds hold; because $z$ is in the old bracket, those frozen bounds imply the original objective constraints at $z$. (The permanent inequalities also hold.) Thus OPT$<U$' as claimed. The same argument applies at equality but the previous invariant suffices.
+
+The resulting open interval $(L',\allowbreak U')=(z*,\allowbreak \min (U,\allowbreak z*+q))$ has length at most $q$, and contains OPT strictly. It has at most one interior multiple $c$ of $q$. Compute $c=q*(\lfloor L'/q\rfloor +1)$; test whether $c<U$'. If not, the $\lfloor z/q\rfloor$ is constant throughout the interval. If $c$ is interior, use these rules:
+
+\entry{If $I(c)$ fails, OPT$>c$. Replace $L'$ by $c$.}
+
+\entry{If $I(c)$ succeeds and $I_{<}(c)$ fails, OPT$=c$. Return the witness of $I(c)$.}
+
+\entry{If $I_{<}(c)$ succeeds, OPT$<c$. Replace $U'$ by $c$.}
+
+The new bracket is still strict, and its interior contains no multiple of $q$. In it $\lfloor z/q\rfloor =\lfloor(L'+U')/(2q)\rfloor$ is a constant integer. Freeze \(e_0\) at that value by moving it from $R$ to $H$; update $L$,U. All previously frozen floors remain constant because the new open interval is a subset of the previous one.
+
+Each unsuccessful iteration freezes one new arc. If all arcs were frozen while maintaining $L<$OPT$<U$, then every original objective upper-bound constant would be identical throughout $(L,\allowbreak U)$. In particular any interior $z$ smaller than OPT would be feasible because OPT is feasible. This contradiction shows some iteration returns an exact optimal witness, in at most $|F|$ iterations (unless the initial checks already terminate).
+
+This is not binary search through a grid whose number of steps depends on the numerical weights. Each stage uses only a continuous optimum and at most one interior breakpoint of its heaviest remaining weight. The choice of heaviest weight is essential for the additive rounding window.
+
+\section{Self-Contained Strongly Polynomial Continuous Subroutine}
+
+For completeness, we show how to solve the continuous problem of \S 3 without appealing to a general linear programming oracle. After converting to difference constraints, every arc weight has the form $a_{e}+b_{e} z$ with rational coefficients, $b_{e}\ge 0$; fixed inequalities have $b_{e}=0$. The feasibility predicate is monotone in $z$ (no negative directed cycle). An exact ordinary Bellman–Ford test at any rational $z$ uses $O(nm)$ operations and yields a feasible potential if there is no negative cycle.
+
+Check feasibility at $L$ first. If feasible, return $z*=L$ and potentials. Otherwise we have an infeasible $L$ and feasible $U$ (as noted in \S 3). A real feasible threshold set is closed: it is the intersection of finitely many conditions that the weight of each simple directed cycle be nonnegative. Hence a least feasible threshold $z*$ exists in ($L,\allowbreak U]$.
+
+We simulate a deterministic Bellman–Ford execution symbolically on an unknown $z$ in an open interval $(l,\allowbreak u)$, starting at $l=L,\allowbreak u=$U. Maintain $l$ infeasible and $u$ feasible. Use a fixed schedule: all $n$ vertex distances start at zero, and for $i=1,\allowbreak \cdots ,\allowbreak n$ use a new array $D_{i}[v]=\min (D_{i-1}[v],\allowbreak \min _{a=(w,\allowbreak v)} D_{i-1}[w]+a_{e}+b_{e} z)$. The numeric algorithm is feasible if and only if $D_{n}=D_{n-1}$ (starting at zero is equivalent to conceptual zero-source). With symbolic distances, each currently chosen value is affine in $z$, because it is the weight of a walk of at most $n$ edges or zero.
+
+A comparison of affine expressions is either identically equal, has a fixed sign on the current open interval, or has one root $c$ strictly inside $(l,\allowbreak u)$. In the latter case, run the numeric feasibility test at $c$. If feasible, set $u=c$; otherwise set $l=c$. The comparisons already made remain valid on the smaller open interval. Choose the sign of the new comparison on that interval, e.g. by a midpoint evaluation, and continue. The same procedure resolves every equality comparison between $D_{n}[v]$ and $D_{n-1}[v]$; when the difference is identically zero, the result is independent of $z$; otherwise the interval is narrowed if its root lies strictly inside.
+
+There are $O(nm+n)$ comparisons. On termination, the symbolic execution and yes/no outcome of Bellman–Ford are identical for all $z$ in the final nonempty open interval $(l,\allowbreak u)$. The interval never shrinks to length zero (a pivot is strictly interior). Since $l$ is infeasible and $u$ feasible with a closed feasible threshold set and prior lower threshold $L$ infeasible, the threshold cannot be inside $(l,\allowbreak u)$. It cannot be $l$ either. Therefore $z*=u$. Finally run numeric Bellman–Ford at $u$ and recover actual real potentials.
+
+The subroutine uses $O((n(m+1))^{2})$ arithmetic operations. Each term is an affine path-weight expression of length at most $n$; comparisons and pivot roots use rational arithmetic. This supplies the claimed $O(n^{2}(m+1)^{3})$ bound for the entire weighted integer algorithm. If using the faster continuous ratio-cycle algorithm instead, adding zero-slope permanent/frozen constraints maintains exactly the relevant parametric difference-constraint structure.
+
+\section{Bit-Size and Arithmetic Model}
+
+Let $B$ be the total binary encoding size, including rational weights and integer bounds. A feasible permanent integral potential vector can be obtained by shortest paths with at most $n-1$ edges in the constraint graph; its magnitude is at most $n$ times the largest magnitude of a permanent constant. This bound holds with disconnected components and super-source zero arcs. Thus the initial $U=$max weighted cost$+1$ is nonnegative with polynomial bit length and can be constructed in $O(nm)$. All later bracket endpoints lie between 0 and initial $U$.
+
+Every frozen upper integer $b_{h}$ is nonnegative and $\le U/q_{h}$, with bit length polynomial in $B$ and $\log  n$. All fixed intercepts (including $w_{h}+b_{h}$) therefore have polynomial bit length. Slopes are either zero or reciprocals of input $q_{e}$. Each symbolic affine comparison is the difference of two walk weights of length at most $n$, so its rational coefficients and any nontrivial root have polynomial bit length: one may use a common denominator equal to the product of at most $O(m)$ input denominators/numerators of weights, of bit length $O(B)$. Every continuous optimum is either current $L$ or such a pivot root (the $U$ fallback has prior polynomial bit length). Bracket endpoints are continuous optima, input-derived multiples of $q_{e}$, earlier bracket endpoints, or continuous optima plus one input $q_{e}$. The only inherited additive updates are at most $|F|$ additions of input weights; their denominators divide a product of polynomial-bit integers and have polynomial bit length. All exact feasibility tests involve integer floor/ceiling of ratios of such polynomial-bit rationals. Thus neither iteration count nor arithmetic count depends on input magnitudes, and no exponentially sized intermediate numeric word is introduced.
+
+The use of floor/ceiling is exact integer division, not assumed via unbounded-precision approximation. This is the same elementary rounding convention used in the historical unweighted strongly polynomial algorithm. As customary, exact integer division on polynomial-bit integers takes polynomial bit time; strongly polynomial here counts the number of arithmetic and rounding operations independent of $B$, with polynomially bounded intermediate representation.
+
+\section{Extensions (Same Algorithm)}
+
+A general difference-constraint input with binary integer permanent lower/upper bounds may be infeasible; the initial exact permanent feasibility test handles that. Weighted arcs may form arbitrary directed graphs; no DAG assumption is needed for the algorithm after difference constraints are formulated. The original unrooted time-consistency formulation is directly covered, unlike the weaker parallel-path-only condition, which is not equivalent to a global potential on general unrooted networks (the source distinguishes them in \S 3).
+
+It also gives the same strongly polynomial bound for minimum maximum weighted absolute integer potential discrepancies
+
+\[ \min_d\max_{e=(u,v)}q_e|d_u-d_v-w_e| \]
+
+with arbitrary integer $w_{e}$ and arbitrary permanent integer difference constraints. On each remaining arc use both bounds $w_{e}-z/q_{e} \le  d_{u}-d_{v} \le  w_{e}+z/q_{e}$; in integer feasibility replace $z/q_{e}$ by its floor, in strict-below feasibility by $\lceil z/q_{e}\rceil -1$. A frozen threshold fixes both integer bounds. Floor rounding preserves fixed constraints and increases the absolute discrepancy by strictly less than one, so the same window and freezing proof applies. The lower bound now converts to an arc of slope $+1/q_{e}$ as well, and the parametric BF proof is unchanged. More generally, integer desired intervals $[a_{e},\allowbreak b_{e}]$ give penalty $q_{e}*\max (0,\allowbreak a_{e}-(d_{u}-d_{v}),(d_{u}-d_{v})-b_{e})$. Replace the absolute-discrepancy bounds by $a_{e}-z/q_{e} \le  d_{u}-d_{v} \le  b_{e}+z/q_{e}$. The same argument applies because the unweighted interval-distance penalty is 1-Lipschitz in the difference, and the interval constants are integers. These are additional applications, not separate historical questions.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/0166-218X(94)90202-X}{doi:10.1016/0166-218X(94)90202-X}.
+\bibitem{ref2} \url{https://www.academia.edu/56660371/Balancing_problems_in_acyclic_networks}.
+\bibitem{ref3} \url{https://scholarship.libraries.rutgers.edu/esploro/outputs/journalArticle/Balancing-problems-in-acyclic-networks/991031664414304646}.
+\end{thebibliography}
+\end{document}

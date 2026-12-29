@@ -1,0 +1,229 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Minimum Domination and Maximal Cliques in Random Graphs}{Minimum Domination and Maximal Cliques in Random Graphs}
+\paperabstract{For every fixed \(0<p<1\), with high probability \(G(n,p)\) has no maximal dominating clique of cardinality equal to its domination number. This answers a question of Nehéz and Olejár under their convention that a dominating clique is maximal. We also determine what changes when maximality is omitted.}{dominating clique, domination number, random graph}
+
+\section{Introduction}
+
+A set \(S\) dominates a graph \(G\) if every vertex outside \(S\) has a neighbor in \(S\). The domination number \(\gamma(G)\) is the least order of such a set. In Section 4 of their 2005 paper, Nehéz and Olejár~\cite{ref1} asked whether \(G(n,p)\) contains a dominating clique of order \(\gamma(G(n,p))\). In their definition on page 2 a clique is inclusion-maximal. In particular, every outside vertex must have both a neighbor and a nonneighbor in the clique. This is the origin of the factor \((1-p^r-(1-p)^r)^{n-r}\) in their Lemma 1. The same convention was used in the subsequent paper with Demetrian~\cite{ref2}.
+
+We distinguish a dominating complete set from a maximal dominating clique. The latter is a maximal clique which dominates the graph. Let \(\gamma_C(G)\) denote the least order of a dominating complete set, with value \(\infty\) if none exists. Throughout, \(0<p<1\) is fixed, \(G=G(n,p)\), and \(\gamma=\gamma(G)\), \(\gamma_C=\gamma_C(G)\).
+
+\begin{theorem}
+With probability tending to one as \(n\to\infty\), \(G\) has no maximal dominating clique of order \(\gamma\).
+\end{theorem}
+
+\begin{theorem}
+If \(p<1/2\), then \(\Pr(\gamma_C=\gamma)\to0\). For each \(1/2\le p<1\),
+\[
+ \liminf_{n\to\infty}\Pr(\gamma_C=\gamma)=0,\qquad
+ \limsup_{n\to\infty}\Pr(\gamma_C=\gamma)=1.
+\]
+\end{theorem}
+
+Put
+\[
+ q=1-p,\quad a=-\log p,\quad b=-\log q,\quad L=\log n,\quad
+ \ell=\log L,\quad R=\frac{L-2\ell+\log b}{b}.
+\]
+All logarithms are natural. We first locate the orders at which dominating sets and dominating complete sets occur. We then examine the additional condition imposed by maximality.
+
+\section{A Counting Lemma}
+
+For \(s\in\{0,1\}\), let \(X_r^{(s)}\) count all dominating \(r\)-sets if \(s=0\), and all dominating complete \(r\)-sets if \(s=1\). The required internal edges are independent of all tests at outside vertices, so
+\[
+ \mu_r^{(s)}:=\mathbb E X_r^{(s)}
+ =\binom nr p^{s\binom r2}(1-q^r)^{n-r}. \tag{1}
+\]
+For \(r=R+O(1)\), put \(d=b(r-R)\). Then \(nq^r=L^2e^{-d}/b\). By Stirling's formula,
+\(\log\binom nr=rL-r\log r+r+O(\log r+r^2/n)\).
+Since \(nq^{2r}+rq^r=o(1)\), taking logarithms in (1) gives, uniformly for bounded \(d\),
+\[
+ \log\mu_r^{(s)}=\frac{L^2}b\left(1-\frac{sa}{2b}-e^{-d}\right)+O(L\ell).
+ \tag{2}
+\]
+
+\begin{lemma}
+Let \(s\in\{0,1\}\) satisfy \(sa<2b\). If \(r=R+O(1)\) and \(\mu_r^{(s)}\to\infty\), then
+\[
+ \frac{X_r^{(s)}}{\mu_r^{(s)}}\xrightarrow{\Pr}1. \tag{3}
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(X=X_r^{(s)}\) and \(\mu=\mu_r^{(s)}\). Two independent uniform \(r\)-sets \(S,T\) meet in \(t\) vertices with probability
+\[
+ w_t=\frac{\binom rt\binom{n-r}{r-t}}{\binom nr}.
+\]
+The probability of the required internal edges is \(p^{s(2\binom r2-\binom t2)}\). Each vertex outside \(S\cup T\) has a neighbor in both sets with probability \(1-2q^r+q^{2r-t}\), independently of the internal edges and the other outside vertices. Discarding the domination requirements on \(S\triangle T\), we bound the contribution of overlap \(t\) to \(\mathbb E X^2/\mu^2\) by
+\[
+ w_t\exp\left(sa\binom t2+nq^{2r-t}+o(1)\right). \tag{4}
+\]
+Indeed, writing \(x=q^r=\Theta(L^2/n)\) and \(y=q^{2r-t}\le x\), we have
+\[
+ (n-2r+t)\log(1-2x+y)-2(n-r)\log(1-x)
+ \le ny+O(nx^2+rx)=ny+o(1),
+\]
+uniformly in \(t\). In particular the contribution for \(t=0\) is at most \(1+o(1)\).
+
+Let \(h_0=\lceil4\ell/b\rceil\). For \(1\le t\le r-h_0\) we have \(nq^{2r-t}\le nq^rq^{h_0}=O(L^{-2})\). The union bound over \(t\)-subsets of \(S\) gives \(w_t\le(Cr^2/n)^t\) for an absolute constant \(C\). Using \(\binom t2\le rt/2\), the logarithm of the bound in (4), divided by \(t\), is at most
+\[
+ -L+2\log r+O(1)+\frac{sar}2
+ =-\left(1-\frac{sa}{2b}+o(1)\right)L.
+\]
+Since \(sa<2b\), summation of a geometric series shows that these overlaps contribute \(o(1)\).
+
+For \(r-h_0<t<r\) put \(h=r-t\). Substituting (1) into (4) gives the upper bound
+\[
+ \frac{\binom rh\binom{n-r}h}{\mu}
+ \exp\left(-sa\left(hr-\frac{h(h+1)}2\right)-nq^r(1-q^h)+o(1)\right).
+\]
+Here \(\binom r2-\binom t2=hr-h(h+1)/2\), and the factor \((1-q^r)^{n-r}\) from (1) contributes \(-nq^r+o(1)\) to the exponent. The logarithm of the product of binomial coefficients is \(O(hL)=O(L\ell)\). As \(1-q^h\ge p\) and \(nq^r=\Theta(L^2)\), the negative term of order \(L^2\) dominates. Summing over \(h<h_0\) gives \(o(1)\). Finally \(t=r\) contributes exactly \(1/\mu=o(1)\). Thus \(\mathbb E X^2/\mu^2\le1+o(1)\), and Chebyshev's inequality proves (3).
+\end{proof}
+
+For any fixed \(\delta>0\), (2) with \(s=0\) gives \(\mu_{\lceil R+\delta\rceil}^{(0)}\to\infty\) and \(\mu_{\lfloor R-\delta\rfloor}^{(0)}\to0\). Every dominating set can be extended to a larger dominating set. Thus (3) and Markov's inequality give
+\[
+ \Pr\bigl(\lfloor R-\delta\rfloor<\gamma\le\lceil R+\delta\rceil\bigr)\to1. \tag{5}
+\]
+
+\section{Maximal Dominating Cliques}
+
+Let \(Y_k\) count the maximal dominating cliques of order \(k\). The two forbidden cases for an outside vertex are having no neighbors in the clique and having all \(k\) vertices as neighbors. Hence
+\[
+ \mathbb E Y_k=\binom nk p^{\binom k2}(1-q^k-p^k)^{n-k}. \tag{6}
+\]
+By (5) it suffices to choose a constant \(\delta>0\) such that, for \(r=\lceil R+\delta\rceil\),
+\[
+ \sum_{k=1}^r \mathbb E Y_k=o(1). \tag{7}
+\]
+
+Suppose first that \(p<1/2\). Then \(a>b\), so we may choose \(\delta>0\) with \(q^{1+\delta}>1/2>1-a/(2b)\). We prove (7) even with \(Y_k\) replaced by \(X_k^{(1)}\). If \(k\le R-4\ell/b\), then \((n-k)q^k\ge(1-o(1))L^6/b\), while \(\log\binom nk=O(L^2)\). For \(R-4\ell/b<k\le r\) we have \(k/L\to1/b\) uniformly. Since \(r\le R+1+\delta\),
+\[
+ \log\mathbb E X_k^{(1)}
+ \le kL-\frac{ak(k-1)}2-(n-k)q^k
+ \le\frac{L^2}b\left(1-\frac a{2b}-q^{1+\delta}+o(1)\right).
+\]
+The bracket is bounded above by a negative constant. There are only \(O(L)\) possible orders, so (7) follows. This also proves \(\Pr(\gamma_C=\gamma)\to0\) when \(p<1/2\).
+
+If \(p=1/2\), then \(a=b=\log2\). For \(k\le R-4\ell/b\) the previous estimate remains valid. Above this value the factor in (6) gives the stronger cost \(2(n-k)q^k\). The bracket becomes \(1/2-2q^{1+\delta}+o(1)\), which is negative for \(0<\delta<1\).
+
+If \(p>1/2\), then \(a<b\). For each \(k\le r\), the cost of maximality alone satisfies
+\[
+ (n-k)p^k\ge(n-r)p^r=n^{1-a/b+o(1)}.
+\]
+This dominates the \(O(L^2)\) logarithm of the number of choices, for any fixed \(\delta>0\). This proves (7) and completes the proof of the first theorem.
+
+For \(p>1/2\) we also obtain a lower bound on the order of every maximal clique. Omit the term \(q^k\) in (6) to count maximal cliques without any domination requirement. For \(k\le(L-2\ell-C)/a\), the cost \((n-k)p^k\) is at least \((1-o(1))e^CL^2\), which dominates \(kL\) for sufficiently large fixed \(C\). Thus with high probability the minimum order of a maximal clique exceeds \(\gamma\) by at least \((1/a-1/b-o(1))L\).
+
+\section{Dominating Complete Sets}
+
+It remains to prove the second theorem for \(p\ge1/2\). Put \(\beta=1-a/(2b)\) and \(D=-\log(\beta)/b\). If \(r=R+O(1)\), then by (2) and (3) a dominating complete \(r\)-set exists with high probability when \(r-R\) stays a fixed positive distance above \(D\). If it stays a fixed positive distance below \(D\), then (2) and Markov's inequality give nonexistence with high probability.
+
+For each \(0<\theta<1\) there is a subsequence on which \(\lceil R\rceil-R\to\theta\). Indeed \(R(x)\) is eventually strictly increasing and tends to infinity, with derivative \(O(1/x)\). For each large integer \(j\), solve \(R(x)=j+1-\theta\) and round \(x\) to the nearest integer. Along this subsequence (5) gives \(\gamma=\lceil R\rceil\) with high probability by taking \(\delta<\min\{\theta,1-\theta\}\).
+
+If \(p>1/2\), then \(q<1/2<\beta<1\), so \(0<D<1\). Choosing \(\theta>D\) gives \(\gamma_C=\gamma\) with high probability, while choosing \(\theta<D\) gives the opposite conclusion. This proves both limits for \(p>1/2\).
+
+If \(p=1/2\), then \(\beta=1/2\) and \(D=1\). The choice \(\theta=1/2\) still gives the limit inferior zero. To obtain the limit superior, we need a more precise estimate when \(R\) approaches an integer. Uniformly for \(u=O(\ell/L)\), (1) gives
+\[
+ b\log\mu_r^{(0)}=L^2(1-e^{-u})-3L\ell+O(L+\ell^2)
+ \quad\text{if }r=R+u/b, \tag{8}
+\]
+and
+\[
+ b\log\mu_r^{(1)}=\frac{L^2}2(1-e^{-u})-L\ell+O(L+\ell^2)
+ \quad\text{if }r=R+1+u/b. \tag{9}
+\]
+To see this, in both cases \(\log r=\ell-\log b+O(\ell/L)\). Thus \(b\log\binom nr=L^2-3L\ell+O(L+\ell^2)\). The domination term contributes \(-bnq^r+o(1)\), equal to \(-L^2e^{-u}+o(1)\) in (8) and \(-L^2e^{-u}/2+o(1)\) in (9). The completeness term in (9) contributes \(-b^2r(r-1)/2=-L^2/2+2L\ell+O(L+\ell^2)\). Summing proves both expansions.
+
+For each large integer \(j\), solve
+\[
+ R(x)+\frac{5\log\log x}{2b\log x}=j
+\]
+and round \(x\) to the nearest integer \(n\). The left side is eventually increasing and unbounded, with derivative \(O(1/x)\), so \(u=b(j-R(n))=5\ell/(2L)+O(1/n)\). In (8), taking \(r=j\) gives \(\log\mu_j^{(0)}=-(1/2+o(1))L\ell/b\). Hence no dominating set of size at most \(j\) exists with high probability. In (9), taking \(r=j+1\) gives \(\log\mu_{j+1}^{(1)}=(1/4+o(1))L\ell/b\to\infty\). By (3) a dominating complete set of size \(j+1\) exists with high probability. Thus \(\gamma_C=\gamma=j+1\) along this subsequence with probability tending to one. This proves the second theorem.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://kam.mff.cuni.cz/kamserie/clanky/2005/s750.pdf}.
+\bibitem{ref2} \href{https://arxiv.org/abs/0805.2105}{arXiv:0805.2105}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,133 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{An Explicit Linear-Time Walk on the Binary Cube}{An Explicit Linear-Time Walk on the Binary Cube}
+\paperabstract{We give a deterministic polynomial-time construction of \(2d\) distinct generators of the binary cube for which the corresponding walk has total variation mixing time \(\Theta(d)\). This answers a question of Saloff-Coste.}{binary cube, mixing time}
+
+\section{Introduction}
+
+{Saloff-Coste's Question 19}~\cite{ref1}, AIM workshop on sharp thresholds for mixing times (2004), asks for an explicit choice of \(2d\) generators on the binary cube giving mixing in order \(d\) steps. See also {Chatterjee and Diaconis}~\cite{ref2} on the distinction between typical and explicit choices. We give a deterministic polynomial-time construction with distinct columns. The ingredients are classical concatenated codes, conditional expectation and Fourier analysis.
+
+\section{Choosing the Short Binary Block}
+
+Let \(k\ge20\), \(q=2^k\), \(L=\lceil3k/2\rceil\) and \(t=\lfloor L/100\rfloor\). Choose \(L\) distinct nonzero binary columns of dimension \(k\) so that every nonzero linear functional takes each bit on at least \(L/100\) columns.
+
+For sampling without replacement each nonzero functional has \(q/2\) ones and \(q/2-1\) zeros available. If either bit occurs at most \(t\) times, some \(L-t\) positions all carry the other bit. The expected number of bad functionals is at most
+
+\[  2(q-1)\binom Lt\left(\frac{q}{2(q-1)}\right)^{L-t}<4\cdot2^{k-0.90L}<1.  \]
+
+Here \(\binom Lt\le(100e)^{L/100}\le2^{0.09L}\) and \((1+1/(q-1))^L<2\).
+
+After \(l\) choices, for each functional with \(z\) ones so far, the conditional probability of failure is
+
+\[  \frac{\sum_{j:\ z+j\le t\ \text{or}\ z+j\ge L-t}\binom{q/2-z}{j}\binom{q/2-1-l+z}{L-l-j}}{\binom{q-1-l}{L-l}}.  \]
+
+Try every unused column and minimize the sum of these probabilities, breaking ties lexicographically. Averaging ensures that the sum never increases. The final integer is zero. The computation is polynomial in \(q\), using integers of \(O(k^2)\) bits.
+
+\section{An Exact Number of Distinct Generators}
+
+For \(d\ge2^{20}\), take \(k=\lceil\log_2 d\rceil\), \(K=\lceil d/k\rceil\) and \(M=\lceil5K/4\rceil\). Then \(K\le M\le q<2d\) and
+
+\[  d\le ML\le(5d/(4k)+9/4)(3k/2+1)<2d.  \]
+
+The last inequality follows from \(k\ge20\) and \(d\ge2^{k-1}\). Use a fixed basis of the field of \(q\) elements. An irreducible polynomial of degree \(k\) can be found by enumerating monic candidates and trial divisors of degrees at most \(k/2\), still polynomial in \(d\).
+
+Pack the message bits into the first \(d\) binary coordinates of \(K\) consecutive field coefficients, padding the end by zeros. Evaluate the resulting polynomial of degree below \(K\) at \(M\) distinct field points. At every point apply the short binary block to its value. Each output position is a linear functional on the message bits and hence corresponds to a generator, recoverable by evaluation on basis messages.
+
+Constant polynomials show that these functionals are nonzero and distinct within each block. Since \(d\ge2k\), polynomials \(c(z-\alpha)\) can prescribe zero at one evaluation point and any value at another, distinguishing positions in different blocks. A nonzero message has at least \(M-K+1\ge M/5\) nonzero evaluations. Both output bits thus occur at least \(ML/500\ge d/500\) times. Append unused nonzero vectors in lexicographic order to reach \(2d\) distinct generators. Both bounds persist.
+
+\section{The Walk}
+
+For character \(x\ne0\), let \(w_x\) count generators with dot product one against \(x\). The walk eigenvalue \(1-w_x/d\) has absolute value at most \(499/500\). By Parseval and Cauchy–Schwarz the total variation distance from uniform after \(j\) steps is at most \(2^{d/2}(499/500)^j/2\). This proves the linear upper bound at every fixed tolerance. In dimensions \(3\le d<2^{20}\) take the basis, the \(d-1\) sums \(e_1+e_i\) with \(i>1\), and \(e_2+e_3\). Nontrivial characters take both signs, so this finite prefix mixes. For dimensions one and two use the whole group if zero is permitted.
+
+Conversely, after \(j\le d/10\) steps from zero only the parity of the multiplicity of each generator matters. The support has size at most
+
+\[  \sum_{i=0}^j\binom{2d}i\le(d+1)(20e)^{d/10}=o(2^d).  \]
+
+The total variation distance is then \(1-o(1)\), proving optimality in order.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://aimath.org/WWN/mixingtimes/mixingtimes.pdf}.
+\bibitem{ref2} \href{https://doi.org/10.1007/s00440-020-01006-4}{doi:10.1007/s00440-020-01006-4}.
+\end{thebibliography}
+\end{document}

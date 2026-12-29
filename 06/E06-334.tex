@@ -1,0 +1,134 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Extremal Orders for Neighborhood-Regular Graphs}{Extremal Orders for Neighborhood-Regular Graphs}
+\paperabstract{We determine the minimum order of a connected regular graph whose closed neighborhoods are not all isomorphic. We also obtain the spectrum of orders for a family of prescribed neighborhoods and the extremal order in the triangle-free case of a question on vertex-transitivity.}{neighborhood regularity, graph order}
+
+\section{Introduction}
+
+A graph is neighborhood-regular (NR) if its closed neighborhoods induce isomorphic graphs. Equivalently, its open neighborhoods induce isomorphic graphs, since the universal vertices of a closed neighborhood are interchangeable.
+
+Gagliardi, Gargano and Quintas~\cite{ref1,ref2} asked for the minimum order and size of a connected \(r\)-regular graph which is not NR (Problem 1), the corresponding minimum for an NR graph which is not vertex-transitive (Problem 2), and the minimum order of a connected graph realizing a given local graph (Problem 3). We settle Problem 1 and treat the triangle-free case of Problem 2 and the clique-with-leaves family in Problem 3.
+
+\section{The Minimum Order of a Regular Graph Which is Not NR}
+
+For \(r=0,1,2\), the connected \(r\)-regular graphs are the one-vertex graph, the single edge and the cycles, respectively. All are $N$R. For \(r=3\), the minimum is eight vertices and twelve edges. For every \(r\ge4\), the minimum is \(r+3\) vertices and \(r(r+3)/2\) edges.
+
+\emph{Proof.} If $n\le r+2$, the complement has degree at most 1 and is vertex-transitive, so $G$ is vertex-transitive too. If $n=r+3$, its complement $H$ is 2-regular, a union of cycles. For a vertex $v$ of an $H$-cycle of order $l$, the complement of its open neighborhood in $G$ consists of all the other $H$-cycles plus the path $P_{l-3} (P_{0}$ means empty). If $H$ has cycles of two different lengths, these residual cycle-component multisets differ depending on which length contains $v$. If all lengths are equal, $H$ (and $G$) is $V$T. Thus exactly those complements of 2-regular graphs with at least two cycle lengths solve $P_{1}$ at order $r+3$. For $r\ge 4,\allowbreak C_{3}$ disjoint union $C_{r}$ works. $G$ is connected because all vertices of distinct $H$-components are adjacent in G. For $r=3$, possible $H$ at order 6 are $C_{6}$ and $C_{3}$ disjoint union $C_{3}$, both $V$T. Order7 forbidden by parity. On 8 vertices, take two disjoint $K_{4}$, delete one edge in each and connect the two pairs of exposed endpoints by a matching across the copies. All degrees3 and connected. The exposed endpoints have 1 local edge (one triangle), the other vertices 2 local edges, hence not $N$R. Since size nr/2 fixed by order, size follows.
+
+\section{P3: One Large Clique and Leaves; Full Spectrum}
+
+Write $N_{a,\allowbreak k}$ for $K_{a}$ with $k$ new leaves on one chosen vertex $(a\ge 3,\allowbreak k\ge 0)$. An NR realization has every open neighborhood $K_{a-1}$ disjoint union kK1. For $k=0$, the only connected solution is $K_{a}$. For $k\ge 1$, \textbf{all possible orders are $n=$aq with $q\ge k+1$ and aqk even}. Its minimum is $a(k+1)$, size $a(k+1)(a+k-1)/2$. Also for $a=2,\allowbreak N$ is the $(k+1)$-leaf star, minimum $2(k+1)$, as already established by authors via Mantel.
+
+Proof (necessity). At each vertex $v$, the unique nontrivial component in $N(v)$ is a clique, and with $v$ it gives a unique maximal clique of size a. Every triangle containing $v$ lies in this clique; every other neighbor of $v$ is isolated in $N(v)$. Hence these maximal a-cliques partition $V(G)$. A vertex cannot have two neighbors in another part, since those neighbors and it would form another triangle. Edges between any pair of parts are therefore a partial matching. Every vertex has $k$ external neighbors in distinct parts, so $q\ge k+1$, aqk even by handshake.
+
+Sufficiency: use parts indexed $0,\allowbreak \cdots ,\allowbreak q-1$, each a clique labeled $Z_{a}$.
+
+Case qk even, $k\ge 2$. There is a connected $k$-regular circulant simple graph on $q$ vertices for $k<q$: use distances $1,\allowbreak \cdots ,\allowbreak \lfloor \frac{k}{2}\rfloor$, and if $k$ odd add antipodal distance $\frac{q}{2} (q$ then even). For each bottom edge $i<j$ place full matching ($i,\allowbreak x)-(j,\allowbreak x+1$ mod a). Every triangle using three parts $i<j<l$ would require simultaneously $x+2=x+1$ mod a, impossible. A triangle using exactly two parts is impossible because cross edges a matching.
+
+Case qk odd, $k\ge 3$. Then a even. Use the $(k-1)$-regular circulant with distances $1,\allowbreak \cdots ,(k-1)/2$. Across every bottom edge match labels $x$ with $x+\frac{a}{2}$. Put $h=(q-1)/2$; $\gcd (h,\allowbreak q)=1$, and $h>(k-1)/2$ since $q\ge k+2$. Along the Hamilton cycle $i\to i+h$ mod $q$, match all lower-half labels $x=0,\allowbreak \cdots ,\allowbreak \frac{a}{2}-1$ of part $i$ to labels $x+\frac{a}{2}$ of its successor. Every vertex now has one extra incident edge; the two kinds of matchings use disjoint part pairs. Every external edge changes label by $\frac{a}{2}$, so an external triangle would change labels by $3a/2\equiv \frac{a}{2}$ mod a, impossible. Quotient connected.
+
+Case $k=1$. For $q=2$ take one full matching. For $q\ge 3$ use a cycle of $q$ parts; allocate $t_{i}$ edges from part $i$ to its successor, with $t_{i-1}+t_{i}=a$ and every $t_{i}$ positive. If $q$ even alternate $1,\allowbreak a-1$; if $q$ odd then a even and take $t_{i}=\frac{a}{2}$. At each part allocate its vertices disjointly to predecessor and successor, match corresponding groups across each pair. The external graph is a perfect matching, and quotient connected.
+
+In all cases clique-internal neighbors form the $K_{a-1}$ component; no external edge endpoint is adjacent to any other neighbor of $v$, since all triangles stay in parts. Thus the stated spectrum is exact. At $q=k+1$ parity is automatic. Furthermore the extremal configurations at minimum order are exactly the complete-part-pair perfect matchings whose triangle permutation products have no fixed points: for every triple $i<j<l$, write matching maps $pi_{ij}$, then $pi_{jl}pi_{ij}(x)\ne pi_{il}(x)$ for all $x$. This characterization follows directly from necessity and sufficiency.
+
+\section{P2 Triangle-Free Branch}
+
+For every $r\ge 3$, smallest connected triangle-free $r$-regular non-VT graph has order $2r+4$, except $r=4$ where it is 11. Such graphs are automatically $N$R. This is a restriction of $P_{2}$; nontriangle-free candidates might be smaller. $r=3's$ order-ten example was already mentioned in public 2016/2025 Math StackExchange answers and is not claimed new.
+
+Lower bound for $r\ge 5$. Any connected bipartite $r$-regular graph must have equal part sizes $s\ge r$. If $n<2r+4$ then $s=r$ or $r+1$, hence graph $K_{r,\allowbreak r}$ or $K_{r+1,\allowbreak r+1}$ minus matching, both $V$T. Any triangle-free nonbipartite graph has shortest odd cycle of length $l\ge 5$. Each outside vertex has at most two neighbors on this cycle: if at least three, the consecutive gaps are all $\ge 2$ (triangle-free), at least one gap odd and $\le l-4$, making a shorter odd cycle via that vertex. Each inside vertex has exactly two cycle neighbors (otherwise chord produces shorter odd cycle). Counting incidences with cycle vertices yields $lr\le 2n$, hence $n\ge 5r/2$. For $r\ge 7$ this excludes $n\le 2r+3$. For $r=5$, parity gives $n\le 12$ and again excludes. For $r=6$ only $n=15$ equality remains. Equality forces each vertex have exactly two neighbors on the $C_{5}$ and these form a nonadjacent pair. Assign vertex to unique type $i$ whose neighbors on $C_{5}$ are $i-1,\allowbreak i+1$. No adjacency is possible except between adjacent types (other types share a $C_{5}$ neighbor). The five original cycle vertices have degree $r$, and by definition adjacent to every vertex of the two neighboring types. Thus type sizes $x$ satisfy $x_{i-1}+x_{i+1}=r$ for each $i$. This implies each $x_{i}=\frac{r}{2}$ (subtract successive equations, or solve on the odd 5-cycle). Every vertex consequently has $r$ possible neighbors and all must be present. The balanced blowup of $C_{5}$ is VT.
+
+For $r=4$, the same lower bound excludes $n<10$ if nonbipartite; order 10 equality is the balanced $C_{5}$ blowup, $V$T. The bipartite possibilities below12 are $V$T. At $n=11$, the following adjacency lists give degree 4 triangle-free connected graph:
+
+0: 1,4,8,10; 1: 0,2,7,9; 2: 1,3,5,8; 3: 2,4,9,10; 4: 0,3,6,7; 5: 2,6,7,9; 6: 4,5,8,10; 7: 1,4,5,10; 8: 0,2,6,9; 9: 1,3,5,8; 10: 0,3,6,7. Vertex3 lies on six 4-cycles while all others lie on nine; not $V$T. Replay verifies.
+
+For $r=3$, even $n$ is required; the degree-constrained exhaustive labeled search in verify.py checks connected triangle-free cubic graphs on $n\le 8$ and finds VT in every case.
+
+Upper bound $(r\ge 3)$. Take equal shores of size $s=r+2$, delete from $K_{s,\allowbreak s}$ the edges of $C_{4}$ disjoint union $C_{2(s-2)}$, using exactly $2+ (s-2)$ vertices on each shore. Degree $r$, triangle-free. Connected since two vertices on same shore have common neighbor (each misses just two; $s\ge 5$), and no isolates. Every automorphism preserves or swaps the unique bipartition; therefore induces an automorphism of the deleted bipartite graph. Its components have different orders, so not $V$T. This realizes order $2r+4$. ($r=4$ has better 11 above.)
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.researchgate.net/publication/264968930_Neighborhood_regular_graphs}.
+\bibitem{ref2} \url{https://www.academia.edu/118365634/Neighborhood_Regular_Graphs}.
+\bibitem{ref3} \url{https://math.stackexchange.com/questions/1760451/are-there-any-connected-graphs-with-constant-link-which-are-not-vertex-transitiv}.
+\end{thebibliography}
+\end{document}

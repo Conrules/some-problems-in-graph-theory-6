@@ -1,0 +1,289 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Concentration of the Component Stability Number of a Random Graph}{Concentration of the Component Stability Number of a Random Graph}
+\paperabstract{We prove that for fixed \(0<p<1\) the maximum order of an induced subgraph of \(G(n,p)\) with component orders at most \(t\) is concentrated in an interval of bounded length. For sufficiently small \(t/\log n\) we obtain two-point concentration and a Poisson approximation.}{component stability number, random graph}
+
+\section{Introduction}
+
+In \(G(n,p)\), fix \(0<p<1\), and write \(q=1-p\), \(a=-\log q\), \(b=1/q\), \(L=\log n\), \(l=L/a\). Call a vertex set admissible if every component of its induced subgraph has order at most \(t\). Let \(\alpha_t\) denote the largest admissible order. N. Broutin and R. J. Kang, \emph{Bounded monochromatic components for random graphs}, {J. Combinatorics 9 (2018), Theorems 1.3–1.4 and subsequent discussion}~\cite{ref1}, obtain a first-order formula at logarithmic \(t\) and a bounded-width result with a simplified center for small \(t\). Their discussion highlights the role of remainders in extending that formula. We prove bounded-width concentration for every integer sequence \(1\le t\le n\) using centers that retain the remainder information. We do not determine the full range of validity of the simplified formula. For fixed classes see also M. Akhmejanova and V. Kozhevnikov, {\emph{Two-point concentration for graph classes admitting sparse vertex deletion}}~\cite{ref2}. Our interest is in varying \(t\).
+
+Choose a positive constant \(\eta\le\min(1/100,a/100)\) so small that
+
+\[   \eta[\log(3e/\eta)+\max(0,\log(p/q))]\le a/8.  \]
+
+\textbf{Theorem A.} For \(t\le\eta l\), let \(X_k\) count admissible \(k\)-sets, \(\mu_k=\mathbb E X_k\), and \(k_*=\max\{k:\mu_k\ge n^{-1/2}\}\). With high probability \(\alpha_t\in\{k_*-1,k_*\}\), and
+
+\[   \Pr(\alpha_t=k_*)=1-\exp(-\mu_{k_*})+o(1).  \]
+
+When \(\mu_{k_*}\to\lambda<\infty\), \(X_{k_*}\) converges in distribution to \({\rm Poi}(\lambda)\).
+
+\textbf{Theorem $B$.} For \(\eta\le t/l\le3\), write
+
+\[   e(k,t)=\binom k2-\lfloor k/t\rfloor\binom t2-\binom{k\bmod t}2,  \quad B_k=\binom nk q^{e(k,t)},\qquad K=\max\{k:B_k\ge1\}.  \]
+
+There exists \(D=D(p)\) such that \(\Pr(|\alpha_t-K|\le D)\to1\) uniformly in this interval.
+
+\textbf{Theorem $C$.} For \(\liminf t/l>2\), let
+
+\[   M_m=\binom nm\Pr({\rm Bin}(n-m,q^m)\ge t),\qquad  m_*=\max\{m:M_m\ge n^{-1/2}\}.  \]
+
+Here \(M_0=1\) and \(M_m=0\) if \(m+t>n\). With high probability \(\alpha_t\in\{t+m_*-1,t+m_*\}\). If \(t=O(L^2)\), then
+
+\[   \Pr(\alpha_t=t+m_*)=1-\exp(-M_{m_*})+o(1).  \]
+
+The three centers are computable. In Theorem A put \(c_j=\Pr(G(j,p)\text{ connected})\), and let \(A_k\) be the admissibility probability. Conditioning on the component of a specified vertex gives \(c_1=A_0=1\) and
+
+\[   c_j=1-\sum_{i<j,\ i\ge1}\binom{j-1}{i-1}c_i q^{i(j-i)},\qquad  A_k=\sum_{i=1}^{\min(t,k)}\binom{k-1}{i-1}c_i q^{i(k-i)}A_{k-i}.  \]
+
+Thus \(\mu_k=\binom nk A_k\). For rational \(p\) the comparisons can all be made exactly by squaring. Theorem A needs only \(O(L^2)\) arithmetic operations by the range below. Taking the three centers on \(t/l\le\eta\), \(\eta<t/l\le3\), and \(t/l>3\) proves the uniform bounded-width assertion.
+
+\section{Small Components}
+
+Independent sets are admissible. Every admissible set has a partition into blocks of size at most \(t\) with all crossing edges absent. Bounding the number of partitions by \(k^k\) gives
+
+\[   \binom nk q^{\binom k2}\le\mu_k\le  \binom nk k^k q^{\binom k2-k(t-1)/2}.  \]
+
+The lower bound diverges at \(\lfloor1.9l\rfloor\) and the upper bound decays as \(\exp(-\Omega(L^2))\) at \(\lceil2.1l\rceil\). An extra vertex has at most \(t-1\) neighbors in an admissible extension, so
+
+\[   \frac{\mu_{k+1}}{\mu_k}\le  \frac{n-k}{k+1}q^k\sum_{i=0}^{t-1}\binom ki(p/q)^i .  \]
+
+For \(1.9l+O(1)\le k\le3l\), the logarithm of the sum is at most \(\log(t+1)+t[\log(ek/t)+\log_+(p/q)]\le L/8+o(L)\), where \(\log_+ x=\max(0,\log x)\). Beyond \(3l\) the exponent \(-ak+t\log(ek/t)\) decreases. Thus the ratio is at most \(n^{-3/4+o(1)}\) throughout the upper range. The three levels \(k_*-1,k_*,k_*+1\) lie between \(1.9l\) and \(2.1l\) up to bounded rounding errors. Their outer means tend to infinity and zero, respectively.
+
+For two sets of order \(k\) in this band, let \(j\) denote their intersection size. For \(j=0,1\) the indicators are independent. For \(2\le j\le3k/4\) their joint probability divided by \(A_k^2\) is at most \(q^{-\binom j2}\). Indeed, condition on the common edges. Their absence maximizes the conditional success probability of the second set and this configuration has probability \(q^{\binom j2}\). The fraction of sets with overlap \(j\) is at most \((k^2/(n-k))^j\). The product of the two bounds is at most \(\exp(-0.2jL)\) since \(j\le1.575l+O(1)\).
+
+For \(3k/4<j<k\), put \(u=k-j\). Conditional on the entire first induced graph, each new vertex must have fewer than \(t\) neighbors among the common vertices. These tests use independent fresh edges. The conditional probability is at most \([q^j\exp(L/8+o(L))]^u\). There are at most \((kn)^u\) choices, so the normalized second moment contribution is at most \(n^{-u/4}/\mu_k\), since \(j\ge1.425l+O(1)\). Therefore
+
+\[   \operatorname{Var}(X_k)\le\mu_k+o(\mu_k^2)+O(n^{-1/4}\mu_k).  \]
+
+The second moment and Markov bounds prove the two-point assertion.
+
+For clarity, both here and below we use the positively related indicator bound in A. D. Barbour, L. Holst and S. Janson, \emph{Poisson Approximation} (1992), Corollary 2.$E$.1. For a sum \(X\) of decreasing event indicators in independent edge variables, with mean \(\mu\) and individual probabilities \(P_i\),
+
+\[   d_{\rm TV}(\mathcal L(X),{\rm Poi}(\mu))  \le\frac{1-e^{-\mu}}{\mu}  \left(\operatorname{Var}X-\mu+2\sum_iP_i^2\right).  \]
+
+Indeed Harris's inequality gives stochastic domination of the edge configuration conditioned on success by the original one. A monotone coupling on the finite lattice makes all other success indicators no smaller under conditioning. For bounded \(\mu_k\), the variance estimate and \(\sum P_i^2=\mu_k^2/\binom nk=o(1)\) make the bound vanish. For diverging mean the second moment gives existence with high probability. Applying this dichotomy along subsequences proves Theorem A.
+
+\section{The Intermediate Range}
+
+Along any subsequence with \(t/l\to\tau\in[\eta,3]\) and \(k/l\to\kappa>0\),
+
+\[   a\log B_k/L^2\longrightarrow  f_\tau(\kappa)=\kappa-\tfrac12[\kappa^2-h\tau^2-(\kappa-h\tau)^2],  \qquad h=\lfloor\kappa/\tau\rfloor .  \]
+
+The expression is continuous across all breakpoints, with successive slopes \(1-h\tau\). It starts positive for \(0<\kappa\le\tau\), eventually becomes negative and has one strictly decreasing positive zero \(\kappa(\tau)\). At \(\kappa=\tau+1\) its value is at least \(1/2\), since the sum of block squares is at least \(\tau^2\). Continuity and compactness give \(\kappa(\tau)\ge\tau+1+\delta\) for some uniform \(\delta>0\). The ratio
+
+\[   B_{k+1}/B_k=\frac{n-k}{k+1}q^{t\lfloor k/t\rfloor}  \]
+
+decreases, hence \(K/l\to\kappa(\tau)\). Using \(t\lfloor k/t\rfloor\ge k-t\), there are uniform \(c,C>0\) such that for any fixed \(D\), eventually for \(|k-K|\le D+2\),
+
+\[   cL\le-\log(B_{k+1}/B_k)\le CL,\qquad  k-t\ge(1+\delta/2)l,\quad k\le CL .  \]
+
+Thus \(0\le\log B_K\le CL\), \(B_{K-D}\ge e^{cDL}\), \(B_{K+D}\le e^{(C-cD)L}\).
+
+Pack the components of an admissible set consecutively into blocks, starting a new block when the next component no longer fits. Adjacent block sizes sum to more than \(t\), giving at most \(\lceil2k/t\rceil+1\le R\) blocks for a constant \(R\). Filling blocks of size \(t\) with at most one remainder maximizes the sum of block squares by convexity. Hence at least \(e(k,t)\) crossing pairs must be absent. Counting assignments to \(R\) blocks gives expectation at most \(R^k B_k=o(1)\) at \(k=K+D\) for sufficiently large fixed \(D\).
+
+For the lower bound use \(k=K-D\) and count partitions of \(k\)-sets with all blocks full except possibly one remainder, requiring all crossing pairs absent. Let \(Z\) count these witnesses and \(M=\mathbb E Z=N_\pi B_k\ge e^{cDL}\), where \(N_\pi\le R^k\) is the number of partitions per set.
+
+Fix one partition \(P\) of \(S\). For a second partition on \(S'\), write \(U=S\cap S'\), \(j=|U|\). The joint to product probability ratio is at most \(q^{-e_P(U)}\), where \(e_P(U)\) counts crossing pairs of \(P\) in \(U\). As before, overlaps zero and one give independence, and their larger counterparts have frequency at most \((k^2/(n-k))^j\). For \(2\le j\le\epsilon k\) use \(e_P(U)\le\binom j2\) with \(a\epsilon C/2<1/4\), giving total \(o(1)\) in the normalized second moment.
+
+For \(\epsilon k<j\le(1-\delta_0)k\), choose \(c_0>0\) so \(t\le(1-c_0)k\), and \(\delta_0<c_0/4\). Add vertices to \(U\) until reaching \(S\). With current block counts \(x_i\), current size \(v\) and crossing count \(e_v\), adding to block \(h\) changes the density by
+
+\[   \frac{e_{v+1}}{v+1}-\frac{e_v}v  =\frac{(v-x_h)^2+\sum_{i\ne h}x_i^2}{2v(v+1)}.  \]
+
+This is nonnegative and at least \(c_0^2/8\) during the last \(\lfloor\delta_0 k/2\rfloor\) additions. Hence \(e_P(U)/j\le e(k,t)/k-c_2 k\) for a fixed \(c_2>0\). Since \(ae(k,t)=kL+O(L\log L)\), the overlap frequency times the probability ratio is \(\exp(-\Omega(jL))\).
+
+Finally shrink \(\delta_0\) so \(a\delta_0 C<\delta/4\). For \(j>(1-\delta_0)k\) put \(u=k-j\). Conditional on the first success, each new vertex needs at least \(j-t\) fresh absent edges into \(U\). The normalized contribution including \(u=0\) is bounded by
+
+\[   \frac{R^k}M\sum_{u<\delta_0 k}(knq^{k-u-t})^u  \le e^{(C\log R-cD)L}(1+o(1)),  \]
+
+as \(a(j-t)\ge(1+\delta/4)L\). This handles different partitions even on the same set. Increasing \(D\) proves \(\mathbb E Z^2/M^2\le1+o(1)\), giving existence with high probability. Compactness makes the argument uniform and proves Theorem $B$.
+
+\section{Common Non-Neighbors}
+
+For an \(m\)-set \(A\), let \(Z_A\) count outside vertices with no neighbor in \(A\). Put \(Y_m=\sum_{|A|=m}\mathbf1_{\{Z_A\ge t\}}\), of mean \(M_m\). When \(m\le t\), a success supplies an admissible set of order \(t+m\). To study the converse set
+
+\[   N=n-m,\quad \pi=q^m,\quad \lambda=N\pi,\quad  P=\Pr({\rm Bin}(N,\pi)\ge t).  \]
+
+We use these symbols locally in Sections 4–7.
+
+Suppose \(1\le m=O(L)\), \(m+t\le n\) and \(\lambda\le t\). Comparing binomial probabilities at parameters \(\pi q^u\) and \(\pi\), their likelihood ratio decreases with the success count. Increasing the number of trials to \(N\) therefore gives
+
+\[   \Pr({\rm Bin}(n-m-u,\pi q^u)\ge t-u)  \le q^{u(t-u)}  \left(\frac{1-\pi q^u}{1-\pi}\right)^{N-t+u}\zeta^u P,  \quad \zeta=1+\frac{t(1-\pi)}{(N-t+1)\pi}.  \]
+
+Indeed lowering the threshold by one multiplies the tail by at most the displayed \(\zeta\), by comparing consecutive masses at \(t-1,t\) and then at earlier levels. The logarithm of the parenthesized power is at most \(\lambda(1-q^u)+O_p(u)\) since \(N-t\le N(1-\pi)\) and \(\pi\le q\). Here subscripts on constants indicate dependence on fixed \(p\). For \(u=1\) with threshold unchanged the same comparison gives
+
+\[   M_{m+1}/M_m\le n q^t e^{p\lambda}\le\exp(L-(a-p)t).  \]
+
+Whenever \(M_m<n^{-1/2}\) and \(1\le m\le n-t\), necessarily \(\lambda<t\). Otherwise monotonicity and the binomial mode at parameter \(t/N\) give \(P\ge1/(N+1)\), contradicting \(\binom nm\ge n\).
+
+If \(m\le t/2\), every admissible set of order \(t+m\) splits into two blocks with no crossing edge, both of size at most \(t\). Take a component of size at least \(m\) if one exists, and otherwise combine components until the first time the size reaches \(m\), still below \(2m\). The smaller block has size \(m+u\) with \(0\le u\le(t-m)/2\). For \(u=0\) this gives a success counted by \(Y_m\). For \(u\ge1\) the expected number of possible smaller blocks is at most
+
+\[   M_m\exp[uL+u\log\zeta-au(t-u)+\lambda(1-q^u)+O_p(u)].  \]
+
+When \(t/L\to\infty\), \(\log\zeta=O_p(L)\) and the sum over \(u\ge1\) is \(o(M_m)\). Indeed \(a>p\), so for \(u\le\delta t\) choose \(\delta\) with \(a(1-\delta)>p\) and use \(1-q^u\le pu\). For larger \(u\) use \(t-u\ge t/2\) and \(\lambda\le t\). In either case \(au(t-u)-\lambda(1-q^u)\ge c_p ut\). For bounded \(M_m\) this proves
+
+\[   \Pr(\alpha_t\ge t+m,\ Y_m=0)=o(1). \tag{1}  \]
+
+Admissibility is inherited by subsets, so considering precisely \(t+m\) vertices suffices.
+
+\section{Location of the Large-Component Threshold}
+
+First let \(t/L\to\infty\) and \(t=O(L^2)\). At \(m\sim(1-\epsilon)l\) the mean \(\lambda=n^{\epsilon+o(1)}\) dominates \(t\), whereas at \(m\sim(1+\epsilon)l\), the tail bound \((e\lambda/t)^t\) beats \(\exp(O(L^2))\). The ratio bound in Section 4 then gives \(m_*\sim l\). At the three levels \(m=m_*-1,m_*,m_*+1\),
+
+\[   \lambda=n^{o(1)},\qquad \lambda=O_p(t),  \]
+
+the second relation following from \(\lambda<t\) at the upper level and the bounded ratio between consecutive means. Also \(M_{m_*-1}\to\infty\), by the mode bound if its mean exceeds \(t\), and otherwise by the ratio bound and \(M_{m_*}\ge n^{-1/2}\).
+
+Now let \(t/l\to\tau>2\) be finite, and set
+
+\[   \gamma=\tau/(\tau-1),\qquad \beta=\gamma-1<1.  \]
+
+For \(m\sim c l\), \(c>1\), the binomial tail is asymptotic to the mass at \(t\) by consecutive ratios. Stirling's formula gives \(\log M_m=(c-\tau(c-1)+o(1))L^2/a\). Above the transition the ratio is at most \(n q^t e^{p\lambda}=n^{1-\tau+o(1)}\). Thus \(m_*\sim\gamma l\), \(M_{m_*-1}\to\infty\), and \(\lambda=n^{-\beta+o(1)}\) at the three levels.
+
+At these levels \(m<t\), but \(m>t/2\) is possible. A failure to split into two blocks as in Section 4 requires all components smaller than \(m\) and \(2m<t+m<3m\). Convexity then bounds the sum of their squared sizes by \(2m^2+(t-m)^2\). At least \(tm+m(t-m)\) crossing pairs must be absent. Writing \(k=t+m\), the expected number of these exceptional sets is at most
+
+\[   \binom nk k^k q^{tm+m(t-m)}=\exp(-\Omega(L^2)),  \]
+
+since \(\tau+\gamma=\tau\gamma\) and \(m(t-m)=\Theta(L^2)\). For splittable sets the estimate of Section 4 has \(\log\zeta=(\beta+o(1))L\) and \(a(t-u)\ge(\tau+\gamma+o(1))L/2>(\gamma+c_\tau)L\) for some \(c_\tau>0\). Hence the sum for \(u\ge1\) is \(o(M_m)\), proving (1) for bounded \(M_m\) here as well.
+
+\section{Dependence Between the Small Blocks}
+
+For the three levels in either regime of Section 5 write \(M=M_m\). Take two \(m\)-sets \(A,B\) intersecting in \(j=m-u\) vertices. For each of the \(N'=n-m-u\) vertices outside their union, let \(X,Y\) be the indicators of having no neighbor in \(A,B\), respectively. The pairs are independent across positions, with marginal \(\pi\) and joint success probability \(\pi\theta\), where \(\theta=q^u\). The internal contributions \(K_A,K_B\) to \(Z_A,Z_B\) each have law \({\rm Bin}(u,\pi)\), independent of the external array but possibly dependent on one another.
+
+\textbf{Moderate overlaps.} Put
+
+\[   U_0=\left\lceil\frac{\max(0,\log(1/\lambda))+10\log L}{a}\right\rceil.  \]
+
+For \(u\ge U_0\), \(\theta/\lambda\le L^{-10}\). Relative to independent Bernoulli arrays of marginal \(\pi\), the likelihood ratios for the four individual outcomes are \(q^{-j}\) for double success, at most one for either single success, and at most \(\exp(C\pi\theta)\) for double failure. Conditional on independent counts \(x,y\le L^3\), the number \(V\) of common successes is hypergeometric. Exposing successive positions gives
+
+\[   \mathbb E q^{-jV}\le  \left(1+\frac{y(q^{-j}-1)}{N'-x+1}\right)^x  \le\exp(Cxy\theta/\lambda).  \]
+
+Since \(\lambda=O_p(L^2)\), both this factor and \(\exp(C\lambda\theta)\) are \(1+o(1)\). Counts above \(L^3\) have probability \(\exp(-\Omega(L^3\log L))=o(P^2)\) by Chernoff and \(P\ge\pi^t=\exp(-O(L^3))\).
+
+The external independent tails after lowering thresholds by \(K_A,K_B\) are bounded by \(P^2(\zeta')^{K_A+K_B}\), using \(N\) trials and \(\zeta'=1+Ct/\lambda\). Cauchy–Schwarz gives
+
+\[   \mathbb E(\zeta')^{K_A+K_B}\le  (1-\pi+\pi(\zeta')^2)^u  \le\exp[O(m\pi+m t^2/(n\lambda))]=1+o(1).  \]
+
+The last estimate uses \(\beta<1\) in the fixed-ratio regime. Hence the joint probability throughout this range is at most \((1+o(1))P^2\), including disjoint sets whose crossing edges are shared.
+
+\textbf{Large overlaps when \(t/L\to\infty\).} Here \(1\le u<U_0=o(L)\). If \(M\ge\exp(L^2/(4a))\), the normalized second moment contribution is at most \(M^{-1}\sum_{u<U_0}(mn)^u=o(1)\). Otherwise \(\log P\le-cL^2\) since \(m\sim l\). The mode bound excludes \(\lambda\ge t\), and Stirling's lower bound on the mass at \(t\) gives
+
+\[   \log P\ge-t[\log(t/\lambda)-1+\lambda/t]-O(\log t)-o(1).  \]
+
+Here \(t,\lambda=O(L^2)\) make the binomial to Poisson mass ratio tend to one. Thus \(\lambda/t\le1-\epsilon\) and \(tB_0\ge c'L^2\) with \(B_0=\log(t/\lambda)\). Conditional on \(Z_A\ge t\), the probability of \(Z_A>(1+\delta)t\) is at most \(\exp(-c_\delta t B_0)\) for fixed small \(\delta>0\), by shifting the tail sum using successive mass ratio at most \(\lambda/[t(1-\pi)]\).
+
+Expose the external \(X\)'$s$ and \(K_A\). The external \(Y\)'$s$ remain independent, with probabilities \(\theta\) at \(X=1\) and \(\pi(1-\theta)/(1-\pi)\) elsewhere. Outside the excess event their total mean is bounded by
+
+\[   t[(1+\delta)\theta+(\lambda/t)(1-\theta)/(1-\pi)]\le(1-\epsilon')t  \]
+
+for small enough \(\delta\), since \(\theta\le q<1\). Success requires at least \(t-u=(1-o(1))t\) external successes, so Chernoff gives a bound \(e^{-c_1t}\). Using also the mean bound \(Ct(e^{-au}+e^{-B_0})\), the upper tail estimate \((e\,{\rm mean}/(t-u))^{t-u}\) when \(\min(au,B_0)\) is large yields
+
+\[   \Pr(Z_B\ge t\mid Z_A\ge t)  \le e^{-c''L^2}+\exp[-c_2t\max(1,\min(u,B_0))].  \]
+
+Multiplication by \((mn)^u\) and summation give \(o(1)\), because \(u=o(L)\), \(t/L\to\infty\), and \(tB_0\ge c'L^2\). Thus the normalized contribution in this case is \(o(1)/M\).
+
+\textbf{Large overlaps when \(t/l\to\tau>2\).} Now \(1\le u<U_0=(\beta+o(1))l\). Given \(Z_A\ge t\), the mass at \(Z_A=t+s\) is at most \(\xi^s\), where \(\xi=\lambda/[t(1-\pi)]=n^{-\beta+o(1)}\). The conditional tail \(s>L^2\) is at most \(\exp(-\Omega(L^3))\). After exposing the same information as above, at most \(t+s\) external \(Y\) indicators have parameter \(\theta\), and the rest have parameter at most \(2\pi\).
+
+Choose \(\delta>0\) with \(a\delta<\min(\beta/2,(\tau-1)/2)\). For \(u\le\delta L\) and \(s\le L^2\), count choices of \(t-u\) successful external positions. The probability is bounded by
+
+\[   \theta^{t-u}\sum_{h\ge0}\binom{t+s}{t-u-h}  \frac{(2\lambda/\theta)^h}{h!}  \le \theta^{t-u}(CL^2)^{s+u}\exp(2CL^2\lambda/\theta).  \]
+
+This uses \(\binom{t+s}{s+u+h}\le(CL^2)^{s+u+h}\) for feasible indices. Since \(\lambda/\theta\le n^{-\beta/2+o(1)}\) and \(CL^2\xi=o(1)\), averaging over \(s\) bounds the conditional probability by \(2\theta^{t-u}(CL^2)^u+\exp(-\Omega(L^3))\). The sum after multiplying by \((mn)^u\) vanishes since \(a(t-u)>(1+c)L\) for some \(c>0\).
+
+For \(\delta L<u<U_0\), the conditional mean on \(s\le L^2\) is at most \(CL^2\theta+2\lambda\). The definition of \(U_0\) gives \(\log(\theta+\lambda)\le-au+O(\log L)\). Chernoff bounds the log probability by \(-(t-u)au+O(L\log L)\). Since \(a(t-u)\ge(\tau-\beta+o(1))L\) and \(\tau-\beta>1\), the exponent after multiplication by \((mn)^u\) is \(-\Omega(L^2)\). The discarded excess tail remains negligible. The normalized contribution is again \(o(1)/M\).
+
+\section{Passage from Witnesses to the Maximum}
+
+The diagonal in the second moment contributes \(M\). Section 6 therefore gives existence with high probability for \(M\to\infty\), and \(\operatorname{Var}Y_m\le M+o(1)\) for bounded \(M\). The decreasing-event Poisson bound in Section 2 applies in the latter case since the sum of squared individual probabilities is \(M^2/\binom nm=o(1)\).
+
+At \(m_*-1\) the mean diverges. At \(m_*+1\) it is below \(n^{-1/2}\), so (1) and Markov's inequality supply the upper bound. At \(m_*\) a diverging mean gives existence, while bounded mean forces \(\lambda<t\) by the mode comparison and the size of \(\binom nm\). Formula (1) and the Poisson bound then give the claimed probability.
+
+It remains to treat \(t/L^2\to\infty\). Put \(x=\log_b(n/t)\) and \(m_0=\lfloor x+1/2\rfloor\). If \(m_0\ge2\), a fixed set of size \(m_0-1\) has mean common non-neighbor count at least \((1-o(1))\sqrt b\,t\). Chernoff gives \(\alpha_t\ge t+m_0-1\) with high probability. For \(m_0\le1\) the deterministic lower bound \(t\) suffices. At \(m=m_0+1\) either \(m+t>n\) or \(\lambda<\sqrt q\,t\). Hence \(M_m\le\exp(O_p(L^2)-c_pt)<n^{-1/2}\), with later levels excluded by the ratio bound. Thus \(\max(0,m_0-1)\le m_*\le m_0\). At \(m=m_*+1\), either cardinality alone excludes the level or \(\lambda<t\) and (1) applies. This proves the two-point assertion also here, including \(m_*=0\), when \(\alpha_t=t\) with high probability.
+
+Every sequence with \(\liminf t/l>2\) has subsequences with a finite limiting ratio above two or with diverging ratio. In the latter case pass further to bounded \(t/L^2\) or to \(t/L^2\to\infty\). The center is the same in all cases, which proves Theorem $C$ by subsequences. The middle range \(\eta\le t/l\le2\) is covered by bounded-width concentration. A two-point assertion throughout that middle range remains outside the results proved here.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/1407.3555}{arXiv:1407.3555}.
+\bibitem{ref2} \href{https://arxiv.org/abs/2611.00437}{arXiv:2611.00437}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,153 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Stable Trees in Subcubic Graphs by Matroid Parity}{Stable Trees in Subcubic Graphs by Matroid Parity}
+\paperabstract{We prove that one can decide in polynomial time whether a graph of maximum degree at most three has an independent set whose deletion leaves a tree. This answers a question of Brandstädt, Le and Szymczak for bipartite graphs. A reduction to cographic matroid parity also allows arbitrary rational vertex weights.}{stable tree, matroid parity, subcubic graph}
+
+\section{Introduction}
+
+A stable-tree set in a graph \(G\) is an independent set \(S\) such that \(G-S\) is a tree. Brandstädt, Le and Szymczak~\cite{ref2,ref3} proved that deciding whether such a set exists is NP-complete for bipartite graphs of maximum degree four. On p. 67 they asked for the complexity of the problem on subcubic bipartite graphs. Huang and Chu~\cite{ref1} gave a polynomial algorithm for subcubic graphs without vertices of degree two and characterized the remaining instances in Theorem 7 of their paper.
+
+In 1988, Ueno, Kajitani and Gotoh used matroid parity to find a maximum nonseparating independent set and a minimum feedback vertex set in a subcubic graph. We use a cographic representation in which a degree-two vertex corresponds to a single edge outside a spanning tree and a degree-three vertex corresponds to a pair of such edges. This allows us to treat both degrees at once and optimize arbitrary rational vertex weights.
+
+\section{A Cotree-Block Equivalence}
+
+First suppose that \(G\) is connected and simple, has maximum degree at most three, and has \(n\ge3\) vertices. Put \(r=|E(G)|-|V(G)|+1\).
+
+Theorem. $G$ admits a stable-tree set if and only if there is a spanning tree $T$ such that its cotree edge set $F=E(G)\setminus E(T)$ can be partitioned into blocks of the following two kinds:
+
+\entry{two distinct edges with a common vertex $v$ of degree three in $G$ (the center);}
+
+\entry{one edge incident to a vertex $v$ of degree two in $G$ (choose one such endpoint as its center).}
+
+Indeed, from a stable-tree set $S$, every vertex in $S$ has all its neighbors in $G-S$ and (by connectedness) at least one neighbor. Add each $s$ as a leaf via any incident edge to the induced tree $G$-S. This is a spanning tree T. Each degree-three $s$ contributes exactly two incident cotree edges, a paired block; degree-two $s$ contributes a singleton; degree-one $s$ contributes none. Because $S$ is independent, every non-tree edge has exactly one endpoint in $S$ and is counted exactly once.
+
+Conversely take such a $T$ and partition. Every block center has exactly one incident tree edge: a paired center has degree three and two incident edges in $F$; a singleton center degree two and one incident edge in F. Connectedness of $T$ excludes zero incident tree edges. Thus centers are leaves of $T$ and their respective blocks consist of ALL their incident cotree edges. No vertex is center of two blocks: its incident cotree edges are exactly the one or two in its own block. Two distinct centers cannot be adjacent by a tree edge, since distinct leaves of a tree of order $\ge 3$ are never adjacent; nor by a cotree edge, since that edge would belong to both their blocks. So the centers form an independent set S. All non-tree edges have a center endpoint, and deleting leaves from $T$ leaves a connected nonempty tree (for $n\ge 3$ there is at least one non-leaf), so $G-S$ equals $T-S$ and is a tree. This proves both directions, and explicitly recovers a witness.
+
+Remark: the two-edge block argument is compatible with Huang–Chu's known partial result, but mixed one- and two-edge blocks allow arbitrarily many degree-two vertices.
+
+\section{Cographic Representation}
+
+The cographic matroid of connected $G$ has the $E(G)$ as elements, rank $r$, and $F$ independent exactly when $G-F$ stays connected. In particular $F$ is a base if and only if $G-F$ is a spanning tree.
+
+For an explicit polynomial-time representation over the field $F_{3}$, orient edges arbitrarily and choose any spanning tree R. Create an r\ensuremath{\times}$|E|$ matrix $C$ with one row for each fundamental cycle of an edge outside $R$, with entries 0,1,-1 according to traversal of the oriented edges. The row span is the cycle space: fundamental cycles are independent because each has its own unique non-tree edge, and subtracting their multiples from any circulation leaves a circulation supported on a tree, hence zero. If $G-F$ is connected, choose a spanning tree $R'$ within $G-F$; applying the same construction with $R'$ gives a matrix whose columns for $F$ are independent, since they are distinct fundamental-cycle coordinates. Row spans agree, so this independence also holds in C. Conversely if $G-F$ is disconnected, there is a proper nonempty cut whose original edges all lie in F. The signed cut vector is nonzero and orthogonal to every circulation (net crossing of each closed cycle vanishes). It thus gives a dependence among the columns indexed by F. This proves the claimed representation, including bridges (zero columns).
+
+\section{Polynomial Algorithm by Weighted Linear Matroid Parity}
+
+Make a distinct line (a pair of columns; "line" means a designated 2-element part of the ground set, not necessarily geometrically independent) for every permitted block option. In a two-edge block put fresh copies of the two corresponding columns of C. In a singleton-center option put a fresh copy of its edge column and one new unit vector in a private extra dimension. If the edge has two degree-two endpoints, include TWO distinct options, one per center.
+
+All real edge copies have zero coefficients in extra dimensions; every dummy unit vector has zero coefficients in the original $r$ rows. Repeated copies of the same real edge are parallel (or zero), so an independent union of lines cannot use an edge twice. The private extra vectors are all independent and separate from the real rows. Therefore a family of selected lines has independent union of its columns if and only if its real edges are distinct and form a cographic-independent set. This establishes both the disjointness and the connectedness requirements without relaxing them to a flow.
+
+Assign weight 2 to each pair option and weight 1 to each singleton option. The total weight is exactly the count of selected distinct real edges, at most $r$. Solve maximum-weight independent linear matroid parity on this matrix and prescribed lines. A deterministic polynomial-time algorithm for this is S. Iwata and Y. Kobayashi, \emph{A Weighted Linear Matroid Parity Algorithm}, SIAM Journal on Computing (published result DOI 10.1137/17M1141709; arXiv:1905.13371); see \S 2, independent parity matching reduction to minimum-weight parity base, and Theorem 11.1. It applies to linearly represented matroids over a finite field, and the arithmetic is constant-size here (weights in this decision algorithm are only 1 or 2).
+
+Answer YES if and only if optimum equals $r$, since then the selected real edges form a cographic base and hence their complement a spanning tree; apply the preceding block theorem. Otherwise the answer is negative. All pairs and singleton-center options number $O(n)$ under the degree restriction, so the matrix has $O(n)$ rows and columns. This is a deterministic polynomial-time constructive algorithm. No need to implement the complicated general-purpose matroid parity solver from scratch; the reduction uses its established exact algorithm.
+
+\subsection{An Alternative Using Only the Older Unweighted Linear Parity Theorem}
+
+For an elementary reduction of the decision variant to unweighted parity, augment the same matrix with a dummy coordinate for each singleton option, and add one further unused dummy coordinate if needed so that $r+s$ is even, where $s$ is the total number of dummy coordinates. For every unordered pair of dummy coordinates $i,\allowbreak j$, insert the designated line consisting of fresh copies of their pure unit vectors $e_{i},\allowbreak e_{j}$. Leave all original lines as above (copying dummy coordinates when used again).
+
+Ask for an independent union of lines of size exactly $r+s$ columns, using standard maximum-cardinality linear matroid parity (Lovász 1980, Gabow–Stallmann 1986). Independence makes each selected real edge and each selected dummy coordinate distinct. A full-rank union must span the $r$ real rows, so exactly $r$ real columns occur and they form a cographic base. Removing the pure-dummy filler lines leaves the desired blocks. Conversely a valid cotree partition selects $r$ real columns and $q$ dummy coordinates, where $q$ is its number of singleton blocks. Since $r\equiv q$ mod2 and $r+s$ is even, the unused $s-q$ dummy coordinates are even in number and can be filled by the added lines, pairing them arbitrarily. This yields the required independent union.
+
+This alternative increases size to $O(n^{2})$ columns but removes reliance on any modern weighted solver. If the matrix has rank below $r+s ($e.g. a single artificial dummy cannot be used), the algorithm simply cannot reach the target cardinality; this is a legitimate NO case. No assumption is made about the parity of $r$ originally.
+
+\section{Weighted Optimization}
+
+Give each vertex an arbitrary rational value $c_{v}$; either maximize or minimize the total weight of a stable-tree set among all feasible ones. Scale all rational values by a common denominator (bit length at most the sum of denominator bit lengths), and for minimization negate them.
+
+For a connected graph of order $\ge 3$, no feasible deleted center of degree at least two can be adjacent to an original leaf $w$. Otherwise $w$ must stay (independence), is isolated in $G-S$, and no other vertex can stay. But the center has a second neighbor distinct from $w$, which also must stay by independence, contradiction. Thus original leaves are never adjacent to selected higher-degree centers; original leaves are pairwise nonadjacent. They can independently be included or omitted from $S$ as desired. Indeed omitting some deleted original leaves just reattaches them to their neighbors still in the residual induced tree; including any of its remaining original leaves only deletes leaves, and at least one original higher-degree vertex must remain for $n\ge 3$ (as the remaining tree after deleting cotree block centers has a non-leaf of $T$). Therefore for maximization include all strictly positive-weight original leaves and omit all negative ones, without affecting feasibility or other choices.
+
+Set line weights to
+
+\[
+K\cdot\bigl|\{\text{real edges in the block}\}\bigr|+c_v,
+\]
+
+where $v$ is that block's center and $K>\sum _{v} |c_{v}|$ (or choose $K=1+2*$sum $|c_{v}|$ conservatively). Even for an incomplete independent family, a degree-three center cannot occur twice because any two of its incident edge pairs overlap; a degree-two center cannot occur twice because selecting both its edges disconnects it, contradicting cographic independence. Thus each center is distinct and $K=1+2*\sum _{v}|c_{v}|$ dominates any total secondary score difference. The maximum-weight parity solution first maximizes the real edge count; if it reaches $r$ it then optimizes center weights. The cotree equivalence guarantees no duplicated center in a full witness. Add the independent optimal original leaves. This provides polynomial-time min/max cardinality as a special case, and arbitrary binary-encoded rational weights without pseudo-polynomial blow-up.
+
+For connected $n=1$ or $n=2$ simply check all vertex subsets directly (the residual tree must be nonempty). For disconnected inputs, if more than one component contains an edge, no solution is possible: every entirely deleted component must be independent (thus a singleton), and the residual tree is connected. If exactly one nontrivial component exists, all isolates must be deleted and solve that component; if all vertices are isolated and $n\ge 1$, leave exactly one vertex (choose the best one for the weighted objective). This also handles the natural disconnected extension, though the original question may restrict connected input.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://cedric.cnam.fr/~bentzc/INITREC/Files/CP2.pdf}.
+\bibitem{ref2} \href{https://doi.org/10.1016/S0166-218X(98)00116-4}{doi:10.1016/S0166-218X(98)00116-4}.
+\bibitem{ref3} \url{https://www.academia.edu/10296833/The_Complexity_of_some_Problems_Related_to_Graph_3_colorability}.
+\end{thebibliography}
+\end{document}

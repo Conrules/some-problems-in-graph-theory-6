@@ -1,0 +1,142 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Complete Bipartite Two-Competition Graphs with One Side of Size Three}{Complete Bipartite Two-Competition Graphs with One Side of Size Three}
+\paperabstract{We prove that \(K_{3,x}\) is a two-competition graph if and only if \(x=1\) or \(x\ge28\). The proof uses a description by blocks and a finite enumeration for \(x=27\).}{competition graph, complete bipartite graph}
+
+\section{Block Formulation}
+
+Isaak, Kim, McKee, McMorris and Roberts, {2-Competition Graphs}~\cite{ref1}, SIAM J. Discrete Math. 5 (1992), 524–538, discuss the undetermined range of complete bipartite graphs. We resolve the three-vertex shore by a finite classification. Throughout, loops are allowed in the representing digraph.
+
+\textbf{Theorem.} For a positive integer \(x\), the graph \(K_{3,x}\) is a two-competition graph if and only if \(x=1\) or \(x\ge28\).
+
+Write \(A=\{a,b,c\}\) and let \(B\) be the other shore. Take the in-neighborhoods of the digraph as labeled blocks. Each cross pair must occur together in at least two blocks, and each same-shore pair in at most one. Conversely, assign at most \(x+3\) such blocks to different target vertices and direct each membership towards its target. For \(x=1\) use one block containing all four vertices and three blocks consisting of one cross pair each. For \(x\ge38\) we use the sufficient bound of Jacobson et al. quoted in Theorem 13 of the cited paper.
+
+\section{A Necessary Integer Test}
+
+Delete blocks missing \(A\) and pad with singletons from \(A\) to reach \(x+3\). Call the blocks meeting \(A\) in one vertex singleton blocks and group them by that vertex. The remaining traces on \(A\) form a family \(P\), either a subfamily of the three pairs or just \(abc\). Let \(C\) list the three group sizes followed by a one for each trace in \(P\).
+
+A row is the set of block labels containing a given vertex of \(B\). Two rows intersect in at most one label. Trim each row to an inclusion-minimal cover of its cross pairs. A row using traces \(Q\subseteq P\) needs exactly
+
+\[   z_i(Q)=\max(0,2-|\{p\in Q:i\in p\}|)  \]
+
+singleton labels in group \(i\). Append to this vector the indicators of \(Q\) in \(P\). Enumerate the nine choices of \(P\), all ordered triples of group sizes of sum \(x+3-|P|\), and all nonnegative type counts \(n_Q\) of sum \(x\), discarding types exceeding available capacity. If a vertex of \(A\) lies in \(u\) blocks then \(\binom u2\ge x\), since no two rows use the same pair. More generally apply the tests
+
+\[   \sum_Q n_Q z_i(Q) z_j(Q)\le C_iC_j\quad(i<j),\qquad  \sum_Q n_Q\binom{z_i(Q)}2\le\binom{C_i}2.  \]
+
+For every subfamily of types comprising \(m\) rows write the total membership in each nonempty group as \(C_i q_i+r_i\), with \(0\le r_i<C_i\). Require
+
+\[   \sum_i\left(C_i\binom{q_i}2+r_iq_i\right)\le\binom m2 .  \]
+
+Indeed, balancing degrees of labels minimizes the number of row pairs they cover. This enumeration gives no profile for \(2\le x\le26\) and nineteen for \(x=27\).
+
+\section{The Common Triple at the Boundary}
+
+In six profiles there is an \(abc\) block used by \(z=7\) or 8 rows, with singleton sizes \(9,10,10\) in some order. These rows use distinct labels in each group. Each of their nine-group labels has at most four other users, since only nine opposite labels in a ten-group remain available and two are needed per user. Each unused label has at most five users. But \(4z+5(9-z)<2(27-z)\).
+
+The other six triple profiles have \(z=9\) and sizes \(9,10,10\) or \(9,9,11\) up to permutation. On the nine labels of a smallest group the eighteen other rows form a simple graph \(H\) by their chosen pairs. Each degree is at most four by the same count using a group of size nine or ten. Thus \(H\) is four-regular. Each of the twenty remaining singleton labels determines a matching of edges of \(H\). Every edge occurs four times and every pair of edges at most once.
+
+For two vertices \(u,v\) let \(t\) count matchings missing both. Each vertex is covered sixteen times, so \(12+t\) matchings cover both. If adjacent, four contain \(uv\). In the remaining matchings the two incident edges must be disjoint. With \(d\) common neighbors this gives \(8+t\le9-d\) for adjacent vertices and \(12+t\le16-d\) otherwise. In particular no edge lies in two triangles.
+
+For reproducibility the following describes the exhaustive search. Fix the first neighborhood to be vertices 1 through 4. In vertex order choose the forward neighbors needed to fill degree four, rejecting excess degrees and repeated triangles on any edge. This gives 1116 labeled graphs and four representatives after relabeling. Generate all matchings obeying the simultaneous omission bounds. The four lists have 178, 84, 122 and 144 entries. Each matching has size at least two, so none may repeat. There are \(153-9\binom42=99\) disjoint edge pairs. Twenty matchings with total size 72 cover at least \(8\binom32+12\binom42=96\) such pairs. Branch on an undecided pair with fewest possible entries. Select an entry containing it, marking all its pairs used, or leave the pair uncovered, at most three times. Enforce the omission bounds and edge multiplicities at every step. No selection exists, even without partitioning the matchings into groups.
+
+\section{Three Pair Traces}
+
+The last seven profiles have all three pair traces, singleton sizes \(9,9,9\), and fourteen rows using no trace. Call these rows the core. In each group the core uses 28 incidences and each label has degree at most four, by counting the two distinct opposite labels needed per row. Each group covers at least 30 pairs of core rows. Since only 91 pairs exist, the degrees in a group must be one four and eight threes, except that one group may have two fours, one two and six threes. This follows also by summing the squares of the deviations from three. Call a set of four rows using one label a high set.
+
+If all groups are balanced, exactly one pair \(r,s\) is missed. A row meets twelve others plus one for every high set containing it. Thus the three high sets are disjoint and omit just \(r,s\). Each of the eight triples of group zero meets each of the other high sets once, by counting their eight incidences and forbidding repeated pairs. Projecting gives a simple bipartite two-regular graph on these two high sets, hence an eight-cycle or two four-cycles. The third entries are \(r,s\) twice each and the four members of the first high set once each. Up to permuting these four and interchanging \(r,s\) there are \(2\binom82\binom62/2=420\) initial lists.
+
+Otherwise put the exceptional group first and denote its degree-two label by \(\{r,s\}\). Every pair is covered. Each of \(r,s\) belongs to two high sets, and every other row to one. Neither can use both exceptional high sets because it already uses the degree-two label. Neither can use both other high sets since that would force the other row into both exceptional ones. They cannot share a high set. Thus each exceptional high set meets a different ordinary high set in one of \(r,s\). The six exceptional triples avoid \(r,s\). Each meets the remaining three members of each ordinary high set once by the same incidence count. Their projection is a six-cycle. The choice of three edges receiving third entries from the first exceptional high set gives \(\binom63=20\) initial lists.
+
+Complete each list by triples of the last two groups. Branch on a required uncovered row pair with fewest legal triples, using each row exactly twice per group and forbidding repeated pairs and the specified missing pair when present. There are 48 completions in the balanced case and none otherwise. For each completion and each applicable profile generate the remaining thirteen rows by choosing the prescribed numbers of labels in each group. Reject a choice meeting a core row twice. Encode a choice by the set of all unordered pairs of its labels, including trace labels. Select the required number per type in increasing index order within each type, with disjoint pair sets. This is exactly the remaining intersection condition. No extension succeeds.
+
+\section{Constructions}
+
+For \(28\le x\le37\) the accompanying data give explicit rows. Rows using the triple block take one label of equal index in each of the three groups. Each other row is recorded by three pairs of indices. Reading the rows as block memberships gives at most \(x+3\) blocks. Checking all row pairs for intersection at most one and each row for two incidences at every vertex of \(A\) verifies the constructions and completes the proof.
+
+The supplementary programs \texttt{verify.py} and \texttt{verify27.py} check the profiles, the positive constructions and the two searches for \(x=27\). The first program uses the list of witnesses in \texttt{witnesses.json}. The second uses only integer masks and finite branching.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} G. Isaak, S.-R. Kim, T. A. McKee, F. R. McMorris and F. S. Roberts, \emph{2-Competition graphs}, SIAM J. Discrete Math. \textbf{5} (1992), 524--538. \url{https://www.lehigh.edu/~gi02/2-comp.pdf#page=14}.
+\end{thebibliography}
+\end{document}

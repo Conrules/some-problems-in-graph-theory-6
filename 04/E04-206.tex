@@ -1,0 +1,152 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Toughness and Minimum Separating Sets of Directed Tori}{Toughness and Minimum Separating Sets of Directed Tori}
+\paperabstract{We determine the toughness of a directed torus and show that every extremal separating set is a translate of the diagonal construction of Ferland.}{directed torus, toughness, vertex cut}
+
+\section{Introduction}
+
+Let \(D=C_n\square C_m\), where \(n\ge m\ge2\) and both cycles are consistently directed. Thus \((i,j)\) has arcs to \((i+1,j)\) and \((i,j+1)\), with coordinates taken modulo \(n\) and \(m\). If \(\omega(D-S)\) denotes the number of strong components of \(D-S\), the toughness of \(D\) is the minimum of \(|S|/\omega(D-S)\) over sets with \(\omega(D-S)>1\).
+
+Ferland~\cite{ref1,ref2} used an antidiagonal set to obtain an upper bound and conjectured equality after Theorem 3.5. We prove this conjecture and characterize all sets attaining equality.
+
+\textbf{Theorem.} We have \(\tau(D)=m/(n+m^2-2m)\). The extremal sets are precisely the translates of \(\{(i,m+1-i):1\le i\le m\}\). There are \(nm\) such sets when \(n>m\) and \(m\) when \(n=m\).
+
+\section{The Number of Strong Components}
+
+Call the vertices with a given first coordinate a row, and those with a given second coordinate a column. Let \(S\) be a separating set of size \(s\), meeting \(a\) rows and \(b\) columns. We have \(a,b\le s\). Write \(\omega=\omega(D-S)\).
+
+If \(s<m\), some row and some column are intact. Every intact row and column induces a directed cycle, so their union lies in one strong component. Any vertex outside it has both its row and its column meeting \(S\). There are at most \(ab-s\) such vertices. In particular \(s=1\) cannot separate \(D\). For \(2\le s<m\),
+
+\[
+\frac{\omega}{s}\le\frac{1+ab-s}{s}\le s-1+\frac1s<m-1\le\frac nm+m-2.
+\]
+
+Suppose \(s\ge m\). At most \(n-a\) strong components meet the intact rows. All other components together have at most \(am-s\) vertices. Thus
+
+\[
+\omega\le n-a+am-s\le n+s(m-2)\le s\left(\frac nm+m-2\right).
+\]
+
+Equality requires \(s=a=m\). Every remaining vertex in a row meeting \(S\) must then form a singleton strong component, and the intact rows must be distinct strong components. No column can be intact, since it would contain a directed cycle through vertices in all \(m\) rows meeting \(S\). Thus \(S\) meets each column exactly once.
+
+Conversely, suppose \(S\) meets each of \(m\) rows and each column exactly once. Equality holds if and only if \(D-S\) has no directed cycle using an arc from one row to the next. Indeed, any such cycle visits every row and so contains a vertex that should form a singleton component. If there is no such cycle, no strong component can meet two rows, since each arc of a strong component lies on a directed cycle. The components within each row are determined by its remaining directed cycle or directed path.
+
+\section{The Positions of the Deleted Vertices}
+
+First consider \(S_0=\{(i,m+1-i):1\le i\le m\}\). In rows \(1,\ldots,m\), an arc within a row or from row \(i\) to row \(i+1\) for \(1\le i<m\) increases \(i+j\) by one modulo \(m\). The residue \(1\) has been removed. A walk using these arcs can therefore have at most \(m-2\) arcs and cannot go from row \(1\) to row \(m\). A directed cycle using an arc between rows would have to do so. Thus \(\omega(D-S_0)=n-m+m(m-1)\), which proves the formula for \(\tau(D)\).
+
+Let \(S\) attain equality. If \(n>m\), the rows meeting \(S\) are consecutive in cyclic order. Otherwise, each maximal run of such rows has fewer than \(m\) rows and hence has a column with no deletion in the run. Traverse each run along such a column, using the intact row between consecutive runs to change columns. Returning to the starting row and moving within that row to the starting vertex gives a closed directed walk using an arc between rows, a contradiction.
+
+Translate the rows so that \(S\) meets rows \(1,\ldots,m\). Write \(b_i\) for the column deleted in row \(i\). These \(m\) residues are distinct. We shall use the same calculation for \(n>m\) and \(n=m\). In the latter case repeat the rows periodically. For two successive rows under consideration let \(t_i\in\{1,\ldots,m-1\}\) satisfy \(t_i\equiv b_i-b_{i+1}\pmod m\).
+
+Starting at any surviving point of row \(1\), consider the columns reachable upon passing successively through the rows up to row \(i\), allowing any number of arcs within a row. They form a terminal segment of the directed path in row \(i\), since a reachable vertex makes all its successors on that path reachable. Write \(\ell_i\) for its length in vertices. We have \(\ell_1=m-1\), and whenever \(\ell_i>0\),
+
+\[
+\ell_{i+1}=
+\begin{cases}
+\ell_i-1,&t_i=1,\\
+\min\{m-1,\ell_i+m-t_i\},&t_i\ge2.
+\end{cases}
+\]
+
+Indeed, translate the columns so that \(b_i=0\). The current segment is \(m-\ell_i,\ldots,m-1\), and the next deletion is \(m-t_i\). If \(t_i=1\), the last vertex disappears and no new column becomes reachable. If \(2\le t_i\le\ell_i\), the successor of the new deletion belongs to the segment, so the entire new path is reachable. If \(t_i>\ell_i\), moving forward from \(m-\ell_i\) to the predecessor of \(m-t_i\) gives \(\ell_i+m-t_i\) vertices. This proves the recurrence.
+
+If \(n>m\), reaching row \(m\) would give a forbidden cycle by closing the walk through the intact rows. Hence \(\ell_m=0\). Since each transition loses at most one vertex, all \(m-1\) transitions must have \(t_i=1\). The set \(S\) is therefore a translate of \(S_0\). There are \(n\) choices of the first row and \(m\) choices of its deleted column, giving \(nm\) distinct sets.
+
+Suppose \(n=m\). The sequence \(t_i\) is periodic with period \(m\), and \(\sum_{i=1}^m t_i\equiv0\pmod m\). Let \(h\) count the indices in one period for which \(t_i\ge2\). We cannot have \(h=1\), since the sum would lie strictly between \(m\) and \(2m\). Suppose \(h\ge2\). Put \(u_i=-1\) if \(t_i=1\) and \(u_i=m-t_i\) otherwise. Since
+
+\[
+\sum_{i=1}^m t_i\le m-h+(m-1)h<m(h+1),
+\qquad \sum_{i=1}^m u_i=mh-\sum_{i=1}^m t_i\ge0,
+\]
+
+the sum of the \(u_i\) over any consecutive interval is at least \(-(m-h)\). Indeed, one can remove full periods, and fewer than \(m\) consecutive terms include at most \(m-h\) negative terms.
+
+If some \(\ell_i\) first reaches zero, let \(j<i\) be the last index with \(\ell_j=m-1\). By the recurrence no truncation occurs after \(j\) up to \(i\). Hence \(\ell_i=m-1+\sum_{a=j}^{i-1}u_a\ge h-1>0\), a contradiction. Thus there are walks using arbitrarily many arcs between rows. This is impossible, since each such arc goes between distinct strong components and the condensation is acyclic. We conclude that \(h=0\), so the deleted points are exactly those with a prescribed value of \(i+j\) modulo \(m\). This gives the \(m\) asserted translates.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/jcmcc-articles/volume-125/toughness-of-directed-graphs/}.
+\bibitem{ref2} \url{https://combinatorialpress.com/article/jcmcc/Volume%20125/toughness-of-directed-graphs.pdf}.
+\end{thebibliography}
+\end{document}

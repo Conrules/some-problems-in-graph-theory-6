@@ -1,0 +1,155 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Most Vital Edges of a Minimum Spanning Tree on a Parallel Hypercube}{Most Vital Edges of a Minimum Spanning Tree on a Parallel Hypercube}
+\paperabstract{We identify a most vital edge deterministically in squared logarithmic time on a SIMD hypercube with quadratically many processors and constant local storage.}{minimum spanning tree, parallel algorithm}
+
+\section{Introduction}
+
+Given a connected weighted simple graph \(G\) with at least two vertices, a most vital edge is an edge \(e\) maximizing the minimum spanning tree weight of \(G-e\). The weight is taken to be infinite if the deletion disconnects the graph. Liang, Shen and Hu~\cite{ref1,ref2} gave a hypercube algorithm using \(n^3\) processors and asked in Section 5 whether the same time bound could be obtained with \(n^2\) processors.
+
+\begin{theorem}
+On a SIMD hypercube with \(n^2\) processors for \(n\) a power of two, a most vital edge can be found deterministically in \(O(\log^2 n)\) synchronous steps. For arbitrary \(n\), padding to the next power of two uses fewer than \(4n^2\) processors.
+\end{theorem}
+
+The input is an adjacency matrix, with missing edges distinguished from weights. Each processor has a constant number of registers of \(O(\log n)\) bits, and weights fit the word model. During communication in one dimension, neighboring processor addresses differ in the corresponding bit.
+
+For \(n\) a power of two the hardware is a $2\log _{2} n$-dimensional hypercube, logically $n\times n$ processors PE$(i,\allowbreak j)$ with the first $\log _{2} n$ bits encoding $i$ and remaining bits $j$. For general $n$, take $N=2^{\lceil\log_2n\rceil}$ and add $N-n$ inactive vertices. Then $N^2=O(n^2)$. Below write $N$ for the padded size and $q=\log _{2}$ N. A finite tuple of a constant number of words is transmitted in a constant number of SIMD instructions. All instructions are common, with local conditional masks based on processor address or local data as usual; an axis exchange uses one-bit neighbors only. No shared memory, random-access routing oracle, unbounded local queues, or randomization is assumed.
+
+\section{Basic Hypercube Operations Used}
+
+A row or column reduction of one word or constant-size record with an associative operation (min/max/sum, or selecting the unique marked record) takes $q$ nearest-neighbor exchanges, one per coordinate dimension. It can broadcast the result to every member of the row/column by exchanging and combining at both endpoints in each dimension. To broadcast a record initially at $(i,\allowbreak i)$ along row $i$ or column $i$, put a sentinel in other registers and reduce by retaining the one non-sentinel value; duplicates of the same record do not matter. This allows any per-vertex record to be replicated by rows or columns in $O(\log  N)$.
+
+\textbf{Indexed lookup of $N$ records by $N$ requests in $O(\log  N)$:} suppose record $V_{r}$ and requested index $a_{j}$ originated as per-index vectors. Broadcast $V_{r}$ along row $r$ and $a_{j}$ along column $j$. PE$(r,\allowbreak j)$ emits $V_{r}$ only if $r=a_{j}$; all others emit sentinel. Reduce down column $j$ to obtain $V_{a_{j}}$, also at its diagonal, for further broadcast. If a $V$ record itself may be absent, encode a separate valid flag or known sentinel. This is a deliberately quadratic-space explicit all-pairs lookup, with $O(1)$ words per PE; no dynamic permutation routing is required. Independent multiple simultaneously requested record fields add only a constant factor.
+
+Inclusive prefix sums (or prefix/suffix minima) on a logical $q$-dimensional row or column, or globally on the $2q$ bits, take one exchange per bit, keeping the total of the currently processed binary subcube and each processor's prefix aggregate. On bit $b$ exchange block totals; the processors in the upper-index half add/combine the other block total to their prefix; both update their subcube total. This is the usual binary-prefix induction. Reverse the upper/lower role for suffix. For a strict suffix min initialize the per-index answer to infinity and add the other upper block's \emph{inclusive} total only at processors in its lower half; the sibling blocks thus included disjointly exhaust all larger local indices. We use distinct registers if aggregate and prefix need preservation.
+
+Transpose of a record matrix is a fixed permutation swapping the $q$ row bits with corresponding column bits. For each pair of bit positions $a,\allowbreak b$ swap their values in the processor address by three reversible controlled bit flips (toggle a if and only if $b=1$, then $b$ if and only if $a=1$, then a if and only if $b=1$). Each flip is a disjoint set of one-dimensional neighbor exchanges, all other records stay. Sequentially doing the $q$ bit pairs costs $3q$ exchanges. (Transpose here moves a particular record array, not other registers.)
+
+We also use the ordinary bitonic sorting network on $P=N^{2}$ binary-address processors, $O(\log ^{2}$ P$)=O(\log ^{2} N$) exchanges: for merge sizes 2,4,...,P, compare-exchange successively along descending single bit dimensions of that merge with direction determined by the index bits. Each comparator connects XOR-of-one-bit neighbors, so it is literal hypercube communication. Compaction of marked records is simply sorting all records by (unmarked-last, original index or computed marked rank). Returning records to their original PEs is sorting on their unique original address key. Both use $O(1)$ additional words per $P$E. Only a constant number of these $O(\log ^{2} N)$ sorts are used, never one per Borůvka phase.
+
+The same operations on a virtual $2N\times2N$ grid use four record sheets at each physical PE$(i,\allowbreak j)$, one per combination of the extra row/column bit. Exchanges in a virtual extra dimension are swaps among local registers, and ordinary dimensions are simulated sheet by sheet with at most four times the cost. This does not increase the physical processor count. All steps fit the source SIMD model.
+
+\section{Deterministic Minimum Spanning Forest in O(log² n)}
+
+We give a dense-matrix implementation of a modified Borůvka algorithm. Original edge index is its unordered endpoint pair. Tie-break its weight by this pair, so all edges have a total strict order; comparisons use constant-size tuples, not numeric infinitesimals. As usual, minimum outgoing edge of any connected block with an outgoing edge belongs to the same canonical minimum spanning forest (cut property, equivalently the unique MST under a sufficiently small symbolic total-order perturbation).
+
+Maintain an edge-selected bit at each matrix PE and a current component label $c(v)$ for every vertex, initially $v$ (also for dummy padded isolated vertices). Labels are vertex identifiers; all vertices sharing a label constitute one connected block of selected edges. Each phase:
+
+1. Replicate $c(i)$ along row $i$ and $c(j)$ down column $j$ using diagonal broadcasts. Each edge PE$(i,\allowbreak j)$ examines whether $c(i) \ne  c(j)$; if so emit the tuple describing its weight, unordered endpoints, and source/target original vertex and component; otherwise emit infinity. Reduce along row $i$ to find the lightest outgoing edge from each original vertex. Call this record $e(i)$.
+
+2. Broadcast $c(v),\allowbreak e(v)$ down column $v$. PE$(r,\allowbreak v)$ emits $e(v)$ if $c(v)=r$, otherwise infinity. Row reduction yields one minimum outgoing edge $e_{r}$ for component label $r$. Labels with no outgoing edge (including empty labels) are inactive. Each active $r$ has target component $f(r) \ne  r$, which is necessarily also active because an edge joins them. The edge $e_{r}$ is cut-safe.
+
+3. Instead of selecting all outgoing edges and spending many pointer-jumping rounds to contract its potentially long forest, choose a deterministic subfamily of star contractions. Let $H$ be the family of binary hashes $h_{a,\allowbreak b}(r)=$ parity(bitwiseAND$(a,\allowbreak r)$) XOR $b$, where a in [$0,\allowbreak N$) and $b$ in $\{0,\allowbreak 1\}$. For any distinct $r,\allowbreak s$, uniform $(a,\allowbreak b)$ gives $(h(r),\allowbreak h(s))$ uniformly in $\{0,\allowbreak 1\}^{2}$: the nonzero vector $r$ XOR $s$ has equally probable dot-product zero or one, and $b$ independently balances $h(r)$. Thus the expected number of active $r$ satisfying $h(r)=0$ and $h(f(r))=1$ is one quarter of the number of active labels. At least one deterministic seed achieves that.
+
+4. To find it, broadcast the component minimum records down columns (column $r$ receives $e_{r}$). PE$(a,\allowbreak r)$ evaluates both $b=0$ and $b=1$ indicators (zero if inactive); parity may be computed bit by bit in $q O(1)$ word operations. Two parallel row-sums count eligible $r$ per seed. A global maximum-reduction over (count,$a,\allowbreak b$), with deterministic seed tie-break, finds a seed of score at least active/4 and broadcasts it. This uses exactly the existing $N^{2}$ PEs, two constant register fields for $b$, and $O(\log  N)$ time.
+
+5. For every qualifying tail label $r$ (hash 0 with target hash 1), select $e_{r}$ and set par$(r)=f(r)$. All unqualified labels stay par$(r)=r$. All selected tail labels are distinct, and every parent is a head with $\operatorname{par}(v)=v$ for each head $v$. There are no directed chains of two nontrivial contraction arcs, nor conflicts/cycles; different tails sharing a head form a star of blocks. Record each chosen edge and mark both orientations in the original matrix. This can be done explicitly by indexed lookup: make (par$(r)$, selected minimum edge ID or sentinel) a per-label record; for each original vertex $v$ request the record indexed by $c(v)$. Replicate the returned selected-edge ID along its row and column; PE$(i,\allowbreak j)$ marks its edge if its ID matches either returned ID (only actual endpoints match). Update the label of $v$ to the value $\operatorname{par}(c(v))$ returned from the same lookup, keeping selected flags and original weights in separate registers throughout. This is $O(\log  N)$.
+
+All selected edges are safe for the same canonical MSF; joining blocks by distinct tail$\to$ head stars cannot form cycles. Components that become isolated in the current contraction graph correspond to complete components of the original graph and never reactivate. In each nonterminal phase at least active/4 labels disappear; the number of remaining active labels is at most 3/4 times the previous active count. Thus $O(\log  n)$ phases suffice until no active labels remain. At termination, the selected forest spans each original graph component and is its canonical minimum spanning forest. Every phase requires only a constant number of row, column, global reductions and broadcasts/lookups plus $q$-bit parity, each $O(\log  N)$. Total $O(\log ^{2} n)$ on the requested $N^{2}$ physical PEs, $O(1)$ register words each. The ordinary MST case is connected input; the MSF extension is needed for the residual graph below.
+
+\section{Euler Tour of the MST in the Same Processor/Time Budget}
+
+We need all fundamental-cut subtree tests, not all-pairs graph transitive closure. The following is explicit to avoid hidden expensive pointer queries.
+
+Let $T$ be the selected spanning tree; choose root vertex 0. At each PE$(u,\allowbreak v)$ mark whether directed arc $u\to v$ belongs to $T$ (both orientations). A global binary prefix sum of these marks on row-major indices assigns consecutive ranks $0,\allowbreak \cdots ,\allowbreak 2n-3$ to its $2n-2$ arc records. Within row $v$, the successor neighbor of $u$ is the least marked column $w>u$, or the least marked column if none lies after $u$. Accordingly compute the strict suffix minimum of marked arc ranks in every row (unmarked value infinity), using Section 2, and use row minimum if suffix empty. The result at $(v,\allowbreak u)$, transposed, gives at $(u,\allowbreak v)$ its Euler successor arc rank, namely the rank of $v\to w$. These cyclic-neighbor successor rules form one directed Euler-tour cycle in a tree: removing a leaf, its outward and return arcs form a consecutive detour inserted into the smaller tree's tour, which proves by induction that no other cycle exists (base single edge). Pick the minimum arc rank leaving root 0 as start; replace any successor equal to this start rank by a null pointer, thereby forming one linear list.
+
+Compact arc records (including their successor ranks and original PE keys) by bitonic sorting all $N^{2}$ records marked first and ranked ascending. At most $2N$ marked records occupy the first two rows of the grid, hence are stored as one constant-size record per virtual index $i$ in [$0,\allowbreak 2N)$ (its high bit is row 0/1, low $q$ bits the column). Pad other indices with sentinel records. Perform ordinary list pointer-doubling: each marked record has pointer $p_{i}$ to successor (or null) and $D_{i}=1$. In a round, if $p_{i}$ is nonnull, fetch its current pair $(p_{p_{i}},\allowbreak D_{p_{i}})$, set $D_{i}\leftarrow D_{i}+D_{p_{i}},\allowbreak p_{i}\leftarrow p_{p_{i}}$. Updates use the previous round. If $p_{i}$ null, leave it fixed. The fetch is Section $2's$ indexed lookup on the $2N\times2N$ virtual grid: broadcast each record down its column from its compact slot, and across the corresponding rows (via coordinate transpose or diagonal broadcast). At virtual PE$(i,\allowbreak j)$ select record $j$ only if $p_{i}=j$; reduce across row $i$ to give the unique fetch. The extra highbits are represented by four constant local sheets. There are $O(\log  n)$ doubling rounds, each $O(\log  n)$ time. By induction $D_{i}$ sums lengths along the doubled list segment, capped at its end, eventually exact number of remaining arcs including $i$. With $L=2n-2$, traversal order is $L-D_{i}+1$ in $1,\allowbreak \cdots ,\allowbreak L$.
+
+Collect updated record orders at their original compact slots by first selecting the value from each virtual diagonal, broadcasting it down its virtual column, and copying at physical compact slot whose row and column are the high and low bits of the rank, respectively; this is $O(\log  n)$ and uses the constant sheets. all inactive records retained their own keys in the unused slots. A second bitonic sort on original PE keys restores all records to original matrix positions. Fetch opposite arc order by fixed transpose. For any tree edge, its earlier traversal $(u,\allowbreak v)$ enters child $v$; later opposite traversal exits that child subtree. The first arrival time of $w \ne$ root is minimum order of all directed arcs that enter $w$ (the column minimum); define arrival(root$)=0$. If $e$ is the earlier directed tree arc $u\to v$, with enter time $l$ and reverse arc exit time $h$, then the vertices in the child component of $T-e$ are exactly $w$ with $l \le$ arrival$(w) < h$. Indeed the cyclic-neighbor traversal starting at root completes every child's subtree before returning over its parent edge; this follows directly by deleting that parent edge and applying the single-tour property to that branch. This provides each $e$ with a pair of numeric bounds and each vertex with one numeric time.
+
+All this used a constant number of local bitonic sorts, scans, transposes and broadcasts plus pointer doubling, so time $O(\log ^{2} n)$, with $N^{2}$ physical PE count and constant-size registers. In particular there is no invocation of a general arbitrary-permutation routing step for each doubling iteration.
+
+\section{Replacement-Edge Calculation and Final Answer}
+
+Compute $T$ by Section 3, then $T_{2}$, the MSF of the graph with all $T$ edges removed, using exactly the same algorithm on the original matrix with $T$ edges ignored. Both runs sequentially fit the same processors. For any fundamental cut of $T$, if some edge of $G\setminus T$ crosses it, a minimum-weight crossing edge is in $T_{2}$. \emph{Proof.} connect the endpoints of a least-weight crossing edge $f$ by the path in the forest component of $T_{2}$ that contains them; if $f$ is not selected, every edge on that path has weight at most $w(f)$, by the MST cycle property inside $G\setminus T$. The path crosses the cut, so some $T_{2}$ edge crosses with weight $\le w(f)$ and therefore at minimum weight. If no $G\setminus T$ edge crosses, deleting the original tree edge disconnects G. This is the replacement-edge lemma used by the original paper (Iwano–Katoh 1993).
+
+Obtain $T$'s oriented earlier arc records ($n-1$ records) from Section 4, each with its weight, entering and exit times. For each $T_{2}$ edge keep one orientation $(i<j)$; obtain arrival$(i)$,arrival$(j)$ by row/column broadcasts, and attach edge weight and unordered index. Compact each of these record sets to a length-$N$ array by one bitonic sort; broadcast first list's records along rows and second list's down columns (transpose the compact first row to first column if needed). At PE$(e,\allowbreak f)$ with real $T,\allowbreak T_{2}$ records test whether exactly one endpoint arrival of $f$ lies between $e$'s bounds $l\le$ arrival$<h$. If yes emit its weight, else sentinel infinity. Row minimum gives replacement weight $w(r(e))$ for every tree edge simultaneously. Finally reduce maximum of $w(r(e))-w(e)$, keeping edge identifier. Each original weight and difference fits $O(1)$ words (overflow of a fixed word by a constant number of bits can be held as an extra word). A row with no crossing edge has +infinity vital value. Removing a non-tree edge leaves $T$ feasible and optimal, so its increase is zero, whereas removing a tree edge has nonnegative increase or infinity. The optimal answer is therefore attained among $T$ edges. Finite replacement increases are exact since $T-e+r(e)$ is a minimum tree in $G-e$ by the cut exchange theorem.
+
+The final all-pairs processing needs $N^{2}$ PEs and $O(\log  N)$ local reductions after a constant number of $O(\log ^{2} N)$ sorts. The total of two MSFs, Euler tour and replacement computation is $O(\log ^{2} n)$. The physical space is $N^{2}$ processors, each with constantly many tuples of constantly many $O(\log  n)$-bit registers, satisfying the exact source restrictions. It is also deterministic.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.cs.cityu.edu.hk/~weliang/papers/204-0138.pdf}.
+\bibitem{ref2} \url{https://users.cecs.anu.edu.au/~Weifa.Liang/papers/204-0138.pdf}.
+\end{thebibliography}
+\end{document}

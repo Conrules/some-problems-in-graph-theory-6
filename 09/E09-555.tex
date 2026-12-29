@@ -1,0 +1,161 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Strict Loss for a Priori Euclidean Travelling Salesman Tours}{A Strict Loss for a Priori Euclidean Travelling Salesman Tours}
+\paperabstract{A finite configuration occurring at positive density separates the a priori and adaptive leading costs for each fixed nontrivial retention probability.}{traveling salesman problem, probabilistic optimization}
+
+\section{The Asymptotic Question}
+
+Take independent uniform points in the unit square. Given the first \(n\) points, retain each independently with probability \(0<p<1\), giving a set \(S\). Let \(L(\tau|S)\) be the length of an a priori cyclic order \(\tau\) after skipping absent points, and \(L^*(S)\) the optimal tour length after observing \(S\). Use zero for fewer than two points and twice the distance for two. Write \(A_n(p)=\min_\tau\mathbb E_S L(\tau|S)\) and \(B_n(p)=\mathbb E_S L^*(S)\), conditionally on the locations.
+
+Bertsimas, Jaillet and Odoni~\cite{ref1} conjectured equality of the two leading tour constants. {Bowler, Fink and Ball}~\cite{ref2} provided numerical evidence against equality. We prove that almost surely
+
+\[   \liminf_{n\to\infty}(A_n(p)-B_n(p))/\sqrt n\ge c(p)>0.  \]
+
+Thus a tour chosen before the surviving set is known has a strictly larger leading cost.
+
+\section{A Configuration of Six Points}
+
+Divide the following coordinates by \(100\) and translate by \((-1/2,-1/2)\). We name the resulting points in the indicated order.
+
+\[ A=(53,95),\ B=(9,60),\ C=(48,61),\ D=(72,10),\ E=(85,88),\ F=(38,17). \]
+
+Let \(P=\{A,B,C,D,E,F\}\). We claim that in every linear order of \(P\) there is a subsequence \(a,b,c,d\) such that
+
+\[ g=|a-b|+|c-d|-|a-c|-|b-d|>\frac{11}{500}. \]
+
+For distinct points put \(w_{ab}=\lfloor10^5|a-b|\rfloor\) and \(G(a,b,c,d)=w_{ab}+w_{cd}-w_{ac}-w_{bd}\). Then \(10^5g>G(a,b,c,d)-2\). Squaring integers gives the following upper triangle of \(w\).
+
+\[ \begin{array}{c|rrrrr}
+& B&C&D&E&F\\ \hline
+A&56222&34365&87097&32756&79429\\
+B&&39012&80430&80993&51865\\
+C&&&56364&45803&45122\\
+D&&&&79075&34713\\
+E&&&&&85146
+\end{array} \]
+
+Suppose no subsequence gives the claimed gain. Ignore \(F\) for the moment and fix the first and last points \(u,v\) among the other five. Reversing the entire order preserves \(g\), so assume \(u\) precedes \(v\) alphabetically. For an interior point \(x\) put \(f(x)=w_{ux}-w_{xv}\). If \(x\) precedes \(y\), then \(G(u,x,y,v)=f(x)-f(y)\). The table shows that the three interior values of \(f\) differ pairwise by at least \(2209\) for every choice of \(u,v\). Hence they must occur in increasing order. The ten endpoint pairs now give precisely the following candidates. The lower row gives a subsequence with \(G\ge2209\) whenever one is indicated.
+
+\[ \begin{array}{ccccc}
+AECDB&AEBDC&AEBCD&ABCDE&BADEC\\
+ECDB&EBDC&EBCD&-&ADEC\\
+BACED&BCDAE&CABED&CBDAE&DBCAE\\
+BACE&BCDA&CABE&CBDA&DBCA
+\end{array} \]
+
+The only remaining order is \(ABCDE\). If \(F\) precedes \(C\), then \(G(F,C,D,E)=43681\). If it follows \(C\), then \(G(A,B,C,F)=15114\). Each bound contradicts the assumption, proving the claim.
+
+Let \(\lambda=10^{-4}\), \(P_1=P\), and \(P_j=\bigcup_{v\in P}(v+\lambda P_{j-1})\). Since the radius of \(P\) is below \(3/5\) and its separation exceeds \(1/5\), the sets lie in the unit disk and have \(6^j\) distinct points. In any order and coloring with at most \(j\) colors there are four monochromatic points in order with \(g\ge\delta_j=\lambda^{j-1}/50\). The base case follows above. If a constituent copy uses fewer than \(j\) colors, induction gives the bound after scaling. Otherwise take one point of a common color from every copy. Each differs from the corresponding base point by at most \(\lambda\), changing the four-distance expression by at most \(8\lambda\). This gives the claim.
+
+Take \(M=6^6\), \(\delta=\delta_6\) and \(\eta=\lambda^5/10^4\). The first differing digit in the six-term expansion of two points gives separation at least \(\lambda^5(1/5-2\lambda/(1-\lambda))>\lambda^5/10\). The radius-\(\eta\) disks around \(P_6\) are disjoint. Choosing any point in each disk preserves the unit radius bound and the monochromatic conclusion with \(g\ge\delta/2\), since \(8\eta<\delta/2\).
+
+\section{Improving an Arbitrary Tour}
+
+Suppose there are \(K\) disjoint copies of this perturbed configuration at scale \(h\), with every external point at distance at least \(15h\) from the corresponding center. Fix any cyclic tour on all \(n>M\) points. A run is a maximal consecutive stretch within a given copy. Let \(K_L,K_H\) count copies with at most six and at least seven runs, respectively.
+
+Cut the order outside a low-run copy and color by run. The four monochromatic points in order are consecutive after skipping if precisely they are retained in the copy. This has probability \(p^4(1-p)^{M-4}\). Interchanging the middle two while keeping the ends saves at least \(h\delta/2\). All successful low-run improvements can be made simultaneously on disjoint strings. The expected saving is at least \(K_L h\delta p^4(1-p)^{M-4}/2\).
+
+Join two high-run copies when an original tour edge links them. This graph has maximum degree at most \(2M\), so a greedy independent set contains at least \(K_H/(2M+1)\) copies. In each selected copy designate fourteen original crossing edges. With probability at least \(p^{28}\) all their endpoints remain, so all fourteen edges survive. Process successful selected copies successively. Each operation will delete only two designated edges of the current copy, preserving the designated edges of future copies as undirected edges by independence in the adjacency graph.
+
+Orient the current tour anew. Label each of the fourteen edges by its direction across the copy boundary and by the sector of angle \(60^\circ\) containing its external endpoint relative to the center. Among twelve labels one repeats. Reversing the tour if needed, write the repeated edges as \(a\to A,b\to B\) directed outwards. Their endpoints are distinct by the common direction. Replace them by \(ab,AB\), reversing one intervening path to form a single cycle. With the center at the origin, \(|A|,|B|\ge15h\) and the common sector gives \(|A-B|\le\max(|A|,|B|)\) by the cosine rule. The saving is at least \(|A|+|B|-4h-|A-B|\ge11h\). Linearity of expectation thus gives a second lower bound of \(11hK_Hp^{28}/(2M+1)\).
+
+At least one count is at least \(K/2\). For every a priori order the expected excess over reoptimization is at least \(C(p)Kh\), where
+
+\[   C(p)=\min\{\delta p^4(1-p)^{M-4}/4,\ 11p^{28}/(2(2M+1))\}>0.  \]
+
+\section{Occurrence at Positive Density}
+
+Set \(h=n^{-1/2}\). Pack \(\lfloor\sqrt n/30\rfloor^2\) disjoint squares of side \(30h\) in the unit square. At each center put the template scaled by \(h\), requiring one point in every small disk and no others in the square. The probability per square equals
+
+\[   (n)_M(\pi\eta^2/n)^M(1-900/n)^{n-M}\to r=(\pi\eta^2)^M e^{-900}>0  \]
+
+with the falling factorial. Each success meets the isolation condition. The expected count \(K\) is asymptotic to \(rn/900\), and changing one sampled point changes the count by at most two. The bounded differences inequality gives \(\Pr(K<rn/3600)\le e^{-c n}\) for some \(c>0\) and all sufficiently large \(n\). Borel–Cantelli gives the lower bound eventually almost surely. Minimizing over tours therefore gives the asserted gap with \(c(p)=r C(p)/3600\).
+
+Finally the Beardwood–Halton–Hammersley theorem for the independently retained uniform sequence and the strong law for its size give \(L^*(S)/\sqrt n\to\sqrt p\,\beta_{\rm TSP}\) almost surely. Conditional dominated convergence applies by the deterministic \(O(\sqrt n)\) tour bound from sorting points alternately up and down in \(\lceil\sqrt n\rceil\) vertical strips. Hence \(B_n(p)/\sqrt n\) has that same limit and the proposed equality fails.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1287/opre.38.6.1019}{doi:10.1287/opre.38.6.1019}.
+\bibitem{ref2} \href{https://doi.org/10.1103/PhysRevE.68.036703}{doi:10.1103/PhysRevE.68.036703}.
+\end{thebibliography}
+\end{document}

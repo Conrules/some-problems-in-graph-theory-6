@@ -1,0 +1,147 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Approximating the Number of Tree Subgraphs in a Random Graph}{Approximating the Number of Tree Subgraphs in a Random Graph}
+\paperabstract{We give a fully polynomial randomized approximation scheme for the number of tree subgraphs of each order in a typical graph from \(G(n,p)\) when \(p\) is bounded away from zero. The same algorithm estimates the total number of trees. This answers Research Problem $28(b)$ of Frieze and McDiarmid.}{random graph, subtree enumeration}
+
+\section{Two Approximation Guarantees}
+
+{Frieze and McDiarmid, Research Problem $28(b)$}~\cite{ref1}, ask about approximately counting trees of all sizes in random graphs. For \(1\le k\le n\) put \(T_k(G)=\sum_{S\subseteq V(G),\,|S|=k}\tau(G[S])\), where \(\tau\) counts spanning trees, with singleton value one. This counts each unrooted tree subgraph exactly once, since its vertex set \(S\) is unique and the tree is spanning in \(G[S]\). Extra edges of \(G[S]\) need not be used. Write \(T=\sum_{k=1}^nT_k\). Counting embeddings of specified bounded-degree templates as in {Fürer and Kasiviswanathan}~\cite{ref2} has a different input.
+
+\textbf{Theorem 1.} Fix \(p_0>0\). Uniformly for \(p\ge p_0\), a graph from \(G(n,p)\) belongs with probability \(1-o(1)\) to a set on which a randomized algorithm simultaneously approximates every \(T_k\) and \(T\) to relative error \(\varepsilon\) with conditional probability at least \(1-\delta\). The set is independent of \(\varepsilon,\delta\). The running time on every input is polynomial in \(n,\varepsilon^{-1},\ln(1/\delta)\), for fixed \(p_0\). This includes the uniform random graph. We make no guarantee for vanishing \(p\).
+
+\textbf{Theorem 2.} For every fixed rational \(0<\alpha<1\), the total \(T\) admits a fully polynomial randomized approximation scheme on every connected graph of minimum degree at least \(\alpha n\).
+
+\section{Conditional Sampling Moments}
+
+For a uniform \(k\)-subset \(S\) of a given graph let \(X=\tau(G[S])\), \(Y_k=\mathbb E_S X=T_k/\binom nk\), \(M_k=\mathbb E_S X^2\). Each sample is an integer Laplacian cofactor by Kirchhoff's theorem. For \(k\ge2\) put \(\mu_k=k^{k-2}p^{k-1}\), the unconditional mean by Cayley's formula.
+
+Two independent uniform labeled trees on \(k\) vertices sharing \(R\) edges give \(\mathbb E_G M_k/\mu_k^2=\mathbb E p^{-R}\). For a forest of \(r\) edges in the first tree, with component sizes \(s_i\) including isolated vertices, the probability it occurs in the second is \(k^{-r}\prod_i s_i\le(2/k)^r\). Indeed contraction and the weighted Prüfer formula give \(k^{k-r-2}\prod_i s_i\) extensions, also valid for one component. Use \(s\le2^{s-1}\). Expanding \((1+(p^{-1}-1))^R\) over subsets of the first tree gives
+
+\[   \mathbb E p^{-R}\le(1+2(p^{-1}-1)/k)^{k-1}\le e^{2/p_0}.  \]
+
+Markov's inequality and a union bound yield \(M_k\le n^2\mu_k^2\) simultaneously with high probability.
+
+We next lower-bound the conditional means. Let \(K=\max(4000,\lceil(64/p_0)^2\rceil)\). With high probability the minimum degree is at least \(pn-5\sqrt{n\ln n}\) by Hoeffding. When \(k\le K\ln^2 n\), embed any given tree in parent-first order. There are \(n\) choices of root image and at least \(pn-5\sqrt{n\ln n}-k\) choices at each subsequent step. Dividing by the number of injections gives probability at least \((1-o(1))p^{k-1}\) uniformly. Averaging over labeled trees yields \(Y_k\ge\mu_k/2\).
+
+For \(k>K\ln^2 n\), consider \(H\sim G(k,p)\) with Laplacian \(L\), and \(L_0=p(kI-\mathbf1\mathbf1^\top)\). The centered rank-one edge summands in \(L-L_0\) have norm at most two and variance parameter at most \(2k\). {Tropp's matrix Bernstein inequality}~\cite{ref3} gives
+
+\[   \Pr(\|L-L_0\|>t)\le2k\exp(-t^2/(4k+4t/3)).  \]
+
+For \(t=32\sqrt{k\ln n}\le pk/2\) this is at most \(2n^{-19}\). Hoeffding on the edge count and on the individual degrees gives, except with probability \(O(n^{-31})\), absolute trace deviation at most \(6k\sqrt{\ln n}\) and all degree deviations \(D_i\) bounded in absolute value by \(A=4\sqrt{k\ln n}\).
+
+The function \(\sum_i\min(D_i^2,A^2)\) has expectation at most \(k^2/4\) and changes by at most \(4A\) per edge. Bounded differences give probability at most \(\exp(-9k/(1024\ln n))\le n^{-35}\) of exceeding \(k^2\). Thus \(\|L-L_0\|_F^2\le2k^2\) on these events. Write the eigenvalues of \(L\) on \(\mathbf1^\perp\) as \(pk(1+x_i)\). Since \(|x_i|\le1/2\), the matrix-tree theorem gives
+
+\[   \ln(\tau(H)/\mu_k)\ge\sum_i(x_i-x_i^2)  \ge-6\sqrt{\ln n}/p_0-2/p_0^2\ge-B\sqrt{\ln n},  \qquad B=\lceil8/p_0^2\rceil .  \]
+
+The expected fraction of \(k\)-subsets violating this bound in \(G\) is \(O(n^{-19})\). By Markov and the union bound at least half the subsets meet it simultaneously for every large \(k\), with high probability. Thus typical graphs satisfy \(Y_k>0\) and
+
+\[   M_k/Y_k^2\le4n^2e^{2B\sqrt{\ln n}}  \]
+
+for every \(k\). These inequalities define the promised input set independently of \(p,\varepsilon,\delta\).
+
+\section{Algorithm for All Orders}
+
+For \(0<\varepsilon,\delta<1\) take \(r=\lceil\sqrt{\lceil\log_2 n\rceil}\rceil\) and average \(\lceil64 n^2 2^{3Br}/\varepsilon^2\rceil\) independent samples per group. The relative variance is at most \(\varepsilon^2/16\) since \(3\sqrt{\ln2}>2\). Chebyshev and the median of \(O(\ln(n/\delta))\) independent groups reduce failure to \(\delta/(2n)\) per order. Multiply each median by \(\binom nk\) and sum. The singleton case is exact. The union bound and nonnegativity give the simultaneous guarantee.
+
+Sample subsets by uniform shuffling. Cap each integer rejection sampler at \(O(\log(D/\delta))\) attempts for \(D\) total draws, using the nearest larger power of two as range, so all sampling failures together cost at most \(\delta/2\). Cofactors have polynomial bit complexity by fraction-free elimination and the minor bound. The sample count is \(n^{3+o(1)}\varepsilon^{-2}O(\ln(n/\delta))\), proving Theorem 1.
+
+\section{Total Counts for Every Dense Connected Input}
+
+Adapt the leaf extension argument of {Wagner and Wang}~\cite{ref4}. Treat \(n\le2\) directly. Put \(L=\lfloor\alpha n/2\rfloor\), and sample a uniform spanning tree \(U\). For \(0\le r\le L\),
+
+\[   T_{n-r}/\tau(G)=\mathbb E_U  \sum_{\substack{S\subseteq\mathrm{Leaves}(U)\\ |S|=r}}  \prod_{v\in S} d_{G-S}(v)^{-1},  \]
+
+where \(d_{G-S}(v)\) counts neighbors of \(v\) outside \(S\). Indeed each tree on the complement extends by attaching every omitted leaf independently, in exactly the product of those degrees many ways. Each degree is at least \(\alpha n/2\). The ratio is thus at most \(a_r=(2/\alpha)^r/r!\).
+
+Put \(W=\sum_{r=0}^L a_r\le e^{2/\alpha}\). Choose \(r\) with probability \(\pi_r=a_r/W\), independently draw \(U\) and a uniform \(r\)-subset \(S\), and return zero unless all of \(S\) are leaves. Otherwise return \(\binom nr\pi_r^{-1}\prod_{v\in S}d_{G-S}(v)^{-1}\). This is bounded by \(W\) and its expectation is the truncated sum divided by \(\tau(G)\), at least one. Hoeffding yields relative error \(\varepsilon/2\) with \(O_\alpha(\varepsilon^{-2}\ln(2/\delta))\) samples. Uniform spanning trees can be generated by selecting and contracting each nonloop edge \(e\) with probability \(\tau(G/e)/\tau(G)\), deleting it otherwise, preserving parallel edge identities. Deletion–contraction proves uniformity. All rational samplers use polynomial bit lengths and the same capped rejection rule.
+
+Every tree of order at most \(q=n-L\) extends to order \(q\) by connectedness. A tree of order \(q\) has at most \(2^q\) subtrees since their vertex sets determine them. Hence the omitted sum divided by \(\tau(G)\) is bounded by \(B_n=2^n a_L\). If \(B_n\le\varepsilon/2\), multiply the truncated estimate by \(\tau(G)\) to obtain the required precision. Otherwise enumerate all nonempty subsets and sum their exact cofactors. By Stirling, \(B_n\le2^{-n}\) for all sufficiently large \(n\) depending only on \(\alpha\), so in the latter branch \(2^n<2/\varepsilon\). The finite exceptional orders cost a constant depending on \(\alpha\). This proves Theorem 2.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.math.cmu.edu/users/af1p/Texfiles/ATRG.pdf#page=23}.
+\bibitem{ref2} \href{https://doi.org/10.1017/S0963548314000339}{doi:10.1017/S0963548314000339}.
+\bibitem{ref3} \href{https://doi.org/10.1007/s10208-011-9099-z}{doi:10.1007/s10208-011-9099-z}.
+\bibitem{ref4} \href{https://arxiv.org/abs/2605.03583}{arXiv:2605.03583}.
+\end{thebibliography}
+\end{document}

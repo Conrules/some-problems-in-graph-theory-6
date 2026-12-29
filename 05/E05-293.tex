@@ -1,0 +1,114 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Worst-Case Variance of Greedy Perfect Matching Estimation}{Worst-Case Variance of Greedy Perfect Matching Estimation}
+\paperabstract{For the estimator of Fürer and Kasiviswanathan with a fixed order for breaking ties, we show that the worst critical ratio on \(N\) vertices is \(\exp(\Theta(N\log N))\). Connected bipartite graphs suffice for the lower bound.}{perfect matching, variance, randomized algorithm}
+
+\section{The Estimator}
+
+We study GREEDY in {Fürer and Kasiviswanathan, Approximately Counting Perfect Matchings in General Graphs}~\cite{ref1}, Figure 3 and Conjecture 3.1. Delete all edges in no perfect matching, choose a minimum-degree vertex using the fixed input order to break ties, and select a neighbor $w$ with probability proportional to \(1/(\deg(w)-1)\). A degree-one choice is forced. Remove both endpoints and recurse.
+
+Each perfect matching P has one possible order of sampling. If $Q$ is the sampling law, the output is \(1/Q(P)\). With $U$ uniform on perfect matchings, the critical ratio of the second moment to the squared mean is therefore
+
+\[   R=\sum_P U(P)^2/Q(P)\ge U(T)^2/Q(T)  \]
+
+for any nonempty event $T$ by Cauchy–Schwarz. At a step of minimum degree \(\delta\ge2\), the total weight is at most \(\delta/(\delta-1)\le2\), and every weight at least \(1/N\) for initial order N. Hence \(R\le(2N)^{N/2}\).
+
+\section{A Connected Bipartite Family}
+
+On shores \(L_0,\ldots,L_{n-1}\) and \(R_0,\ldots,R_{n-1}\), join \(L_i\) to \(R_j\) when \(i\le j\), adding \(L_{n-1}R_0\). A perfect matching is either the identity or a permutation with one increasing cycle through 0 and $n$ minus one, closing by the unique descending edge. Any subset of the intermediate indices can occur in that cycle. Thus there are \(2^{n-2}+1\) matchings.
+
+Put \(b=\lceil n/\log n\rceil\). For \(b\le i\le n-2\) replace the diagonal by a three-edge path \(L_i A_i B_i R_i\). The two outer edges correspond to a fixed point, called active. The middle edge corresponds to membership in the cycle. This preserves the matching count. Prioritize the vertices \(B_i\) in decreasing index order before all others.
+
+\section{Survival under Pruning}
+
+Suppose all previously sampled gadgets were active. Among the matchings still possible, both states of every undecided gadget occur by choosing an increasing cycle omitting the previously fixed indices. Thus \(A_i,B_i\) still have degree two after pruning. Forced steps merely remove common edges and preserve this family. Once none remains, the largest undecided $i$ supplies the next branching vertex \(B_i\).
+
+For each \(0\le j<b\), the edge \(L_jR_i\) is possible by choosing a cycle through $0,\allowbreak j,\allowbreak i$ and $n$ minus one in that order, listing 0 just once if \(j=0\). No such edge was forced since $i$ may be active. Thus \(R_i\) still has degree at least $b$ plus one. The conditional probability that $i$ is active is \(1/\deg(R_i)\le1/(b+1)\).
+
+Let $T$ require all \(K=n-b-1\) gadgets active. Then \(Q(T)\le(b+1)^{-K}\), whereas \(U(T)\ge2^{-K}\) by the subset count. Consequently \(R\ge((b+1)/4)^K\). Since \(N=2n+2K\sim4n\), the log ratio is at least \((1/4-o(1))N\log N\). The orders increase by two or four eventually, and any missing even order can be filled by attaching a pendant path of two edges at an existing vertex. Its last edge is forced in every perfect matching, so pruning deletes the first edge and the estimator on the original graph is unchanged. This preserves both connectivity and bipartiteness. Combined with the upper bound this gives the asserted order of growth for the worst ratio, for the stated fixed tie rule.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.shivakasiviswanathan.com/ANALCO05.pdf}.
+\end{thebibliography}
+\end{document}

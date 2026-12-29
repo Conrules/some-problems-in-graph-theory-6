@@ -1,0 +1,185 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Counting Trees and Forests at Bounded Clique-Width}{Counting Trees and Forests at Bounded Clique-Width}
+\paperabstract{For fixed clique-width a deterministic polynomial algorithm counts forest subgraphs by order and number of components. The tree count follows by extracting the connected term.}{clique-width, forest enumeration}
+
+\section{Introduction}
+
+Hellouin de Menibus and Uno~\cite{ref1} asked whether trees and forests can be counted in polynomial time on graphs of bounded clique-width. They considered non-induced paths and linear forests, so we count actual subgraphs, allowing any subset of the host edges on the chosen vertices. We answer their question affirmatively.
+
+\begin{theorem}
+For each fixed \(k\), a deterministic polynomial-time algorithm on an \(n\)-vertex graph of clique-width at most \(k\) computes all numbers \(F(s,c)\) of forest subgraphs on \(s\) vertices with \(c\) components. Given a \(k\)-expression of length \(L\), the number of arithmetic operations is \(L n^{O(k)}\).
+\end{theorem}
+
+In particular \(F(0,0)=1\), the sum of \(F(s,1)\) over \(s\ge1\) counts trees, and \(F(n,c)\) counts spanning forests by component number. We use the exterior algebra identity of Caracciolo, Jacobsen, Saleur, Sokal and Sportiello~\cite{ref2}, which we prove below. To apply it to clique-width expressions, we retain signed moments for each label class. For comparison, Giménez, Hliněný and Noy~\cite{ref3} gave subexponential algorithms for the full Tutte polynomial on graphs of bounded clique-width.
+
+\section{Algebraic Identity, Including Signs}
+
+Use the exterior algebra over rational coefficients, with two distinct odd anticommuting generators $b_{v},\allowbreak c_{v}$ per vertex. Order them in consecutive pairs $(b_{v},\allowbreak c_{v})$. Put $h_{v}=b_{v} c_{v},\allowbreak q_{uv}=(b_{u}-b_{v})(c_{u}-c_{v})$. Define I to extract the coefficient of the ordered product of all $h_{v}$; $I(1)=1$ on an empty vertex set. Even-degree elements commute. In particular $h_{v}^{2}=q_{uv}^{2}=q_{uv} h_{u} h_{v}=0$.
+
+For a host $H=(W,\allowbreak E)$, let
+
+$S_{H}=t \sum _{v} h_{v} + \sum _{uv}\in E(q_{uv}-t h_{u} h_{v})$.
+
+All powers and exponentials are finite. The identity is
+
+$I \exp (S_{H})= \sum _{F\subseteq E:(W,\allowbreak F) acyclic} t^{c(W,\allowbreak F)}$.
+
+\emph{Proof.} expand into factors $(1+t h_{v})$ and $(1+q_{uv}-t h_{u} h_{v})$. Choose a set $F$ of quadratic edges and a disjoint set $M$ of negative quartic edges, plus vertex monomers R. Products of duplicated $h$ vanish. Let $U$ be the distinct roots contributed by $R$ and the endpoints of $M$; if not all roots are distinct, term zero. The top coefficient of the product of $q_{e}$ for $e\in F$ and $h_{v}$ for $v\in U$ is zero unless $|F|+|U|=|W|$; in this case it is the squared determinant of the $|W|\times |W|$ matrix whose columns are incidence vectors $e_{u}-e_{v}$ for $e\in F$ and coordinate vectors $e_{w}$ for $w\in U$. The determinant-square sign follows by expanding each quadratic as the product of the same linear form in the $b$'s and in the $c$'s; bringing all $b$'s then all $c$'s together contributes exactly the same sign as transforming the top pair-product into that order. If $F$ contains a cycle, columns dependent. If $F$ is a forest, the determinant is $\pm 1$ precisely when each component has exactly one root, by leaf elimination and component-separated coordinate sums, and zero otherwise.
+
+Therefore every quartic edge connects distinct $F$-components, no $F$-component receives two quartic endpoints, and the $M$ edges induce a matching of $F$-components. Each resulting component of $F\cup M$ is a tree. Conversely for any final forest $J$, in each tree component there are exactly $|V|$ choices of one vertex monomer and no quartic edge, or $|E|$ choices of one quartic edge and no vertex monomer (split at that edge into its two $F$-components, the roots being its endpoints). Every contribution is respectively $+t$ or $-t$, so the sum per tree is $t(|V|-|E|)=t$. Independent components multiply. This proves identity including empty and singleton cases.
+
+\section{Irredundant Expressions}
+
+A clique-width expression uses singleton creation with one of $k$ labels, disjoint union, global relabel of $i$ to $j$, and join operation $\eta _{ij}$ adding all edges across two distinct label classes. In general $\eta$ may repeat some earlier edges. Before computing, strip redundant operations top-down. For a join node connecting labels $i$ and $j$, if some join at an ancestor, under the intervening relabelings, joins the current images of $i$ and $j$, delete the lower join. Because labels never split, every pair ever added at this lower join is added at the higher node. For joins whose label classes are empty, deletion is harmless. Formally propagate a set P of unordered distinct label pairs with a later join: at union copy P to both children; at relabel preimage P under the label map (discard collapsed pairs); at join $\eta _{ij}$ pass $P\cup \{\{i,\allowbreak j\}\}$ to its child, keeping node if and only if $\{i,\allowbreak j\}$ not in P. If several nodes would add the same pair, exactly the highest survives (every vertex pair has a totally ordered list of eligible join ancestors). Thus all final edges preserved and now every join adds only previously absent edges. Time $O(L k^{2})$, no extra labels.
+
+\section{Signed Aggregate Moments}
+
+Fix an expression node with labeled partial graph H. For each selected vertex subset $W'\subseteq V(H)$, use the induced graph $H[W']$ in the action S. Define for each label $i$
+
+$n_{i}=|W'\cap V_{i}|$;
+
+$A_{i}=\sum _{v\in W'\cap V_{i}} h_{v}$;
+
+$B_{i}=\sum _{v\in W'\cap V_{i}} b_{v}$;
+
+$C_{i}=\sum _{v\in W'\cap V_{i}} c_{v}$.
+
+Introduce commuting formal indeterminates $x_{1},\allowbreak \cdots ,\allowbreak x_{k}$ and $t$. Let $O_{1},\allowbreak \cdots ,\allowbreak O_{2k}$ denote $B_{1},\allowbreak C_{1},\allowbreak \cdots ,\allowbreak B_{k},\allowbreak C_{k}$ in that order. For ordered subset I of these $2k$ symbols, $O_{I}$ is their product in increasing order; $O_{empty}=1$.
+
+For count vector $n=(n_{1},\allowbreak \cdots ,\allowbreak n_{k})$ and each I, store polynomial
+
+$M_{H}(n,\allowbreak I$;$x,\allowbreak t) = \sum _{W' with counts n} I_{W'}[\exp (S_{H[W']}+\sum _{i} x_{i} A_{i}) O_{I}]$.
+
+The exterior integral over $W'$ is only conceptual; the DP will never construct per-vertex exterior monomials. All odd factors anticommute and square to zero even after aggregating generators; $A_{i}$ and $t$ commute. The table has at most $(n+1)^{k} 4^{k}$ polynomials in $k+1$ commuting variables of total degree at most $n$ (one $x$ or $t$ factor uses at least two generators before integration). Explicit integer coefficient arrays of size $(n+1)^{k+1}$ suffice. The variant with $W'=V(H)$ is obtained by not allowing empty subsets at leaves.
+
+To obtain the answer, set $x=0$ and $I=\varnothing$, sum over the count vectors with coordinate sum $s$, and read off the coefficient of $t^{c}$. Identity above counts every pair $(W',\allowbreak F)$ exactly once. This includes arbitrary non-induced tree subgraphs with $|W'|=1$, and spanning forests when $s=n$.
+
+\section{Recurrences}
+
+Singleton labeled $i$: include empty $W'$ count vector zero with $M(0$,empty$)=1$; include selected singleton with count $e_{i}$:
+
+$M(e_{i}$,empty$)=t+x_{i}$; $M(e_{i},\allowbreak \{B_{i},\allowbreak C_{i}\})=1$.
+
+All other entries zero. For spanning variant omit empty.
+
+Union of disjoint $X,\allowbreak Y$: counts add, $S$ and xA add. Each $O_{l}$ is the sum of the two child symbols, so for every parent I sum over ordered splitting $I=J$ dot-union $K$,
+
+$M(I)= \sum _{J,\allowbreak K} (-1)^{inv(J,\allowbreak K)} M_{X}(J)M_{Y}(K)$
+
+with counts summed over splits; inv counts pairs $(k,\allowbreak j)$ with $k\in K$ before $j\in J$. Moving odd factors to put all $X$ variables ahead of all $Y$ variables gives this sign. Integration factors in this order, because even exponentials commute and block products of vertex pairs are even, so no boundary sign.
+
+Relabel $i\to j$: add counts into $j$, set $i$ count 0. In child polynomials substitute $x_{i}=x_{j}$. Every new aggregate symbol at label $j$ is the sum of old $i$ and old $j$, and new $i$ symbols are zero; other symbols unchanged. Expand desired output $O_{I}$ as a linear combination of ordered child monomials, with duplicate generator products zero and permutation signs as usual. This yields the exact sum.
+
+Irredundant $\eta _{ij}$: counts unchanged. Newly added edge action is exactly
+
+$\Delta S=n_{j} A_{i}+n_{i} A_{j}-B_{i} C_{j}-B_{j} C_{i}-t A_{i} A_{j}$.
+
+This follows by summing $q_{uv}$ over selected $i,\allowbreak j$ endpoints, using two opposite cross terms in $q$. Since distinct labels' variables are disjoint, both cross odd products square to zero and all displayed even terms commute. Thus for fixed $n$:
+
+\[
+ M_{\rm new}(n,I)=
+ \left[D_{ij}\,M_{\rm old}\big(n,O_I(1-B_i C_j)(1-B_j C_i)\big)\right]_
+ {x_i\mapsto x_i+n_j,\;x_j\mapsto x_j+n_i},
+\]
+where the differential operator is
+\[
+ D_{ij}=\sum_{r\ge0}\frac{(-t)^r}{r!}\frac{\partial^{2r}}{\partial x_i^r\partial x_j^r}.
+\]
+Indeed differentiating the auxiliary exponential inserts $A_{i}^{r} A_{j}^{r}$ exactly. The sum stops at $r=n$. The symbol $O_{I}$ times the multiplier is expanded using exterior anticommutation, and notation $M_{old}($..., linear combination) means the corresponding signed combination of stored moments. Off-diagonal polynomial has just four terms; no inaccessible vertex-specific data. The diagonal shifts act independently on any monomial. On $x_{i}^{a} x_{j}^{b}$ the derivative factor is integer $(-t)^{r} r! \binom{a}{r}\binom{b}{r}$. The $x$ shifts use integer binomial expansion. All recurrences exact over $Z$.
+
+This proves by induction on expression tree the invariant for every moment, count vector and coefficient, rather than only aggregate count.
+
+\section{Complexity and Obtaining the Expression}
+
+There are $4^{k}(n+1)^{2k+1}$ coefficient slots per node, with total degrees $\le n$. Union pairs all slots and applies an exterior sign if masks disjoint, $O(16^{k}(n+1)^{4k+2})$ arithmetic operations per node. Relabel expands at most $4^{k}$ signs per mask; join uses four exterior multiplier terms, at most $n+1$ derivative orders, and at most $(n+1)^{2}$ diagonal shift monomials, within $L\cdot n^{O(k)}$ arithmetic. All are integer operations. Each stored coefficient can be bounded in absolute value by direct expansion: at most $2^{n}$ subsets, $3^{n}$ vertex factor choices, $6^{m}$ edge factor terms (quadratic has four terms plus identity and quartic), and $n^{2k}$ choices of odd insertion, giving bit-length $O(n^{2}+k \log (n+1))$. Intermediate derivative and shifts add at most $O(n \log  n)$, and summation over polynomially many terms retains polynomial bit size. This is a bit-complexity polynomial algorithm for fixed $k$.
+
+For abstract graph promised clique-width at most fixed $k$, use Oum–Seymour, \emph{Approximating clique-width and branch-width}, JCTB 96 (2006), 514–528, DOI 10.1016/j.jctb.2005.10.006: polynomial-time either reports a valid lower bound or returns a $(2^{3k+2}-1)$-expression. The promised case returns such an expression of polynomial size and constant label count. Apply the algorithm to it. No exact clique-width recognition needed. Polynomial exponent as a function of the actual expression labels is linear (up to constant-degree arithmetic), not claimed FPT.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/abs/1806.00791}{arXiv:1806.00791}.
+\bibitem{ref2} \href{https://arxiv.org/abs/cond-mat/0403271}{arXiv:cond-mat/0403271}.
+\bibitem{ref3} \url{https://web.mat.upc.edu/marc.noy/uploads/2013/05/Tutte-Clique-width.pdf}.
+\end{thebibliography}
+\end{document}

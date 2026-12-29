@@ -1,0 +1,138 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Typical Vertex-Distinguishing Edge Colorings}{Typical Vertex-Distinguishing Edge Colorings}
+\paperabstract{We prove the asymptotic assertion in Conjecture 5.2 of Chen for both labeled and unlabeled graphs. We also determine the typical vertex-distinguishing edge chromatic number away from the lower endpoint of each dyadic interval.}{vertex-distinguishing edge coloring, random graph}
+
+\section{The Probability in Chen’s Conjecture}
+
+In {\emph{Point-distinguishing chromatic index of the union of paths}, Conjecture 5.2}~\cite{ref1}, Xiang'en Chen considers simple graphs with no isolated edge component and at most one isolated vertex. Write \(\chi_0(G)\) for the fewest colors in an edge coloring giving distinct incident color sets at all vertices. Adjacent edges may share colors. Write \(n_i\) for the number of vertices of degree \(i\). Then \(\rho(G)\) is the least \(\theta\) such that for every \(\delta\le s\le\Delta\),
+
+\[   \sum_{i=j}^{s}\binom{\theta}{i}\ \ge\ \sum_{i=\delta}^s n_i,  \]
+
+where \(j=0\) if there is an isolated vertex and \(j=1\) otherwise. Counting available sets shows \(\rho\le\chi_0\).
+
+We prove that among graphs of order \(n\) having gap \(\chi_0-\rho\) in \(\{0,1,2\}\), the fraction with gap two tends to zero. The universal upper bound of two remains outside this argument.
+
+\section{A Sufficient Minimum Degree}
+
+\textbf{Theorem 1.} For \(n\ge3\) put \(r=\lceil\log_2(n+1)\rceil\) and \(q=r+1\). If \(\delta\ge64q\ln(nq)\), then \(\rho=r\) and \(\chi_0\le r+1\).
+
+\emph{Proof.} As \(\delta\ge r\), the \(2^r-1\) nonempty supports suffice for the counting inequalities. At \(s=\Delta\) fewer bits cannot suffice. Select \(\lfloor n/2\rfloor\) complementary pairs of binary words of length \(r\), and for odd \(n\) one further word from an unused pair. Each coordinate has at least \(\lfloor n/2\rfloor\) ones. Randomly biject these words to the vertices, adjoining the common color zero to every support \(C(v)\).
+
+For each nonzero color \(c\), the number of neighbors of \(v\) carrying \(c\) is hypergeometric with mean at least \(d(v)/3\). The probability of fewer than \(d(v)/8\) such neighbors is at most \(\exp(-d(v)/24)\) by the lower-tail Chernoff bound. Since \(nr\exp(-\delta/24)<1\), fix an assignment satisfying all lower bounds.
+
+Each edge draws a uniform color independently among the \(q\) colors. Replace the draw by zero if it is absent from either endpoint support. A required nonzero color at any vertex is missed with probability at most \(\exp(-\delta/(8q))\), by the eligible neighbor count. For zero the failure probability is at most \(\exp(-\delta/q)\). The union bound \(nq\exp(-\delta/(8q))<1\) yields an outcome realizing exactly the prescribed supports.
+
+\section{Counting Graphs}
+
+For fixed \(0<p<1\), the minimum degree of \(G(n,p)\) exceeds \(pn/2\) with probability \(1-\exp(-\Omega_p(n))\) by another Chernoff bound. For \(p=1/2\), almost all labeled graphs therefore have gap zero or one. The denominator of the conjectured proportion includes this family independently of any universal upper bound.
+
+For the unlabeled interpretation write \(N=\binom n2\) and let \(o(\pi)\) count orbits on unordered pairs. A permutation moving \(s\) points fixes at most \(s/2\) pairs within them, and no crossing pair. All other affected orbits have size at least two. Hence
+
+\[   N-o(\pi)\ge s(n-s)/2+s(s-2)/4\ge s(n-2)/4.  \]
+
+At most \(n^s\) permutations move \(s\) points, so \(\sum_{\pi\ne1}2^{o(\pi)-N}\le\sum_{s=2}^n(n2^{-(n-2)/4})^s=o(1)\). Burnside's formula gives \((1+o(1))2^N/n!\) classes in total. Applied to the degree exceptions, the identity term is \(o(2^N/n!)\) and the same bound on nonidentity terms applies. This proves the unlabeled claim.
+
+\section{An Exact Value Away from the Lower Dyadic Endpoint}
+
+\textbf{Theorem 2.} Along any sequence with \(n\ge(1/2+\varepsilon)2^r\) for fixed \(\varepsilon>0\), with high probability \(\chi_0(G(n,p))=r+1\) for fixed \(0<p<1\).
+
+\emph{Proof.} On the event of no isolated vertices, an \(r\)-color solution gives a family \(\mathcal F\) of \(n\) distinct nonempty subsets of \([r]\). Vertices with disjoint supports must be nonadjacent. We show uniformly that the number \(T\) of disjoint pairs is \(\omega(nr)\).
+
+At least \(2n-2^r\ge2\varepsilon2^r\) members have their complements also in \(\mathcal F\). Of these, at least \(\varepsilon2^r\) have sizes within \(C\sqrt r\) of \(r/2\) for a sufficiently large constant \(C=C(\varepsilon)\), by binomial concentration. A uniform maximal chain meets this last collection in \(X\) members. Stirling's formula gives
+
+\[   \mathbb EX\ge \varepsilon 2^r/\binom r{\lfloor r/2\rfloor}\ge c\varepsilon\sqrt r,\qquad X\le2C\sqrt r+2 .  \]
+
+Consequently with probability bounded below by a positive constant it contains two such members \(A\subset B\) with \(d=|B|-|A|\ge\alpha\sqrt r\) for some \(\alpha>0\). The probability of a particular pair is
+
+\[   \left[\binom r{|A|}\binom{r-|A|}d\right]^{-1}  \le O_C(\sqrt r\,2^{-r})\exp(-\Omega_\varepsilon(\sqrt r\ln r)),  \]
+
+since \(r-|A|\ge r/3\), \(d\le2C\sqrt r\), and the second binomial is at least \((\sqrt r/(6C))^d\). A union bound forces at least the reciprocal order of pairs. The map to \(\{A,[r]\setminus B\}\) gives disjoint pairs with multiplicity at most two, proving \(T=\omega(nr)\).
+
+There are at most \(2^{rn}\) assignments to labeled vertices, and any fixed assignment requires all \(T\) specified edges absent. Thus \(2^{rn}(1-p)^T=o(1)\) bounds the chance of a solution on the event under consideration, using the uniform lower bound for \(T\). Theorem 1 supplies the upper bound. The exact value when \(n/2^r\) approaches one half is left open.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} X. Chen, \emph{Point-distinguishing chromatic index of the union of paths}, Czechoslovak Math. J. \textbf{64} (2014), 629--640. \url{https://dml.cz/bitstream/handle/10338.dmlcz/144049/CzechMathJ_64-2014-3_4.pdf#page=12}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,121 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Probabilistic Coloring of Crown Graphs with a Prescribed Number of Colors}{Probabilistic Coloring of Crown Graphs with a Prescribed Number of Colors}
+\paperabstract{For arbitrary rational vertex probabilities and an input number of nonempty classes, a two-dimensional arrangement gives an exact polynomial algorithm.}{probabilistic coloring, crown graph}
+
+\section{A Fixed Number of Nonempty Classes}
+
+The question in Murat and Paschos, {Probabilistic Combinatorial Optimization on Graphs}~\cite{ref1}, Table 5.2 and \S 5.7.1.3, concerns a bipartite complement of a matching. The {earlier article}~\cite{ref2} treats equal probabilities for the prescribed-color version. Let the edges be \(u_i v_j\) for \(i\ne j\), with \(1\le i,j\le n\). For independent appearances with rational probabilities \(p_v\), a proper coloring has expected cost
+
+\[  \sum_D(1-\prod_{v\in D}q_v),\qquad q_v=1-p_v,  \]
+
+where \(D\) ranges over the nonempty classes. Indeed, a class contributes one to the cost precisely when at least one of its vertices appears, and independence gives the product for the complementary event. We minimize the expected cost subject to exactly \(k\) nonempty classes, with \(k\) part of the input.
+
+\section{Reducing the Choices}
+
+Every mixed class is a pair \(u_i,v_i\). Guess their number $r$ and the numbers $x,\allowbreak y$ of pure classes on the respective sides, with \(r+x+y=k\). If $r=n$ test the unique all-pair solution directly. Otherwise require \(1\le x,y\le n-r\). For a given set $M$ of mixed indices the pure classes on the first side may be taken to consist of the \(x-1\) smallest remaining probabilities as singletons and one large class. Indeed use loads \(w_v=-\log q_v\). The function \(1-e^{-w}\) is concave, so shifting all but one vertex of each smaller class into a largest one cannot increase cost. Exchange any heavier singleton with a lighter vertex of the large class for the same reason. Limits handle probability one. The other side is identical.
+
+Sort each side by probability with fixed tie breaking. Guess prefix lengths $h$ and $l$ in these orders. Write \(A_i,B_i\) for the membership indicators. Require
+
+\[  |M|=r,\qquad \sum_M A_i=h-x+1,\qquad\sum_M B_i=l-y+1.  \]
+
+The unmixed prefix vertices then give precisely the singletons. Enumerate the four counts of selected indices by the types \((A_i,B_i)\), retaining counts satisfying these equations and capacities.
+
+\section{Exact Arithmetic and Linear Optimization}
+
+Let $D$ be the product of all probability denominators. Distinct costs differ by at least \(1/D\). Replace each load by a nonnegative rational whose exponential with negative sign differs from $q$ by at most \(\eta=1/(16nD)\). This takes polynomial bit complexity. For positive $q$ rescale by powers of two to \([1/2,1]\) and use the convergent logarithm series with ratio \((1-q)/(1+q)\) of absolute value at most one third on this interval, including the endpoint to compute log two. For zero $q$ use an integer at least \(\log_2(1/\eta)\). Only large-class products need approximation. Telescoping bounds the total cost error by \(2n\eta\).
+
+Let $U,\allowbreak V$ be the two approximate large-class loads and $C$ the exact cost of all other classes. Selecting index $i$ changes the unmixed baseline by
+
+\[  (a_i,b_i,c_i)=(-(1-A_i)\widehat w_{u_i},-(1-B_i)\widehat w_{v_i}, 1-q_{u_i}q_{v_i}-A_ip_{u_i}-B_ip_{v_i}).  \]
+
+Maximize the convex function \(e^{-U}+e^{-V}-C\). At a maximizer its gradient supports the feasible set, and any point tied for this linear maximum is also optimal by convexity. For a given gradient \((\alpha,\beta,-1)\) take the prescribed number of highest scores \(\alpha a_i+\beta b_i-c_i\) in each type.
+
+The pairwise score equalities give at most quadratically many rational lines. Sample every open cell by taking vertical cuts between all intersection and vertical-line abscissas and then sampling between successive ordinates, including the unbounded intervals. Identical scores use fixed ties. A gradient on a boundary lies in the closure of an open cell whose selection remains a linear maximizer by continuity. Thus polynomially many candidates contain an approximate optimum, which by the gap estimate is an exact optimum. Evaluate each candidate by the original rational formula and take the least.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1002/9780470612507}{doi:10.1002/9780470612507}.
+\bibitem{ref2} \href{https://doi.org/10.1016/j.dam.2005.06.007}{doi:10.1016/j.dam.2005.06.007}.
+\end{thebibliography}
+\end{document}

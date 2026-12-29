@@ -1,0 +1,109 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Three-State Example for the Variation Threshold}{A Three-State Example for the Variation Threshold}
+\paperabstract{We give a reversible continuous-time Markov chain on three states for which the variation threshold exceeds the mean hitting time of a stationary target. This answers Problem $4.48(a)$ of Aldous and Fill in the negative.}{total variation, hitting time}
+
+\section{A Reversible Example}
+
+In {Open Problem 4.48}~\cite{ref1}, Aldous and Fill ask whether the first time \(\tau_1\) that all pairs of transition laws are within total variation \(e^{-1}\) is at most the stationary-target mean hitting time \(\tau_0=\sum_j\pi_j E_iT_j\). We use their {continuous-time convention}~\cite{ref2}.
+
+On the path \(0,1,2\), jump to the right at rate one and to the left at rate \(\varepsilon=1/1000\) whenever possible. Detailed balance gives stationary weights \((\varepsilon^2,\varepsilon,1)\). Starting at zero, the mean time to state one is one. The two mean times to state two solve \(h_0=1+h_1\) and \((1+\varepsilon)h_1=1+\varepsilon h_0\), so \(h_0=2+\varepsilon\). Hence
+
+\[  \tau_0=\frac{2+2\varepsilon}{1+\varepsilon+\varepsilon^2}<2.  \]
+
+Use independent Poisson clocks for the two directions, ignoring impossible moves. Without the left clock a chain from zero fails to reach two by time two with probability \(3e^{-2}\), whereas a chain from two stays there. Up to any time \(t\le2\) the left clock rings with probability at most \(2\varepsilon\). Testing the event \(\{0,1\}\) therefore gives total variation at least \(3e^{-2}-4\varepsilon>e^{-1}\), since \(e<11/4\) implies \((3-e)/e^2>4/121\). Continuity gives \(\tau_1>2>\tau_0\). If \(Q\) denotes the generator, uniformizing by \(P=I+Q/(1+\varepsilon)\) rescales both times by the same factor.
+
+\section{The Companion Inequality}
+
+For completeness the comparison in part $(b)$ follows directly from the standard eigenfunction martingale. In discrete time let \(Pf=\lambda_2 f\), \(\pi f=0\), with positive maximum \(M=f(x)\). For any integrable randomized stopping time \(U\) starting at \(x\) with stationary endpoint, optional stopping at \(U\wedge j\) and dominated convergence give
+
+\[  M=(1-\lambda_2)E_x\sum_{s<U} f(X_s)\le(1-\lambda_2)M E_xU.  \]
+
+The sum is dominated in absolute value by \(\|f\|_\infty U\). Taking the infimum and then the worst start proves the relaxation-time bound. In continuous time use the generator eigenfunction and the time integral. This second comparison also follows from the fundamental matrix identity (4.47) in the cited notes.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} D. Aldous and J. Fill, \emph{Reversible Markov Chains and Random Walks on Graphs}, Chapter 4, Section 7. \url{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch4.S7.html}.
+\bibitem{ref2} \url{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch4.S3.html}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,125 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Splitting a Binary Heap into Isomorphic Spanning Forests}{Splitting a Binary Heap into Isomorphic Spanning Forests}
+\paperabstract{We prove that the edge set of the binary heap of order \(n\) can be partitioned into two isomorphic spanning forests if and only if \(n\) is odd. Our proof gives a linear-time algorithm for finding such a partition.}{binary heap, isomorphic factorization}
+
+\section{The Inductive Assertion}
+
+We treat part $(i)$ of {Problem 5 in Hedetniemi's list}~\cite{ref1}. A heap has vertices \(1,\ldots,n\), with parent \(\lfloor i/2\rfloor\) for \(i>1\). We seek two isomorphic edge factors, both spanning forests, as distinguished from the stronger connected requirement in {Harary and Robinson}~\cite{ref2}.
+
+\begin{theorem}
+Such a partition exists precisely for odd \(n\) and can then be constructed in linear time.
+\end{theorem}
+
+The edge count gives necessity. For odd \(n\) every internal vertex has two children. Write \(m=(n-1)/2\) for their number and \(H\) for the height in edges. Color the edges red and blue. It suffices to match the multisets of nontrivial components, since this also matches the isolated vertices. We inductively achieve one of two additional properties.
+
+\entry{For even \(m\) both child edges at the root are red, with the singleton as the empty case.}
+
+\entry{For odd \(m\) the root components are paths of equal length ending at the root. We can take this length at most \(H-1\) when \(H\ge2\), and one when \(H=1\).}
+
+A perfect tree of positive height allows any path length \(1\le l\le H\). Color the left root edge and a downward continuation of length \(l-1\) red, all other edges in the left subtree blue. Reflect and interchange colors on the right. Reflection witnesses the isomorphism.
+
+\section{Odd Number of Internal Vertices}
+
+By left filling, at least one child subtree is perfect. If the other is imperfect of height \(b\), its perfect sibling has height \(b\) or \(b-1\). For an imperfect heap with odd \(m\), both child subtrees have odd internal count. Indeed the counts have even sum and a nontrivial perfect subtree has odd count. The only imperfect full heap of height two has even count.
+
+When both children are perfect, use length one in both. Otherwise use induction on the imperfect child and realize its path length on the perfect sibling by the height bound. Color the two incoming edges differently. This extends one path of each color equally. The new length is at most \(H-1\), since two unequal perfect subtrees in this case give \(H\ge3\).
+
+\section{Even Number of Internal Vertices}
+
+The five-vertex heap uses two red edges at the root and two blue edges below. For \(m\ge4\), name the child subtrees \(A,B\) with \(A\) perfect of odd count and \(B\) of even count. The children of \(B\) similarly give a perfect nontrivial \(C\) and an even-count \(D\), possibly a singleton. Write their roots \(a,b,s,d\) respectively and the heap root \(r\). Color \(ra,rb\) red and \(bs,bd\) blue. Recurse on \(D\), whose blue root is isolated. By the height bounds \(h_A-h_C\) is zero, one or two.
+
+\textbf{Difference zero.} Color \(A\) entirely red and \(C\) entirely blue. These are isomorphic, each with an extra two-edge path at its root, namely \(arb\) or \(sbd\).
+
+\textbf{Difference one.} Let \(p,q\) be the children of \(a\). Color \(ap\) blue and \(aq\) red, the subtree at \(p\) red and that at \(q\) blue. They form a detached matched pair. Use the perfect-tree construction of length one on \(C\). After removing matched components away from its root, red has the path \(qarb\) and the red root edge at \(s\). Blue has the path \(dbss'\), using the blue root edge \(ss'\), and the edge \(ap\).
+
+\textbf{Difference two.} Let \(u,v\) be the children of \(a\), with child pairs \(p,q\) and \(w,x\). Color \(au,vw,vx\) red and \(av,up,uq\) blue. Color the subtrees at \(p,w\) entirely red and blue respectively. On the subtrees at \(q,x,s\) use length one. After cancelling the matched whole subtrees and components away from these roots, red has the paths \(uarb,wvxx'\) and the red root edges at \(q,s\). Blue has \(puqq',dbss'\), the edge \(av\) and the blue root edge at \(x\). Each prime denotes the neighbor along the indicated root edge. This balances the forests in the final case.
+
+Heights and sizes are computed bottom $u$p. The recursive subtrees are disjoint and every finished perfect subtree is scanned once, giving linear total time.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://people.computing.clemson.edu/~hedet/algorithms.html}.
+\bibitem{ref2} \href{https://doi.org/10.1007/BF02579217}{doi:10.1007/BF02579217}.
+\end{thebibliography}
+\end{document}

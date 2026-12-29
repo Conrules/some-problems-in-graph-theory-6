@@ -1,0 +1,173 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Polynomial Recognition Algorithm for Type I Interval Digraphs}{A Polynomial Recognition Algorithm for Type I Interval Digraphs}
+\paperabstract{We characterize Type I interval digraphs by orders of maximal cliques and partial transitive orientations. The characterization gives a polynomial-time recognition algorithm that constructs a representation whenever one exists. This answers two questions of Reiland.}{interval digraph, recognition algorithm}
+
+\section{Introduction}
+
+Reiland~\cite{ref1} asked in Section 5.1 of her dissertation for a characterization of Type I interval digraphs independent of Type Ib and for a polynomial-time recognition algorithm. We answer both questions. Given the maximal cliques of the underlying graph, we determine whether they admit a consecutive ordering compatible with a partial transitive orientation. When the conditions hold, the proof gives the interval endpoints.
+
+\section{Conventions and Known Subroutines}
+
+The source \S 1.2.2 explicitly assumes all interval endpoints distinct, for both types (Lemma 1.1 and the discussion after it). We use precisely that Type I convention: each vertex $v$ has a nonempty interval $I_{v}=[l_{v},\allowbreak r_{v}]$, all $2n$ endpoints different. Two intervals disjoint give no arcs; containment gives both arcs; crossing overlap $(l_{u}<l_{v}<r_{u}<r_{v})$ gives only $u\to v$. This is the type described by \S 1.2.$1's$ strict endpoint inequalities. Underlying graph ignores directions. The source assumes either all loops or none; here input is loopless, and the uniformly all-loop case is equivalent after loops are erased. Mixed loops are not the same class. We do not assert a theorem for an alternative literal tie-dependent rule allowing equal endpoints without the source's stated distinctness convention.
+
+We use two classical/established polynomial algorithmic tools:
+
+1. Recognize an ordinary interval graph, enumerate its maximal cliques (at most $n$) and compute a PQ-tree representing all its maximal-clique orders in which the cliques containing each vertex are consecutive. These are the standard Fulkerson–Gross characterization and Booth–Lueker 1976 consecutive-ones/PQ-tree algorithm (JCSS 13, 335–379,~\cite{ref2}). For disconnected graphs isolated vertices contribute singleton maximal cliques; the consecutive-ones specification works equally for all components.
+
+2. Transitive orientation extension: given an undirected graph and orientations of some of its edges, decide whether they extend to a full transitive orientation, and find one if so. First test comparability, then use the polynomial algorithm of Klavík–Kratochvíl–Krawczyk–Walczak (ESA 2012) or the linear-time algorithm by Münch–Rutter–Stumpf (ISAAC 2022, \S 3, Thm3,~\cite{ref3} and~\cite{ref4}). A partial orientation need not orient an induced subgraph or satisfy transitivity before extension; the source explicitly allows any subset of edges. We use these algorithms as subroutines.
+
+\section{The Characterization}
+
+Let $D$ be an arbitrary finite loopless digraph (opposite arcs permitted, no repeated same-direction arcs). Let $H$ its underlying simple graph. Test conditions $(A)$–$(D)$ below. Empty input is trivially representable.
+
+$(A) H$ is an interval graph. Let $M$ be its set of maximal cliques and $C(v)=\{M\in M$: $v\in M\},$ a nonempty subset. For every double edge uv, require that $C(u)$ and $C(v)$ be comparable by inclusion.
+
+(B) There exists an order of $M$ with every $C(v)$ consecutive and satisfying, for every single arc $u\to v$ (not reciprocated):
+
+every clique in $C(u)\setminus C(v)$ precedes every clique in $C(v)$;
+
+every clique in $C(v)\setminus C(u)$ follows every clique in $C(u)$.
+
+Vacuous differences impose no constraints.
+
+(C) Form two directed graphs $L$ and $R$ of fixed strict endpoint inequalities, on vertex set $V(D)$. A single arc $u\to v$ adds $u\to v$ to both $L$ and R. A double edge with $C(u)$ a proper subset of $C(v)$ adds $v\to u$ to $L$ and $u\to v$ to $R$, with the reversed construction for opposite inclusion. Double edges with equal clique sets are left unoriented in these constraint graphs for now. Require $L$ and $R$ acyclic, and compute their transitive closures $L*,\allowbreak R*$.
+
+(D) For each group $W$ of vertices having one common identical clique set, determine a strict relation P on $W$, consisting of its single arcs. Require P transitive. Since every two distinct vertices of $W$ are adjacent in $H$, the undirected double edges of $D[W]$ are exactly the incomparable pairs of P; call that graph $B_{W}$.
+
+For each edge uv of $B_{W}$ prescribe orientation $u\to v$ if either $u$ reaches $v$ in $L$ or $v$ reaches $u$ in R. Reject conflicting prescriptions of both directions. Require that $B_{W}$ admit a transitive orientation $Q$ extending these prescriptions.
+
+The choices of $Q$ for distinct groups are independent; no further cross-group compatibility conditions are necessary.
+
+\begin{theorem}
+$D$ is a Type I interval digraph if and only if $(A)$–$(D)$ all hold.
+\end{theorem}
+
+\section{Necessity}
+
+Given an interval representation of $D$, ignoring directions gives an interval representation of H. Each maximal clique has a point lying in all its members, by the Helly property of closed intervals. Such a common point cannot be in any vertex interval outside that maximal clique, since then the clique could be enlarged. The points chosen for distinct maximal cliques are distinct (otherwise their union is a clique) and ordering them gives consecutive $C(v)$. If $I_{u}$ contains $I_{v}$ then $C(v)\subseteq C(u)$, proving the double-edge comparability and the forced direction of containment for proper inclusion.
+
+For a single $u\to v$, distinct endpoints require $l_{u}<l_{v}<r_{u}<r_{v}$. Each clique point belonging to $u$ but not $v$ lies left of $l_{v}$ (since $r_{u}<r_{v}$); thus every such clique precedes all cliques of $v$. Analogously every clique of $v$ but not $u$ lies to the right of $r_{u}$. This proves $(B)$. The same endpoint inequalities show $(C)$ necessary; the true left/right endpoint orders respect their transitive closures.
+
+For $W$ one identical-clique-set group, every interval contains a common clique point; they all intersect pairwise. Two left/right endpoint orders thus agree on exactly its single arcs, with the same direction. Their intersection is a strict partial order, so P must be transitive. On each double edge orient $Q$ by the actual left endpoint order (opposite to right order). If $x\to y$ and $y\to z$ belong to $Q$, then $l_{x}<l_{y}<l_{z}$ and $r_{x}>r_{y}>r_{z}$, so $x,\allowbreak z$ form a double edge also $Q$-oriented $x\to z$. This proves $Q$ is transitive, and necessarily respects the prescribed relations from $L*,\allowbreak R*$. Hence $(D)$.
+
+\section{Sufficiency and Simultaneous Endpoint Construction}
+
+Assume $(A)$–$(D)$ hold. Choose a clique order as in $(B)$, assign clique positions $1,\allowbreak \cdots ,\allowbreak m$. For $v$ denote the least and greatest positions of $C(v)$ by $s(v),\allowbreak t(v)$. Since $C(v)$ is consecutive it contains precisely all the cliques between them. On a single arc $u\to v$ the $(B)$ precedences imply $s(u)\le s(v)$ and $t(u)\le t(v)$: the overlapping clique sets have nonempty intersection, and any exclusive cliques of $u$ lie to the left, any exclusive cliques of $v$ to the right. This also holds when one or both sets are included in the other. On a double edge with $C(u)$ a proper subset of $C(v),\allowbreak s(v)\le s(u),\allowbreak t(u)\le t(v)$. Thus every fixed edge of $L$ points nondecreasingly in $s$, every fixed edge of $R$ points nondecreasingly in $t$.
+
+For each group choose any $Q$ satisfying $(D)$. Add its arcs to $L$ and its reversed arcs to R. They are within a common clique-set group, so also nondecreasing in the respective clique position. Within each equal-set group the completed $L$ relation is $P\cup Q$, and $R$ is $P\cup Q^{o}$p. Each is a transitive tournament: P and $Q$ (or $Q^{o}p$) are transitive, their underlying pair sets partition all pairs, and any directed 3-cycle would contain two successive edges from the same transitive relation (forces the third edge oppositely). A tournament without directed 3-cycles is transitive, e.g. a shortest directed cycle of greater length would have a chord producing a shorter cycle.
+
+Now partition all vertices by the first clique position $s$. Within each bucket all vertices are pairwise adjacent because they contain the same clique. Thus completed $L$ restricted to that bucket is a tournament. It has no directed 3-cycle:
+
+\entry{If the three clique-set groups are distinct, all three edges belong to the fixed graph $L$ (whether from a single arc or forced double containment), contradicting its acyclicity.}
+
+\entry{If all three are in the same group, transitivity of $P\cup Q$ just shown rules it out.}
+
+\entry{If exactly two vertices $x,\allowbreak y$ share a group and $z$ is outside it, in a directed 3-cycle the two edges involving $z$ give a fixed 2-step directed $L$-path between $x,\allowbreak y$, contrary to their oriented edge. If xy is single, that edge was fixed and yields a cycle in L. If xy is double, its orientation was prescribed by $L*$ and satisfied by $Q$ under $(D)$.}
+
+Therefore every first-position bucket has a unique strict order of its members prescribed by the completed $L$ tournament. The same proof for $R$ using last-clique buckets and $Q^{o}p$ gives a unique strict order in each last-position bucket. The cross-bucket constraints cannot cause a cycle, as they always point in increasing clique position. This also explains why independent choices of $Q$ for the groups suffice: any conflict would already appear as one of these tournament triangles. We do not simply assume that independent choices preserve an arbitrary DAG.
+
+Place distinct $l_{v}$ within $(s(v)-\frac{1}{3},\allowbreak s(v))$ in that bucket's $L$-order; similarly place distinct $r_{v}$ within $(t(v),\allowbreak t(v)+\frac{1}{3})$ in the relevant $R$-order. The two kinds of endpoint neighborhoods are all disjoint and every $l_{v}<r_{v}$; rational points with polynomial-size denominators suffice (then sort endpoints and compress to integers 1..$2n$ if desired). Two intervals intersect exactly if their clique blocks intersect: if shared clique, both include its position; if disjoint blocks, right endpoint of one is at most last$+\frac{1}{3}$ and left endpoint of the other at least next$-\frac{1}{3}$, hence separated. Thus their underlying graph is exactly $H$.
+
+For single $u\to v$, the fixed endpoint orders give $l_{u}<l_{v}$ and $r_{u}<r_{v}$; since the intervals intersect, this is exactly left-to-right crossing. Double edges between distinct clique sets realize their required nested endpoints, and equal-set double edges are oppositely ordered on the two ends by Q. Therefore precisely the input arcs occur. This yields the required Type I representation, proving sufficiency.
+
+\section{Polynomiality of the Criterion}
+
+$(A)$ is ordinary interval recognition and a clique list plus pairwise subset checks. The clique list contains at most $n$ cliques (for interval graphs, sweep endpoints generates all).
+
+For $(B)$, compute a PQ-tree with the maximal cliques as leaves using the consecutive-ones matrix of membership $C(v)$; if no such tree exists reject. For any precedence constraint $a<b$ between two clique leaves, find their lowest common ancestor in the unrooted-order/rooted PQ representation, and impose precedence between the two distinct children containing them. All leaves of one child form a contiguous block, so the leaf constraint is equivalent to the child precedence. No constraints couple choices at different nodes. For a P-node choose any topological ordering of its children subject to these arcs (reject if cyclic); for a $Q$-node test its fixed child order and its reversal (reject if neither works). This gives precisely the feasible clique orders; recursively traverse chosen child orders to produce one. This is a polynomial algorithm even with naive lowest-common-ancestor search and explicit $O(n^{4})$ duplicate pair precedence list. More efficient bitset representations are optional. Note we require only the classical single PQ-tree, not a harder simultaneous PQ-ordering problem.
+
+$(C)$ acyclicity and transitive closures are ordinary $O(n^{3})$ graph calculations.
+
+For $(D)$ check each smaller relation for transitivity, comparability of $B_{W}$, then call the established transitive orientation extension algorithm on it with the prescribed directions. No repeated exponential search is necessary. Constructing endpoints uses the already obtained orders. All steps have polynomial running time; for example a conservative $O(n^{5})$ naive implementation using the known polynomial subroutines suffices. (PQ-tree construction polynomial even if not optimized; the cited OrientExt algorithm linear or polynomial; the stated conservative bound allows naive $O(n)$ LCA per $O(n^{4})$ precedence records.) The procedure gives an explicit certificate interval ordering of length $2n$ on success.
+
+This proves both Open Problems 1 and 2 in the distinct-endpoint Type I model. The criterion is not a finite forbidden-induced-subgraph list, which the original Problem 1 offers as one of several possible characterization forms, not as its exclusive requirement.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://jscholarship.library.jhu.edu/bitstream/handle/1774.2/61488/REILAND-DISSERTATION-2019.pdf?sequence=1#page=115}.
+\bibitem{ref2} \href{https://doi.org/10.1016/S0022-0000(76)80045-1}{doi:10.1016/S0022-0000(76)80045-1}.
+\bibitem{ref3} \href{https://doi.org/10.4230/LIPIcs.ISAAC.2022.51}{doi:10.4230/LIPIcs.ISAAC.2022.51}.
+\bibitem{ref4} \href{https://arxiv.org/html/2209.13175\#S3}{arXiv:2209.13175}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,125 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Disconnection in the Random Degree Process}{Disconnection in the Random Degree Process}
+\paperabstract{For fixed \(d\ge3\), the probability that the random degree process produces a disconnected graph, conditional on \(d\)-regularity, is \(\Omega_d((\log n)^{1-d^2})\). At \(d=3\) this disproves Conjecture 6.1 of Wormald.}{random degree process, connectivity}
+
+\section{Introduction}
+
+Start with \(n\) isolated vertices and repeatedly choose a uniformly random nonedge joining two vertices of degree below $d$, until none remains. Condition on regularity, with dn even. For fixed \(d\ge3\), disconnection has probability at least
+
+\[   c_d(\log n)^{-(d+1)(d-1)}.  \]
+
+When \(d=3\), this lower bound has order \((\log n)^{-8}\), contradicting the inverse-square asymptotic in {Wormald, Models of random regular graphs, Conjecture 6.1}~\cite{ref1}. The convergence to zero proved by {Ruciński and Wormald}~\cite{ref2} is consistent with this bound.
+
+\section{A Clique Formed in the Last Rounds}
+
+Fix a set $S$ of \(s=d+1\) vertices. Put \(m=n-s,\ M=dm/2\). In the unrestricted process on the remaining $m$ vertices write \(U_r,A_r\) for the counts of unsaturated vertices and admissible pairs after \(M-r\) steps. Let $R$ denote successful completion on these vertices. In the $n$-vertex process the probability that the first $M$ edges are outside $S$ and saturate its complement is
+
+\[   E_m\left[{\bf1}_R\prod_{r=1}^M\frac{A_r}{A_r+sU_r+\binom s2}\right].  \]
+
+The integrand is zero on unsuccessful trajectories. Indeed the denominator counts all choices while $S$ is untouched, so the formula follows by comparing ordered edge sequences. The remaining steps necessarily complete a clique on S. Different $S$ prescribe disjoint events since the last block of edges determines $S$.
+
+On $R$ we have \(2r/d\le U_r\le 2r\), \(A_r\ge1\), and \(A_r\ge U_r(U_r-d)/2\) by counting previously used pairs. For \(r\ge d^2\) the logarithm of each factor is at least \(-2s/U_r-O_d(U_r^{-2})\). The errors are summable and earlier indices have uniformly positive factors. The product is therefore bounded below by a positive constant times \(\exp(-2s\sum_r U_r^{-1})\).
+
+\section{The Clock of the Exterior Process}
+
+Use {Hofstad, Theorems 6 and 8}~\cite{ref3} and the {saturation theorem}~\cite{ref4}. Set
+
+\[   2r/m=e^{-\tau}\sum_{j=0}^{d-1}(d-j)\tau^j/j!,\quad  u(r)=m e^{-\tau}\sum_{j=0}^{d-1}\tau^j/j!.  \]
+
+Thus \(d\tau/dr=-2/u\) and \(2r/d\le u\le2r\). With probability tending to one $R$ holds and the following estimates hold simultaneously. Above \(r_*=\lceil m^{1-1/(100d)}\rceil\) the error in $U$ relative to the deterministic count $u$ is at most \(m^{0.6}(dm/(2r))^{4d}=O_d(m^{0.64})\). From \(r_0=\lceil(\log m)^{0.99}\rceil\) to \(r_*\) the absolute error is \(O_d((\log m)^{0.05}r^{0.7})\). These use the count of vertices of degree at most $d$ minus one in both phases. At \(r_0\) the count of degrees below $d$ minus one is zero, so \(U_r=2r\) thereafter.
+
+The summed errors in reciprocals are bounded by a constant times
+
+\[   m^{0.64}/r_*+(\log m)^{0.05}r_0^{-0.3}=o(1).  \]
+
+Monotone integral comparison now gives \(2\sum_r U_r^{-1}=\log r_0+\tau(r_0)+O_d(1)\). Taking logarithms in the equation for \(\tau\) first gives \(\tau(r_0)\sim\log m\) and then gives \(\log r_0+\tau(r_0)=\log m+(d-1)\log\log m+O_d(1)\). Consequently the probability for one $S$ is at least a constant times \(m^{-s}(\log m)^{-s(d-1)}\). Sum over the \(\binom ns\) choices. All counted outcomes are regular, so conditioning on regularity can only increase their combined probability.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://users.monash.edu.au/~nwormald/papers/regsurvey.pdf#page=48}.
+\bibitem{ref2} \href{https://doi.org/10.1017/S1446788700003591}{doi:10.1017/S1446788700003591}.
+\bibitem{ref3} \href{https://arxiv.org/html/2308.16111v2}{arXiv:2308.16111v2}.
+\bibitem{ref4} \href{https://doi.org/10.1017/S0963548300000183}{doi:10.1017/S0963548300000183}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,226 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Chvátal’s Condition in a Random Graph}{Chvátal's Condition in a Random Graph}
+\paperabstract{The limiting probability at edge density one half depends on the parity of the order. We determine both limits and describe the transition on the inverse-order scale.}{random graph, Hamiltonicity, degree sequence}
+
+\section{Introduction}
+
+Let \(d_1\le\cdots\le d_n\) be the degree sequence of a graph \(G\). Write \(\mathrm{Ch}(G)\) for the condition that \(d_i\ge i+1\) or \(d_{n-i}\ge n-i\) for each integer \(1\le i<n/2\). Kostochka and West~\cite{ref1} asked for the asymptotic probability that \(G(n,1/2)\) satisfies this condition. They pointed out the role of parity in the middle degrees and recorded a suggestion of McKay concerning the odd orders.
+
+Let \(\Phi\) denote the standard normal distribution function, and put \(\sigma^2=\frac14+\frac1{2\pi}\) and \(\theta=\sqrt{2/(\pi+2)}\). We show that if \(n(p_n-\frac12)\to c\in\mathbb R\), then
+
+\[ \Pr\bigl(\mathrm{Ch}(G(n,p_n))\bigr)=
+\begin{cases}
+\Phi(2c\theta)+o(1) & \text{if \(n\) is even},\\
+\Phi((2c-1)\theta)+o(1) & \text{if \(n\) is odd}.
+\end{cases} \]
+
+In particular, at \(p_n=\frac12\) the even and odd subsequences have distinct limits \(\frac12\) and \(\Phi(-\theta)\approx0.2664\), respectively. If \(n(p_n-\frac12)\) tends to \(+\infty\) or \(-\infty\), the corresponding limits are one and zero. Thus the transition occurs on the scale \(1/n\).
+
+\section{Reduction to the Middle Degrees}
+
+Suppose \(p=p_n=\frac12+O(1/n)\). The constants below may depend on a fixed upper bound for \(n|p-\frac12|\).
+
+\textbf{Central bins.} With probability tending to one every integer $j$ in $[\frac{n}{2}-2 \sqrt{n},\allowbreak \frac{n}{2}+2 \sqrt{n}]$ occurs at least twice as a vertex degree. To prove this, fix a subset $S$ of $r=\lfloor n^{\frac{3}{4}}\rfloor$ vertices. Conditional on $G[S]$, write each degree of $v\in S$ as its internal degree plus an independent Bin$(n-r,\allowbreak p)$ variable. These external-degree variables are mutually independent (different vertices of $S$ use disjoint edge bits to the complement). A Hoeffding union bound shows that all the internal degrees differ from $(r-1)p$ by $O(\sqrt{r \ln  n})=o(\sqrt{n})$, with probability tending to one. Conditional on any realization satisfying this simultaneous internal-degree event, each integer $j$ in the specified central interval is attained by each $v\in S$ with probability at least $C/\sqrt{n}$, for some absolute positive $C$ (for large $n$): Stirling's formula for a binomial mass uniformly within $3 \sqrt{n}$ of its mean, with $p\to \frac{1}{2}$ and $n-r\sim n$, gives this bound. For each fixed $j$, the conditional independent indicators therefore have probability of fewer than two successes at most
+
+$(1-C/\sqrt{n})^{r} + r(1-C/\sqrt{n})^{r-1}$
+
+$\le\exp[-\Omega (n^{\frac{1}{4}})]$.
+
+This remains true uniformly over the allowed internal realizations, and a union bound over $O(\sqrt{n}) j$ proves the claim.
+
+\textbf{Bulk tail.} Write $A(i)=$\#vertices of degree at most $i$ and $L=\lfloor \frac{n}{2}-\sqrt{n}\rfloor$. With probability tending to one, min degree$>0.45n$ (again Chernoff), and $A(L)<\frac{n}{4}$. Indeed a degree is Bin$(n-1,\allowbreak p)$, so the ordinary binomial CLT gives $E A(L)/n\to$ Phi$(-2)<\frac{1}{4}$. The indicator covariance formula for two vertices $u,\allowbreak v$ is
+
+Cov$(1_{D_{u}\le L},\allowbreak 1_{D_{v}\le L})=p(1-p)$ Pr[Bin$(n-2,\allowbreak p)=L]^{2}=O(1/n)$.
+
+This follows by conditioning the shared edge uv, since their remaining degree sums are independent. A uniform binomial mass bound $O(n^{-\frac{1}{2}})$ suffices for the last estimate. Hence Var $A(L)=O(n)$; Chebyshev gives the claimed tail.
+
+On the conjunction of these two high-probability events, every $i\le L$ already satisfies $d_{i}\ge i+1$: if $i\le 0.45n$, min degree$>i$; if $i>0.45n$ use $A(i)\le A(L)<\frac{n}{4}<i$, equivalent to $d_{i}>i$. For all $i$ between $L$ and the central index, the counts $A(i)$ decrease by at least one per decrement of $i$, since every intervening bin is occupied.
+
+If $n=2m$, the final required index is $m-1$. Should $d_{m-1}\ge m$ hold, then $A(m-1)\le m-2$. Every $i$ with $L<i<m-1$ now has
+
+$A(i)\le A(m-1)-(m-1-i)\le i-1$,
+
+so all earlier first clauses hold too. Conversely if the first final clause fails but its second clause holds, then
+
+$d_{m-1}\le m-1,\allowbreak d_{m+1}\ge m+1$,
+
+so at most one degree equals $m$, contradicting central bin occupancy. Thus on our high-probability event
+
+\(\operatorname{Ch}(G)\) if and only if $d_{m-1}\ge m$ if and only if $X_{n}$:$=$\#vertices degree $\ge m$ is at least $m+2$.
+
+If $n=2m+1$, final index is $m$ and the second clause $d_{m+1}\ge m+1$ includes the first (as $d_{m}\le d_{m+1}$). It implies $A(m)\le m$. Since at least two vertices have degree exactly $m,\allowbreak A(m-1)\le m-2$. Descending by the occupied bins handles every remaining $i>L$, and the bulk argument handles $i\le L$. Thus on our event
+
+\(\operatorname{Ch}(G)\) if and only if $d_{m+1}\ge m+1$ if and only if $X_{n}$:$=$\#vertices degree $\ge m+1$ is at least $m+1$.
+
+This justifies reducing the full condition, not merely a necessary final clause, to a single threshold count up to error $o(1)$ in probability.
+
+\section{Gaussian CLT for the True Correlated Threshold Count}
+
+We prove a self-contained moment lemma. Let $p=\frac{1}{2}+O(1/n)$, let an integer threshold $t=t_{n}$ satisfy $t-\frac{n}{2}=O(1)$, and let
+
+$I_{v}=1_{D_{v}\ge t},\allowbreak \pi_{n}=E I_{v},\allowbreak Y_{v}=I_{v}-\pi_{n}$.
+
+Then
+
+$(\sum _{v} Y_{v})/\sqrt{n}$ converges in distribution to $N(0,\allowbreak \sigma ^{2})$,
+
+where $\sigma ^{2}=\frac{1}{4}+\frac1{2\pi}$.
+
+For an ordered collection of distinct vertices $v_{1},\allowbreak \cdots ,\allowbreak v_{r}$ with $r$ fixed, condition on the complete internal edge configuration among them. Write $J_{i}$ for the internal degree of $v_{i}$. Each external degree is independently Bin$(n-r,\allowbreak p)$, conditional on the internal configuration. Define
+
+\[ g(j)=\mathbb E(Y_{v_i}\mid J_i=j)=\Pr(\operatorname{Bin}(n-r,p)\ge t-j)-\pi_n,\qquad 0\le j\le r-1. \]
+
+The forward difference $g(j+1)-g(j)$ is the binomial mass at $t-j-1$. All of these finitely many mass locations are $O(1)$ from $(n-r)p$, uniformly. Adjacent masses have ratio $1+O(1/n)$, directly from the binomial recurrence, and Stirling gives each mass $\sim \sqrt{2/(\pi n)}$. Choose $a_{n}$ to be any one of these masses (when $r=1$ the conditional mean is identically zero and one can choose the mass at $t-1$). Then all differences equal $a_{n}+O(n^{-\frac{3}{2}})$, and $E g(J_{i})=0$ for $J_{i}\sim$Bin$(r-1,\allowbreak p)$. Consequently
+
+$g(j)=a_{n}[j-(r-1)p]+O(n^{-\frac{3}{2}})$,
+
+uniformly over $j$, with $a_{n}\sim \sqrt{2/(\pi n)}$.
+
+For conditional second moments, $E[Y_{i}^{2}|J_{i}=j]\to \frac{1}{4}$ uniformly: $\pi_{n}\to \frac{1}{2}$ by the binomial CLT, and the finite internal degree shift leaves the conditional success probability tending to 1/2. Conditional moments of every fixed order are bounded by one.
+
+Consider the $l$-th ordinary moment of $(\sum _{v} Y_{v})/\sqrt{n}$, for fixed positive integer $l$. Expand the sum over ordered $l$-tuples of vertices, group by equality pattern. Let $s$ be the number of vertices occurring exactly once (singletons$),\allowbreak b$ the number occurring at least twice, and $r=s+b$. For a given pattern there are $(n)_{r}$ label assignments. By conditional independence, the conditional expectation of the product factors over $r$ distinct vertices with their respective multiplicities. Each singleton factor $g(J_{i})$ is $O(n^{-1}/2)$, so the absolute contribution after normalization is
+
+$O(n^{r-\frac{l}{2}-\frac{s}{2}})=O(n^{(s+2b-l)/2})$.
+
+If any vertex occurs at least three times, $l>s+2b$ and this contribution vanishes. Hence only multiplicities one and two survive. Replace the $b$ conditional second moments by $\frac{1}{4}+o(1)$ uniformly; the error is $o(n^{-}\frac{s}{2})$ and after normalization remains $o(1)$.
+
+For the singleton factors use the displayed linearization. Each $J_{i}-(r-1)p$ is a sum of centered independent edge bits from $v_{i}$ to the other $r-1$ chosen vertices. Expanding the product over singleton $i$, each term chooses one incident edge for each singleton. A centered edge appearing exactly once forces expectation zero, by independent internal edges. Each edge can be selected at most twice, and twice only if both endpoints are singletons choosing each other. Thus nonzero terms correspond exactly to perfect matchings of the $s$ singleton labels. For odd $s$ there is no such term; for even $s$ the expectation of the product of centered $J_{i}$ is
+
+$(s-1)!! [p(1-p)]^{\frac{s}{2}}$
+
+(with empty matching when $s=0$). Terms involving at least one error $O(n^{-3}/2)$ in $g$ contribute $o(n^{-}\frac{s}{2})$, since $r$ fixed. It follows that for each multiplicity pattern with $s$ even and $b$ double indices the scaled contribution tends to
+
+\[ \left(\frac14\right)^b(s-1)!!\left(\frac1{2\pi}\right)^{s/2}, \]
+
+using $n a_{n}^{2} p(1-p)\to \frac1{2\pi}$.
+
+For odd $l$, no surviving pattern has even $s$, hence every moment tends to zero. For $l=2k$, fix $b$ between 0 and $k$, so $s=2k-2b$. The number of equality patterns with $b$ double blocks and $s$ singleton blocks is $(2k)!/(2^{b} b! s!)$. Summing the above contributions yields
+
+$\sum _{b=0}^{k} (2k)!/(2^{b} b! s!) (\frac{1}{4})^{b} (s-1)!! (\frac1{2\pi})^{\frac{s}{2}}$
+
+$= (2k-1)!! (\frac{1}{4}+\frac1{2\pi})^{k}$,
+
+using \(s!=2^{s/2}(s/2)!(s-1)!!\). These are exactly the centered normal moments of variance $\sigma ^{2}$. The normal law is moment-determinate (its moment generating function is finite in a neighborhood of zero), and the second moment bound ensures tightness. The method of moments proves the CLT.
+
+For comparison the exact pair covariance of $I_{v}$ is $p(1-p)$ times the square of binomial mass at $t-1$ for Bin$(n-2,\allowbreak p)$, giving the same extra variance $\frac1{2\pi}$ from shared edges. Ignoring this term by treating degrees as independent would give a wrong odd-order constant.
+
+\section{Critical-Window Centering and Limits}
+
+Let $n(p_{n}-\frac{1}{2})\to c$. For even $n=2m$ and $t=m$, at $p=\frac{1}{2}$ the degree is Bin$(2m-1,\allowbreak \frac{1}{2})$, symmetric about $m-\frac{1}{2}$, so $\pi_{n}=\frac{1}{2}$ exactly at that density. For odd $n=2m+1$ and $t=m+1$, at $p=\frac{1}{2}$,
+
+\[ \pi_n=\frac{1-\Pr(\operatorname{Bin}(2m,1/2)=m)}2=\frac12-\frac1{\sqrt{2\pi n}}+o(n^{-1/2}) \]
+
+by Stirling.
+
+The elementary derivative in $p$ of Pr[Bin$(N,\allowbreak p)\ge t]$ is
+
+\[ N\Pr(\operatorname{Bin}(N-1,p)=t-1), \]
+
+obtained by differentiating the binomial sum and telescoping. For $N=n-1$, throughout $|p-\frac{1}{2}|=O(1/n)$, the displayed mass is \((1+o(1))\sqrt{2/(\pi n)}\) uniformly, again Stirling near its mean. Integrating over $p_{n}-\frac{1}{2}$ gives the shift in $\pi_{n}$:
+
+\[ \pi_n(p_n)-\pi_n(1/2)=c\sqrt{\frac{2}{\pi n}}+o(n^{-1/2}). \]
+
+Thus $(n \pi_{n}-\frac{n}{2})/\sqrt{n}$ tends to $c \sqrt{2/\pi}$ for even $n$, and $(c-\frac{1}{2})\sqrt{2/\pi}$ for odd $n$.
+
+By Section 3, $(X_{n}-n \pi_{n})/\sqrt{n}$ tends to the centered normal with variance $\sigma ^{2}$. By \S 2, \(\operatorname{Ch}(G)\) is equivalent, up to probability $o(1)$, to $X_{n}\ge m+2$ in the even case and $X_{n}\ge m+1$ in the odd case. Both count thresholds differ from $\frac{n}{2}$ by $O(1)$, negligible on the $\sqrt{n}$ scale. Continuity and symmetry of the normal CDF give the asserted limits, since $\sqrt{2/\pi}/\sigma =2 \theta$. For $c=0$ this is the exact parity-sensitive answer to the 2006 question.
+
+The property Ch is monotone under edge additions: each order statistic of the degree list is nondecreasing, and each alternative inequality is monotone. For $n(p_{n}-\frac{1}{2})\to \pm\infty$ couple with $G(n,\allowbreak \frac{1}{2}+C/n)$ using the same independent uniform edge labels, for any fixed $C$ of the appropriate sign. The proved critical-window limits on both parities, followed by $C\to \pm\infty$, imply the asserted limits 1 and 0. No additional degree concentration argument is necessary outside the fixed-window scale.
+
+\section{Related Refinements}
+
+For the complement, the critical displacement is $-c$, and the 2006 paper proves \(\operatorname{Ch}(G)\) and \(\operatorname{Ch}(\overline G)\) are mutually exclusive. Therefore in the window the limiting probability that neither satisfies the condition is zero for even $n$ (\(\Phi(2c\theta)+\Phi(-2c\theta)=1\)), and for odd $n$ equals
+
+\[ 1-\Phi((2c-1)\theta)-\Phi((-2c-1)\theta). \]
+
+At $p=\frac{1}{2}$ this becomes \(1-2\Phi(-\theta)>0\). This is consistent with the 2006 authors' qualitative parity observation.
+
+If one uses the stronger literal first-clause-only condition $d_{i}\ge i+1$ for every $i<\frac{n}{2}$, its probability has the same limit here. The even case already reduces to that condition whp. In the odd case the stronger condition changes the final count threshold from $m+1$ to $m+2$; earlier clauses follow identically and this shift is negligible by the continuous limit. We do not assert this for variants with different index ranges without checking their definitions.
+
+The 2006 source's related Hamiltonian closure result is not part of the new claim. The result concerns a much stronger sufficient condition than typical Hamiltonicity (the latter holds with probability tending to one throughout this density window). In particular we do not infer that the random graph in the odd case is less likely to possess a Hamilton cycle.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dwest.web.illinois.edu/pubs/chvatal.pdf}.
+\end{thebibliography}
+\end{document}

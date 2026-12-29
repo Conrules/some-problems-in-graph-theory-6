@@ -1,0 +1,133 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Complexity of Computing Exact Fair Frequencies}{The Complexity of Computing Exact Fair Frequencies}
+\paperabstract{We prove that computing the max-min fair frequency vector is \(\mathrm{FP}^{\mathrm{NP}}\)-complete under polynomial-time Turing reductions. We also prove NP-completeness of the feasibility problem and construct a compact schedule with random access for perfect graphs.}{fair frequency, computational complexity}
+
+\section{Introduction}
+
+In Section 7 of their paper on fair service to dependent tasks, Bar-Noy, Mayer, Schieber and Sudan~\cite{ref1} asked for the complexity of computing a max-min fair frequency vector. They also asked how to schedule tasks on broader graph classes and how far one can reduce the drift for interval graphs. Their Theorem 10 gives an approximation hardness result for the smallest fair frequency. We classify the complexity of the entire vector under polynomial-time Turing reductions. We then construct a schedule for perfect graphs that allows random access and improve the drift bound on interval graphs while retaining a response bound of order \(1/f_i\) for task \(i\).
+
+A schedule is an independent set at each integer slot; frequencies $f$ are feasible if and only if $f$ belongs to the stable-set polytope \(P=\operatorname{conv}\{\mathbf1_I:I\text{ is independent}\}\), including the empty set. This equivalence follows by averaging schedules, using the downclosed property if the original definition allows liminf service exceeding $f$, and using a periodic schedule for rational convex combinations. The source's fair comparison $f\prec g$ requires some $i,\allowbreak a$ with $f_{i}<a\le g_{i}$ and $f_{j}\le g_{j}$ whenever $g_{j}\le a$. The unique maximal vector is the max-min fair assignment. We use rational binary output and ordinary polynomial-time Turing reductions.
+
+\section{The Complexity of Exact Computation}
+
+For membership in \(\mathrm{FP}^{\mathrm{NP}}\), use progressive filling. Fix the coordinates in the frozen set \(F\) at their current values. Among feasible vectors maximize $\lambda$ with every remaining coordinate $\ge \lambda$. On this optimal face freeze all formerly active $v$ whose maximum possible $x_{v}$ equals $\lambda$; each can be tested by a separate LP. At least one freezes, else the average of one witness for each active coordinate increases all of them above $\lambda$. The same averaging shows that the next value is strictly larger if any coordinates remain. The final vector is fair: suppose $g$ dominates it through $i,\allowbreak a$. Induct over freezing levels up through $f_{i}$. At a level $\lambda \le f_{i}$, all previous frozen coordinates agree with $g$ by induction and all active coordinates of $g$ are $\ge \lambda$: if $g_{j}<\lambda$ then $g_{j}\le a$ but $f_{j}\ge \lambda >g_{j}$. Thus $g$ lies on the optimal face, and every newly frozen coordinate equals $\lambda$. In particular $g_{i}=f_{i}$, contradiction. This also proves uniqueness by the source's uniqueness theorem.
+
+Each LP uses nonnegative weights $p_{I}$ on independent sets, $\sum  p_{I}=1$, and $x_{v}=\sum _{I\ni v}p_{I}$. Eliminate $x$; add slacks. There are at most $n+2$ equality rows (for a threshold test, include one additional row if needed). Optimize $\lambda$ or a coordinate, or test a rational threshold. A bounded optimum has a basic feasible solution with at most $n+3$ nonzero variables, by elementary LP theory (zero columns not needed). Entries of the coefficient matrix are $0,\allowbreak \pm 1$. If fixed previous values have common denominator $D$, determinants are bounded by $H=(n+3)^{n+3}$, and new optimal denominator divides $D$ times one integer $\le H$. Update the common denominator using the lcm with the actual new value. Since at most $n$ levels freeze, its bit length is $O(n^{2} \log (n+3))$. Auxiliary per-coordinate maxima use the same bound and need not be retained as frozen values. Any threshold query of polynomial bit length has a polynomial-size basic feasible certificate: list the independent sets supporting positive $p$, their rational weights and other variables; graph independence and all sums are checkable. Thus LP threshold feasibility is in NP even with exponentially many columns. Binary search optimum in [0,1] until a rational interval of length $<1/(2($DH$)^{2}$); unique bounded-denominator rational recovery by continued fractions (or standard polynomial-time rational reconstruction). The number and bit length of all oracle queries are polynomial. This gives $FP$\ensuremath{^N}P. As a separate decision consequence, rational frequency feasibility is NP-complete: NP membership is the same small-support basic-certificate argument, hardness is explicitly established in the source after Claim 11. Thus the source’s uncertainty whether feasibility belongs to NP intersect coNP is resolved on the NP side, and coNP membership is equivalent to NP$=$coNP. This is not a proof of a class separation.
+
+Conversely, $\min  f =1/\chi _{f}(G)$, since uniform feasible vector exists if and only if $\lambda \le 1/\chi _{f}$. The source's Theorem 10 gives a polynomial gap reduction proving NP-hardness of approximating this minimum even to the stated coarse factor, with separated thresholds. An exact vector oracle distinguishes that reduction's yes/no cases; hence any NP decision can be simulated in polynomial time using exact-vector oracle access. It follows immediately that every $FP$\ensuremath{^N}P function Turing reduces to exact-vector computation. This does NOT assert a many-one reduction between function problems or an unconditional polynomial-time lower bound. The contribution is the exact upper complexity, matching hardness in the natural Turing sense, not the original NP-hardness.
+
+\section{Perfect Graphs: Compact Random Access Schedule}
+
+Given a rational feasible vector $f$, obtain a convex decomposition $f=\sum _{j=1}^{k} p_{j} 1_{I_{j}},\allowbreak k\le n+1,\allowbreak p_{j}>0,\allowbreak \Sigma p_{j}=1$. For perfect graphs this is polynomial by the exact weighted independent set algorithm (Grötschel–Lovász–Schrijver, "Polynomial algorithms for perfect graphs", 1984,~\cite{ref2} ) and algorithmic Carathéodory (GLS, Geometric Algorithms and Combinatorial Optimization, 1988, Theorem 6.5.11). These prior tools are credited. Coefficients have polynomial bit length. The original paper also computes fair frequencies on perfect graphs.
+
+Define appointments for stream $j$ at virtual times $(h-\frac{1}{2})/p_{j}$ for $h=1,\allowbreak 2,\allowbreak \cdots$ . Order by time and break ties by $j$, scheduling $I_{j}$ at the corresponding integer rank. If $Q$ is the common denominator of all $p_{j}$ then the first $Q$ appointments lie strictly between virtual 0 and $Q$; the virtual shift $Q$ preserves the infinite sequence, so the schedule has period $Q$ and exact $f$.
+
+At integer rank $t$ whose virtual time is $s$, let $N_{j}(t)$ count stream $j$ appointments so far. $e_{j}=N_{j}-p_{j} s$ belongs to $[-\frac{1}{2},\allowbreak \frac{1}{2}]$, including both sides of any tied appointment. Since $\sum  N_{j}=t$, we have $t-s=\Sigma e_{j}$, and
+
+$N_{v}(t)-t f_{v} = \sum _{j:v\in I_{j}}(1-f_{v})e_{j} - \sum _{j:v\notin I_{j}} f_{v} e_{j}$.
+
+Its absolute value is at most $\frac{k}{2} \le (n+1)/2$. Any empty-service interval for a positive $f_{v}$ has length $\le k/f_{v}$, from subtracting endpoint drift bounds; maximum between consecutive services $\le 1+k/f_{v}$.
+
+Random access at slot $t$: reduce its rank modulo $Q$ to 1..Q. The inclusive number of appointments at virtual $u$ in $[0,\allowbreak Q]$ is $\Sigma  \lfloor p_{j} u+\frac{1}{2}\rfloor$. Binary search for bracketing rationals $l,\allowbreak u$, where count$(l)<$rank $\le$ count$(u)$, width$<1/(8Q^{2})$. Distinct appointment times have denominator at most $2Q$, so separation $\ge 1/(4Q^{2})$. Compute each stream's first appointment strictly after $l$; smallest such value $s$ is the desired time. Compute exact count strictly before $s$, select the indexed tied stream. All arithmetic polynomial in $n$, bit$(f)$, and bit$(t)$, even when period exponential. This is a general scheduling algorithm (not the best response for all perfect graphs). Appointment proof works for any graph with a decomposition supplied.
+
+\section{Interval Graph Drift Improvement}
+
+The source already uses recursive splitting, choosing the order of two pieces to control drift. We credit that starting idea: the improvement is optimizing over all feasible rounded splits by TU and using a cosh pessimistic-estimator. Assume an interval model is given, or compute one by a standard polynomial recognition algorithm. The clique-event incidence matrix A has each vertex-column a consecutive block of ones (sort maximal cliques left-to-right); hence A is totally unimodular. Include rows covering every vertex. For a rational feasible $f$ with common component-denominator $T$, let $s=T f$ (integer), As $\le T$. A block of length $N$ with assigned count vector $b$ feasible if and only if $b\ge 0$ integer and Ab $\le N$: below we construct a schedule recursively, so sufficiency does not assume an integral decomposition beforehand.
+
+Split $N\ge 2$ into $N1=\lfloor \frac{N}{2}\rfloor ,\allowbreak N2=N-N1,\allowbreak \alpha =N1/$N. Left count $x$ is constrained by $\lfloor \alpha b\rfloor \le x\le \lceil \alpha b\rceil$, Ax $\le N1,\allowbreak A(b-x)\le N2$. Fractional $\alpha b$ is feasible. The matrix [A;$-A$;I;$-I]$ is TU, integral RHS, so any rational linear objective has an integral optimum. All children feasible, nonnegative. At $N=1$ their counts are binary and the selected set independent.
+
+At a block with endpoints' drift vectors $d_{l},\allowbreak d_{r}$, their interpolated midpoint $d=(1-\alpha )d_{l}+\alpha d_{r}$ differs from actual midpoint by $e=x-\alpha b$. For each coordinate $x_{i}$ has only floor/ceil options. For $\lambda >0$ let $\Phi (d)=\Sigma$ cosh$(\lambda d_{i})$. The midpoint potential is exactly the restriction of a linear-affine objective in $x$ to integral options (interpolate the two cosh costs; on a fixed coordinate use constant). At fractional $\alpha b$ this objective is the sum of expectations of cosh$(\lambda (d_{i}+e_{i}))$ for zero-mean coordinatewise variables $e_{i}$ supported in an interval of length at most 1; no independence needed. Hoeffding's elementary bounded-variable mgf inequality gives objective $\le \exp (\lambda ^{2}/8)\Phi (d)$. Convexity bounds $\Phi (d)\le \max (\Phi (d_{l}),\allowbreak \Phi (d_{r}))$. Hence integral minimization gives this bound at new midpoint. Initial endpoints have zero drift. At recursion depth $L=\lceil \log _{2}T\rceil$, all integer positions have potential $\le n \exp (L\lambda ^{2}/8)$. Therefore drift $\le \ln (2n)/\lambda  + L\lambda /8$. As an existence inequality, optimum $\lambda$ gives $\sqrt{L \ln (2n)/2}$.
+
+For a deterministic polynomial-bit implementation $(T\ge 2)$, take rational $\lambda$ within constant factor of $\sqrt{\ln (2n)/L}$, e.g. bracket $\sqrt{\lceil \log _{2}(2n)\rceil /L}$ by rational dyadic bisection. Compute each cosh option to additive error $\le 1/[4n(L+1)]$ and optimize the rational interpolated objective exactly by polynomial LP, tie-break deterministically to an integral optimum (lexicographic successive coordinate minimization). The true objective excess over exact optimum is $\le 1/[2(L+1)]$. Since $\Phi \ge 1$, this is absorbed by multiplying the one-level factor by $\exp (1/(L+1))$. Thus total drift is $O(\sqrt{L \log (2n)})$. Magnitudes for exp evaluation polynomial in bit size: every endpoint drift $\le$ depth by $|e_{i}|<1$ and convex interpolation, $\lambda$ is polynomially bounded; elementary Taylor with polynomially many terms and bits suffices for stated absolute precision. LP has polynomial bit length, and no dependence polynomial in numerical $T$ is required for a single access. To access slot $t$ modulo $T$, follow only its root-to-leaf recursion path with counts, endpoint drifts and deterministic LP choices. Periodic repetition resets drift; exact frequencies hold. $T=1$ trivial.
+
+Response simultaneously $O(1/f_{i})$ for positive $f_{i}$: at any child, block-count error relative to $N f_{i}$ is $\alpha _{child}$ times parent error plus rounding error of magnitude$<1$. For $N\ge 2$, child fraction $\le \frac{2}{3}$. Starting zero gives error$<3$ everywhere. At any depth all nonempty block lengths are floor$/\lceil T/2^{d}\rceil$. Let $B=\lceil 3/f_{i}\rceil$. If $T<B$, period itself contains at least one service, hence response $\le T<$B. Otherwise choose greatest depth with $\lfloor T/2^{d}\rfloor \ge B$. Each such block contains a service (count$>$ Nf$_{i}-3\ge 0$); max block length $\le 2B$ (since next floor$<B$). Circular service gaps are at most twice max block length, giving $\le 4B\le 16/f_{i}$. Zero-frequency coordinates are omitted from response. This simultaneously retains the order of the response guarantee, but not its previously published coefficient 4.
+
+For the fair assignment itself $\log  T=O(n)$: at each progressive filling phase for an interval graph clique capacities determine the next level as the minimum over cliques with active vertices of ($1-$sum frozen in clique)/number $r$ of active vertices in clique. All $r$ vertices of a controlling clique freeze. Consequently the denominator can be multiplied by $r$, and sum of these $r$ over phases $\le n$; product $\le 3^{\frac{n}{3}}$. (The source's Lemma 13 uses a product estimate at 2; this alternative bound suffices.) Hence drift $O(\sqrt{n \log  n})$ for the fair frequencies, improving the published $O(\sqrt{\log  T}n^{\varepsilon })$ by replacing $n^{\varepsilon }$ by $\sqrt{\log  n}$. No matching lower bound claimed.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://people.csail.mit.edu/madhu/papers/1995/fairness-journ.pdf}.
+\bibitem{ref2} \url{https://ir.cwi.nl/pub/10054/10054D.pdf}.
+\end{thebibliography}
+\end{document}

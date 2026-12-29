@@ -1,0 +1,200 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Stable Deletion to Maximum Degree One in Perfect Graphs}{Stable Deletion to Maximum Degree One in Perfect Graphs}
+\paperabstract{We prove that deciding whether a perfect graph admits a partition into an independent set and a graph of maximum degree at most one is NP-complete even for connected subcubic graphs of clique number three. This answers a question of Brandstädt, Le and Szymczak. We also prove hardness for trivially perfect remainders at maximum degree four.}{stable deletion, perfect graph, recognition}
+
+\section{Introduction}
+
+For a graph property \(\Pi\), a \(\mathrm{STABLE}\)-\(\Pi\) partition of \(G\) is a partition of \(V(G)\) into an independent set \(S\) and a set \(B\) such that \(G[B]\) has property \(\Pi\). Brandstädt, Le and Szymczak~\cite{ref1,ref2} asked in Table 1 for the complexity of deciding whether a perfect graph admits such a partition when \(G[B]\) has maximum degree at most one or is trivially perfect.
+
+\textbf{Theorem 1.} It is NP-complete to decide whether a connected perfect graph of maximum degree three and clique number three has an independent set whose deletion leaves a graph of maximum degree at most one.
+
+The degree bound is sharp. Each component of a graph of maximum degree at most two is a path or a cycle. Taking alternate vertices on each path and each even cycle, and alternate vertices up to the penultimate vertex of each odd cycle, gives the desired independent set. For an odd cycle of order \(2k+1\), one may take vertices \(1,3,\ldots,2k-1\) in cyclic order. The two remaining consecutive vertices form the only edge of the remaining graph on this cycle.
+
+Stacho proved in Theorem 1.1 of \emph{On \(P_4\)-transversals of chordal graphs} (2009) that it is NP-complete to decide whether a chordal graph has an independent set meeting every induced \(P_4\). Since a chordal graph contains no induced \(C_4\), its induced subgraphs are trivially perfect precisely when they are \(P_4\)-free. Thus Stacho's theorem answers the second question for perfect graphs. We prove the following strengthening under degree and clique bounds.
+
+\textbf{Theorem 2.} It is NP-complete to decide whether a connected perfect graph of maximum degree four and clique number three has an independent set whose deletion leaves a trivially perfect graph.
+
+We color the vertices of \(S\) red and those of \(B\) blue, and represent red and blue by \(0\) and \(1\), respectively. In Theorem 1 the blue graph is a union of edges and isolated vertices. In particular, the condition on its maximum degree is stronger than the requirement that it be a forest.
+
+\section{NP-Complete Boolean Constraint Source}
+
+Use the Boolean CSP with the following two relations:
+
+\entry{\(R=\{000,100,010,001,111\}\) excludes precisely the triples with two ones.}
+
+\entry{\(D=\{01,10\}\) requires distinct values.}
+
+The source problem is to satisfy a conjunction of $R$- and $D$-constraints, variables may be repeated in constraints.
+
+By Schaefer's dichotomy theorem (T. J. Schaefer, \emph{The complexity of satisfiability problems}, STOC 1978, 216–226), this fixed-language CSP is NP-complete. Explicitly $D$ violates 0-validity and 1-validity; its tuples violate closure under intersection (Horn: 01 AND $10=00$ absent) and union (dual-Horn: 01 OR $10=11$ absent). $R$ is not affine because its size 5 is not a power of two. $R$ is not bijunctive: coordinatewise majority of 100,010,111 equals 110, not in R. Thus none of the six polynomial cases applies. These elementary tests are exact, including the no-constant formulation.
+
+We may require the source incidence structure to be connected and nonempty: for any two old variables $x,\allowbreak y$, append $R(x,\allowbreak y,\allowbreak z)$ with $z$ a fresh private variable. This never restricts $x,\allowbreak y$ (choose $z=1$ for $x=y=1,\allowbreak z=0$ for exactly one of $x,\allowbreak y=1$, either $z$ for $x=y=0$). Append such constraints between consecutive original variables, with fresh $z$ for each. Every new variable belongs to this connected system. Isolated unused variables cause no difficulty; a zero-variable trivial instance can be decided directly or mapped to fixed trivial YES/NO instances.
+
+\section{Common Bounded-Degree Variable and Port Scheme}
+
+Replace each occurrence of an old variable in an $R$ or $D$ constraint by a separate copy; repeated uses in the same relation still get distinct copies. Enforce all copies of the same variable equal by a chain of equality gadgets. There is one bipartite module $K_{2,\allowbreak 2}$ per copy, with shores $L$ and $R$ (two ports each), and its intended state bit is the common color of the $L$-shore. $R$-shore has the opposite color.
+
+Each port of each $K_{2,\allowbreak 2}$ is used for at most one constraint edge. To make this possible, link consecutive copies by equality constraints alternately using their $L$ and $R$ shores: for the first equality use $L$ ports of both modules; for the second use $R$ ports of both; alternate. Since an internal copy meets one equality of each type, and its single original occurrence uses at most one port per shore, at most two ports on either shore are needed. Endpoints use even fewer. Thus a literal $K_{2,\allowbreak 2}$, no larger fanout or high-degree vertex, suffices.
+
+An equality gadget uses $R(x,\allowbreak y,\allowbreak 1)$, with a forced-blue constant terminal on the same shore as the two input ports, and a free center on the opposite shore. The ternary $R$ relation is symmetric, and with third argument 1 it allows precisely $x=y (000/$other values with constant 1 become 001 or 111; exactly one of $x,\allowbreak y=1$ would give two ones). If linked via $R$ shores, equality of their complemented bits is equivalent to equality of the original bits.
+
+Original ternary $R$ constraint uses one unused $L$ port of each of its three distinct copy modules and a free center vertex on the $R$ shore. Original binary $D$ constraint creates two forced-blue centers: one on $R$ adjacent to one $L$ port of each of its two copies, and one on $L$ adjacent to one $R$ port of each. All centers have no other connections within the bipartite core except their designated ports (and a constant terminal in the equality gadgets). All constants are fresh. We now give precise forcing and relation gadgets for each target, and prove all port and coloring claims.
+
+\subsection{Forced Blue Center}
+
+Take a diamond ($K_{4}$ minus one edge), with central edge ab and nonadjacent tips $f,\allowbreak g$ each adjacent to $a,\allowbreak b$. Every valid red-independent/blue-max-degree-1 partition of the induced diamond must color $f,\allowbreak g$ red and $a,\allowbreak b$ blue. \emph{Proof.} every triangle needs at least one red vertex by the blue degree constraint, and at most one red by independence. If either a or $b$ is red, the other central vertex and both tips are blue, giving the other central vertex two blue neighbors, impossible. Thus $a,\allowbreak b$ blue; each triangle then forces its tip red. This proves the forced color exactly and also provides a valid coloring.
+
+To force any chosen vertex $c$ blue attach a fresh diamond by one edge $c-f$ to one of its tips. Red $f$ forces $c$ blue by independence. The diamond's blue vertices ab form a matched edge, disconnected in the blue induced graph from the rest (because $f$ is red). The tip $f$ has degree three after attachment; other diamond vertices have degree at most three.
+
+\subsection{Variable Module}
+
+In a $K_{2,\allowbreak 2}$, red vertices are confined to one shore (possibly none, initially). The other shore has two blue vertices. If any vertex on the first shore is blue, it sees both blue vertices of the other shore, violating the blue degree restriction. Hence exactly one entire shore is red and the other entire shore blue. All blue ports are internally isolated in the blue subgraph, and may each accept a single external blue neighbor.
+
+\subsection{R Relation}
+
+The free center has three neighbors, the three indicated port bits (or two ports plus a forced-blue constant). If the center is red, all three neighbors must be blue. If the center is blue, at most one neighbor can be blue. Thus a completion exists if and only if the number $k$ of blue neighbors belongs to $\{0,\allowbreak 1,\allowbreak 3\}$, exactly R. Since each variable port is externally used once at most, a blue port adjacent to a blue center is a matched neighbor and causes no unintended blue-degree increase elsewhere. A constant terminal is forced blue by its own fresh diamond and is otherwise connected only to the center, so it has the same capacity.
+
+\subsection{D Relation}
+
+The two centers are forced blue via separate diamonds. The center adjacent to the $L$ ports requires at most one of the two $L$ bits blue; the other center adjacent to the $R$ ports requires at most one of the two complemented bits blue. These conditions jointly mean the two original $L$ bits are opposite. Conversely if they differ, each center is paired with exactly one blue port; all red edges and blue-degree bounds are valid.
+
+\subsection{Global Completeness and Soundness}
+
+From any CSP assignment, assign every copy module its full two-shore coloring, each $R$ center blue when $k\le 1$ and red when $k=3$, each $D$ center blue, constants blue, and every diamond its prescribed coloring. Red vertices form an independent set, blue induced components are isolated vertices or disjoint edges, because each port participates in at most one external constraint, and diamond blue edges disconnected. Therefore a YES CSP produces a valid partition.
+
+Conversely from a valid partition, induced subgraphs on modules and diamonds give their exact states, every equality center forces equality, and every $R$ or $D$ center forces its corresponding source relation. Thus it gives a satisfying assignment to the connected source.
+
+\section{Trivially-Perfect Residual}
+
+Recall that a graph is trivially perfect if and only if it is $(P_{4},\allowbreak C_{4})$-free, equivalently for every edge uv its closed neighborhoods $N[u],\allowbreak N[v]$ are comparable under inclusion. Indeed incomparable closed neighborhoods give witnesses a adjacent to $u$ not $v$ and $b$ adjacent to $v$ not $u$; the four distinct vertices form an induced $P_{4}$ if ab is absent, and an induced $C_{4}$ if ab is present. Conversely every such induced graph contains an edge with incomparable closed neighborhoods witnessed by its two remaining appropriate vertices.
+
+\subsection{A Six-Vertex Forced-Red Perfect Gadget}
+
+Use vertices labeled 0,1,2,3,4,5 and edges
+
+\[
+01,\ 03,\ 04,\ 05,\ 12,\ 15,\ 23,\ 24,\ 34.
+\]
+
+Vertex $f=2$ is forced red. Suppose 2 is blue.
+
+\entry{If 0 is red, its neighbors 1,3,4,5 are forced blue. Then 5-1-2-3 is an induced blue $P_{4}$.}
+
+\entry{If 0 is blue, at least one $z$ of 3,4 is blue (they are adjacent). Unless 1 is red, vertices $0,\allowbreak 1,\allowbreak 2,\allowbreak z$ form an induced blue $C_{4}$. Therefore 1 is red, so 5 is blue. Now $5-0-z-2$ is an induced blue $P_{4}$. Contradiction in both cases.}
+
+The coloring with red set $\{2\}$ and all other vertices blue is feasible: the blue graph consists of the two triangles on $\{0,\allowbreak 1,\allowbreak 5\}$ and $\{0,\allowbreak 3,\allowbreak 4\}$ sharing the universal vertex 0, hence is trivially perfect.
+
+This gadget is perfect with clique number three: first take the join of independent pair $\{0,\allowbreak 2\}$ with the disjoint union of isolated vertex 1 and clique $\{3,\allowbreak 4\}$; then add simplicial vertex 5 adjacent to clique $\{0,\allowbreak 1\}$. Joins and disjoint unions of perfect graphs are perfect, and adding a simplicial vertex preserves perfection (color each induced subgraph at its clique bound, extend to simplicial vertex). The gadget has maximum degree four, and $f$ has degree three. To force external vertex $c$ blue attach this gadget by a single edge $c-f$, giving $f$ degree four. The residual inside the gadget remains disjoint from external blue vertices when $f$ is red.
+
+\subsection{Variable Modules with Forced-Blue Leaves}
+
+Give each of the four vertices $u$ in each $K_{2,\allowbreak 2}$ a distinct private leaf $\ell _{u}$ in the bipartite core, with edge $u\ell _{u}$, and force $\ell _{u}$ blue using a private attached six-vertex gadget. Here "leaf" refers only to this core attachment; its full degree includes $f$. If adjacent variable vertices $u,\allowbreak v$ were both blue, the four vertices $\ell _{u},\allowbreak u,\allowbreak v,\allowbreak \ell _{v}$ would form an induced blue $P_{4}$. So no blue-blue edge of a module is possible. No red-red edge is possible either. The connected $K_{2,\allowbreak 2}$ is therefore properly 2-colored, giving exactly two full-shore states as intended. Each blue variable port has a single private blue neighbor, and may be attached once to a blue constraint center to form a $P_{3}$ star.
+
+\subsection{R and Equality Relations}
+
+If free center $c$ is red, all three neighbors must be blue. If $c$ is blue and two of its variable-port neighbors $u,\allowbreak v$ are blue, then $\ell _{u}-u-c-v$ is an induced blue $P_{4}$: the two ports are on the same shore, distinct, and $\ell _{u}$ adjacent only to $u$ within the core. So $k=2$ is forbidden. If one neighbor is a constant forced-blue terminal, it has no private leaf, but the same contradiction works because a $k=2$ pair necessarily includes at least one variable-port neighbor with its private leaf. Conversely if $k=0$ or $k=1$ color center blue, obtaining an isolated center or a blue path of length one or two; if $k=3$ color center red. In the $k=1$ case a variable port gives path $\ell _{u}-u-c$; a constant alone gives one edge. Thus relation is precisely $R$, no longer blue component is created, and $R(x,\allowbreak y,\allowbreak 1)$ again enforces equality.
+
+\subsection{D Relation}
+
+As before attach separate forced-red gadgets to force both centers blue. If either center sees two blue variable ports, a blue $P_{4}$ through one private leaf forbids this. Thus at most one $L$ bit blue and at most one complemented $R$ bit blue. This is exactly disequality; if true, each center and its blue port and private leaf make an isolated $P_{3}$.
+
+\subsection{Global Proof}
+
+Assigning modules, centers, constants and forcing gadgets as above gives all residual components within the bipartite core isolated vertices, edges, or $P_{3}$ stars, which are trivially perfect. The six-vertex gadget remnants are disjoint trivially perfect graphs (their tip $f$ red disconnects them from all other blue vertices). All red vertices are independent. Conversely a valid partition forces module full-shore states and satisfies every $R,\allowbreak D$ and equality relation by the local induced obstruction arguments, so yields a source assignment. These local arguments are hereditary and remain valid with arbitrary additional external edges to other vertices, since none adds edges between the stated gadget vertices.
+
+\section{Perfectness, Connectedness, Maximum Degree, and NP Membership}
+
+Both constructions have a bipartite core: all $K_{2,\allowbreak 2}$ modules with their consistent global $L/R$ shores; all centers connected to ports on the opposite shore; equality constants on corresponding port shore; private variable leaves in the second construction on the opposite shore. All nonbipartite gadget blocks are individually perfect attached to that core by single bridges. A disjoint union of perfect graphs joined by a bridge is perfect: in any induced subgraph containing the bridge, color the two sides with at most the common clique bound, permuting the colors on one side if necessary to make the bridge endpoints different (clique bound at least two when the bridge exists). Repeating proves perfection, independently of the strong perfect graph theorem. If the input incidence structure is connected, the copies and equality chains preserve connectedness, and each attached gadget connects by a bridge. Clique number is at most three, since the core is bipartite and all gadgets have clique number at most three; actual nontrivial constructions include triangles.
+
+Maximum-degree-1 construction: each port has degree 2 within its $K_{2,\allowbreak 2}$, plus at most one constraint edge, so degree $\le 3$. Each original $R$ or equality center has degree 3; each $D$ center has two port neighbors plus a forcing attachment, degree 3; constants degree 2; diamond vertices all degree $\le 3$ including the tip bridge. Therefore max degree $\le 3$.
+
+Trivially-perfect construction: ports have one additional private forced-blue leaf, degree $\le 4$. The leaves have two edges (port and $f$); $R,\allowbreak D$ centers and constants as above; the forcing gadget maximum is 4 even with the bridge. Therefore max degree $\le 4$.
+
+Both problems belong to NP (the actual red-blue partition is a polynomial-size certificate; check all edges and the maximum degree or neighborhood comparability). Hardness is under ordinary deterministic polynomial many-one reductions, with output size linear in occurrence count plus equality-chain links and private gadgets. No complexity assumption needed for NP-completeness. Perfectness may be treated as a promise or checked with the established polynomial perfect-graph recognition theorem; reductions always output perfect graphs.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/S0166-218X(98)00116-4}{doi:10.1016/S0166-218X(98)00116-4}.
+\bibitem{ref2} \url{https://www.academia.edu/10296833/The_Complexity_of_some_Problems_Related_to_Graph_3_colorability}.
+\end{thebibliography}
+\end{document}

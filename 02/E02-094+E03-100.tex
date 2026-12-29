@@ -1,0 +1,315 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Spread of Random Graphs and Randomly Perturbed Connected Graphs}{The Spread of Random Graphs and Randomly Perturbed Connected Graphs}
+\paperabstract{For a uniform random \(d\)-regular graph we prove that the spread is \(\frac14+(2\log 2+o(1))/d\) with high probability, taking the order to infinity before \(d\). The same estimate holds with \(d\) replaced by \(c\) for the giant component of \(G(n,c/n)\) and for the union of a cycle and \(G(n,c/n)\). The latter estimate is an upper bound for every connected base graph. For small \(c\) the optimal uniform order is \(c^{-2}\). These results answer five questions of Addario-Berry, Janson and McDiarmid.}{graph spread, random perturbation, concentration}
+
+\section{Introduction}
+
+For a connected graph \(H\), a real function \(f\) on \(V(H)\) is Lipschitz if \(|f(u)-f(v)|\le1\) for each \(uv\in E(H)\). The spread of \(H\) is the maximum of \(\operatorname{Var}(f(X))\) over all such functions, where \(X\) is a uniform vertex of \(H\). Giving the values zero and one to two parts of sizes as equal as possible gives spread at least \(1/4-O(|V(H)|^{-2})\).
+
+Addario-Berry, Janson and McDiarmid~\cite{ref1} asked about the approach to \(1/4\) in random regular graphs and in the giant component of a binomial random graph. They also asked how the spread of a connected graph changes when independent random edges are added. We answer Problems 8.1, 8.2, 8.5, 8.6 and 8.7 of their paper.
+
+Let \(R_{n,d}\) be a uniform simple \(d\)-regular graph on \(n\) vertices with \(dn\) even, let \(G=G(n,c/n)\), and let \(\mathcal C_1(G)\) denote a largest component of \(G\). For a deterministic connected graph \(H_0\) on the same vertex set as \(G\), write \(H_0\cup G\) for the graph obtained by adding all edges of \(G\). All bounds for \(H_0\) hold uniformly over the choice of the deterministic base graph.
+
+\begin{theorem}
+
+Let \(\eta>0\). For every sufficiently large fixed \(D\), with probability tending to one as \(n\to\infty\),
+
+\[
+\left|D\left(\operatorname{spread}(H)-\frac14\right)-2\log 2\right|\le\eta
+\]
+
+for \(H=R_{n,d}\) with \(D=d\), and for \(H=\mathcal C_1(G)\) or \(C_n\cup G\) with \(D=c\). Moreover, for every connected base graph \(H_0\) and every sufficiently large fixed \(c\), with high probability
+
+\[
+\operatorname{spread}(H_0\cup G)\le\frac14+\frac{2\log2+\eta}{c}.
+\]
+
+\end{theorem}
+
+\begin{theorem}
+
+There is an absolute constant \(K\) such that, for every fixed \(c>0\), with high probability
+
+\[
+\operatorname{spread}(H_0\cup G)\le K(1+c^{-1})^2.
+\]
+
+For each fixed \(c>0\) and \(\eta>0\), with high probability
+
+\[
+\operatorname{spread}(C_n\cup G)\ge
+\frac{e^{-c}(1+e^{-2c})}{(1-e^{-2c})^2}-\eta .
+\]
+
+In particular, the order \(c^{-2}\) of the uniform upper bound as \(c\downarrow0\) is best possible.
+
+\end{theorem}
+
+We first prove the second theorem by partitioning the base graph into sets of comparable sizes and bounded diameter. The argument bounds all fixed moments of a Lipschitz function about its median. With the eighth moment bound, the same analysis of the level sets of an extremal function applies to both the giant component and the perturbed graph. For regular graphs, expansion alone controls the levels far from the median. In the first theorem, each \(o_D(1)\) below refers to the successive limits, first \(n\to\infty\) for fixed \(D\), and then \(D\to\infty\).
+
+\section{Moment Bounds on Perturbed Graphs}
+
+\begin{lemma}
+
+Let \(s\) be an integer with \(1\le s\le N\). The vertices of every connected graph on \(N\) vertices can be partitioned into sets of size between \(s\) and \(3s\) and diameter at most \(4s\), measured in the original graph.
+
+\end{lemma}
+
+\begin{proof}
+
+Process a rooted spanning tree from the leaves towards the root. Each child returns a connected remainder of size less than \(s\), containing the child unless the remainder is empty. Collect the nonempty remainders into groups, outputting a group as soon as its size reaches \(s\). Each group has size less than \(2s\), and any two vertices in it are at distance at most \(2s\) via the parent. Add the parent to the remaining vertices. Output this connected set if its size is \(s\), and otherwise return it. At the root, if a nonempty remainder is left, merge it with an adjacent group. Such a group exists since \(N\ge s\). The merged group has size at most \(3s\) and diameter at most \(4s\).
+
+\end{proof}
+
+\begin{lemma}
+
+For each fixed \(p\ge1\) there is a constant \(K_p\) such that for every fixed \(c>0\), with high probability every Lipschitz function on \(H_0\cup G\) satisfies
+
+\[
+\frac1n\sum_v|f(v)-m|^p\le K_p(1+c^{-1})^p,
+\]
+
+where \(m\) is any median of \(f\).
+
+\end{lemma}
+
+\begin{proof}
+
+First consider a connected graph of order \(N\) to which we add \(G(N,4/N)\). With high probability the random graph has a unique giant component \(J\) of size at least \(\gamma N\) for an absolute \(\gamma>0\). Theorem 3.1 of Addario-Berry, Janson and McDiarmid~\cite{ref1} gives, simultaneously for all Lipschitz functions, a fraction at most \(2\exp(-a\sqrt t)\) of the vertices in \(J\) at which the absolute deviation from a median \(m_J\) on \(J\) exceeds \(t\), for an absolute \(a>0\).
+
+Conditional on its size and uniqueness, the vertex set of \(J\) is uniform. For each integer \(1\le s\le S_0=\lceil A\log N\rceil\) fix a partition as in the preceding lemma. Call a set of the partition bad if fewer than a \(\gamma/2\) fraction of its vertices lie in \(J\). Conditional on \(|J|\ge\gamma N\) and its exact size, the probability that a given set is bad is at most \(e^{-\kappa s}\) by hypergeometric concentration. The bad-set indicators of two disjoint sets are negatively correlated. Indeed, increasing the number of vertices of \(J\) in the first set makes the first bad event less likely and the second more likely. The variance of the number of vertices in bad sets is thus at most the sum of the squared set sizes, at most \(3sN\). By Chebyshev and a union bound the bad fractions are simultaneously at most \(e^{-\kappa s}+N^{-1/4}\) with high probability. At \(s=S_0\) there are no bad sets with high probability if \(A\) is large, by a union bound over at most \(N\) sets.
+
+For \(t\ge16\), take \(s=\min(S_0,\lfloor t/8\rfloor)\). If a good set contains a vertex with \(|f(v)-m_J|>t\), then all its vertices in \(J\) have deviation greater than \(t/2\), since the diameter is at most \(4s\). Thus the proportion of vertices of the entire graph with deviation greater than \(t\) is at most the bad fraction plus \(4e^{-a\sqrt{t/2}}/\gamma\). Integrating this bound against \(pt^{p-1}\) gives a constant depending only on \(p\). Indeed, the error \(N^{-1/4}\) occurs only for \(t<8S_0\) and contributes \(O_p(N^{-1/4}(\log N)^p)=o(1)\).
+
+For general \(c\), put \(r=\lceil24/c\rceil\) and partition \(H_0\) at scale \(r\) into \(K\) sets. The quotient of the base graph is connected. The events of a random edge between two sets are independent over unordered pairs of sets, and for fixed \(c\) and sufficiently large \(n\) their probabilities satisfy
+
+\[
+1-(1-c/n)^{r^2}\ge\frac{cr^2}{2n}\ge\frac4K,
+\]
+
+where the last inequality follows from \(K\ge n/(3r)\) and \(cr\ge24\). The quotient therefore contains a coupled perturbation by \(G(K,4/K)\). Choose one representative from each set. Dividing its function value by \(8r+1\) gives a Lipschitz function on the perturbed quotient, since an edge between two sets and two paths of length at most \(4r\) join the representatives.
+
+Each set has mass at most \(3/K\), and the function varies by at most \(4r\) within it. Lifting the center from the quotient gives a center \(b\) with \(n^{-1}\sum_v|f(v)-b|^p=O_p(r^p)\), with the implied constant depending only on \(p\). At least half the vertices have deviation from \(b\) at least \(|m-b|\), so the same order holds about \(m\) by the triangle inequality.
+
+\end{proof}
+
+Taking \(p=2\) proves the upper bound in the second theorem, since variance is at most the second moment about a median.
+
+\section{A Cycle at Small Densities}
+
+Let \(U\) be the set of endpoints of the edges of \(G\). With high probability \(U\ne\varnothing\). On the cycle put \(g(v)=\min\{L,d_{C_n}(v,U)\}\) for a fixed positive integer \(L\). Give \(g\) an independent uniform sign on each component of \(C_n-U\) and put \(f=0\) on \(U\). The resulting function is Lipschitz, since a change of sign is separated by a zero and every random edge joins two zeroes.
+
+For \(1\le j\le L\), we have \(g(v)\ge j\) precisely when the \(2j-1\) consecutive vertices centered at \(v\) have no incident random edge. The probability is \((1-c/n)^{(2j-1)n-O_L(1)}\to e^{-c(2j-1)}\). For two disjoint windows the only repeated edge tests concern the edges joining them, so the covariance of their indicators is \(O_{c,L}(1/n)\). Only \(O_L(n)\) pairs overlap. Consequently the empirical proportion tends in probability to \(e^{-c(2j-1)}\).
+
+By the same absence estimate and a union bound, the longest component of \(C_n-U\) has size \(O_c(\log n)\) with high probability. Conditional on the graph the expected squared mean of \(f\) over the random signs is \(n^{-2}\sum_I(\sum_{v\in I}g(v))^2\), with \(I\) ranging over these components. This is at most \(L^2\max_I|I|/n=o(1)\), so some choice of signs gives a negligible mean. Since \(g^2=\sum_{j=1}^L(2j-1)\mathbf1_{\{g\ge j\}}\), the second moment converges to \(\sum_{j=1}^L(2j-1)e^{-c(2j-1)}\). Taking \(L\) large enough for the tail to be less than any prescribed error gives the lower bound, as
+
+\[
+\sum_{j\ge1}(2j-1)e^{-c(2j-1)}
+=\frac{e^{-c}(1+e^{-2c})}{(1-e^{-2c})^2}\sim\frac1{2c^2}\qquad(c\downarrow0).
+\]
+
+\section{Uniform Neighborhood Estimates}
+
+For the remainder of the proof let \(G\) denote just the random graph, either a uniform simple \(d\)-regular graph or \(G(n,c/n)\), and put \(D=d\) or \(D=c\), respectively. The following estimates refer only to edges of \(G\). This distinction allows us to apply them also when a connected graph is superimposed on \(G\).
+
+Fix \(C=100\). With high probability every pair of disjoint sets of sizes at least \(Cn/D\) and \(n/10\) has an edge between them. For fixed sets the probability of no edge between them in the binomial model is at most \(e^{-10n}\). In the configuration model expose partners at the first set. At least half its stubs require a fresh choice, and until the second set is hit all its stubs remain available. The bound is \(e^{-5n}\), sufficient even over \(3^n\) pairs. Throughout, conditioning the configuration on simplicity is valid since its probability stays positive at fixed \(d\).
+
+For disjoint \(A,B\) of size at most \(Cn/D\), write \(a=D|A|/n,\ b=D|B|/n\). Uniformly, with high probability, the fraction of all vertices outside \(A\) with no \(A\)-neighbor is \(e^{-a}+o_D(1)\), and the fraction outside both with neighbors in both is
+
+\[   (1-e^{-a})(1-e^{-b})+o_D(1).  \]
+
+In the binomial model this follows for fixed sets by independent external vertex tests with probabilities \((1-c/n)^{|A|}\) and the product of the two corresponding hit probabilities. For a fixed outside vertex in the pairing model, exposing its \(d\) stubs differs by \(O_d(1/n)\) in total variation from independent sampling of classes with probabilities \(|A|/n,|B|/n,1-(|A|+|B|)/n\), by the probability of self-pairing and the change in proportions. This gives the claimed expectations up to \(O_C(1/D)+o_n(1)\).
+
+For concentration in the pairing model expose only stubs at \(A\cup B\), at most \(2Cn\) steps. Switching the proposed partner of one stub can be coupled by interchanging two pairs in the remaining matching, affecting at most four vertices. Azuma gives failure probability at most \(2\exp(-\zeta^2 n/(64C))\) for error \(\zeta n\). Hoeffding gives at least as strong a bound in the binomial case. Taking \(\zeta=D^{-1/4}\) beats the \(\exp(O_C(n\ln D/D))\) possible pairs for sufficiently large \(D\).
+
+\section{Expansion Away from Low Degrees}
+
+For regular graphs set \(\beta=\lfloor d/16\rfloor\). With high probability every set of size \(t\le n/(2\beta)\) has closed neighborhood of size at least \(\beta t\). Failure permits a containing set of size \(\beta t\) in which all partners must lie. Write \(x=\beta t/n\). During successful exposures the available proportion inside cannot increase, so a union bound gives
+
+\[   \binom n{\beta t}\binom{\beta t}t x^{dt/2}\le[(2e)^\beta x^{d/2-\beta}]^t .  \]
+
+The bracket is at most \(e^{-d/10}\) for \(x\le1/2\), and tends uniformly to zero for \(t\le\ln^2 n\). Splitting the sum there proves the assertion.
+
+For the binomial model put \(\beta=\lfloor c/1000\rfloor\). There are at most \(2e^{-c/12}n\) vertices of degree below \(c/2\) with high probability, by Chernoff and Chebyshev since the pair covariances are bounded by \(c/n\) from the single shared edge. Sets excluding these vertices expand by factor \(\beta\) for \(t\le n/(16\beta)\). Otherwise a containing set of size \(\beta t\) has at least \(ct/4\) distinct edges incident to the smaller set among at most \(\beta t^2\) candidates. The binomial upper tail and the same counting give
+
+\[   [(2e)^\beta(4e)^{c/4}x^{c/4-\beta}]^t .  \]
+
+For \(x\le1/16\) the bracket is at most \(e^{-c/20}\) and the same split proves summability over \(t\) with total \(o(1)\).
+
+\section{An Eighth Moment Bound on the Giant Component}
+
+We now take \(G=G(n,c/n)\) for large fixed \(c\) and write \(S\) for the vertex set of its giant component. We prove that with high probability \( |S|^{-1}\sum_{v\in S}|f(v)|^8=O(1)\) uniformly over all Lipschitz functions \(f\) with median zero on \(S\), with an absolute implied constant. Couple \(G=G_0\cup G'\) with independent edge probabilities \(4/n\) and \((c-4)/(n-4)\). With high probability the giant \(J\) of \(G_0\) has \(j>n/2\) vertices by the giant-component theorem. Given its vertex set and internal graph, all external edges within the complement retain their independent laws because no other component can reach size \(j\). Partition that complement into \(R\), with a new neighbor in \(J\), and \(W\), without one. With high probability \(t=|W|\le\epsilon_c n\) where \(\epsilon_c=2e^{-(c-4)/2}\). The graph within the complement remains independent with probability \(c/n\).
+
+For large \(c\), \(c\epsilon_c\le1/2\). Component sizes \(K(v)\) within \(W\) have a uniform exponential tail by dominating the breadth-first exploration with a branching process having offspring distribution \(\mathrm{Bin}(t,c/n)\). Indeed reaching size \(k\) requires at least \(k-1\) children in the first \(k-1\) trials, whereas the expected number is at most \((k-1)/2\), so a Chernoff bound applies. For \(p=1,2,3,4,8\), with high probability,
+
+\[   \sum_{v\in W}K(v)^p\le C_p t+n^{3/4}  \]
+
+for absolute \(C_p\). To verify this truncate sizes at \(L=\lceil A\ln n\rceil\), exceeding all sizes with high probability for large \(A\). One edge change merges or splits two components, changing the truncated sum by at most \(2L^{p+1}\), since pieces of size at least \(L\) already have saturated values. Efron–Stein gives variance \(O(t^2(c/n)L^{2p+2})=O(tL^{2p+2})\) since resampling changes an edge with probability at most \(2c/n\). Apply Chebyshev and the uniform expectation bound.
+
+Assign each \(W\)-component touching \(R\) to a single neighboring \(r\in R\). The resulting load \(w_r\), including \(r\), is at most \(1+\sum_{v\in W}\mathbf1_{rv\in E}K(v)\). Given the partition and the graph on \(W\), the edges from \(R\) to \(W\) remain independent with probability \(c/n\). Thus these upper bounds are independent over \(r\) with uniformly bounded fourth moments on the preceding event, by expanding products and using \((c/n)\sum K(v)^p=O(1)\) for \(p\le4\). The sum of the squares of the independent upper bounds therefore has expectation and variance both \(O(n)\). By Chebyshev this gives \(\sum_r w_r^2=O(n)\) with high probability.
+
+Assign each \(r\) uniformly to one of its new neighbors in \(J\). Conditional on the partition and complement graph these anchors are independent uniform labels in \(J\). For the total loads \(a_u\) at anchors, \(\sum a_u^2=\sum w_r^2+2\sum_{r<s}w_rw_s\mathbf1_{\text{same anchor}}\). The collision indicators are pairwise independent, so its conditional mean is \(O(n)\) and variance at most \(4\sum_{r<s}w_r^2w_s^2/j=O(n)\). Hence \(\sum a_u^2=O(n)\) with high probability.
+
+For any Lipschitz \(f\), let \(m\) be its median on \(J\). Theorem 3.1 of Addario-Berry, Janson and McDiarmid~\cite{ref1} at fixed parameter four gives \(\sum_J|f-m|^{16}=O(n)\) uniformly by its stretched exponential tail. Every assigned vertex is within \(K(v)+1\) of its anchor, with distance one for \(R\). The other \(W\)-components are outside the giant. Therefore
+
+\[   \sum_S|f-m|^8\le 2^7\left(|R|+\sum_{v\in W}(K(v)+1)^8+  \sum_{u\in J}(1+a_u)|f(u)-m|^8\right)=O(n)  \]
+
+by Cauchy–Schwarz. If the median on \(S\) is zero, at least \(|S|/2\) values of \(f\) lie on the opposite side of zero from \(m\), allowing equality at zero. Hence the last display bounds \(|m|\) by an absolute constant as well. This proves the required moment bound.
+
+\section{A Common Bound on the Extremal Levels}
+
+Take \(H=R_{n,d}\), \(H=\mathcal C_1(G)\), or \(H=H_0\cup G\) as in the first theorem, and write \(S=V(H)\), \(N=|S|\). The random graph used for the neighborhood estimates is \(G=R_{n,d}\) in the first case and \(G=G(n,c/n)\) in the other two. Every random edge incident to \(S\) is an edge of \(H\), since in the second case there is no edge from a component to its complement. Thus an empty cut in \(H\) is also empty in \(G\), and every closed \(G\)-neighborhood of vertices in \(S\) is contained in the corresponding closed \(H\)-neighborhood.
+
+For fixed \(d\ge3\) the regular graph is connected with high probability. For the giant component, \(N/n\) tends in probability to the positive solution \(s\) of \(s=1-e^{-cs}\). Since \(s>1/2\) for large \(c\), we have \(1-s\le e^{-c/2}\). In the other two models \(N=n\). Thus \(N/n=1-o_D(D^{-1})\) in all three cases.
+
+We use the integer maximizer property of Alon, Boppana and Spencer. To see it directly, fix the value zero at one vertex. Connectedness makes the feasible region compact, so a maximizer exists. For a uniform \(U\) in \([0,1)\), the function \(v\mapsto\lfloor f(v)+U\rfloor\) is integer-valued and Lipschitz, and its expectation at \(v\) equals \(f(v)\). Variance under the uniform vertex law is a convex function of the vector of values, since it is the average of squared pairwise differences divided by two. Hence some rounding attains at least the original variance.
+
+Take an integer-valued maximizer \(f\), subtract an integer median and change its sign if necessary so that the positive values are at least as numerous as the negative ones. Put
+
+\[
+P=\{f\ge1\},\qquad Q=S\setminus P,\qquad E=\{f\le-1\},\qquad F=\{f\ge2\}.
+\]
+
+We write \(\mathbb E_S\) and \(\operatorname{Var}_S\) for the expectation and variance at a uniform vertex of \(S\).
+
+Each of the two sets \(\{f\ge2\}\) and \(\{f\le-2\}\) has size at most \(Cn/D\), by the empty-cut bound applied against \(\{f\le0\}\) and \(\{f\ge0\}\), respectively. Indeed the latter sets each contain at least \(N/2\) vertices, and the difference across the indicated pairs is at least two.
+
+We record how expansion controls the next level. For a positive level \(i\), the closed \(G\)-neighborhood of \(\{f\ge i+1\}\) is contained in \(\{f\ge i\}\), and the same holds with \(f\) replaced by \(-f\). Whenever the latter set has size at most \(Cn/D\), the number of vertices of the next level outside the low-degree exceptional set is at most \(Cn/(D\beta)\). Otherwise choose \(\lfloor Cn/(D\beta)\rfloor+1\) of them. For large fixed \(D\) this size is within the expansion range, and their closed neighborhood has more than \(Cn/D\) vertices, a contradiction.
+
+In the regular case there are no exceptions. Repeating the expansion bound gives, on each side, at most \((Cn/D)\beta^{2-j}\) vertices at absolute level at least \(j\ge2\). Thus the contribution from absolute levels \(j\ge3\) to the second moment is at most
+
+\[
+\frac{2Cn}{DN}\sum_{j\ge3}j^2\beta^{2-j}=O(D^{-2}).
+\]
+
+In the two binomial cases, at most \(O(n/D^2)+O(ne^{-D/12})\) vertices reach absolute level three. The eighth moment on the giant was bounded above, and for \(H_0\cup G\) the moment lemma with \(p=8\) gives the same absolute bound for \(D\ge1\). Thus in either binomial case Hölder's inequality gives
+
+\[
+\mathbb E_S\!\left[f^2\mathbf1_{\{|f|\ge3\}}\right]
+\le(\mathbb E_S|f|^8)^{1/4}
+\left(\frac{|\{|f|\ge3\}|}{N}\right)^{3/4}=O(D^{-3/2}).
+\]
+
+Including absolute level two, the contribution is \(O(1/D)\) in all three cases.
+
+If \(|P|<n/10\), then \(|E|\le|P|\) by the choice of sign, so \(\mathbb E_S f^2\le n/(5N)+O(1/D)\). This contradicts the variance \(1/4-O(N^{-2})\) of a balanced binary function for large \(D\). Thus \(|P|\ge n/10\). Since no edge joins \(E\) to \(P\), we also have \(|E|\le Cn/D\). Applying the preceding expansion and moment argument starting at \(E\), we see that \(\{f\le-2\}\) contributes \(o_D(1/D)\) to the second moment. The same estimate already holds for \(\{f\ge3\}\).
+
+At values zero and one, the squared deviation from \(1/2\) is \(1/4\). At \(-1\) and two it is \(1/4+2\). The remaining values contribute \(o_D(1/D)\), as just proved. Hence
+
+\[
+\operatorname{Var}_S f
+\le\frac14+\frac{2(|E|+|F|)}N
+-\left(\mathbb E_S f-\frac12\right)^2+o_D(1/D).
+\]
+
+Comparison with the binary function gives \(\mathbb E_S f=1/2+o_D(1)\). The difference between \(\mathbb E_S f\) and \(|P|/N\) is \(O(1/D)\), since the two exceptional levels have size \(O(n/D)\) and the deeper levels have second moment \(o_D(1/D)\). Consequently \(|P|/n,|Q|/n=1/2+o_D(1)\).
+
+Set \(a=D|E|/n\), \(b=D|F|/n\). The random edges between \(E,P\) and between \(F,Q\) are absent, so the uniform neighborhood estimates give \(e^{-a},e^{-b}\ge1/2-o_D(1)\). In particular \(a,b\le\log 2+o_D(1)\). A common neighbor of \(E,F\) in \(G\) would belong to \(S\) and would join two vertices whose values differ by at least three by a path of length two. This is impossible. Therefore
+
+\[
+(1-e^{-a})(1-e^{-b})=o_D(1).
+\]
+
+Hence \(\min\{a,b\}=o_D(1)\), and \(a+b\le\log2+o_D(1)\). Substituting in the variance bound proves the upper bound in all three models.
+
+\section{Attaining the First Correction}
+
+Consider the regular graph, the giant component or the perturbed cycle. For fixed \(0<\xi<\log2\) put \(s_0=\lfloor(\log2-\xi)n/D\rfloor\). Intersect a fixed set \(A_0\) of size \(s_0\) with \(S\) to obtain \(A\). For the cycle take \(A_0\) to consist of consecutive vertices. In every case \(|A|=s_0-o_D(n/D)\), since only vertices outside \(S\) are lost.
+
+The neighborhood estimates give at least \((e^\xi/2-o_D(1))n\) vertices of \(S\setminus A\) without a random neighbor in \(A\). In the cycle case at most two of these have a base-graph neighbor in \(A\), namely the two vertices adjacent to the ends of the chosen arc. Discard them. For large \(D\) there are still more than \(N/2+|A|+1\) vertices with no neighbor in \(A\) in the full graph \(H\). Take a subset \(B\) of them of size nearest \(N/2+|A|\). The function with values \(-1,1,0\) on \(A,B,S\setminus(A\cup B)\), respectively, is Lipschitz and has variance
+
+\[
+\frac14+\frac{2|A|}N-\left(\frac{|B|-|A|}N-\frac12\right)^2
+=\frac14+\frac{2(\log2-\xi)+o_D(1)}D.
+\]
+
+Taking \(\xi\) sufficiently small in terms of \(\eta\) and then \(D\) sufficiently large proves the matching lower bound. In particular the cycle attains the first correction in the uniform upper bound for perturbed connected graphs.
+
+For completeness, let \(d_0(\varepsilon)\) be the least degree threshold in Theorem 1.5 of Addario-Berry, Janson and McDiarmid~\cite{ref1}. For each fixed \(\delta>0\), the upper bound applies to every fixed integer \(d\ge(1+\delta)2\log2/\varepsilon\) when \(\varepsilon\) is sufficiently small. For \(0<\delta<1\), the lower bound at \(d=\lfloor(1-\delta)2\log2/\varepsilon\rfloor\) gives spread greater than \(1/4+\varepsilon\) with high probability. Thus \(d_0(\varepsilon)\sim2\log2/\varepsilon\) as \(\varepsilon\downarrow0\).
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1017/S0963548314000248}{doi:10.1017/S0963548314000248}.
+\end{thebibliography}
+\end{document}

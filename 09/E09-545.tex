@@ -1,0 +1,155 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Maximum Stationary Variance of the Antivoter Model}{The Maximum Stationary Variance of the Antivoter Model}
+\paperabstract{A killed-walk representation determines the exact extremal variance and singles out the complete graph as the unique maximizer.}{antivoter model, stationary variance}
+
+\section{Introduction}
+
+In the antivoter model on a graph, one vertex chosen uniformly replaces its spin by the negative of a randomly chosen neighbor’s spin. Let \(S\) be the sum of the spins at stationarity. Aldous and Fill~\cite{ref1,ref2} proved that \(\operatorname{Var}S<n/2\) on connected regular graphs of order \(n\). After Proposition 14.22 they asked whether the complete graph maximizes this variance. Donnelly and Welsh had proved the bound for edge-transitive graphs. We establish it for all connected regular graphs and characterize equality.
+
+\begin{theorem}
+For every connected simple \(r\)-regular graph \(G\) of order \(n\ge2\),
+\[  \operatorname{Var} S \le \frac{n(n-2)}{2n-3}, \]
+with equality if and only if \(G=K_n\). More precisely, writing \(t\) for the number of triangles, we have
+\[  \operatorname{Var} S \le \frac n2\left(1-\frac{r}{r^2+6t/n}\right) \le \frac{n(r-1)}{2r-1}. \]
+\end{theorem}
+
+The first extremal bound extends to arbitrary symmetric irreducible loopless stochastic interaction matrices P, with equality only for uniform complete interaction. For these matrices, an explicit gap from the maximum is
+
+\[  \frac{n(n-2)}{2n-3}-\operatorname{Var} S \ge \frac{(n-1)^2}{(2n-3)^2} \left(\sum_{i\ne j}P_{ij}^2-\frac n{n-1}\right). \]
+
+Indeed, \(\sum_{j\ne i}P_{ij}^2\ge1/(n-1)\) by Cauchy–Schwarz, with equality precisely for the uniform row off the diagonal. Thus equality in the extremal bound requires uniform interaction on the complete graph.
+
+\section{Killed Two-Walker Operator}
+
+Let P be an irreducible symmetric stochastic matrix on $V$ with P$_{ii}=0$, e.g. $A(G)/r$. In the discrete-time antivoter model one uniformly chosen site $i$ replaces its spin by minus that of a site $j$ chosen from row $P_{i}$. A stationary distribution exists because the state space is finite; no uniqueness assumption is required. At stationarity the mean vector $m$ satisfies ($I+$P$)m=0$ from the first moments, so $1^{T} m=0 ($P is symmetric stochastic). This includes bipartite hosts and any stationary mixture. Write $C_{ij}=E[$spin$_{i}$ spin$_{j}]$ and $C_{ii}=1$.
+
+The ordered two-walker chain on $V^{2}$ has transition operator $Q=($P$\otimes I+I\otimes$P)/2: at each step choose one walker uniformly to move. Let $U=\{(i,\allowbreak j)$:$i\ne j\}$ and $R=Q[U,\allowbreak U]$ its substochastic restriction. Each off-diagonal state can reach the diagonal with positive probability in at most $n-1$ steps (fix the second walker and move the first along a positive-probability simple path). By finiteness there is a uniform positive probability of absorption in each such block, so the spectral radius of $R$ is strictly less than 1. $R$ is symmetric, hence $M=I+R$ is positive definite and $M\le 2I$.
+
+Put $b_{ij}=$P$_{ij}$ for $(i,\allowbreak j)\in U$; this is the probability of hitting the diagonal in one step. Direct stationarity of spin$_{i}$ spin$_{j}$, updating one of $i,\allowbreak j$, gives for its vector $c$ on $U$
+
+\[   c=-R c-b,\qquad c=-M^{-1}b. \]
+
+This is also the parity-of-meeting-time identity of Donnelly and Welsh, but the derivation makes the proof self-contained. Let 1 denote the all-ones vector on U. Row sums give $M1=2\cdot 1-b$, and $1^{T}b=n$. Since $ES=0$,
+
+\[  \operatorname{Var} S=n+1^Tc=n-1^TM^{-1}b. \]
+
+Multiplying $M1=2\cdot 1-b$ by $M^{-1}b$ yields the key exact identity
+
+\[  \boxed{\quad \operatorname{Var}(S)=\tfrac12(n-b^TM^{-1}b).\quad} \tag{1} \]
+
+\section{One Cauchy–Schwarz Inequality Proves the Complete-Graph Extremum}
+
+For the positive-definite $M, (1^{T}b)^{2} \le  (1^{T}M1)(b^{T}M^{-1}b)$. Here $|U|=n(n-1)$, so $1^{T}M1=2n(n-1)-n=n(2n-3)$. Thus $b^{T}M^{-1}b\ge n/(2n-3)$. Substituting into (1) proves the original claimed maximum. Equality in matrix Cauchy–Schwarz holds precisely when $b$ is proportional to $M1=2\cdot 1-b$, i.e. all $b_{ij}$ are constant, necessarily $1/(n-1)$. Conversely constant $b$ attains equality. This identifies the unique interaction matrix as the complete graph with uniform transition probabilities; the simple graph case follows. $n=2$ satisfies the equations without exception.
+
+For quantitative stability set $\alpha =1/(2n-3)$ and $d=b-\alpha M1$. Then $1^{T}d=0$. Expansion yields the exact gap
+
+\[  \frac{n(n-2)}{2n-3}-\operatorname{Var}(S)=\tfrac12 d^TM^{-1}d. \]
+
+Because $M\le 2I$, this is $\ge ||d||^{2}/4$. Since $d=(1+\alpha )(b-1/(n-1)\cdot 1)$, expansion proves the stated norm bound. For a simple $r$-regular graph, $||b||^{2}=n/r$, so the gap is at least $n(n-1)(n-1-r)/(r(2n-3)^{2})$.
+
+\section{Stronger Degree/Triangle-Sensitive Upper Bound}
+
+Use Cauchy–Schwarz with $b$ itself in place of 1, to get $b^{T}M^{-1}b\ge (||b||^{2})^{2}/(b^{T}$Mb). For a simple $r$-regular graph $b=A/r$ off diagonal; $||b||^{2}=n/r$. Moreover $b^{T}$Rb$=6t/r^{3}$: from each ordered adjacent pair $(i,\allowbreak j)$ the chain can reach another adjacent pair via a move precisely to one of their common neighbors, with two coordinate choices each of probability $1/(2r)$. Multiplying the two $b$ factors gives $1/r^{3}$ per common neighbor, and summing ordered original edges counts six per triangle. This proves
+
+\[   b^TM^{-1}b\ge \frac{n r}{r^2+6t/n}. \]
+
+At each vertex there are at most $\binom{r}{2}$ edges between the $r$ neighbors, so $3t\le n r(r-1)/2$. Inserting into (1) proves the remaining theorem bounds. In particular all triangle-free hosts obey Var $S\le n(r-1)/(2r)$, and the degree-only bound is strict for connected noncomplete $G$ (if all neighborhoods were cliques every connected component would be complete).
+
+\section{Reversible Nonuniform Extension (Not Necessary for the Original)}
+
+For any irreducible loopless reversible transition matrix P and stationary probabilities $\pi _{i}>0$, use the same two-walker chain, with weighted inner product $\langle u,\allowbreak v\rangle =\sum _{i\ne j}\pi _{i}\pi _{j} u_{ij} v_{ij}$. It is self-adjoint. Let $A=\Sigma \pi _{i}^{2},\allowbreak b_{ij}=($P$_{ij}+$P$_{ji})/2,\allowbreak U=\Sigma \pi _{i}$ spin$_{i}$. The mean of $U$ is zero because $\pi ^{T}(I+$P$)m=2\pi ^{T} m=0$. The same $c$ equation holds; $\langle 1,\allowbreak b\rangle =A$ by reversibility and row sums, or stationarity of the ordered walk and no diagonal-to-diagonal transition. Thus
+
+\[   \operatorname{Var} U=\tfrac12(A-\langle b,M^{-1}b\rangle)  \le \frac{A(1-2A)}{2-3A}. \]
+
+The lower-bound denominator follows from $\langle 1,\allowbreak M1\rangle =2(1-A)-$A. Since no loops, $\pi _{i}=\sum _{j\ne i}\pi _{j}$ P$_{ji}\le 1-\pi _{i}$, so $A\le \frac{1}{2}$ and all denominators are positive. Equality forces $b$ constant across all distinct pairs. Detailed balance then gives P$_{ij}=2b \pi _{j}/(\pi _{i}+\pi _{j})$ for $i\ne j$. If $\pi _{i}<\pi _{j}$, the row $i$ sum is strictly larger: term against $j$ vs term against $i$ is strictly larger and every remaining term is also larger. This contradicts both row sums being 1. Therefore equality forces uniform $\pi$ and uniform complete interaction. This concerns the $\pi$-weighted spin total, not the unweighted sum on nonregular graphs.
+
+Donnelly and Welsh obtained the extremal result for edge-transitive graphs. For normal approximation in this model see Rinott and Rotar~\cite{ref3}.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch14.S4.html}.
+\bibitem{ref2} \url{https://www.stat.berkeley.edu/users/aldous/RWG/Chap14.pdf}.
+\bibitem{ref3} \url{https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/antivoter.pdf}.
+\end{thebibliography}
+\end{document}

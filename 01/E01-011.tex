@@ -1,0 +1,159 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Exponential Growth of the Freese–Nation Number of the Boolean Lattice}{The Exponential Growth of the Freese–Nation Number of the Boolean Lattice}
+\paperabstract{We answer a question of Fremlin and Penman by proving that the Freese--Nation number of the Boolean lattice of rank \(n\) is \((2/\sqrt3)^n\) up to a polynomial factor. We also give a variational formula for the exponential growth rate for powers of any fixed finite poset.}{Freese--Nation number, Boolean lattice}
+
+\section{The Interpolation Problem}
+
+Fremlin and Penman ask in {BCC 18.1, Problem 392}~\cite{ref1} for the exponential growth rate of the Freese–Nation number of \(B_n=(2^{[n]},\subseteq)\). A labeling on a finite poset assigns a set \(f(x)\) to each element so that every \(x\le y\) admits an element in \(f(x)\cap f(y)\cap[x,y]\). Write \(K\) for the least possible maximum label size. In the convention of the question \(\mathrm{FN}=K+1\).
+
+\begin{theorem}
+We have
+\[   \log\mathrm{FN}(B_n)=n\log\left(\frac{2}{\sqrt3}\right)+O(\log(n+2)).  \]
+\end{theorem}
+
+\section{Bounds by Ranks}
+
+For \(0\le a\le c\le b\le n\) set
+
+\[   M=\binom{b-a}{c-a},\quad P=\binom{n-a}{c-a},\quad Q=\binom bc,  \]\[ R_{abc}=\max(P,Q)/M,\quad R_n=\max_{a\le b}\min_c R_{abc}.  \]
+
+Then
+
+\[   R_n/(n+1)\le K(B_n)\le 1+n\lceil8(n+2)R_n\rceil.  \]
+
+Indeed, fix ranks \(a,b\) and choose a witness in each of the \(E=\binom na\binom{n-a}{b-a}\) intervals. To count witnesses of rank \(c\), when \(P\ge Q\) charge each interval to a lower label entry. Each entry serves at most \(\binom{n-c}{b-c}\) upper endpoints. Double counting triples gives \(EM=\binom naP\binom{n-c}{b-c}\), so at most \(KE/R_{abc}\) intervals are charged. When \(Q>P\) charge the upper label symmetrically. Summing over \(c\) proves the lower bound.
+
+For each \(a<b\) choose a minimizing \(c\). Mark each rank-\(c\) set independently with probability \(p=\min(1,4(n+2)/M)\), placing it in all comparable endpoint labels of the two ranks. The expected number of missed intervals is at most \(3^ne^{-4(n+2)}\). For the number \(T\) of entries received at one endpoint, with \(D=\lceil8(n+2)R_{abc}\rceil\),
+
+\[   \mathbb E2^{T-D}\le\exp((4-8\ln2)(n+2)R_{abc})\le e^{-1.5(n+2)}.  \]
+
+The sum over at most \(2^n\) endpoints plus the expected misses is less than one. Thus all intervals can be covered with fewer than \(D\) entries per endpoint. Combine the \(n\) rank pairs incident to each rank and add the endpoint itself. The same potential gives a deterministic construction by conditional expectations.
+
+\section{Solving the Continuous Extremum}
+
+Write \(h(s,t)=s\ln s-t\ln t-(s-t)\ln(s-t)\), using \(0\ln0=0\). Put \(x=a/n,\ y=(b-a)/n,\ z=1-b/n,\ t=(c-a)/n,\ u=y-t\). Uniform binomial entropy estimates give
+
+\[   n^{-1}\ln R_n=\max_{x+y+z=1}\min_{t+u=y}\max(F_1,F_2)+O(\ln(n+2)/n)  \]
+
+over nonnegative variables, with
+
+\[   F_1=h(y+z,t)-h(y,t)=\int_u^y\ln(1+z/v)\,dv,\quad  F_2=h(y+x,u)-h(y,u)=\int_t^y\ln(1+x/v)\,dv.  \]
+
+Rounding the outer proportions and then the split changes the continuous expression by the stated error by the modulus of continuity of \(v\ln v\).
+
+The boundary minimum is zero. In the interior \(F_1\) increases and \(F_2\) decreases with \(t\), giving a unique crossing at value \(\ell\). Fix \(y\). For \(z>x\) the crossing has \(t<u\), by evaluation at \(t=u\). Moreover \(zt>xu\). Otherwise for \(0\le r\le1\), strict concavity of the logarithm and \(u+rt\ge t+ru\) imply
+
+\[   t\ln(1+z/(u+rt))\le t\ln(1+(u/t)x/(u+rt))  <u\ln(1+x/(t+ru)).  \]
+
+Integrating contradicts equality. Define
+
+\[   A_1=\ln(1+z/u),\quad A_2=\ln(1+x/t),\quad  B_1=\ln(1+t/(u+z)),\quad B_2=\ln(1+u/(t+x)).  \]
+
+These are respectively the two absolute slopes in \(t\) and the derivatives in \(z,x\). Thus \(A_1>A_2\), \(B_1<B_2\). Implicit differentiation with \(x=1-y-z\) gives
+
+\[   \ell'(z)=(B_1 A_2-A_1 B_2)/(A_1+A_2)<0.  \]
+
+Symmetry yields the maximum at \(x=z=(1-y)/2,\ t=u=y/2\). There
+
+\[   \ell=\tfrac12((1+y)\ln(1+y)-y\ln y)-y\ln2.  \]
+
+Its derivative is \(\frac12\ln((1+y)/y)-\ln2\), strictly decreasing with unique zero at \(y=1/3\). Substitution gives \(\ln(2/\sqrt3)\), proving the theorem.
+
+\section{Powers of a Finite Poset}
+
+For a fixed nonempty finite poset \(P\), let \((I,J)\) have distribution \(\lambda\) on pairs \(I\le J\) and let \(Z\) conditionally take values in \([I,J]\). Then
+
+\[   \lim_n n^{-1}\log\mathrm{FN}(P^n)  =\max_\lambda\min_{\mathcal L(Z\mid I,J)}  \max\{\mathsf I(Z;J\mid I),\mathsf I(Z;I\mid J)\}  \]
+
+with conditional mutual information in nats.
+
+To see this, fix empirical pair frequencies \(\lambda\) and an admissible triple table \(\tau_{izj}\) with denominator \(n\). Write \(M\) for the number of intermediate words giving this table for fixed endpoints, and \(P_1,Q_1\) for the numbers compatible with the prescribed two marginal tables at a fixed lower or upper endpoint. These are products of multinomial coefficients, grouping coordinates respectively by \((i,j)\), \(i\), or \(j\). For \(E\) endpoint pairs and \(N\) lower endpoints, \(EM=NP_1 B\), where \(B\) is the constant number of upper completions of an admissible lower word and intermediate word, by coordinate symmetry. The preceding charging bound therefore applies with \(\max(P_1,Q_1)/M\). There are at most \((n+1)^{|P|^3}\) tables. Conversely, for each pair table choose an optimal triple table and mark intermediate words as above using \(C_P(n+2)/M\) capped at one. Require the corresponding marginal table for label insertion. The potential estimate works for sufficiently large \(C_P\), since there are at most \(|P|^{2n}\) intervals and twice \(|P|^n\) endpoint roles. Combining the polynomially many pair tables costs only a polynomial factor.
+
+Uniform multinomial estimates give \(n^{-1}\ln(P_1/M)=H(Z\mid I)-H(Z\mid I,J)+O_P(\ln(n+2)/n)\) and the symmetric upper expression. The conditional distributions range over fixed compact simplices. Round pair counts to total \(n\), then triple counts inside each pair to its assigned total, changing the joint law by \(O_P(1/n)\). Uniform continuity of entropy proves the limit.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf#page=48}.
+\end{thebibliography}
+\end{document}

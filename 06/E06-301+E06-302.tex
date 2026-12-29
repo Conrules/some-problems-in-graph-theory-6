@@ -1,0 +1,227 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Simple Treewidth, Clique Separators and Forbidden Minors}{Simple Treewidth, Clique Separators and Forbidden Minors}
+\paperabstract{We answer three questions of Knauer and Ueckerdt on simple treewidth. Two families of counterexamples concern linkless embeddings and stacked polytopes. We prove that a graph of treewidth at most \(k\) with no \(K_{3,k}\) minor has simple treewidth at most \(k\). A separator characterization also gives a recognition algorithm for each fixed \(k\).}{simple treewidth, graph minor, recognition algorithm}
+
+\section{Introduction}
+
+A \(k\)-tree is obtained from \(K_{k+1}\) by repeatedly adding a new vertex adjacent to exactly the vertices of an existing \(k\)-clique. It is simple if no \(k\)-clique is used twice for an attachment. The treewidth \(\operatorname{tw}(G)\) and the simple treewidth \(\operatorname{stw}(G)\) are the least values of \(k\) for which \(G\) is a subgraph of a \(k\)-tree and a simple \(k\)-tree, respectively. We allow the host to have additional vertices.
+
+Knauer and Ueckerdt~\cite{ref1,ref2} proved that \(\operatorname{tw}(G)\le\operatorname{stw}(G)\le\operatorname{tw}(G)+1\). We answer their Problems 2.3, 2.4 and 2.5. We first give a linklessly embeddable graph of treewidth four and simple treewidth five. We then construct, for every \(d\ge4\), a \(d\)-connected graph of simple treewidth \(d\) which is not the graph of any convex \(d\)-polytope. In particular, it cannot be the graph of a stacked polytope, even when this term allows any triangulation with a tree as its dual graph. Finally we show that excluding \(K_{3,k}\) as a minor suffices for the equality of the two widths when the treewidth is \(k\).
+
+We use the following characterization in both directions. A graph has simple treewidth at most \(k\) if and only if it has a chordal supergraph on the same vertices with clique number at most \(k+1\) in which no \(k\)-clique lies in three distinct maximal cliques. Indeed, restricting a simple \(k\)-tree to the given vertices gives a chordal graph of clique number at most \(k+1\). Every \(k\)-clique belongs to the maximal clique in which it first appears and to at most one further maximal clique, arising from an attachment to it. The converse follows from the completion construction given below.
+
+\section{Exact Simple Treewidth of Complete Multipartite Graphs}
+
+Let \(G\) be a complete multipartite graph on \(n\) vertices with at least two nonempty parts. If its largest part has size \(m\) and \(k=n-m\), then
+
+\[
+\operatorname{tw}(G)=k,\qquad
+\operatorname{stw}(G)=\begin{cases}k,&m\le2,\\k+1,&m\ge3.\end{cases}
+\]
+
+\emph{Proof.} Every graph vertex has at least $k$ neighbors, so $\operatorname{tw}\ge k$ (any $k$-tree, and its subgraphs, are $k$-degenerate). Filling all parts except a largest part makes the other $k$ vertices a clique $S$ joined to $m$ independent vertices, a $k$-tree: start with the clique formed by $S$ and one other vertex, then attach the remaining vertices to $S$. This gives $\operatorname{tw}=k$ and is simple if $m\le 2$.
+
+Conversely, let $G$ be contained in a simple $k$-tree $H$, even allowing more vertices. The induced graph $H[V(G)]$ is a chordal supergraph of $G$ with clique number $\le k+1$. In such a supergraph no two distinct original parts can both retain a nonedge: those two pairs would induce a $4$-cycle using all the cross edges. Thus all but at most one original part are completely filled in. Filling every part gives $K_{n}$, impossible for $m\ge 2$ at width $k$. The unique non-complete part $R$ must have size $m$: if $|R|<m$, the other vertices plus one vertex of $R$ give clique $>k+1$. Moreover $R$ must remain independent, since one edge within $R$ plus the $k$ outside vertices would give a $K_{k+2}$. Therefore $H$ contains $m$ different $(k+1)$-cliques consisting of those $k$ outside vertices and one each of R. For $m\ge 3$ this contradicts the simple $k$-tree property. The original upper bound $\operatorname{stw}\le\operatorname{tw}+1$ gives exact $\operatorname{stw}=k+1$.
+
+This proof also shows that the answer does not depend on a completion convention forbidding or permitting extra vertices.
+
+\section{A seven-vertex counterexample to Problem 2.3}
+
+Take $G=K_{2,2,3}=C_4\vee\overline{K_3}$. By the multipartite formula, $\operatorname{tw}(G)=4$ and $\operatorname{stw}(G)=5$. Yet $G$ is an apex graph: delete one vertex in the size-3 part to obtain $K_{2,\allowbreak 2,\allowbreak 2}$, the planar octahedral graph. Every apex graph is linklessly embeddable. Indeed embed its planar rest in the plane, place the apex above the plane and draw its star in the open upper half-space except endpoints, without crossings. Two disjoint cycles either both lie in the plane, or one contains the apex and the other lies in the plane. In the latter case the apex-cycle can be pushed slightly above the plane along its planar subpaths, by an isotopy avoiding the other cycle, making the pair split by a plane. In either case the pair is unlinked. This suffices for the definition in the original.
+
+Thus Problem 2.3 is false. The graph is even 4-connected. Seven is the smallest possible order for a violation of the reverse implication: if $\operatorname{tw}\le 4$ and $n\le 5$, the graph is a subgraph of $K_{5},$ a simple 4-tree. If $n=6$ then it has a nonedge ($K_{6}$ has treewidth five), and $K_{6}$ minus that one edge is a simple 4-tree (two $K_{5}$ cliques sharing $K_{4}$). This minimality is a proof, not an enumeration.
+
+\section{\texorpdfstring{Counterexamples to Problem 2.4 in dimensions $d\ge4$}{Counterexamples to Problem 2.4 in dimensions at least four}}
+
+For $d\ge 4$ define
+
+\[ G_d=K_{d-4}\vee K_{2,2,2}. \]
+
+It has $d+2$ vertices; its complement is a matching of three nonedges. Vertex-connectivity is $d$: removing fewer than $d$ vertices leaves at least three, and a graph with maximum complement degree 1 on at least three vertices is connected. Removing all but an opposite pair disconnects. The minimum degree is $d$, and filling two of the three nonedges gives $K_{d+2}$ minus an edge, a simple $d$-tree with two $(d+1)$-cliques sharing $K_{d}$. Thus $\operatorname{tw}=\operatorname{stw}=d$.
+
+Nevertheless $G_{d}$ is not the graph of any convex full-dimensional $d$-polytope. Suppose P had this graph. Choose $v$ from one opposite pair, with sole nonneighbor $v'$. The degree of $v$ is exactly $d$, so its vertex figure is a $(d-1)$-simplex. In particular any pair of distinct incident edges vu,vw lies in a unique 2-face of P. Take the two other opposite pairs among its neighbors, i.e. $u,\allowbreak w$ in one pair, $x,\allowbreak y$ in the other; each pair is nonadjacent. The 2-face determined at $v$ by vu,vw is a polygon, and has precisely two edges incident with $v$. No other neighbor of $v$ can lie on it: an edge of a polytope whose endpoints are in a face lies in that face, since it is a segment contained in the supporting hyperplane. Since $u,\allowbreak w$ are nonadjacent, this polygon is not a triangle, and its only available additional vertex is $v'$. Consequently it is exactly quadrilateral $v,\allowbreak u,\allowbreak v',\allowbreak w$ (in one cyclic direction).
+
+For the other pair we get a second 2-face $v,\allowbreak x,\allowbreak v',\allowbreak y$, distinct from the first. But their intersection must be a face of the polytope, contains two distinct nonadjacent vertices $v,\allowbreak v$', and has dimension at most 1 because the 2-faces are distinct. An intersection of dimension 1 containing those vertices would be the edge vv', which is absent. Contradiction.
+
+This excludes all convex $d$-polytopes, hence also stacked $d$-polytopes, proving Problem 2.4 false in every $d\ge 4$. The simple vertex figure and face-intersection facts used here are basic convex-polytope properties.
+
+\section{The smallest counterexamples to Problem 2.4}
+
+Any $d$-connected graph on $d+1$ vertices is $K_{d+1}$, realized by a simplex. On $d+2$ vertices it has maximum complement degree $\le 1$, so is $K_{d+2}$ minus a matching of $t$ edges. If $t=0$ its treewidth is $d+1$; if $t\ge 1$ its connectivity and both widths equal $d$ by the proof above (fill all but one missing edge). For $t\ge 3$ the preceding polytope obstruction works with any three of the missing pairs, since $v$ still has exactly one nonneighbor and other neighbors cannot belong to its 2-face. For $t=1,$ a bipyramid over a $(d-1)$-simplex gives the graph exactly: two nonadjacent apices each adjacent to all base vertices, base vertices mutually adjacent $(d\ge 3)$. It has a triangulation into the two $d$-simplices glued over the base. For $t=2$, start from a quadrilateral (graph $K_{4}$ minus two disjoint diagonals) and form $d-2$ successive pyramids, giving the desired graph; the quadrilateral split into two triangles extends to a two-simplex triangulation of the $d$-polytope. Thus on $d+2$ vertices the exact realizable stacked cases under the width/connectivity hypothesis are $t=1,\allowbreak 2$.
+
+In dimension two, \(K_4\) minus one edge is 2-connected and has simple treewidth two, but it is not a polygon graph. In dimension one, a path on more than two vertices is not the graph of a segment. In dimension three, Steinitz's theorem and the criterion of Below, De Loera and Richter-Gebert give the positive result under the broader definition of a stacked polytope used here.
+\section{Uniqueness of the Seven-Vertex Obstruction}
+
+Among graphs on exactly seven vertices satisfying linklessness and $\operatorname{tw}\le 4$ but $\operatorname{stw}>4,\allowbreak G=K_{2,\allowbreak 2,\allowbreak 3}$ is unique up to isomorphism.
+
+First, every graph of width $\le 4$ on seven vertices has a $4$-tree completion on those same vertices. Indeed start with an arbitrary chordal width4 completion and its perfect elimination ordering. Complete the last five vertices to $K_{5}$. Add earlier vertices in reverse ordering, each attached to a $4$-clique containing all its later neighbors (those neighbors form a clique of size $\le 4$ in the original chordal graph, hence in the partially constructed 4-tree, and can be extended to such 4-clique). This yields the completion.
+
+A $4$-tree on seven vertices has exactly three missing edges. Start with $K_{5}$, attach a sixth vertex $v$ to four of those five (missing pair uv). The seventh vertex $w$ either attaches to the same four-clique, in which case all three missing pairs form a triangle on $u,\allowbreak v,\allowbreak w$, or uses a different four-clique of the current two maximal $K_{5}'s$, giving three missing edges forming a $P_{4}$. In the second case the 4-tree is simple. Conversely $K_{7}$ minus the edges of any $P_{4}$ is a simple 4-tree: along the four path vertices $a,\allowbreak b,\allowbreak c,\allowbreak d$, combine the remaining three universal vertices with the three pairs $\{a,\allowbreak c\},\allowbreak \{a,\allowbreak d\},\allowbreak \{b,\allowbreak d\}$; these give its three maximal $K_{5}'s$ in path order, with two distinct 4-clique intersections. Therefore if $\operatorname{stw}(G)>4$, its complement cannot contain even a non-induced $P_{4}$, and must contain a triangle (from the non-simple 4-tree completion). Such a triangle is an entire component of the complement, since any outside edge into it would extend to a $P_{4}$. Hence $G$ is $I3$ joined to a graph $H$ on four vertices, and complement $H$ contains no $P_{4}$.
+
+We use the standard intrinsic-linking fact (Robertson–Seymour–Thomas 1995, \emph{Sachs' linkless embedding conjecture}, JCTB 64, 185–227, cited as [8] in original note) that the Petersen-family graphs $K_{3,\allowbreak 3,\allowbreak 1}$ and the graph obtained by a single $\Delta$-to-$Y$ move from $K_{6}$ are intrinsically linked.
+
+\entry{If $H$ has a vertex adjacent to its other three vertices, $I3$ joined to this 3-edge star is a $K_{3,\allowbreak 3,\allowbreak 1}$ subgraph.}
+
+\entry{If $H$ contains a triangle, take $K_{6}$ on that triangle and the independent 3-side, with the latter triangle removed and replaced by a new vertex (the fourth $H$ vertex) adjacent to the independent side. This $\Delta Y(K_{6})$ graph is a subgraph of $G$.}
+
+Thus linklessness forces $H$ triangle-free with maximum degree $\le 2$. The only possibilities on four vertices are disjoint paths, or $C_{4}$. Every disjoint union of paths on four vertices is a spanning subgraph of $P_{4}$, whose complement is itself $P_{4}$, so complement $H$ would contain $P_{4}$. Only $C_{4}$ remains, giving precisely our witness.
+
+\section{A Sufficient Condition in Terms of Minors}
+
+We now use the same restriction on the number of maximal cliques through a fixed \(k\)-clique to give a positive answer to Problem 2.5 of Knauer and Ueckerdt~\cite{ref1,ref2}.
+
+\begin{theorem}
+For every positive integer $k$, if tw$(G)\le k$ and $G$ has no $K_{3,\allowbreak k}$ minor then $\operatorname{stw}(G)\le k$. In particular the original equality when tw$(G)=k$ follows from $\operatorname{tw}\le$ stw. More generally it is enough that every vertex set $S$ of size $k$ has at most two full components of $G-S$, where a component $C$ is \emph{full} if $N_{G}(C)=$S. We later give an exact separator criterion and explicit fixed-$k$ polynomial-time recognition, without requiring the stronger sufficient condition globally.
+\end{theorem}
+
+Choose a $k$-tree supergraph of $G$ and restrict it to $V(G)$, obtaining a chordal supergraph with clique number $\le k+1$. Delete as many added edges as possible while retaining chordality; $H$ is an inclusion-minimal triangulation of $G$, still of clique number $\le k+1$.
+
+\textbf{Lemma 1 (preservation).} For every clique $S$ of $H$, the components of $G-S$ and $H-S$ are exactly the same and have the same neighborhoods in $S$.
+
+\emph{Proof.} For each component $D$ of $G-S$ use the chordal induced subgraph $H[D\cup N_{G}(D)]$. Its intersection with $H[S]$ is $N_{G}(D),$ a clique, and intersections between distinct pieces are contained in S. Glue them to $H[S]$ by clique-sums: the union $H'$ is chordal, since an induced cycle of length $\ge 4$ cannot traverse a clique-separator into two distinct sides (two crossing vertices in the separator are adjacent and yield a chord, or the entire cycle belongs to one side). It includes all $G$ edges and is a subgraph of $H$, so minimality gives $H'=$H. The construction of $H'$ has no cross-component edge and no extra edge from $D$ to $S$ beyond $N_{G}(D)$; hence the conclusion. This is a self-contained proof of a classical preservation fact; Parra–Scheffler's 1997 minimal triangulation characterization and its later expositions give this property for minimal separators (see refs below).
+
+\textbf{Lemma 2.} If $S$ is a clique of $H$ of size $k$, then distinct $(k+1)$-cliques containing $S$ belong to distinct full components of $H-S$ (by their respective vertices outside $S$).
+
+\emph{Proof.} Suppose $u,\allowbreak v$ outside $S$ are both complete to $S$ and connected by a path in $H-$S. Take a shortest such path P, induced. For any $s$ in $S$, P starts and ends with neighbors of $s$. If some interior vertex is not adjacent to $s$, two consecutive $s$-neighbors along P surrounding a nonempty gap produce an induced cycle of length $\ge 4$ using $s$, impossible. Thus every P vertex is complete to S. Any edge of P now yields a $(k+2)$-clique, impossible. This shows separation, and fullness follows from adjacency of $u$ and $v$ to all of $S$.
+
+If $H$ has a $k$-clique $S$ in three or more distinct maximal cliques, each is a $(k+1)$-clique. By Lemma 2 and Lemma $1,\allowbreak G-S$ has at least three full components. Contract them each to one vertex and delete extraneous vertices/edges; the resulting minor contains $K_{3,\allowbreak k}$, with $S$ as the $k$-side. This proves the claimed obstruction. Under either assumed sufficient condition, no $k$-clique of $H$ occurs in three maximal cliques.
+
+\section{Explicit Completion to a Simple k-Tree (Padding Argument)}
+
+We give the useful more general lemma. Let $H$ be any chordal graph of clique number $\le k+1$ such that no $k$-set is included in three distinct maximal cliques. Then $H$ is a subgraph of a simple $k$-tree.
+
+Take a clique tree of $H$ (its bags are distinct maximal cliques, and the bags containing each vertex form a connected subtree). For disconnected $H$, connect its component clique trees by edges of empty intersection. Mark precisely the tree edges whose clique intersection has size $k$. Connected components formed by marked edges are our \emph{groups}.
+
+\entry{Any group of $\ge 2$ nodes consists of $(k+1)$-cliques. Root its tree at an arbitrary bag. Traversing parent before children, each child introduces a new vertex attached to the $k$ shared vertices; it did not occur earlier, by the running-intersection property. No $k$-clique is used twice for these attachments, because that would put it in $\ge 3$ distinct maximal bags. Thus each group already forms a simple $k$-tree on its union of vertices.}
+
+\entry{A one-node group is a maximal clique of size $\le k+1$; if necessary add new private dummy vertices to pad to $K_{k+1}$.}
+
+The quotient tree of groups is a tree, and across each of its edges the adjoining group vertex sets meet in exactly the separator $S$ of the original edge, with $|S|\le k-1$. When processing the tree rooted, the new group intersects the already processed groups in exactly its parent separator, again by running intersection. Dummies are globally private.
+
+\textbf{Free-face fact.} In any simple $k$-tree $A,$ a clique $S$ with $|S|\le k-1$ is contained in an unused $k$-clique $F$, meaning $F$ is in just one maximal $(k+1)$-clique. At the first occurrence of $S$ in a construction, at least $k+1-|S|\ge 2 k$-faces containing $S$ are unused: if introduced later they all contain the newly introduced vertex. Each subsequent attachment at a free $k$-face containing $S$ consumes one such face and creates $k-|S|$ new free $k$-faces containing S. This is $\ge 1$. If the attachment face does not contain $S$, it cannot consume one of these free faces. Thus their number never drops below2.
+
+\textbf{Glue operation.} Suppose simple $k$-trees $A,\allowbreak B$ share exactly $S, |S|=s<k$. Find unused $k$-faces $F_{A}\supset S$ and $F_{B}\supset$S. Set $r=k-s\ge 1,\allowbreak F_{A}=S\cup \{a1,\allowbreak \cdots$,ar$\},\allowbreak F_{B}=S\cup \{b1,\allowbreak \cdots$,br\}, all $a_{i}$ and $b_{i}$ distinct and outside S. Starting from A, attach $b1$ to $F_{A}$. Then for $i=2,\allowbreak \cdots ,\allowbreak r$, attach $b_{i}$ to $k$-face $S\cup \{b1,\allowbreak \cdots ,\allowbreak b_{i-1},\allowbreak a_{i},\allowbreak \cdots$,ar\}, the face left by dropping $a_{i-1}$ from the preceding new $(k+1)$-bag. The resulting last bag contains $F_{B}$, with $F_{B}$ unused. Next root the construction of $B$ at its unique $(k+1)$-clique containing $F_{B}$ and attach its remaining root vertex to $F_{B}$. Continue the construction of all other $B$ vertices in the order of a clique tree rooted at this bag. Such rerooting is valid since every edge in the clique tree of a $k$-tree has intersection $k$, and the running-intersection property assures new vertices.
+
+Every connector introduces a vertex not previously present. Each connector attachment face is free: after replacing $a_{i}$ by $b_{i}$, the resulting face contains the newly introduced $b_{i}$. Non-consecutive connector bags intersect in at most $k-1$ vertices. Aside from $F_{A}$, all $k$-faces of the first connector not containing new $B$ vertices are absent; analogously the only face of any connector lying entirely in $B$ that can equal a $B k$-face is $F_{B}$ (earlier connectors retain at least two A-only vertices). No $B$ construction reuses a face already occupied by a connector except its intended root attachment at $F_{B}$. Hence the union construction is a simple $k$-tree containing A and $B$.
+
+Applying this glue operation along the group tree gives a simple $k$-tree containing $H$, since original group intersections are cliques in both sides. This proves the padding lemma and completes the positive answer. No assertion is made that the host can always be on exactly $V(G)$; the original subgraph definition permits extra vertices.
+
+\section{Exact Separator Criterion}
+
+Call a set $S$ \emph{allowed} if $|S|<k$, or $|S|=k$ and $G-S$ has at most two full components. The following is equivalent to $\operatorname{stw}(G)\le k$:
+
+There exists a tree decomposition of width $\le k$, with adjacent bags distinct and neither adhesion size $>k$, whose every adhesion of size $k$ is allowed.
+
+Here adjacent bags are distinct; inclusion of one into another can be removed without losing coverage. An adhesion is the intersection of two adjacent bags.
+
+\textbf{Necessity.} Suppose $G$ is a subgraph of a simple $k$-tree on perhaps more vertices. Restrict the host to $V(G)$ and then shrink to a minimal triangulation $H$ of $G$ as earlier. Every $k$-clique of $H$ lies in at most two $(k+1)$-cliques, as the host has this property. Its maximal-clique tree gives width $\le k$ decomposition. If an adhesion $S$ of size $k$ were forbidden, Lemma 1 would give at least three full components of $H-$S. Every full component $D$ of a chordal graph at a clique $S$ contains a vertex complete to $S$: in the chordal induced graph $H[D\cup S]$, take a perfect elimination ordering ending with the clique $S$ (such an ordering follows by rooting its clique tree at a bag containing $S$). The induced $D$ is connected, and deleting a simplicial vertex from a nontrivial connected $D$ leaves it connected. Any $s\in S$ adjacent to the deleted vertex is also adjacent to each remaining neighbor of that vertex, by simpliciality. As $D$ shrinks, every $s$ that initially has a neighbor in $D$ keeps a neighbor until the last vertex. That last vertex is complete to S. Thus $\ge 3$ full components would furnish $\ge 3 (k+1)$-cliques containing $S$, impossible. All adhesions are allowed.
+
+\textbf{Sufficiency.} Given such a decomposition, make every bag a clique, producing a chordal supergraph $Q$ of $G$ by recursively gluing leaf bags over their clique adhesions. Find an inclusion-minimal triangulation $H\subseteq Q$. If a $k$-set $S$ appears in three distinct maximal cliques of $H$, then each is a $(k+1)$-clique and by Lemmas 1–$2 G-S$ has $\ge 3$ full components. Every clique of $Q$ lies in some original decomposition bag: the vertex-subtrees of the decomposition are pairwise intersecting for a clique, so by Helly for subtrees of a tree have a common node. The three cliques must therefore be three distinct bags (each size $k+1$). Every bag along any path between two of those contains S. Since adjacent bags are distinct of size $\le k+1$, their intersection has size exactly $k$ and equals $S$ (cannot be $k+1$). But that adhesion is forbidden, contradiction. Hence $H$ satisfies the padding lemma, so $\operatorname{stw}\le k$.
+
+This criterion does not require that all size-$k$ vertex sets be allowed, only those used as adhesions in a suitable decomposition.
+
+\section{Explicit Algorithm for Fixed k}
+
+List all $S$ of size at most $k$, all components $C$ of $G-S$ with $N_{G}(C)=S$, and include only allowed S. Process states $(S,\allowbreak C)$ in increasing $|C|$. The state succeeds if there exists a bag $\Omega$ with
+
+\[ S\subseteq \Omega \subseteq S\cup C, \Omega \cap C\ne \varnothing ,  |\Omega |\le k+1, \]
+
+such that for every component $D$ of $G[C-\Omega ]$, the set $S_{D}=N_{G}(D)$ is allowed with size $\le k$ and the earlier state $(S_{D},\allowbreak D)$ succeeds. Such $D$ is indeed a component of $G-S_{D}$, since its outside neighborhood is exactly $S_{D}$ by definition. Also $S_{D}\subseteq \Omega$ since $C$ has no external neighbors outside $S\subseteq \Omega$. Vacuous child requirement is permitted. Start from each connected component of $G$ with $S=\varnothing$; accept if and only if all succeed.
+
+A successful state yields an actual width $\le k$ decomposition of $G[S\cup C]$ after making $S$ a clique: take $\Omega$ as root, attach the child decompositions along $S_{D}$, whose root bags contain $S_{D}$. By construction parent-child bag intersection is exactly $S_{D}$ (child vertices outside $S_{D}$ lie in $D$), and each child root has at least one $D$ vertex so differs from the parent. Edges within $\Omega$ are covered; all remaining edges are in a child region; running intersection follows since children share only vertices in $\Omega$, and every shared vertex is in that child root. All adhesions allowed; joining initial components over empty sets preserves this. The separator criterion proves soundness.
+
+For completeness use a successful minimal triangulation $H$ as in the proof of the separator criterion. For any needed state $(S,\allowbreak C)$ with $S$ a clique in $H,\allowbreak C$ is a full component by Lemma 1. The last-vertex argument above gives a clique containing all vertices of $S$ and a vertex $u$ with $u\in C$. Choose any maximal clique $\Omega$ of $H[S\cup C]$ containing this set. It is an eligible root bag of size $\le k+1$. For every child $D$, by Lemma 1 for clique $\Omega ,\allowbreak N_{G}(D)=N_{H}(D),$ a clique subset of $\Omega$; it cannot equal $\Omega$ if $|\Omega |=k+1$ because fullness would furnish one more vertex complete to $\Omega$, contradicting clique number. If $|S_{D}|=k$ then fullness and at most two maximal cliques containing $S_{D}$ imply it is allowed. Recurse, reducing $|C|$. The algorithm finds at least these choices. Initial $S$ empty is a clique and each connected component is full wrt empty. Hence all genuine yes instances are accepted.
+
+Enumerating $\le O(n^{k+1})$ states and at most $O(n^{k+1-|S|})$ roots per state gives, for a fixed $k$, explicit polynomial time (e.g. $O(n^{2k+5})$ as a loose bound if neighbor sets and components are computed naively). Construction uses $O(n)$ original bags, since each root consumes at least one vertex of its separate $C$ and children partition the remainder; the padding/connector argument yields a finite simple $k$-tree host.
+
+The preservation property used in the argument is classical. See Parra and Scheffler~\cite{ref3} and Lemma 16 of \emph{Separator orders in interval, cocomparability, and AT-free graphs}~\cite{ref4}. For background on minimal triangulations see P. Heggernes, \emph{Minimal triangulations of graphs}, Discrete Math. 306 (2006), 297--317.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.ub.edu/comb/koljaknauer/stw.pdf}.
+\bibitem{ref2} \url{https://pageperso.lis-lab.fr/~kolja.knauer/stw.pdf}.
+\bibitem{ref3} \url{https://www.sciencedirect.com/science/article/pii/S0166218X97000413}.
+\bibitem{ref4} \url{https://www.sciencedirect.com/science/article/pii/S0166218X11000266}.
+\end{thebibliography}
+\end{document}

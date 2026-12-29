@@ -1,0 +1,208 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Rooted Enumerations and Layer Formulas for $k$-Arch Graphs}{Rooted Enumerations and Layer Formulas for k-Arch Graphs}
+\paperabstract{Canonical layers give formulas for graphs rooted at their starting clique. We develop the labeled and unlabeled counts in parallel and evaluate the latter by cycle types.}{arch graph, rooted enumeration}
+
+\section{Introduction}
+
+Starting from \(K_k\), add one vertex at a time, joining it to exactly \(k\) earlier vertices. The resulting graph is a \(k\)-arch graph. The chosen neighbors need not form a clique. In particular the resulting graph need not be a \(k\)-tree. We take \(k\ge1\) and \(n\ge k\).
+
+Lamathe~\cite{ref1} raised the unlabeled enumeration problem. Caminiti and Fusco~\cite{ref2} corrected the labeled recurrence and asked in Section 5 for a closed formula and for counts with a root. See also the survey of Bickle~\cite{ref3}. We distinguish a specified starting clique from a clique marked without regard to the construction order. In the first convention we require an ordering that starts with the specified clique.
+
+We use canonical layers to derive a determinant and a sum over compositions for labeled graphs. For the unlabeled and rooted versions we combine the layer decomposition with cycle types. The resulting sums require \(\exp(O(\sqrt n))\) arithmetic operations.
+
+\section{Canonical Layers}
+
+Every $k$-arch graph on $n\ge k$ has exactly $k n-C(k+1,\allowbreak 2)$ edges, and is $k$-degenerate. Conversely a $k$-degenerate graph reaching this edge bound has a reverse degeneracy order in which each inserted vertex has exactly $k$ earlier neighbors until the first $k$ vertices, which must form $K_{k}$; hence it is a $k$-arch graph. This proves the edge characterization. For $n\ge k+1$ minimum degree $\ge k$ (otherwise deleting a vertex of degree less than $k$ violates the bound on the remainder). For $n\ge k+2$, at least one vertex has degree $k$ by degeneracy.
+
+Crucially when $n\ge k+2$ no two degree-$k$ vertices can be adjacent. Removing two adjacent degree-$k$ vertices would leave $n-2\ge k$ vertices and exactly $k(n-2)-C(k+1,\allowbreak 2)+1$ edges, exceeding the bound on $k$-degenerate graphs. This argument is also a proof that an arbitrary simultaneous deletion $S$ of degree-$k$ vertices leaves a $k$-arch graph: $S$ is independent, so every vertex deleted loses precisely $k$ incident edges, and at least $k$ vertices remain (every deleted vertex requires $k$ distinct neighbors outside $S$).
+
+Simultaneously delete \textbf{all} degree-$k$ vertices whenever more than $k+1$ vertices remain. This terminates at $K_{s},\allowbreak s=k$ or $k+1$, called layer $L_{0}$. Reverse the deleted rounds to obtain layers $L_{1},\allowbreak \cdots ,\allowbreak L_{h}$ in increasing outward order. Each layer $L_{j},\allowbreak j\ge 1$, is independent, and each vertex in it chooses exactly $k$ distinct neighbors in the earlier layers (its parents). This decomposition is canonical, i.e. every graph isomorphism preserves it.
+
+We characterize precisely which such parent choices give the canonical layers:
+
+$(a)$ if $s=k$ and $h\ge 1$, then $|L_{1}|\ge 2$, with all its vertices adjacent to all of $L_{0}$;
+
+$(b)$ if $s=k+1$ and $h\ge 1$, then every vertex of $L_{0}$ is a parent of at least one vertex in $L_{1}$;
+
+$(c)$ for $j\ge 2$, every vertex of $L_{j-1}$ is a parent of at least one vertex in $L_{j}$.
+
+The case $h=0$ is simply $K_{s}$.
+
+Necessity: just before $L_{j}$ is peeled, each vertex in $L_{j-1}$ (unless in the base) has $k$ parents and must have degree strictly larger than $k$, so has a child in $L_{j}$. In case $(b)$ core degree is intrinsically $k$ and the same argument applies. In case $(a)$ core intrinsic degree $k-1$ and first layer sees the entire core; at this stage its vertices are not peeled, so each has degree at least $k+1$, requiring $|L_{1}|\ge 2$.
+
+Sufficiency: starting with $K_{s}$ and adding prescribed parent sets produces a $k$-arch graph. At each reverse stage $j\ge 1$, all $L_{j}$ vertices have degree $k$ when higher layers have been removed. Every remaining lower non-core vertex still has its $k$ parents and at least one child in its consecutive next layer, by $(c)$. Each core vertex has $>k$ neighbors by $(a)$ or $(b)$. Thus the degree-$k$ vertices are exactly $L_{j}$, and the synchronous peeling gives precisely the prescribed layers; it stops at $K_{s}$.
+
+\section{Labeled Closed Formulas}
+
+Write $a(n,\allowbreak k)$ for the count on a fixed $n$-element label set. The initial $a(k,\allowbreak k)=a(k+1,\allowbreak k)=1$. For $n\ge k+2$ inclusion-exclusion on the events that each specified vertex has degree $k$ gives the much simpler one-variable recurrence
+
+$a(n,\allowbreak k)=\sum _{m=k}^{n-1} (-1)^{n-m+1} C(n,\allowbreak m) C(m,\allowbreak k)^{n-m} a(m,\allowbreak k)$. (1)
+
+Indeed, for any specified set $S$ of $n-m$ degree-$k$ vertices, these vertices are independent, and the remainder is a $k$-arch graph on $m$ labels. Conversely any such graph with each vertex in $S$ independently choosing $k$ neighbors in the remainder has the required property, and no edges inside $S$; this counts the intersection exactly. Sets with $m<k$ cannot occur.
+
+The following determinant is an explicit closed formula. Let $T$ be the $(n-k+1)\times (n-k+1)$ lower-triangular matrix indexed by $i,\allowbreak j=k,\allowbreak \cdots ,\allowbreak n$, with
+
+$T_{ij} = (-1)^{i-j} C(i,\allowbreak j) C(j,\allowbreak k)^{i-j}$ for $i\ge j$, and 0 otherwise.
+
+Its diagonal is 1. Put $b=(1,-k,\allowbreak 0,\allowbreak \cdots ,\allowbreak 0)^{T}$ (only the first entry when $n=k$). Equation (1) with the bases says $T(a(k,\allowbreak k),\allowbreak \cdots ,\allowbreak a(n,\allowbreak k))^{T}=b$. Therefore $a(n,\allowbreak k)=\det (T$ with its last column replaced by $b$), by Cramer's rule. All entries are explicit elementary integers. Equivalently the formal power series satisfies
+
+$\sum _{m\ge k} a(m,\allowbreak k)x^{m} \exp (-C(m,\allowbreak k)x)/m! = x^{k}/k! - k x^{k+1}/(k+1)$! .
+
+Computing (1) for all orders up to $n$ requires $O(n^{2})$ arithmetic operations after binomial/power tables (or $O(n^{2} \log  n)$ elementary multiplication operations using binary powering).
+
+Here is a separate, nonrecursive sum with nonnegative combinatorial factors, from the canonical layers, avoiding an alternating graph-count recurrence. For $r\ge b\ge 1$ and $a\ge 1$ define
+
+$W_{k}(r,\allowbreak b,\allowbreak a) = \sum _{i=0}^{b} (-1)^{i} C(b,\allowbreak i) C(r-i,\allowbreak k)^{a}$,
+
+with binomials zero when the upper argument is below $k$.
+
+This is the number of independent choices of $k$-subsets of $r$ available parents for a distinguishable new vertices, whose union covers a designated $b$-element set, by inclusion-exclusion.
+
+For each $s\in \{k,\allowbreak k+1\}$ and each composition $(s_{1},\allowbreak \cdots ,\allowbreak s_{h})$ of $n-s$ into positive integers (empty if $n=s$), with $s_{0}=s$ and $r_{j}=s_{0}+\cdots +s_{j-1}$, retain the composition if $s\ne k$ or $h=0$ or $s_{1}\ge 2$. Put $w_{1}=1$ if $s=k$ and $h\ge 1$; otherwise use $w_{j}=W_{k}(r_{j},\allowbreak s_{j-1},\allowbreak s_{j})$ for all $j\ge 1$. Then
+
+$a(n,\allowbreak k) = \sum _{retained compositions} [n!/(\prod _{j=0}^{h} s_{j}!)] \prod _{j=1}^{h} w_{j}$. (2)
+
+All factors count concrete choices of parent sets, and the multinomial counts the unique labeled layer partition. The sum includes both $s$ possibilities but never double-counts a graph because the base and layers are canonical. This is a finite explicit answer, not a recursively defined graph count.
+
+\section{Unlabeled Closed Formula by Cycle Types}
+
+For a permutation of cycle type $\lambda  (a$ multiset of positive cycle lengths), put $z_{\lambda }=\prod _{c} c^{m_{c}} m_{c}$!, where $m_{c}$ is the multiplicity of cycle length $c$. There are $|\lambda |!/z_{\lambda }$ permutations of that type, with $|\lambda |$ the sum of lengths.
+
+Fix a retained layer-size composition from \S 3. The group $\prod  S_{s_{j}}$ acts on all parent assignments by simultaneous relabeling within each layer. Its orbits are exactly the graph isomorphism types with these layer sizes. Burnside's lemma can now be evaluated by explicit coefficients rather than enumerating graphs.
+
+For a multiset $\lambda$ of prior cycle lengths and positive integer $\ell$, define
+
+$I_{k}(\lambda ,\allowbreak \ell ) = [x^{k}] \prod _{c\in \lambda } (1+x^{c/\gcd (c,\allowbreak \ell )})^{\gcd (c,\allowbreak \ell )}$.
+
+A permutation cycle of length $c$ splits into $\gcd (c,\allowbreak \ell )$ cycles under the $\ell$th power. Thus I counts its invariant $k$-subsets, because an invariant subset is a union of these cycles.
+
+Suppose $\lambda$ is the multiset union of the earlier layer cycle types; $\beta$ is the cycle type of the immediately preceding layer (a submultiset of $\lambda$), and $\gamma$ is the cycle type of the current layer. A parent assignment fixed by these permutations is determined independently on each cycle of the current layer, length $\ell$: choose the $k$-parent subset of a representative, then transport it round by the earlier permutation. Consistency on return demands precisely invariance under its $\ell$th power. Conversely all these choices create a fixed assignment.
+
+The union of all parent subsets is invariant under the earlier permutation. Hence to meet the coverage requirement for the previous layer it suffices to hit every \textbf{cycle} of that layer, which then covers every one of its members. Inclusion-exclusion over missed cycles gives
+
+$F_{k}(\lambda ,\allowbreak \beta ,\allowbreak \gamma ) = \sum _{\tau \subset _{multi} \beta } (-1)^{\#cycles(\tau )}$
+
+\[ [\prod _{c} C(m_{c}(\beta ), m_{c}(\tau ))] \prod _{\ell \in \gamma } I_{k}(\lambda \setminus \tau , \ell ). \tag{3} \]
+
+The binomial multiplicities choose distinguishable missed cycles of equal lengths. Here $\lambda \setminus \tau$ removes those cycles in the prior permutation; it is valid to exclude their full supports before counting invariant parent sets. This is an exact nonnegative fixed-assignment count. If $s=k$ and $j=1$ all parents are the whole core and the factor is 1, with no coverage test necessary.
+
+For each composition and each tuple of integer partitions $\lambda _{j}$ of $s_{j}$, write $\Lambda _{j-1}=\lambda _{0}\cup \cdots \cup \lambda _{j-1}$ as multiset union. Define $f_{j}=F_{k}(\Lambda _{j-1},\allowbreak \lambda _{j-1},\allowbreak \lambda _{j})$ except $f_{1}=1$ in the $s=k$ initial case. Then
+
+$u(n,\allowbreak k) = \sum _{retained compositions} \sum _{partitions \lambda _{j}\vdash s_{j}}$
+
+\[ [\prod _{j=1}^{h} f_{j}] / [\prod _{j=0}^{h} z_{\lambda _{j}}]. \tag{4} \]
+
+The denominator is exactly the normalized Burnside weight for the stated product action. It is independent of label choices; compositions here have no multinomial, since the isomorphic graph may always be labeled with a fixed block partition of those sizes. This is a general explicit formula for unlabeled enumeration.
+
+For a distinguished vertex (root), a fixed graph with a chosen root is a fixed graph together with one of the fixed points of the permutation tuple. Thus multiply each summand of (4) by $\sum _{j} m_{1}(\lambda _{j})$ to obtain the number of isomorphism classes of vertex-rooted $k$-arch graphs. Labeled rooted graphs count as $n a(n,\allowbreak k)$ for a freely marked root, or $a(n,\allowbreak k)$ for a prescribed root label.
+
+\section{Starting-Clique-Rooted Versions}
+
+The original wording does not define rooted. Another natural root is a distinguished clique of size $s=k$ or $k+1$ from which the graph can actually be built by $k$-attachments. This is different from a mere arbitrary vertex or even a marked clique. A valid construction from the root is assumed.
+
+Freeze the root $K_{s}$, and simultaneously peel all degree-$k$ vertices outside it until it remains. This algorithm reaches the specified clique whenever the rooted construction exists: if $v$ is any outside-root vertex of degree $k$ at a stage, in a valid deletion order its degree on deletion must still be $k$ (because it lies in a $k$-arch graph of at least $k+1$ vertices). Thus it cannot be adjacent to any vertex deleted earlier in that order. Moving $v$ to the front leaves those earlier deletion degrees unchanged, and gives a valid order. Repeat to delete an entire simultaneous layer; such leaves are independent whenever $n\ge k+2$, and at $n=k+1$ with $s=k$ only one vertex is outside the root. This proves well-defined canonical root-preserving layers.
+
+Now $L_{0}$ is the specified core; there is no degree requirement on the root itself. Hence replace the first-layer rule by arbitrary size $\ge 1$ and arbitrary $k$-parents in the root; keep $(c)$ among non-core layers. The same necessity/sufficiency proof applies to outside-root vertices. In the labeled formula use only the given $s$ and first factor $C(s,\allowbreak k)^{s_{1}}$. In the unlabeled Burnside formula use only that $s$ and first factor $\prod _{\ell \in \lambda _{1}} I_{k}(\lambda _{0},\allowbreak \ell )$, with every composition allowed. The other factors are unchanged. For a root with its vertices individually distinguished, only the identity cycle type on the root is used and its weight becomes 1 rather than $1/s$!; for a fixed unordered distinguished root set with labels, use the multinomial on non-root vertices only. These formulas distinguish the relevant rooted conventions.
+
+If instead an arbitrary clique is merely marked, not required to be a starting clique, (4) extends as follows. For each permutation tuple, choose an invariant subset of exactly the desired total size as the prospective marked clique: it consists of a union of core cycles and at most one fixed point in each noncore independent layer. In each marked noncore vertex's parent choice require inclusion of all earlier marked points (these are an invariant subset of the prior permutation). In each inclusion-exclusion term (3) for that vertex, the count is zero if an excluded missed cycle hits the required points, otherwise the count is $I_{k-q}(\lambda \setminus \tau \setminus$ required cycles,1), where $q$ is the number of required points. Unmarked domain cycles retain usual factors. Sum over the choices of marked core cycles and fixed vertices, multiplying by their binomial/multiplicity counts. Since adjacency among marked vertices is exactly these parent containments, this gives an explicit finite marked-clique count too. For individually ordered marked vertices, restrict to choices fixed pointwise and multiply by the number of orders.
+
+\section{Subexponential Dynamic Programming}
+
+For unrooted (4) or vertex-rooted counts, keep for each total order $r$ the state $(\Lambda ,\allowbreak \beta )$, where $\Lambda$ is the cumulative multiset of prior cycle lengths and $\beta$ is that of the last layer. Its weight aggregates all preceding terms including their reciprocal $z$ factors. Initialize each partition $\lambda$ of $k$ and $k+1$ with state $(\lambda ,\allowbreak \lambda )$, weight $1/z_{\lambda }$. At any state of order $r<n$ append any partition $\gamma$ of a positive additional size $a\le n-r$; if $r=k$ require $a\ge 2$ and first factor 1, otherwise use $F_{k}(\Lambda ,\allowbreak \beta ,\allowbreak \gamma )$. Multiply by $1/z_{\gamma }$ and add to state $(\Lambda \cup \gamma ,\allowbreak \gamma )$ at order $r+a$. This enforces exactly the retained compositions. For rooted start clique variants initialize only one core size and adjust first factor as \S 5. For a vertex root, carry both the total weight $W$ and the weight $R$ times the number of fixed points accumulated. With transition factor $f$ the update is ($W,\allowbreak R)\to$ (fW, $f(R+m_{1}(\gamma )W)$). Sum weights of all states at the desired $n$.
+
+The state count is $\exp (O(\sqrt{n}))$: a state is equivalent to an ordered pair of partitions $(\Lambda \setminus \beta ,\allowbreak \beta )$ of sizes summing to at most $n$. Classical partition bound $p(j)=\exp (O(\sqrt{j}))$ gives at most polynomial $n$ times $\exp (O(\sqrt{n}))$ such pairs. The same bound counts possible $\gamma$ transitions and possible excluded cycle submultisets $\tau $ (indeed $\tau ,\allowbreak \beta \setminus \tau$ form a partition pair). For each term evaluating the invariant-subset coefficient needs only polynomial operations via truncated polynomial products of degree $\le k\le n$. Therefore the total arithmetic operation count is $\exp (O(\sqrt{n}))$. Rational denominators in each partial term divide $n$!: products of each layer $z$ divide the product of layer factorials, which divides $n$!. The aggregate numerator and all combinatorial factors have polynomial bitlength: at most $2^{O(n^{2})}$ assignments per fixed labeled structure, at most $\exp (O(n \log  n))$ choices of layer and cycle data, and denominator $n$!. Thus exact bit complexity is $\exp (O(\sqrt{n}))$ times polynomial in $n$. This algorithm does not claim the same subexponential bound for every optional marked-clique variant, although its explicit formula remains valid.
+
+\section{Comparison with Known Enumerations}
+
+The source's 2007 recurrence and correction of 2004 are credited. The 2024 survey \S 5.1 reprints the old recurrence and explicitly indicates absence of an explicit labeled formula. Unlabeled small counts formerly in that survey (including an erroneous 62 at $n=7,\allowbreak k=2$) were superseded/corrected by existing numerical databases. OEIS~\cite{ref4} lists Type-I Henneberg graphs $=$ maximal 2-degenerate graphs; Feb 2026 Bickle annotation confirms the equivalence, and lists 61 at $n=7$ and subsequent known values. It credits Christoph Koutschan's graph generator / Martin Larsson's nauty plugin, and Georg Grasegger's 2026 finite dataset~\cite{ref5}. Larger $k$ are covered in OEIS $A395194,\allowbreak A395410,\allowbreak A396892$–$A396894$ from finite enumeration datasets. These are useful verification targets, not new numerical counts claimed here. The novelty claimed is a general arithmetic formula and a compressed exact computation, not first finite enumeration.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://cs.uwaterloo.ca/journals/JIS/VOL7/Lamathe/lamathe2.pdf}.
+\bibitem{ref2} \url{https://cs.uwaterloo.ca/journals/JIS/VOL10/Caminiti/caminiti.pdf}.
+\bibitem{ref3} \url{https://digitalcommons.georgiasouthern.edu/tag/vol0/iss1/5/}.
+\bibitem{ref4} \url{https://oeis.org/A273468/internal}.
+\bibitem{ref5} \href{https://doi.org/10.5281/zenodo.18570094}{doi:10.5281/zenodo.18570094}.
+\end{thebibliography}
+\end{document}

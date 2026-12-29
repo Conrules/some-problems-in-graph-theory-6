@@ -1,0 +1,140 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Chromatic Capacity Beyond the Complete Graph at Fixed Maximum Degree}{Chromatic Capacity Beyond the Complete Graph at Fixed Maximum Degree}
+\paperabstract{Connected six-regular graphs on every positive multiple of sixteen vertices can have chromatic capacity three. The complete graph of the same degree has capacity two.}{chromatic capacity, maximum degree}
+
+\section{Introduction}
+
+A labeling of the edges of \(G\) with \(k\) colors is an emulsion if every assignment of the same \(k\) colors to the vertices produces an edge whose two ends have its color. The chromatic capacity \(\operatorname{cap}(G)\) is the largest such \(k\). Merging colors shows that an emulsion then exists for every smaller positive number of colors.
+
+Huizenga~\cite{ref1,ref2} asked in Problem 30 whether \(\operatorname{cap}(G)\) can exceed \(\operatorname{cap}(K_{\Delta(G)+1})\). We answer this affirmatively for maximum degree six. The value for \(K_7\) follows from Proposition 1 of Erdős and Gyárfás~\cite{ref3}. We include a direct proof.
+
+\begin{theorem}
+For every integer \(t\ge1\), there is a connected \(6\)-regular graph \(G\) of order \(16t\) with \(\operatorname{cap}(G)=3>2=\operatorname{cap}(K_7)\).
+\end{theorem}
+
+\section{Construction}
+
+Use three edge colors $R,\allowbreak B$,G. Take four disjoint copies $Q_{1},\allowbreak Q_{2},\allowbreak Q_{3},\allowbreak Q_{4}$ of $K_{4}$. In each $K_{4}$ color a $4$-cycle $R$ and its two diagonals $B$.
+
+A vertex assignment using only $R$ and $B$ cannot be compatible in any such block: the $R$-vertices must be independent in the red 4-cycle, so there are at most two. If there are exactly two they form an opposite pair and the remaining opposite pair is a blue edge; if fewer there are at least three blue vertices including a blue edge. Thus every compatible three-coloring would have to choose at least one $G$-colored vertex in each block.
+
+Assign formal literal labels (these are not vertex colors) to the four vertices of each block as follows, listing multiplicities:
+
+\[ Q_1=(x,a,a,a),\quad Q_2=(x,x,\neg a,\neg a),\quad Q_3=(\neg x,b,b,b),\quad Q_4=(\neg x,\neg x,\neg b,\neg b). \]
+
+
+For each variable join every positively labeled occurrence to every negatively labeled occurrence by a $G$-labeled edge. No such pair lies within a block; the three sets of green edges are disjoint complete bipartite components $K_{3},\allowbreak 3,\allowbreak K_{3},\allowbreak 2,\allowbreak K_{3},\allowbreak 2$ in the green-edge subgraph. Hence this is a finite simple graph with no overlaps with the red or blue edges.
+
+The green vertices of any compatible vertex coloring form an independent set in the green-edge subgraph; for each variable they therefore use at most one of its two literal signs. Choose a Boolean assignment making every represented sign true (if neither sign is represented assign arbitrarily). Every block must contain a green vertex, so the assignment would satisfy
+
+\[ (x\lor a)\land(x\lor\neg a)\land(\neg x\lor b)\land(\neg x\lor\neg b). \]
+
+
+The first two clauses force $x$ to be true, whereas the last two force $x$ to be false, a contradiction. The labeling is an emulsion with three colors.
+
+All vertices have internal degree three. For both signs of $x$ and the negative signs of $a,\allowbreak b$, the green degree is three; the six positive $a,\allowbreak b$ vertices have green degree two. The maximum degree is exactly six and the graph is connected: the $x$ component connects the first two blocks to the last two, and the a and $b$ components link each of the corresponding pairs. Add a matching between the three positive a vertices and the three positive $b$ vertices. There were no edges between those sets. Label these extra edges arbitrarily. The emulsion remains, and the resulting graph is connected and 6-regular.
+
+For every $t\ge 1$, take $t$ disjoint copies of the uncompleted 16-vertex graph. Add the matching from the three positive a vertices of copy $i$ to the three positive $b$ vertices of copy $i+1$ modulo $t$. The result is connected, simple and 6-regular: each original copy remains connected, the added matches link consecutive copies, and exactly the six degree-five vertices in each copy receive one edge. Extend the emulsions (for instance give the new edges color $R$). The restriction of any adapted coloring to one original copy would contradict its emulsion.
+
+An arbitrary edge labeling with four colors on a $6$-regular graph always admits an adapted vertex coloring. Orient an Euler tour in each connected component; every vertex has exactly three outgoing edges. Give each vertex a color not used by its outgoing edge labels, which is possible among four colors. On any edge the tail does not receive the edge label, so it is not monochromatic in the forbidden sense. Thus the capacity of every constructed graph is exactly three.
+
+\section{The Reference Capacity Cap(K7)=2 (Also EG 1999)}
+
+The red-cycle/blue-diagonal labeling of $K_{4}$ above is an emulsion with two colors, and a subgraph emulsion extends to its supergraph by labeling the remaining edges arbitrarily, proving cap$(K_{7})\ge 2$.
+
+Consider an arbitrary assignment of three edge colors on $K_{7}$. We show that a compatible assignment of the three colors to vertices exists. If a monochromatic $K_{4}$ has edge color 1, assign its four vertices color 2. The other three vertices can be assigned 1 and 3: take any pair and give both a color from $\{1,\allowbreak 3\}$ different from that pair's edge, then give the remaining vertex the other color. Edges between the groups do not cause conflicts.
+
+Otherwise, if there is a monochromatic triangle $T$ of color 1, its remaining four vertices contain an edge of color 2 or 3 (otherwise they form a monochromatic $K_{4}$). Relabel so that it is color 2. Assign $T$ color 2. Split the remaining four into a pair on the chosen edge and the complementary pair. The chosen pair can receive either 1 or 3; select the color of the complementary pair to differ from its edge label, and assign the other color to the chosen pair. Again all constraints are met.
+
+Finally, suppose there is no monochromatic triangle. Some triangle has pattern $a,\allowbreak a,\allowbreak b$ with $a\ne b$: at any vertex two of its six incident edges have the same color, and the third edge of their triangle cannot have that color. Let $c$ be the remaining color. If the complementary four vertices have a $c$-edge, assign the triangle color $c$ (its edges are all a or $b$). Split the four into a pair on the $c$-edge and the other pair; assign the pairs distinct colors $a,\allowbreak b$, choosing the second pair's color different from its edge label. If the complementary four have no $c$-edge, give them all $c$, and give the endpoints of the triangle's $b$-edge color a and its third vertex color $b$. In both cases edges between different colors are harmless. This covers every three-edge labeling. By downward monotonicity of the possible emulsion sizes there is no emulsion of size $\ge 3$, so cap$(K_{7})=2$.
+
+Our 6-regular family has $\operatorname{cap}(G)=3>2=\operatorname{cap}(K_{\Delta(G)+1})$. This fully answers Problem 30. As a further elementary bound, any graph with maximum degree at most four admits an orientation of maximum outdegree two (add dummy edges to pair odd-degree vertices and orient Euler circuits), giving an adapted three-coloring for any three-label assignment. This observation does not classify degree five; neither the minimum order nor minimum degree is asserted.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.disc.2006.10.021}{doi:10.1016/j.disc.2006.10.021}.
+\bibitem{ref2} \url{https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/1/167257/files/2023/06/ChromaticCapacity.pdf}.
+\bibitem{ref3} \url{https://www.renyi.hu/~gyarfas/Cikkek/92_splitandbalanced.pdf}.
+\end{thebibliography}
+\end{document}

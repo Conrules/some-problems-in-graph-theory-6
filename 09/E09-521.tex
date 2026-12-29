@@ -1,0 +1,223 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Critical Window for Distinct Induced Subgraphs of a Random Graph}{A Critical Window for Distinct Induced Subgraphs of a Random Graph}
+\paperabstract{We determine the limiting proportion of nonisomorphic induced subgraphs in the window about twice the logarithmic connectivity scale.}{induced subgraph, random graph}
+
+\section{Introduction}
+
+Write \(\mu(G)\) for the number of isomorphism classes of induced subgraphs of \(G\), including the empty graph. Every subset of \(V(G)\) gives one induced subgraph, so \(\mu(G)\le2^n\). For \(G\sim G(n,p)\) with \(p\le1/2\), Krivelevich and Zhukovskii~\cite{ref1,ref2} proved that \(\mu(G)/2^n\) tends in probability to zero when \(np\le(2-\epsilon)\ln n\) and to one when \(np\ge(2+\epsilon)\ln n\), for every fixed \(\epsilon>0\). They asked what happens when \(np=(2+o(1))\ln n\). We determine the limiting profile throughout this range.
+
+\begin{theorem}
+Suppose \(p=(2\ln n+c_n)/n\), where \(c_n=o(\ln n)\). Put \(\lambda(c)=e^{-c/2}/2\) and \(F(c)=(1+\lambda(c))e^{-\lambda(c)}\). Then
+\[ \frac{\mu(G)}{2^n}-F(c_n)\longrightarrow0\quad\text{in }L^2\text{ and in probability}. \tag{1} \]
+\end{theorem}
+
+In particular, if \(c_n\to c\) the limiting proportion is \(F(c)\), with \(F(-\infty)=0\) and \(F(+\infty)=1\). Taking complements gives the corresponding window near edge probability one.
+
+For finite \(c\), put \(\lambda=\lambda(c)\). Choose a vertex subset \(S\) uniformly, independently of \(G\). We show that the number of subsets inducing graphs isomorphic to \(G[S]\) converges in distribution to \(\binom{I+J}{I}\), where \(I,J\) are independent Poisson variables of mean \(\lambda\). The empirical proportion of subsets of each fixed multiplicity also converges in probability to the corresponding mass. In particular, multiplicity one corresponds to \(I=0\) or \(J=0\), giving limiting proportion \(2e^{-\lambda}-e^{-2\lambda}\).
+
+\section{Isomorphisms Between Induced Subgraphs}
+
+Fix a set \(S\) of \(m\) vertices with \(|m-n/2|\le n^{2/3}\). All estimates below are uniform over such \(S\). Write \(q=1-p\). For a bijection \(\varphi:S\to S'\), let \(H_\varphi\) be the event that \(\varphi\) is an isomorphism from \(G[S]\) to \(G[S']\). We allow \(S'=S\). Put
+
+\[
+A=\{v\in S:\varphi(v)\ne v\},\quad B=\varphi(A),\quad F=S\setminus A,\quad
+k=|A|,\quad \ell=|S\setminus S'|.
+\]
+
+Then \(A,B\) are disjoint from \(F\), and \(|A\setminus B|=|B\setminus A|=\ell\). For fixed \(k\ge1\) and \(0\le\ell\le k\), there are at most
+
+\[
+\binom mk\binom{n-m}{\ell}\binom k\ell k!
+\le\frac{2^k n^{k+\ell}}{\ell!} \tag{2}
+\]
+
+such maps. Indeed, choose \(A\), the \(\ell\) images outside \(S\), the \(k-\ell\) images in \(A\), and a bijection from \(A\) to \(B\).
+
+Let \(X_e\) indicate the presence of the edge \(e\). The event \(H_\varphi\) imposes the equalities \(X_e=X_{\varphi(e)}\) for \(e\in\binom S2\). Since the map on pairs is injective, the arcs \(e\to\varphi(e)\) form disjoint paths and cycles, including loops. Conditional on \(H_\varphi\), distinct components are independent. In a component of \(r\ge2\) distinct pairs the variables must agree, so their common value is one with probability \(p^r/(p^r+q^r)\le(p/q)^r\). A loop meeting \(A\) corresponds to a transposition of two vertices of \(A\). There are at most \(k/2\) such loops, each retaining its Bernoulli distribution of parameter \(p\).
+
+Let \(Z\) count the edges of \(G[S]\) meeting \(A\), and put \(y=n^{1/4}\). At most \(km\) nontrivial components contain pairs contributing to \(Z\). Each component of order \(r\ge2\) contributes at most \(r\) when its variables are one. Its factor in the conditional expectation of \(y^Z\) is at most \(1+(py/q)^r\le1+(py/q)^2\), since \(p\le3\ln(n)/n\) eventually. The loop factors are at most \(1+py\). Hence
+
+\[
+\mathbb E(y^Z\mid H_\varphi)
+\le\exp\big(km(py/q)^2+kpy/2\big)=\exp(o(k)), \tag{3}
+\]
+
+where \(np^2y^2=O(\ln^2(n)/\sqrt n)=o(1)\) and \(py=o(1)\). In particular, for \(z\ge0\),
+
+\[
+\Pr(H_\varphi,\ Z\ge z)\le\Pr(H_\varphi)\exp(o(k))n^{-z/4}. \tag{4}
+\]
+
+We also need a bound on \(\Pr(H_\varphi)\) for small \(k\). Consider the arcs \(u\to\varphi(u)\) on \(A\cup B\). Their components have orders \(r\ge2\) summing to \(k+\ell\). For each \(w\in F\), its adjacency indicators to all vertices in one component must agree. These requirements use disjoint sets of edges over all choices of \(w\) and the component. Since \(\ln(p^r+q^r)=r\ln q+\ln(1+(p/q)^r)\le-pr+O(p^2)\) uniformly for \(r\ge2\), we obtain
+
+\[
+\Pr(H_\varphi)\le
+\exp\big(-p(m-k)(k+\ell)+O(mp^2(k+\ell))\big). \tag{5}
+\]
+
+\section{The Nonisolated Vertices}
+
+Suppose that \(c_n\) tends to a finite number or to \(+\infty\). Then \(pm\ge\ln n-O(1)\). Take \(\varepsilon=1/1000\). For \(k\le\varepsilon n\), we have \(pk(k+\ell)\le6\varepsilon k\ln n\) and \(mp^2=o(1)\), so (5) gives
+
+\[
+\Pr(H_\varphi)\le n^{-k-\ell}\exp\big(O(k)+6\varepsilon k\ln n\big). \tag{6}
+\]
+
+Let \(I\) be the number of isolated vertices of \(G[S]\). Since \(\mathbb E I=mq^{m-1}=O(1)\), we have \(\Pr(I>K)=O(1/K)\). On \(I\le K\), if \(k\ge2K\) then at least \(k/2\) moved vertices are nonisolated. Each edge counted by \(Z\) meets at most two such vertices, so \(Z\ge k/4\). By (2), (4) and (6), the probability that \(I\le K\) and some isomorphism moves between \(2K\) and \(\varepsilon n\) vertices is at most
+
+\[
+\sum_{2K\le k\le\varepsilon n}\sum_{\ell=0}^k
+\frac{2^k}{\ell!}\exp(O(k))n^{-(1/16-6\varepsilon)k}=o(1),
+\]
+
+since \(\sum_{\ell\ge0}1/\ell!=e\) and \(1/16>6\varepsilon\). For \(1\le k<2K\), moving a nonisolated vertex implies \(Z\ge1\). Now (5) gives \(\Pr(H_\varphi)\le n^{-k-\ell}\exp(O_K(1))\). The additional factor \(n^{-1/4}\) in (4) makes the sum over these finitely many \(k,\ell\) tend to zero.
+
+For \(k\ge\varepsilon n\), put \(b=\lfloor\ln\ln n\rfloor\). The expected number of vertices of \(G[S]\) of degree less than \(b\) is at most
+
+\[
+m(b+1)e^{-p(m-1-b)}\max\{1,(emp)^b\}
+\le\exp(O((\ln\ln n)^2))=n^{o(1)},
+\]
+
+by summing the binomial probabilities. Thus with high probability fewer than \(\varepsilon n/2\) vertices have degree less than \(b\). On this event every such moved set has at least \(k/2\) vertices of degree at least \(b\), giving \(Z\ge kb/4\). Applying (4) with \(\Pr(H_\varphi)\le1\) and summing (2) gives at most \(\sum_{k\ge\varepsilon n}e\,2^k n^{2k}\exp(o(k))n^{-kb/16}=o(1)\). This estimate uses only the events \(H_\varphi\cap\{Z\ge kb/4\}\), so no conditioning on the exceptional degrees is needed.
+
+Letting \(K\to\infty\), we have proved that with high probability every isomorphism from \(G[S]\) to any \(G[S']\) fixes each nonisolated vertex of \(G[S]\). This also holds for a uniform random \(S\) independent of \(G\), since its size lies in the prescribed interval with high probability.
+
+\section{The Size of an Isomorphism Class}
+
+Suppose \(c_n\to c\in\mathbb R\). Let \(J\) count the vertices outside \(S\) with no neighbors in \(S\). It is independent of \(G[S]\) and has the binomial distribution with parameters \(n-m,q^m\). For a nonnegative integer \(r\), write \((x)_r=x(x-1)\cdots(x-r+1)\). For fixed \(r\),
+
+\[
+\mathbb E(I)_r=(m)_r q^{r(m-r)+\binom r2}\longrightarrow\lambda^r,\qquad
+\mathbb E J=(n-m)q^m\longrightarrow\lambda.
+\]
+
+Indeed, the chosen \(r\) vertices must have no edges among them or to the remaining \(m-r\) vertices. Thus \(I,J\) converge jointly to independent Poisson variables of mean \(\lambda\).
+
+Let \(C\) be the set of nonisolated vertices in \(G[S]\). Write \([S]_G=\{S':G[S']\cong G[S]\}\). By the preceding section, with high probability each member of \([S]_G\) consists of \(C\) and \(I\) mutually nonadjacent vertices outside \(C\) with no neighbors in \(C\). Conversely any such choice gives a member of \([S]_G\).
+
+Conditional on \(G[S]\) with \(I\le K\), the probability that some vertex outside \(S\) has no neighbors in \(C\) but has a neighbor in \(S\setminus C\) is at most \(nq^{m-K}Kp=o(1)\) for fixed \(K\), since \(q^m=\Theta(1/n)\). Furthermore, the set of \(J\) outside vertices is determined by the edges crossing \(S\). Given this set and \(J\le K\), the probability of an edge within it is at most \(\binom K2p=o(1)\). By tightness we may let \(K\to\infty\). Consequently the eligible vertices form an independent set of size \(I+J\) with high probability, and hence
+
+\[
+|[S]_G|=\binom{I+J}I\quad\text{with high probability}. \tag{7}
+\]
+
+\section{The First and Second Moments}
+
+Each isomorphism class of size \(h\) contributes \(h\) summands of weight \(1/h\). For a uniform random subset \(S\) independent of \(G\) we therefore have
+
+\[
+\frac{\mu(G)}{2^n}=\mathbb E\left(\left.\frac1{|[S]_G|}\right|G\right). \tag{8}
+\]
+
+By (7) and boundedness of the weights, the expectation of this ratio tends to
+
+\[
+e^{-2\lambda}\sum_{r,s\ge0}\frac{\lambda^{r+s}}{r!s!}\frac{r!s!}{(r+s)!}
+=e^{-2\lambda}\sum_{j\ge0}(j+1)\frac{\lambda^j}{j!}
+=(1+\lambda)e^{-\lambda}=F(c).
+\]
+
+For the second moment choose \(S,T\) independently and uniformly, independently of the same graph \(G\). With high probability \(|S|,|T|=n/2+O(n^{2/3})\) and \(|S\cap T|=n/4+O(n^{2/3})\), by binomial concentration. Fix such \(S,T\). We claim that \(I_S,J_S,I_T,J_T\) converge jointly to four independent Poisson variables of mean \(\lambda\).
+
+Consider a mixed factorial moment of total order \(r\). First suppose all \(r\) chosen vertices are distinct. There are \((n/2)^r(1+o(1))\) choices, since each prescribed set or complement has size \(n/2+O(n^{2/3})\). Each chosen vertex must have no edges to its corresponding set \(S\) or \(T\), excluding itself. Two of these requirements can share only the edge joining the two chosen vertices. Thus the number of forbidden edges is \(rn/2+O_r(n^{2/3})\), giving probability \(n^{-r}e^{-cr/2}(1+o(1))\), since \(np^2=o(1)\). The resulting contribution tends to \(\lambda^r\).
+
+A repeated vertex occurs once for \(S\) and once for \(T\). Indeed, the inside and outside categories for either set are disjoint, and each factorial moment selects distinct vertices within its category. If \(h\ge1\) vertices are repeated, there are \(O_r(n^{r-h})\) choices. Each repeated vertex forbids edges to \(S\cup T\) apart from itself, a set of size \(3n/4+O(n^{2/3})\). The other \(r-2h\) vertices each forbid edges to a set of size \(n/2+O(n^{2/3})\). Again at most \(\binom r2\) edges are counted twice. The probability is \(O_r(n^{-r+h/2})\), so these choices contribute \(O_r(n^{-h/2})=o(1)\). This proves the claim by the factorial moment criterion, uniformly over the stated sizes.
+
+By a union bound (7) holds for both \(S\) and \(T\) with high probability. The expectation of the product of the two weights thus tends to \(F(c)^2\). By conditional independence given \(G\) and (8), this expectation equals \(\mathbb E[(\mu(G)/2^n)^2]\). This proves (1) for finite \(c\). The same proof with the indicator of a fixed class size in place of each weight gives convergence of the proportion of subsets with that class size. In particular the limiting proportion of subsets of multiplicity one is \(2e^{-\lambda}-e^{-2\lambda}\), since at least one of the two Poisson variables must vanish.
+
+\section{The Ends of the Window}
+
+For \(c_n\to+\infty\), \(\mathbb E I\to0\). With high probability there are no isolated vertices in \(G[S]\), and every isomorphism fixes every vertex. Thus \(|[S]_G|=1\) with high probability and (8) gives \(\mathbb E[\mu(G)/2^n]\to1\).
+
+For \(c_n\to-\infty\), both \(\mathbb E I\) and \(\mathbb E J\) are asymptotic to \(\lambda(c_n)\to\infty\). The binomial variable \(J\) is concentrated about its mean. Two distinct vertices of \(S\) are both isolated with probability \(q^{2m-3}\), whence \(\operatorname{Var}(I)/(\mathbb E I)^2\le1/\mathbb E I+p/q=o(1)\). Thus \(I\ge1\) with high probability. Fix one such isolated vertex. Replacing it by any one of the \(J\) outside vertices with no neighbor in \(S\) gives an isomorphic induced subgraph. Including \(S\) itself gives \(|[S]_G|\ge1+J\), so the weight tends to zero in probability. By boundedness, (8) gives \(\mathbb E[\mu(G)/2^n]\to0\).
+
+Since the ratio lies in \([0,1]\), both endpoint limits hold in \(L^2\). Finally every subsequence of \(c_n\) has a further subsequence converging in the extended real line. The function \(F\) is continuous there, so (1) follows for the full sequence.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/2505.14623v1}{arXiv:2505.14623v1}.
+\bibitem{ref2} \href{https://arxiv.org/pdf/2505.14623}{arXiv:2505.14623}.
+\end{thebibliography}
+\end{document}

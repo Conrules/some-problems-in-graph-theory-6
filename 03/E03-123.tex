@@ -1,0 +1,118 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Weighted Scattering in Circular-Arc Graphs}{Weighted Scattering in Circular-Arc Graphs}
+\paperabstract{We give an exact reduction of weighted scattering on circular-arc graphs to weighted scattering on interval graphs. The resulting algorithm takes \(O(n^2+m)\) arithmetic operations. Its interval-graph subroutine takes linear time for ranked endpoints. This answers a question of Li, Zhang and Broersma.}{circular-arc graph, scattering number}
+
+\section{Cutting the Circle}
+
+Li, Zhang and Broersma, {A polynomial algorithm for weighted scattering number in interval graphs}~\cite{ref1}, \S 3, ask about circular-arc and cocomparability graphs. We resolve the circular-arc question. For nonnegative rational vertex weights put
+
+\[  F(G)=\min_{c(G-S)\ge2}\big(w(S)-c(G-S)\big),  \]
+
+with the empty minimum infinite. The weighted scattering number is its negative.
+
+Given a closed-arc representation, choose one point $p$ from each open gap between consecutive endpoints, and let \(X_p\) consist of all arcs covering p. Then
+
+\[  F(G)=\min_p\{w(X_p)+F(G-X_p)\}.  \]
+
+Indeed a feasible deletion on the right becomes one on the left by including \(X_p\). Conversely the surviving arcs of each component have connected closed union. Two or more disjoint such unions cannot cover the connected circle. The complement of their union is a nonempty open set and therefore contains a point distinct from every endpoint. Its gap has constant coverage, so every arc covering the sampled point \(p\) in that gap must already have been deleted. Cutting there leaves an interval graph. This identity alone proves polynomial time using the cited interval algorithm and {McConnell's representation algorithm}~\cite{ref2}.
+
+\section{An Interval Recurrence}
+
+Rank the endpoints from 1 to $s$ and choose cuts after positions strictly between 0 and $s$. Delete all intervals crossing cuts and require each segment to contain an entire interval. Minimize the deleted weight less the number of segments, requiring at least two segments. The objective bounds $F$ from above since each segment contributes at least one component. Conversely choose gaps between consecutive surviving components of any feasible solution. Their crossing intervals are a subset of the deleted set and this gives the reverse bound.
+
+For successive cuts $i,\allowbreak j$ including artificial endpoints 0 and $s$, set
+
+\[  h_j=\max(\{l_v:r_v\le j\}\cup\{0\}),\qquad W(i,j)=\sum_{i<l_v\le j<r_v}w_v.  \]
+
+Eligibility is \(i<h_j\), and $W$ charges precisely the newly crossed intervals. Set \(d_0=0\) and minimize \(d_i+W(i,j)-1\) over eligible $i$ to obtain \(d_j\), omitting zero at the final step. Then \(d_s=F(G)\).
+
+Subtract the current total crossing weight from each candidate \(d_i+W(i,j)\). Interval starts do nothing to the normalized list. Each right endpoint adds its weight to indices at least its left endpoint. Thus a positive index dominated by an earlier positive index can be permanently discarded, since updates are nonnegative suffix additions and eligibility is a growing prefix. Keep zero separately. Store surviving indices in increasing order with strictly decreasing values. Each update reduces just the gap before the suffix, deleting dominated successors and merging adjacent gaps until positivity returns. Each candidate enters and leaves at most once. Track the last value and the last eligible value explicitly, advancing eligibility monotonically except when its index is deleted. The first surviving suffix index uses successor with deletion on a fixed path, linear overall by {Gabow and Tarjan}~\cite{ref3}. This gives linear arithmetic time with ranked endpoints and \(O(n^2+m)\) overall after trying all gaps. Common-denominator scaling keeps arithmetic precision polynomial.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.dam.2019.01.004}{doi:10.1016/j.dam.2019.01.004}.
+\bibitem{ref2} \href{https://doi.org/10.1007/s00453-003-1032-7}{doi:10.1007/s00453-003-1032-7}.
+\bibitem{ref3} \href{https://doi.org/10.1016/0022-0000(85)90014-5}{doi:10.1016/0022-0000(85)90014-5}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,158 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Two Extremal Problems for Insulation Sequences}{Two Extremal Problems for Insulation Sequences}
+\paperabstract{We determine the minimum number of edges that must be added to a tree of order \(n\) to make the maximum size of a \(k\)-insulated set exceed that of a \((k+1)\)-insulated set. We also realize every prescribed finite sequence of minimum sizes up to a common additive shift. These results answer two questions of Grigorescu.}{insulation sequence, extremal graph theory}
+
+\section{Introduction}
+
+For a graph \(G\) and \(S\subseteq V(G)\), let \(d_S(v)=|N(v)\cap S|\). The set \(S\) is \(k\)-insulated if \(d_S(v)\le k\) for \(v\in S\) and \(d_S(v)\ge k+1\) for \(v\notin S\). Write \(i_k(G)\) and \(m_k(G)\) for the maximum and minimum orders of such sets. In Questions 6.2 and 6.4, Grigorescu~\cite{ref1,ref2} asked which orderings of the minima can occur and how many edges must be added to a tree to make \(i_k(G)>i_{k+1}(G)\). We realize every finite vector of minima up to an additive translation, allowing ties. For the second question we prove the following result.
+
+\begin{theorem}
+For \(k\ge1\) a graph of order \(n\) obtained from a tree by adding edges can satisfy \(i_k(G)>i_{k+1}(G)\) if and only if \(k=2,\ n\ge8\) or \(k\ge3,\ n\ge k+5\). Whenever such a graph exists, the minimum number of edges to be added is \(\max\{2,5k+3-n\}\).
+\end{theorem}
+
+\section{The Minimum Number of Added Edges}
+
+For $k=1$ it never exists by Grigorescu's earlier theorem $i_{1}\le i_{j}$ for $j\ge 2$. The same paper's tree/unicyclic monotonicity already excludes zero or one extra edge; below is an independent local proof of that fact for this comparison.
+
+An $n$-vertex connected graph of size $e$ is obtained from a spanning tree by adding $e-n+1$ edges, and conversely. Therefore minimize cyclomatic number subject to the strict inequality.
+
+\subsection{Necessity}
+
+Choose maximum $k$- and $(k+1)$-insulated sets $S,\allowbreak T$ with $|S|>|T|$. Let $P=S$ minus $T,\allowbreak Q=T$ minus $S,\allowbreak C=S$ intersect $T$, with sizes $p,\allowbreak q,\allowbreak c$. Then $p>q$. A vertex $x$ in P has at most $k$ neighbors in $S$ but at least $k+2$ in $T$; hence at least two neighbors in Q. So $q\ge 2,\allowbreak p\ge 3$, and the number $h$ of cross edges P-$Q$ is at least 2p. The graph induced by these cross edges on P union $Q$ has cyclomatic number at least $h-(p+q)+1\ge p-q+1\ge 2$. (Isolated $Q$ vertices only increase its component count.) Cyclomatic number cannot decrease on taking a supergraph: extend a spanning forest of the subgraph to a spanning tree of the connected host. Thus at least two edges must be added.
+
+There is also an absolute edge-count lower bound. Every $x$ in P has at least $k+2$ neighbors in $T=Q$ union $C$; every $y$ in $Q$ has at least $k+1$ neighbors in $S=$P union C. When summed, only P-$Q$ edges are counted twice. Consequently the total number $E$ of host edges satisfies
+
+$E\ge p(k+2)+q(k+1)-h\ge p(k+2)+q(k+1)$-pq,
+
+$E\ge p(k+2)$.
+
+If $p\ge 5$ the latter is at least $5k+10$. For $p=3$ necessarily $q=2$, the former gives $5k+2$. For $p=4,\allowbreak q=2$ it gives $6k+2$; for $p=4,\allowbreak q=3$ it gives $7k-1\ge 5k+2$ for $k\ge 2$. Therefore $E\ge 5k+2$ for every $k\ge 2$. The cyclomatic number is at least $5k+3-n$.
+
+For the order lower bound, P nonempty implies $|T|\ge k+2$ (each P vertex has $k+2$ distinct $T$-neighbors), hence $|S|\ge k+3$; with $q\ge 2$ this gives $n\ge k+5$. At $k=2$ and $n=7$ equality in these bounds forces $q=2, |S|=5, |T|=4,\allowbreak p=3,\allowbreak c=2$, and no other vertices. Every P vertex is adjacent to all four vertices in $T$, including both $C$ vertices. Each $C$ vertex then has at least three neighbors inside $S$, contradicting $k=2$. Hence $n\ge 8$ for $k=2$.
+
+\subsection{Constructions at All Feasible Orders}
+
+Start with a complete bipartite $K_{3,\allowbreak 2}$ with parts P,$Q$, then add vertices $C$, independent and adjacent only to the five core vertices. Require each P vertex to have exactly $k$ neighbors in $C$ and each $Q$ vertex to have exactly $k-2$ neighbors in C. Require each vertex of $C$ to have at most $k+1$ total neighbors and at most $k$ in P.
+
+For $k\ge 3$ one may start with $|C|=k$, join all $C$ vertices to every P, and join each $Q$ to any $k-2$ of C. For $k=3$ choose different single neighbors for the two $Q$ vertices, so $C$ degrees at most 4. For $k\ge 4$ its degrees are at most $5\le k+1$. Each $C$ has 3 P-neighbors $\le k$. For $k=2$ start with $|C|=3$, using the three distinct pairs from P as $C$-neighborhoods; join no $Q$ to C. All stated bounds hold. The orders are the minimal feasible ones previously proved.
+
+At threshold $k$, take $S=$P union C. Its P vertices have $k$ internal neighbors, $C$ vertices have at most $k$. Each outside $Q$ vertex sees $3+(k-2)=k+1$ selected vertices. Thus $i_{k}\ge |C|+3$.
+
+At threshold $k+1$, every $Q$ vertex (degree $k+1$) and every $C$ vertex (degree $\le k+1$) is forced in every insulated set, because outside vertices require at least $k+2$ selected neighbors. Every P vertex has $k+2$ neighbors in these forced vertices, hence cannot be selected. The set $Q$ union $C$ is indeed $(k+1)$-insulated: $Q$ vertices have $k-2$ internal neighbors, $C$ vertices have at most two, and P vertices outside have $k+2$. So $i_{k+1}=|C|+2$, proving strict descent.
+
+Now split any $C$ vertex of degree $\ge 2$ into two independent vertices with disjoint nonempty neighborhoods partitioning its old neighbor set. Core degrees and all $C$ degree bounds remain valid; graph remains simple connected. Repeat until each $C$ has degree 1. Every split leaves edge count $E=6+3k+2(k-2)=5k+2$ unchanged while increasing order by 1. This realizes every order through $5+3k+2(k-2)=5k+1$. At that last order all $C$ vertices are private pendants. Append a path of any length by its endpoint to one such pendant. The old pendant's degree rises to 2, every new point has degree $\le 2$, and their neighbors along the path are all selected at either threshold, since degree $\le k+1$, and taking all these points in the displayed $k$-insulated set gives them at most 2 internal neighbors $\le k$. All patterns of forced core membership at threshold $k+1$ remain unchanged. This realizes every $n\ge 5k+1$ with cyclomatic number2. The lower bounds and constructions agree at every $n$.
+
+\section{Q6.2: Every Finite Minimum-Sequence Difference Vector}
+
+For any integer $K\ge 0$ and any integer vector $z_{0},\allowbreak \cdots ,\allowbreak z_{K}$, there is a finite simple graph $G$ and integer $h$ with
+
+\[
+m_j(G)=h+z_j\qquad(0\le j\le K).
+\]
+
+In particular every weak or strict ordering of a prescribed finite initial segment occurs. Graphs need not be connected (the original does not require connectedness); the maximum degree can exceed $K+1$. The always eventual value $|V(G)|$ is of course constrained at and above maximum degree, so the theorem is about a finite freely specified prefix, not a permutation of infinitely many eventual equal values.
+
+For disjoint union, minimum insulation is additive (the constraints are independent across components). The following elementary gadgets allow us to adjust differences while translating earlier coordinates equally. For $k\ge 1$, use two gadgets:
+
+\entry{Up gadget $U_{k}=K_{1,\allowbreak k+1}$. For every $j=1,\allowbreak \cdots ,\allowbreak k$ all leaves are forced by degree 1, and the center is excluded because it would exceed its internal degree bound. The leaves are valid, so $m_{j}=k+1$. At $j=k+1$ every point is forced, so $m_{k+1}=k+2$. The difference is $+1$ while all previous positive-index entries are equal.}
+
+\entry{Down gadget $D_{k}$: complete bipartite P,$Q$ with |P$|=k+2, |Q|=k+1$; attach one private leaf to each P and $k+1$ private leaves to each Q. Let $L$ be all leaves. At $j=1,\allowbreak \cdots ,\allowbreak k$ every leaf is forced, $Q$ vertices cannot be selected (too many selected private leaves), and then all P are forced because any omitted P sees just its one leaf. This set is feasible: P has one internal neighbor, each outside $Q$ has $k+1$ leaves plus all P. Hence $m_{j}=|L|+k+2$. At $j=k+1$, every leaf remains forced. A selected $Q$ vertex exhausts its internal budget on private leaves, so no P can coexist with it. If no $Q$ is selected, every P is forced. If at least one $Q$ is selected, all P are outside; an omitted $Q$ would then have only $k+1$ selected leaves, not enough, so all $Q$ are selected. Both indicated configurations are valid (P outside in the second sees $k+2$ selected neighbors). Therefore $m_{k+1}=|L|+k+1,$ a unit decrease.}
+
+Start with one isolated vertex. For successive $k=1,\allowbreak \cdots ,\allowbreak K-1$, add as many copies of $U_{k}$ or $D_{k}$ as needed so that $m_{k+1}-m_{k}=z_{k+1}-z_{k}$; previous positive-index differences are unchanged. This produces all prescribed differences among $m_{1},\allowbreak \cdots ,\allowbreak m_{K}$.
+
+It remains to adjust $m_{0}$ relative to those entries without changing their mutual differences. If $K=0$ nothing remains. For $K\ge 1$, one negative-shift gadget is $U_{K}$: $m_{0}=1$ and $m_{j}=K+1$ for $j=1,\allowbreak \cdots ,\allowbreak K$, so its contribution to $m_{0}-m_{1}$ is -$K$.
+
+For a positive shift, let $r=K+1$. Start with $r$ disjoint edges on $2r$ core vertices. For every $r$-subset A of core vertices, add $M$ independent vertices adjacent exactly to A, with all added vertices pairwise nonadjacent; choose $M>2r$ and $M-r$ congruent to 1 mod $K$ (for $K=1$ any $M>2r$ will do). For $1\le j\le K$ the full core is $j$-insulated: internal degree 1 and each external point has $r\ge j+1$ core neighbors. No smaller or equal size $j$-insulated set can include any added vertex: if one is selected, its number of selected core neighbors is $\le j$, so all $M$ members of its twin group must be selected (otherwise an outside member has $\le j$ selected neighbors), impossible for a set of size $\le 2r$. A set contained in the core must contain every core point, because any omitted one has at most one selected neighbor. Thus $m_{j}=2r$ for every positive $j\le K$.
+
+For $j=0$, an independent set contains $s\le r$ core points. All added vertices in the groups indexed by $r$-subsets of the omitted $2r-s$ core points have no selected core neighbors, so every one must be selected for domination. If $s=r$, choosing one endpoint of each core edge and the unique omitted $r$-subset group realizes an independent dominating set of size $r+M$ (all omitted core points have a selected mate; all other added vertices have a selected core neighbor). If $s<r$, at least two groups must be selected, giving size $\ge 2M>r+$M. Hence $m_{0}=r+M$, and this gadget contributes $+g=M-r$ to $m_{0}-m_{1}$, with $\gcd (g,\allowbreak K)=1$.
+
+Every integer is a nonnegative combination $a*g-b*K$, because the integer solutions of $a*g-b*K=d$ can be shifted by $(K,\allowbreak g)$ until both coefficients are nonnegative. Add the resulting copies of the two gadgets to adjust $m_{0}-m_{1}$ to $z_{0}-z_{1}$. The positive-index differences are untouched, proving the theorem.
+
+This construction answers arbitrary finite-prefix orderings even with ties; it does not settle ordering realizability for prescribed maximum degree or for regular graphs (the neighboring Q6.3).
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/S0166-218X(03)00300-7}{doi:10.1016/S0166-218X(03)00300-7}.
+\bibitem{ref2} \url{https://cs.uwaterloo.ca/~elena-g/papers/last_k.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,169 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Recognizing a Maximal Matching that Induces a Tree}{Recognizing a Maximal Matching that Induces a Tree}
+\paperabstract{The decision problem is NP-complete on connected graphs of maximum degree four. The reduction also handles a prescribed matching size.}{maximal matching, induced tree}
+
+\section{Introduction}
+
+At the 2003 DIMACS meeting, Gavril, motivated by a question of Laskar, asked when a graph admits a maximal matching whose saturated vertices induce a graph with a specified property. The meeting report~\cite{ref1} singles out the case in which this induced subgraph is a tree.
+
+For a matching \(M\), write \(V(M)\) for the set of its endpoints. Here maximality means maximality among all matchings of \(G\). Equivalently, \(V(G)\setminus V(M)\) is independent, since an edge with both ends unsaturated could be added to \(M\). We require in addition that \(G[V(M)]\) be a tree. For instance, \(K_4\) has no such matching because every maximal matching is perfect.
+
+\textbf{Theorem.} Deciding whether a connected simple graph of maximum degree at most four admits such a matching is NP-complete. This remains true if the size of the matching is prescribed as part of the input. The reduction is linear in size.
+
+\section{Source Problem and Construction}
+
+A graph $H$ is near-bipartite if there exists an independent vertex subset I such that $H-I$ is a forest (possibly disconnected). Yang and Yuan, "Partition the vertices of a graph into one independent set and one acyclic set", Discrete Mathematics 306 (2006), DOI 10.1016/j.disc.2005.09.016, prove the recognition problem NP-complete even for maximum degree four. Use nonempty instances of this restriction.
+
+For every original vertex $x_{i} (i=1,\allowbreak \cdots ,\allowbreak n)$, introduce seven new vertices $y_{i},\allowbreak z_{i},\allowbreak a_{i},\allowbreak u_{i},\allowbreak v_{i},\allowbreak r_{i},\allowbreak s_{i}$. Retain all edges of $H$ between original vertices and add the following seven local edges:
+
+\[ x_iy_i,\quad y_iz_i,\quad y_ia_i,\quad a_iu_i,\quad u_iv_i,\quad u_ir_i,\quad r_is_i. \]
+
+Finally add $r_{i} r_{i+1}$ for $1\le i<n$. No other edges.
+
+The resulting graph $G$ has $8n$ vertices, $|E(H)|+8n-1$ edges, and is connected because every local graph is a tree containing $r_{i}$ on the backbone path. Its maximum degree is at most $\max (\Delta (H)+1,\allowbreak 4)$, hence at most five. All edges are simple.
+
+\section{Forward Implication with Explicit Matching}
+
+Let I be an independent feedback vertex set of H. Define $R$ to consist of I together with exactly one arbitrary vertex from each connected component of the forest $H-I$.
+
+Choose the following three edges per local block:
+
+\entry{$x_{i} y_{i}$ if $x_{i}$ is outside I, and $y_{i} z_{i}$ if $x_{i}$ is in I;}
+
+\entry{$a_{i} u_{i}$ if $x_{i}$ is in $R$, and $u_{i} v_{i}$ otherwise;}
+
+\entry{$r_{i} s_{i}$ always.}
+
+These edges are pairwise vertex-disjoint, so form a matching $M$ of exactly $3n$ edges. Its unsaturated vertices are:
+
+\entry{$x_{i}$ for $i$ in I, and $z_{i}$ for $i$ outside I;}
+
+\entry{$v_{i}$ for $i$ in $R$, and $a_{i}$ for $i$ outside $R$.}
+
+The only possible edge between distinct unsaturated vertices in different blocks would be an original edge of $H[I]$, and no such edge exists. Within each block every added edge has at least one of $y_{i},\allowbreak u_{i},\allowbreak r_{i}$ as endpoint or is a backbone edge; those three vertices in every block are saturated. Thus the unsaturated set is independent, showing ordinary maximality.
+
+Now examine the saturated induced graph. Its backbone $r_{1}\cdots r_{n}$, with edges $r_{i} s_{i}$ and $r_{i} u_{i}$, is a tree. The $v_{i}$ for $i$ outside $R$ are pendant leaves on it. For each $i$ in $I,\allowbreak x_{i}$ is absent but $a_{i},\allowbreak y_{i},\allowbreak z_{i}$ are present and contribute a pendant path $u_{i}-a_{i}-y_{i}-z_{i}$. For each component $C$ of $H-I$, all its $x_{i}$ and $y_{i}$ vertices appear; those original edges form a tree (including a singleton), and each $y_{i}$ is a private leaf on it. Exactly one connector $a_{i}$ in this component is present, giving one and only one attachment via $y_{i}-a_{i}-u_{i}$ to the backbone. Hence each such component is attached by one path and no cycle is formed. The complete saturated induced subgraph is connected and acyclic.
+
+\section{Converse, Verification, and Complexity}
+
+Suppose $G$ has an ordinary maximal matching $M$ whose saturated induced graph is a tree, of any cardinality. Let I be the unsaturated original vertices of H. Ordinary maximality ensures I independent. All original vertices outside I are saturated, and $H-I$ is their induced subgraph of $G[M]$. Every induced subgraph of an acyclic graph is a forest; hence $H-I$ is a forest. Thus $H$ is near-bipartite.
+
+There is no requirement in this direction to normalize the matching, or assume it uses the prescribed local choices. The conclusion follows even for arbitrary original-original edges in $M$.
+
+The construction gives equivalence both for the unrestricted decision and the decision requiring precisely $3n$ matching edges. The certificate is the matching itself: edge disjointness, independence of the unsaturated set, and acyclicity and connectedness of the saturated induced graph are all checkable in linear graph time. Therefore both decision problems belong to NP and the claimed restrictions are NP-complete.
+
+\section{Stronger Reduction to Maximum Degree Four}
+
+We now establish the claimed degree-four restriction. The degree-five construction above is a simpler version.
+
+Replace every source vertex $x_{i}$ by a private 16-vertex module. The three Boolean vertices are $p_{i},\allowbreak q_{i},\allowbreak c_{i}$. Split the at most four original incidences at $x_{i}$ arbitrarily into two groups of sizes at most two, and represent each original edge by a single edge between its two assigned $p/q$ ports. Within the module add $p_{i} c_{i}$ and $q_{i} c_{i}$.
+
+Create the path $t_{p}--t_{0}--t_{c}--t_{q}$, with a private leaf adjacent to each of its four vertices. Join $p_{i}$ to $t_{p},\allowbreak q_{i}$ to $t_{q}$, and $c_{i}$ to $t_{c}$. Finally add an optional connector $a_{i}$, vertices $u_{i},\allowbreak v_{i},\allowbreak r_{i},\allowbreak s_{i}$, and edges $t_{0} a_{i},\allowbreak a_{i} u_{i},\allowbreak u_{i} v_{i},\allowbreak u_{i} r_{i},\allowbreak r_{i} s_{i}$. Link the $r_{i}$ in a backbone path. There are 17 local edges per module, hence $16n$ vertices and $|E(H)|+18n-1$ edges overall. The graph is connected. The ports $p_{i},\allowbreak q_{i}$ have degree at most four (two original incidences, $c_{i}$, and one $t$); $t_{0},\allowbreak t_{c}$ and internal backbone vertices have degree at most four; all other vertices have degree at most three.
+
+\textbf{Forward direction.} For a near-bipartition I and connector choices $R$ as before, when $x_{i}$ is not in I match $p_{i}$ to $t_{p},\allowbreak q_{i}$ to $t_{q},\allowbreak t_{0}$ and $t_{c}$ to their own leaves, and leave $c_{i}$ and the two leaves of $t_{p},\allowbreak t_{q}$ unsaturated. When $x_{i}$ is in I match $c_{i}$ to $t_{c}$, and match $t_{p},\allowbreak t_{0},\allowbreak t_{q}$ to their own leaves, leaving $p_{i},\allowbreak q_{i}$ and the leaf of $t_{c}$ unsaturated. In both cases exactly four distinct matching edges are used. As before, add $a_{i} u_{i}$ if $i$ is in $R$ else $u_{i} v_{i}$, and add $r_{i} s_{i}$. Thus the total matching cardinality is $6n$.
+
+The unsaturated vertices are independent: locally each omitted $p/q$ or $c$ is adjacent only to its opposite selected Boolean value$(s)$ and a selected $t$, all omitted leaves neighbor their selected $t$, and omitted $a_{i}$ or $v_{i}$ are next to selected $u_{i}$ (and $t_{0}$ for $a_{i}$). Across modules only omitted $p/q$ ports can matter, and they correspond to I, which is independent in H. The saturated induced local path and its attached selected Boolean vertices and leaves form one tree per module. Outside I, the selected original edges between port vertices join these local trees into component trees, since $H-I$ is a forest. Inside I, each module is an independent component because $p,\allowbreak q$ absent. The choice of $R$ attaches each component tree exactly once through $t_{0}-a_{i}-u_{i}$ to the backbone tree. All saturated vertices therefore induce a tree.
+
+\textbf{Reverse direction.} In any ordinary maximal matching each $t$ must be saturated: if it were not, then its private leaf (which has no other neighbor) would also be unsaturated, violating maximality. The edges $p_{i} c_{i}$ and $q_{i} c_{i}$ cannot have both endpoints unsaturated. They also cannot have both endpoints saturated: together with the attachments to the forced $t$ path, that would give a cycle in the saturated induced graph. Consequently $p_{i}$ and $q_{i}$ are simultaneously saturated or simultaneously unsaturated, and $c_{i}$ has the opposite status. Let I comprise precisely the source vertices whose two ports are unsaturated. If an original edge has both endpoints in I, its representative port edge has both endpoints unsaturated, a contradiction to maximality. Thus I is independent. If $H-I$ has a simple cycle, each of its vertices is represented by a module with both ports saturated and a forced path between them; the cycle lifts by connecting the two incident representative edges at each module (zero-length passage if both use the same port, otherwise the local port-to-port path). Distinct source vertices give disjoint modules; hence this is a genuine cycle in the saturated graph, a contradiction. Thus $H-I$ is a forest.
+
+The reduction and its converse apply to matching existence with unrestricted cardinality or with cardinality fixed in advance to $6n$; no assumptions about the form of a candidate matching in the reverse direction. This proves the maximum-degree-four theorem.
+
+\section{Additional Exact Easy Branches}
+
+If the connected input is itself a nontrivial tree $T$, then there exists such a matching if and only if $T$ has a matching saturating every nonleaf. Necessity: an unsaturated nonleaf would have at least two neighbors, all saturated by maximality; their unique connecting path in $T$ passes through that omitted nonleaf, contradicting connectivity of saturated vertices. Sufficiency: a matching saturating every nonleaf may leave only leaves uncovered. For a connected tree on at least three vertices these leaves are independent and deletion of any of them leaves a connected tree. For $K_{2}$ choose its edge. This is linear-time decidable by ordinary weighted matching DP on a rooted tree, weighting edges by their number of nonleaf endpoints. Optimize the sum of weights and compare to the number of nonleaves. The one-vertex graph has no nonempty tree-induced matching.
+
+For connected maximum-degree-two graphs, paths with at least two vertices always admit one: match all vertices when even, else leave an end unsaturated. On a cycle $C_{n}$, at least one vertex must be omitted because the saturated subgraph is acyclic. Two distinct omitted vertices cannot be adjacent (maximality), and two nonadjacent omitted vertices disconnect the remaining cycle vertices. Exactly one omitted vertex is thus necessary and sufficient provided $n$ is odd, when the remaining even path has a perfect matching. This includes $C_{3}$. These easy branches do not establish the exact maximum-degree threshold: degree three and four in arbitrary graphs are not classified here.
+
+\section{Two Notions of Maximality}
+
+\entry{Goddard, Hedetniemi, Hedetniemi and Laskar, "Generalized subgraph-restricted matchings", 2004 preprint / subsequent Discrete Mathematics,~\cite{ref2}. They define maximal P-matching as inclusion-maximal among P-matchings; their Theorem 8 is about the minimum size of such maximal acyclic matchings, not an ordinary maximal matching with one tree induced. Their connected matching result does not enforce acyclicity.}
+
+\entry{"On the complexity of minimum maximal acyclic matchings", Journal of Combinatorial Optimization (2024), DOI 10.1007/s10878-024-01200-3, and Chaudhary–Mishra–Panda (2025), DOI 10.1016/j.dam.2024.10.012, explicitly concern ordinary maximal matching with acyclic saturated induced graph (possibly disconnected). Thus that broader forest property is already known NP-hard and is not claimed here. It does not logically establish the added connectedness restriction.}
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://archive.dimacs.rutgers.edu/About/Reports/ddrannual-final_web.pdf#page=9}.
+\bibitem{ref2} \url{https://people.computing.clemson.edu/~goddard/papers/generalizedMatchings.pdf}.
+\end{thebibliography}
+\end{document}

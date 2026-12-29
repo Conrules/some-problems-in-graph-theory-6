@@ -1,0 +1,125 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Geometric Realization of Graphs in Triangle Complexes}{A Geometric Realization of Graphs in Triangle Complexes}
+\paperabstract{For each \(d\ge3\) we realize every finite simple graph without isolated vertices as an induced subgraph of the skeleton of a geometric triangle complex in \(\mathbb R^d\) with exactly \(d\) triangles through each edge. In three dimensions we also give a construction with four triangles through each edge.}{geometric realization, triangle complex}
+
+\section{A Realization Theorem}
+
+In {Bled Problem 441}~\cite{ref1}, Question 1, Branko Grünbaum asks about realizing a three-connected graph in the skeleton of an acoptic complex, including the three-dimensional case. We use the stated convention that faces intersect only in a common face, edge or vertex, with no connected-link condition.
+
+\begin{theorem}
+For every finite simple graph $G$ of order $n$ and size $m$ without isolates and every \(d\ge3\), there is a geometric triangle complex in \(\mathbb R^d\) with exactly $d$ triangles through each edge and $G$ induced on the original vertices. Its numbers of vertices, edges and triangles, respectively, are
+\[   n+dm,\qquad m\binom{d+2}{2},\qquad m\binom{d+2}{3}.  \]
+\end{theorem}
+
+\section{Blocks}
+
+Cone the boundary of a $d$-simplex from its centroid. Every triple of its outer vertices spans a boundary triangle and the centroid with any pair of outer vertices also spans a triangle. The two-skeleton has all triples of its \(d+2\) vertices as triangles, and every edge therefore belongs to precisely $d$ of them. The cones form a triangulation of the simplex, so any two of these triangles intersect in a common face or are disjoint.
+
+Place vertex $j$ at \(p_j=(j,j^2,\ldots,j^d)\). For each original edge uv form a simplex with outer vertices \(p_u,p_v\) and
+
+\[   (p_u+p_v)/2+\varepsilon e_j\quad (2\le j\le d),\qquad  \varepsilon=1/(32(n+1)^3).  \]
+
+The first coordinates of the endpoints differ, so the directions used give an affinely independent set.
+
+\section{Separation}
+
+For edges with distinct endpoints interpolate a polynomial of degree at most three with value 1 on the first pair of indices and minus one on the second. For edges sharing one endpoint prescribe zero there and opposite unit values at the other two indices, using degree at most two. The polynomial defines an affine functional on the moment curve and its ambient space by replacing powers by the corresponding coordinates. The sum of absolute coefficients is at most \(4(n+1)^3\). Indeed each Lagrange denominator is a nonzero integer and each numerator has at most three factors of coefficient sum at most \(n+1\). Thus the perturbations change the functional by at most one eighth. The unperturbed midpoints have absolute value at least one half and retain opposite signs. Convexity strictly separates independent blocks. For incident blocks the only possible intersection is the shared endpoint, the unique point in either simplex with functional zero.
+
+Consequently all faces from different blocks meet properly. Each block adds $d$ vertices and shares no edge with other blocks. Among the original vertices it gives only its designated edge. This proves the claim and the counts. Taking $d$ equal to three answers the realization question without requiring three-connectivity.
+
+\section{Four Faces Per Edge in Three Dimensions}
+
+The same separation yields a three-dimensional answer to Question 3 of {Bled Problem 441}~\cite{ref1}. We replace each tetrahedral block by a different complex contained in its tetrahedron and containing its designated edge. The preceding affine separation proof applies unchanged to these smaller sets.
+
+Take the four-dimensional cross-polytope with vertices \(\pm e_i\) for \(1\le i\le4\). Its facets choose one vertex from each opposite pair, since its supporting inequalities are \(\sum_i \sigma_i x_i\le1\) for all sign choices \(\sigma_i\in\{-1,1\}\). Thus its two-skeleton consists of all triangles on three different pairs. Every edge admits precisely four third vertices, namely the two choices in each of the two unused pairs.
+
+Project from \(P=(1/3,1/3,1/3,1/3)\) onto the hyperplane \(\sum_i x_i=1\). Only the all-positive facet inequality fails at \(P\), since every other signed sum is at most \(2/3\). This is the Schlegel projection onto the positive tetrahedral facet. Indeed, through every interior point of that facet the ray from \(P\) enters the polytope there and has a unique exit point on the remaining facets. Through a boundary point the entry and exit coincide, since at least one of the other inequalities reaches equality there and is strictly violated immediately beyond it. Thus the remaining boundary projects injectively onto the tetrahedron. Projection sends each of its faces onto the convex hull of the projected vertices, preserving all intersections. The whole two-skeleton is included in that boundary. The positive vertices project to themselves, and the image of \(-e_i\) has barycentric coordinates \(1/7\) at \(i\) and \(2/7\) elsewhere.
+
+Map the positive tetrahedron affinely onto each original three-dimensional host tetrahedron, sending \(e_1,e_2\) to the endpoints of the designated edge. Each copy contributes six new vertices, 24 edges and 32 triangles. The resulting complex in three dimensions has \(n+6m\) vertices, \(24m\) edges and \(32m\) triangles, with four faces per edge. The original graph remains induced. This construction does not impose a spanning condition on the original graph.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.disc.2006.07.013}{doi:10.1016/j.disc.2006.07.013}.
+\end{thebibliography}
+\end{document}

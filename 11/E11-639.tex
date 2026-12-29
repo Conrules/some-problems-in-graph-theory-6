@@ -1,0 +1,134 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Equality in Signed Subdomination Bounds on Trees}{Equality in Signed Subdomination Bounds on Trees}
+\paperabstract{For a tree of order \(n\) and an integer \(n/2<k\le n\), we characterize equality in the upper bound for the signed \(k\)-subdomination number by a family of intervals determined by the nonleaf vertices. We give a linear-time test for equality at every strict majority.}{signed subdomination, tree}
+
+\section{The Equality Problem}
+
+A signing of an \(n\)-vertex tree \(T\) assigns \(+1\) or \(-1\) to each vertex. Call a vertex good when the sum in its closed neighborhood is positive. Let \(h^k(T)\) be the fewest positive labels giving at least \(k\) good vertices. The signed \(k\)-subdomination number is \(2h^k(T)-n\). Following {Cockayne and Mynhardt}~\cite{ref1}, Hattingh, Ungerer and Henning, and {Chang, Liaw and Yeh}~\cite{ref2}, we use the known bound \(h^k(T)\le k\) for \(n/2<k\le n\). Kang and Shan asked for a characterization of equality. This question is also recorded in {Lemtyuzhnikova et al., Section 3}~\cite{ref3}.
+
+\section{A Family of Integer Intervals}
+
+Assume \(n\ge3\). Delete all original leaves in one step, obtaining the core \(C\). For each remaining vertex \(v\), let \(\ell_v\) count its original leaf neighbors. Put
+
+\[  w_v=1+\ell_v,\quad d_v=\deg_C(v),\quad t_v=\lceil(w_v+d_v)/2\rceil .  \]
+
+For each \(S\subseteq V(C)\) write \(a_v=|N_C(v)\cap S|\) and set
+
+\[   W=\sum_{v\in S}w_v,\quad g=|\{v\in S:w_v+2a_v<d_v\}|,\quad  F=\{v\notin S:v\in C,\ a_v\ge t_v\}.  \]
+
+Discard choices with \(q=g-|F|-1<0\). On \(U=V(C)\setminus(S\cup F)\) put \(c_v=\min(\ell_v,t_v-1-a_v)\), \(e_v=\ell_v-c_v\). Let \(E_q\) be the sum of the largest \(\min(q,|U|)\) values of \(e_v\) and put
+
+\[   R=\sum_{v\in F}\ell_v+\sum_{v\in U}c_v+E_q.  \]
+
+Denote by \(\mathcal I\) the union of the integer intervals \([W,W+R]\) for the retained choices.
+
+\begin{theorem}
+For every \(1\le k\le n\), we have \(h^k(T)<k\) exactly when \(n-k+1\in\mathcal I\). Thus in the range \(k>n/2\) equality holds precisely outside this union. The criterion may enumerate exponentially many core subsets.
+\end{theorem}
+
+\emph{Proof.} Write \(B\) for the negative vertices and \(D\) for the vertices that are not good. For \(b=n-k+1\), strict improvement is equivalent to obtaining \(|B|=b\) with \(|D|<b\). Indeed, one can increase any smaller number of positive labels up to \(k-1\) without losing good vertices.
+
+When a negative core vertex has a positive leaf neighbor, swap their signs. Its own neighborhood sum stays fixed, other core sums can only improve, and all its leaf neighbors were already bad. Iterating decreases the number of negative core vertices until every negative core vertex has only negative leaves attached.
+
+Let \(S\) be the negative core vertices after these swaps. Exactly the negative leaves are bad leaves. Thus \(b-|D|\) equals \(|S|\) minus the number of bad core vertices. The forced negative vertices number \(W\). At \(v\in S\) the negative count is \(w_v+a_v\), so exactly \(g\) members of \(S\) are good. Outside \(S\), choosing \(j_v\) negative leaves at \(v\) makes it bad precisely when \(a_v+j_v\ge t_v\). All of \(F\) are already bad, and we may create at most \(q\) additional bad core vertices. This explains the discarded choices.
+
+All leaves at \(F\) and up to \(c_v\) leaves at each \(v\in U\) can be used freely. Each remaining capacity \(e_v>0\) costs one additional bad vertex independently. The maximal number of extra negative leaves is therefore \(R\). Any subset of a maximizing choice still respects the budget, yielding every intermediate integer. This proves both implications.
+
+\section{Simultaneous Equality}
+
+\begin{corollary}
+Equality for every \(k>n/2\) holds exactly when \(1+\ell_v\ge d_v\) at every core vertex. This test takes linear time. Trees of orders one and two have equality directly.
+\end{corollary}
+
+Indeed, under the local condition \(g=0\) for all \(S\). If it fails at \(v\), choose \(S=\{v\}\). Then \(g=1\) and \(F=\varnothing\), since all core vertices have original degree at least two. Thus \(w_v\in\mathcal I\), and \(n\ge w_v+d_v\ge2w_v+1\) makes \(k=n-w_v+1\) an admissible witness.
+
+For example attach one private leaf to every vertex of the four-vertex star. Only its center can contribute to \(g\), and then only for the singleton choice of the center. This gives \(W=2\) and \(R=0\). Strict improvement occurs just at \(k=7\) among the high quotas, illustrating why the single-quota question requires finer information.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/ars/Volume%20043/volume-43-paper-22.pdf}.
+\bibitem{ref2} \href{https://doi.org/10.1016/S0166-218X(01)00280-3}{doi:10.1016/S0166-218X(01)00280-3}.
+\bibitem{ref3} \href{https://doi.org/10.3390/math11122722}{doi:10.3390/math11122722}.
+\end{thebibliography}
+\end{document}

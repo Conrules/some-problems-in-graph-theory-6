@@ -1,0 +1,259 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Minimum Degree and the Number of Dominating Sets}{Minimum Degree and the Number of Dominating Sets}
+\paperabstract{For \(2\le k=o(\log n)\), we determine the maximum minimum degree of an \(n\)-vertex graph with domination number greater than \(k\) up to an error of \(o(n^{1-1/k})\). For fixed integers \(m>k\ge2\), we also determine the asymptotic minimum number of \(m\)-sets which fail to dominate such a graph, with the same result for total domination. A single construction from projective geometry gives both bounds.}{domination number, minimum degree, dominating set, asymptotic enumeration}
+
+\section{Introduction}
+
+A set \(S\subseteq V(G)\) is dominating if each vertex outside \(S\) has a neighbor in \(S\). It is totally dominating if every vertex of \(G\) has a neighbor in \(S\). Write \(\gamma(G)\) and \(\gamma_t(G)\) for the corresponding minimum cardinalities. We consider total domination only for graphs without isolated vertices.
+
+For \(j\ge2\), let \(\delta_j(n)\) be the maximum of \(\delta(G)\) over all graphs \(G\) of order \(n\) and domination number at least \(j\). Clark, Dunning and Suen~\cite{ref1,ref2} proved in 2000 that, for each fixed \(k\ge2\) and all sufficiently large \(n\),
+
+\[
+n-(2k+1)n^{1-1/k}\le\delta_{k+1}(n)<n-n^{1-1/k}.
+\]
+
+After their Theorem 6, they asked whether the coefficient \(2k+1\) in the lower bound can be replaced by \(Lk^\alpha\) for some absolute constants \(L\) and \(\alpha<1\). We prove that any \(L>1\) suffices even with \(\alpha=0\).
+
+\textbf{Theorem.} If \(2\le k=k(n)=o(\log n)\), then \(n-\delta_{k+1}(n)=(1+o(1))n^{1-1/k}\).
+
+Connolly, Gabor, Godbole and Kay~\cite{ref3} asked in 2013 how many minimum dominating sets an \(n\)-vertex graph of prescribed domination number can have. For domination number \(j\ge3\) fixed, the bounds on the minimum number of \(j\)-sets which fail to dominate were of orders \(n^{j-1-1/(j-1)}\) and \(n^{j-1/(j-1)}\log^j n\). They also asked for better constructions, as did Godbole, Jamieson and Jamieson~\cite{ref4}. We determine the leading term of the deficit and give a deterministic construction for every sufficiently large order.
+
+Let \(D_m(G)\) be the number of \(m\)-subsets of \(V(G)\) which fail to dominate \(G\), and define \(D_m^t(G)\) analogously for total domination.
+
+\textbf{Theorem.} For fixed integers \(m>k\ge2\), both \(\min_{\gamma(G)>k}D_m(G)\) and \(\min_{\gamma_t(G)>k}D_m^t(G)\), taken over graphs of order \(n\), are asymptotic to
+
+\[
+\frac{n^{1+m(1-1/k)}}{m!}.
+\]
+
+The same connected graphs attain both bounds asymptotically and satisfy \(\gamma(G)=\gamma_t(G)=k+1\).
+
+In particular, let \(M(n,j)\) be the maximum number of minimum dominating sets among graphs of order \(n\) with domination number \(j\), and define \(M_t(n,j)\) analogously. Taking \(m=j\) and \(k=j-1\), we obtain, for each fixed \(j\ge3\),
+
+\[
+\binom nj-M(n,j)\sim\binom nj-M_t(n,j)\sim\frac{n^{j-1/(j-1)}}{j!}.
+\]
+
+The same formulas hold if the graphs are required to be connected.
+
+Both theorems concern covers by neighborhoods in the complement. We first give two counting bounds for such covers. We then use a projective polarity to construct a single family of graphs attaining the bounds asymptotically.
+
+\section{Common Neighbors in the Complement}
+
+Put \(H=\overline G\) and \(\Delta=\Delta(H)\). A \(k\)-set fails to dominate \(G\) precisely when it is contained in some open neighborhood of \(H\). Thus if \(\gamma(G)>k\), counting pairs consisting of a \(k\)-set and a common neighbor in \(H\) gives
+
+\[
+\binom nk\le \sum_v\binom{d_H(v)}k\le n\binom{\Delta}k
+\le n\left(\frac{\Delta}{n}\right)^k\binom nk.
+\]
+
+The last inequality follows from \((\Delta-i)/(n-i)\le\Delta/n\) for \(0\le i<k\). Consequently \(n-\delta(G)=\Delta+1\ge n^{1-1/k}+1\).
+
+Similarly, a set fails to dominate \(G\) totally if and only if it is contained in some closed neighborhood of \(H\). To count the larger sets covered by either family of neighborhoods, we use the following bound.
+
+\begin{lemma}
+Let \(B_1,\ldots,B_n\) be subsets of an \(n\)-element set such that every \(k\)-subset lies in at least one \(B_i\). For \(k<m\le n\), put \(h=m-k\), \(N=\binom nk\), and let \(\mathcal U_m\) consist of all \(m\)-sets contained in at least one \(B_i\). Then
+\[
+|\mathcal U_m|\ge\frac{N}{\binom mk h!}
+\left(\max\left\{0,\left(\frac{k!N}{n}\right)^{1/k}-m+1\right\}\right)^h.
+\]
+\end{lemma}
+
+\emph{Proof.} Assign each \(k\)-set to one \(B_i\) containing it. If \(x_i\) sets are assigned to \(B_i\) and \(d_i=|B_i|\), then \(\sum_i x_i=N\) and \(d_i\ge(k!x_i)^{1/k}\), since \(x_i\le\binom{d_i}k\). Each assigned set extends to \(\binom{d_i-k}{h}\) different \(m\)-subsets of its assigned \(B_i\). Each member of \(\mathcal U_m\) is counted at most \(\binom mk\) times, since a \(k\)-subset determines its assigned index.
+
+Put \(f(u)=(\max\{0,u-m+1\})^h\). For \(x_i>0\) we have \(h!\binom{d_i-k}{h}\ge f(d_i)\), as the least factor in the falling product is \(d_i-m+1\) when \(d_i\ge m\). Since \(f\) is increasing in the weak sense and convex, Jensen's inequality with weights \(x_i/N\) gives
+
+\[
+\binom mk h!|\mathcal U_m|\ge\sum_i x_i f(d_i)
+\ge N f\left(\frac{1}{N}\sum_i x_i d_i\right).
+\]
+
+By convexity of \(u^{1+1/k}\) on the nonnegative reals,
+
+\[
+\frac1N\sum_i x_i d_i\ge \frac{(k!)^{1/k}}N\sum_i x_i^{1+1/k}
+\ge\left(\frac{k!N}n\right)^{1/k}.
+\]
+
+This proves the lemma.
+
+For fixed \(m>k\ge2\), we have \(N\sim n^k/k!\) and \((k!N/n)^{1/k}\sim n^{1-1/k}\). Hence the lemma gives \(|\mathcal U_m|\ge(1-o(1))n^{1+m(1-1/k)}/m!\). Applying it to open and closed neighborhoods in \(H\) proves the two lower bounds in the second theorem.
+
+\section{A Construction from a Projective Polarity}
+
+Let \(q\) be an odd prime and let \(X\) be the set of one-dimensional subspaces of \(\mathbb F_q^{k+1}\). Write \(P=|X|=(q^{k+1}-1)/(q-1)\) and \(h=(q^k-1)/(q-1)\). The nondegenerate form \(B(u,v)=\sum_i u_iv_i\) induces a symmetric orthogonality relation on \(X\), independent of the representatives. Each projective hyperplane \(x^\perp\) has size \(h\). A point \(x\) is isotropic if \(B(x,x)=0\).
+
+Replace each isotropic point by two vertices and each other point by one vertex. We allow further copies of any point. Two distinct vertices are adjacent in \(H\) if and only if their underlying points are orthogonal.
+
+\begin{lemma}
+Every set of \(k\) vertices of \(H\) has a common neighbor outside the set, regardless of the numbers of further copies.
+\end{lemma}
+
+\emph{Proof.} Let \(S\) be such a set, and suppose that its vertices represent \(s\) distinct points. If these points span a vector space \(U\) of dimension \(d\), then \(d\le s\). A basis of \(U^\perp\) gives \(k+1-d\) distinct projective points orthogonal to every point represented in \(S\).
+
+If any of these points has a copy outside \(S\), we are done. Otherwise each of them is represented in \(S\), so it is orthogonal to itself. It is therefore isotropic and has at least two copies in \(S\). Counting the copies in excess of the first one at each of the \(s\) points gives \(k-s\ge k+1-d\), contrary to \(d\le s\). This proves the lemma.
+
+Let \(I\) be the number of isotropic points and \(I_x\) the number of them in \(x^\perp\). We claim that
+
+\[
+I\le\frac{2q^k}{q-1},\qquad I_x\le\frac{2q^{k-1}}{q-1}.
+\]
+
+Indeed, the quadratic form \(Q(v)=B(v,v)\) is nonzero on the ambient space, and its restriction to any vector hyperplane \(W\) is nonzero. Otherwise, since \(q\) is odd, the identity \(2B(u,v)=Q(u+v)-Q(u)-Q(v)\) would imply \(W\subseteq W^\perp\), whereas \(\dim W=k\ge2\) and \(\dim W^\perp=1\). A nonzero quadratic form in \(a\) variables has at most \(2q^{a-1}\) zeros. To see this, take a vector on which the form is nonzero as the first basis vector. For each choice of the last \(a-1\) coordinates we obtain a quadratic polynomial in the first coordinate with nonzero leading coefficient. Dividing the bounds on the numbers of nonzero zeros by \(q-1\) proves the claim.
+
+\section{A Graph of Each Sufficiently Large Order}
+
+Put \(y=n^{1/k}\) and let \(q\) be the largest odd prime at most \(y-5\). Since \(k=o(\log n)\), we have \(y\to\infty\) and hence \(q\sim y\) by the prime number theorem. Before adding further copies, our graph has order
+
+\[
+n_0=P+I\le q^k\left(1+\frac{3}{q-1}\right)\le (q+5)^k\le n.
+\]
+
+Here the second inequality follows from \(3/(q-1)\le5k/q\) for \(q\ge3\) and \(k\ge2\). Write \(n-n_0=tP+r\), where \(0\le r<P\). Add \(t\) copies of each point and one more copy of each point in a set \(R\subseteq X\) of size \(r\). A vertex above \(x\) then has degree at most \((t+1)h+I_x+|R\cap x^\perp|\).
+
+We show that \(R\) can be chosen deterministically in polynomial time so that, simultaneously for every \(x\in X\),
+
+\[
+|R\cap x^\perp|\le \frac{rh}{P}+O\!\left(\sqrt{h\log P}+\log P\right).
+\]
+
+Initially choose \(R\) uniformly among all \(r\)-subsets of \(X\). Write \(Z_x=|R\cap x^\perp|\), \(\mu=rh/P\) and \(\ell=\lceil\log_2 P\rceil\). Since \(h\ge q^{k-1}\) and \(\log P=O(k\log q)\), we have \(\ell=o(h)\) uniformly for \(k\ge2\). Indeed, \(k/q^{k-1}\le2/q\) for \(q\ge2\). Put
+
+\[
+L=\left\lfloor\sqrt{h/\ell}\right\rfloor,\quad
+b=1+\frac1L,\quad M=\lceil\mu\rceil+20\left\lceil\sqrt{h\ell}+\ell\right\rceil,\quad
+F=\sum_{x\in X}b^{Z_x-M}.
+\]
+
+Each specified \(j\)-subset of \(x^\perp\) lies in \(R\) with probability at most \((r/P)^j\). Expanding \(b^{Z_x}\) by the binomial theorem therefore gives
+
+\[
+\mathbb E b^{Z_x}
+=\sum_{j=0}^h L^{-j}\mathbb E\binom{Z_x}{j}
+\le\left(1+\frac{r}{LP}\right)^h\le e^{\mu/L}.
+\]
+
+For large \(n\), we have \(\frac12\sqrt{h/\ell}\le L\le\sqrt{h/\ell}\). Using \(\log b\ge1/L-1/(2L^2)\) for the term involving \(\mu\) and \(\log b\ge1/(2L)\) for the remaining term, we obtain
+
+\[
+\log\mathbb E F
+\le\log P+\frac{\mu}{L}-M\log b
+\le\log P+\frac{h}{2L^2}-\frac{10\sqrt{h\ell}}L
+\le\ell+2\ell-10\ell<0.
+\]
+
+Expose the points of \(R\) one at a time. Given the points already selected, choose the next point so that the conditional expectation of \(F\) does not increase. Such a choice exists by averaging over the remaining points. At the end \(F<1\), so \(Z_x<M\) for every \(x\), as desired.
+
+For completeness, if \(u\) points remain available, \(w\) of them lie in \(x^\perp\), and \(v\) further points are needed, the probability of selecting exactly \(j\) more points of \(x^\perp\) is \(\binom wj\binom{u-w}{v-j}/\binom uv\). Hence the conditional expectations can be evaluated exactly. All binomial coefficients have \(O(P)\) bits, and the rational powers of \(b\) used here have \(O(P\log P)\) bits. Taking a common denominator using \(\binom uv\) and powers of \(L\) and \(L+1\) keeps the bit length polynomial. The prime \(q\) can be found by trial division, testing the cutoff by \((q+5)^k\le n\). Normalizing the first nonzero coordinate of each representative to one lists all points without repetition. These operations and the construction of the graph take polynomial time in \(n\).
+
+Since \(I_x=O(h/q)\) and \(\ell=o(h)\), it follows that
+
+\[
+\Delta(H)\le (t+1)h+\frac{rh}{P}+o(h)
+=\frac{(n-I)h}{P}+o(h)\le (1+o(1))\frac nq
+=(1+o(1))n^{1-1/k}.
+\]
+
+Here \(P=qh+1\) and \(P\le n\). By the lemma, the graph \(G=\overline H\) has \(\gamma(G)>k\). Since \(\delta(G)=n-1-\Delta(H)\), this proves the assertion on minimum degree. Moreover, \(\Delta(H)=o(n)\), so \(\delta(G)>n/2\) for all sufficiently large \(n\) and \(G\) is connected.
+
+\section{Counting the Sets Which Fail to Dominate}
+
+Fix \(m>k\ge2\) and take the graph \(G=\overline H\) just constructed. The common neighbor property gives \(\gamma_t(G)\ge\gamma(G)>k\). Every \(m\)-set which fails to dominate \(G\) totally lies in a closed neighborhood of \(H\). Consequently,
+
+\[
+D_m(G)\le D_m^t(G)\le\sum_{v\in V(H)}\binom{d_H(v)+1}m
+\le n\binom{\Delta(H)+1}m
+\le (1+o(1))\frac{n^{1+m(1-1/k)}}{m!}.
+\]
+
+This matches the lower bounds. When \(m=k+1\), the last expression is \(o(\binom n{k+1})\). Thus some \((k+1)\)-set totally dominates \(G\), which implies \(\gamma(G)=\gamma_t(G)=k+1\) and completes the proof.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.37236/1536}{doi:10.37236/1536}.
+\bibitem{ref2} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v7i1r58/pdf}.
+\bibitem{ref3} \href{https://arxiv.org/pdf/1308.3210}{arXiv:1308.3210}.
+\bibitem{ref4} \href{https://arxiv.org/pdf/1308.3178}{arXiv:1308.3178}.
+\end{thebibliography}
+\end{document}

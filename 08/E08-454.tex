@@ -1,0 +1,120 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{An Integrity Counterexample on the Kneser Graph of Four-Subsets}{An Integrity Counterexample on the Kneser Graph of Four-Subsets}
+\paperabstract{A structured separator in the Kneser graph on the four-subsets of a ten-element set gives integrity at most 123, below the predicted value 127.}{Kneser graph, integrity}
+
+\section{Introduction}
+
+M. J. P. Reinders, {A Note on Integrity: ILP Modeling and Analysis on Graph Families}~\cite{ref1}, TU Delft thesis (2023), Conjecture 6.3, predicts that for \(1<k<\lfloor n/2\rfloor\) the vertex integrity of the Kneser graph is
+
+\[  \binom nk-\binom{n-1}{k-1}+1.  \]
+
+Vertex integrity minimizes the number of deleted vertices plus the largest surviving component order. In the Kneser graph, vertices are $k$-subsets and edges represent disjointness.
+
+\section{The Separator}
+
+Fix a six-element set $X$ in a ground set of ten points. Keep precisely the four-subsets having at least three elements of X. There are
+
+\[  \binom63\binom41+\binom64=95  \]
+
+survivors. A surviving set contained in \(X\) meets every survivor, since \(4+3>|X|=6\), and is therefore isolated. When two survivors are adjacent, they each have three points of $X$ and their triples are complementary. Therefore a component with an edge uses only one complementary pair of triples and at most four choices outside $X$ on each side. For a fixed complementary pair of triples the two four-subsets are disjoint exactly when their outside elements differ. Thus the induced graph is \(K_{4,4}\) minus a perfect matching. It is connected, since two vertices on the same side have two common neighbors.
+
+Deleting the other 115 vertices leaves largest component order eight, whence
+
+\[  i(KG(10,4))\le115+8=123<127=210-84+1 .  \]
+
+This also rules out the corresponding value in Table A.2 of the thesis. Determining the exact minimum is unnecessary for this contradiction.
+
+\section{A General Estimate}
+
+The same argument with a fixed set of size \(2s\) and at least $s$ elements retained from it gives, for \(1\le s\le k\) and \(n\ge2k\),
+
+\[  i(KG(n,k))\le\binom nk-\sum_{j=s}^{\min(2s,k)} \binom{2s}{j}\binom{n-2s}{k-j}+2\binom{n-2s}{k-s}.  \]
+
+For example take odd \(k\ge7\), \(n=2k+2\), \(2s=k+1\). Exactly half of the vertices survive by symmetry. Writing \(N=\binom nk\), the last term is at most \(N/(2(k+1))\) since \(N\ge\binom{k+1}{s}\binom{k+1}{k-s}\) and \(\binom{k+1}s\ge4(k+1)\) by induction from $k=7$. The predicted integrity exceeds this upper bound by at least one.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://repository.tudelft.nl/file/File_ffdb84a4-1b82-4940-b635-4ef93d605d97?preview=1#page=48}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,124 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Equivalence Covers of Line Graphs and Orientation Coverings}{Equivalence Covers of Line Graphs and Orientation Coverings}
+\paperabstract{The orientation covering number of a connected graph other than a triangle is at most one more than the equivalence covering number of its line graph.}{line graph, orientation covering}
+
+\section{Introduction}
+
+For a connected simple graph $G$ let $q$ be the least number of spanning disjoint unions of cliques covering the edges of its line graph. Let \(\sigma\) be the least number of orientations in which each pair of incident edges is directed out of their common vertex in some orientation. We prove \(\sigma\le q+1\) except for a triangle, as conjectured by {Esperet, Gimbel and King}~\cite{ref1}, \S 2.
+
+Write \(M(r)\) for the number of inclusion-maximal intersecting families of subsets of an $r$-set, with nonempty members. By {Janzer's encoding}~\cite{ref2}, it suffices to color $G$ with \(M(q+1)\) colors. Assign distinct maximal families to colors. For an edge \(uv\), the two endpoint families are distinct. Choose a set in the family at \(u\) missing from the family at \(v\). By maximality the latter family contains a set disjoint from it, since otherwise adjoining the chosen set would preserve intersection. In each coordinate direct the edge away from the endpoint whose set contains that coordinate, choosing arbitrarily when unspecified. Intersections at a vertex give the required orientations.
+
+\section{Signatures}
+
+For \(q\ge2\), repeatedly delete vertices of degree at most \(q+1\). They can be colored back since \(M(q+1)\ge q+2\) by the principal families and the family containing at least two of three specified elements. Restrict the cover to the remaining graph. A nonsingleton clique of edges is a star or a triangle. For an edge $e$ at $v$ record the subset $S$ of layers in which $e$ is in a nonsingleton star centred at $v$. Signatures at opposite ends are disjoint. At a vertex, two edges with disjoint signatures $S,\allowbreak T$ must meet in a triangle layer outside their union. For a fixed edge at most \(q-|S|\) other edges can have disjoint signatures, and of any particular such type $T$ at most \(q-|S\cup T|\), since a triangle pairs the edge with only one other edge at $v$. The minimum degree condition implies every signature is nonempty.
+
+At each vertex take a maximal intersecting subfamily of the actual signatures and extend to a maximal family on the ground set. Its minimal actual generators form an antichain of size at most \(W_q=\binom q{\lfloor q/2\rfloor}\) by Sperner's theorem. Every rejected signature misses a generator, so at most \(b=qW_q\) incident edges are rejected. An edge with identical endpoint families must be rejected at one end. Within each family class orient these edges from a rejecting end, giving outdegree at most $b$. Every induced subgraph then has average degree at most $2b$. Greedy deletion gives
+
+\[  \chi(G_{\rm core})\le M(q)(2qW_q+1).  \]
+
+\section{Small Covers}
+
+Use the {tabulated family counts}~\cite{ref3}. For $q$ from two through nine these are
+
+\[  2,\ 4,\ 12,\ 81,\ 2646,\ 1422564,\ 229809982112,\ 423295099074735261880 .  \]
+
+For $q=2$ disjoint nonempty signatures would use every layer and are impossible. For $q=3$ only distinct singletons can conflict. If a singleton occurs choose its principal family. Each competing singleton type occurs at most once. Three singleton types together would force each of their three edges to use both remaining layers for triangles with the other two. A fourth edge must then share all three star layers, impossible at its opposite end. Hence \(b\le1\), giving at most twelve colors.
+
+For $q=4$ a singleton permits its principal family with at most three rejections. Without a singleton all signatures intersect, since disjoint pairs exhaust the ground set. Thus four principal families use at most seven colors each, the other eight one each. For $q=5$ a singleton allows four rejections. Otherwise conflicts involve disjoint two-sets, each conflicting type occurring only once by the single available triangle layer. Removing these at most ten edges leaves intersecting signatures. Hence \(21M(5)<M(6)\) suffices. For $q=6,\allowbreak 7,\allowbreak 8$ direct substitution in the general bound suffices.
+
+\section{Counting for Larger Covers}
+
+A maximal intersecting family is upward closed and contains exactly one member of each complementary pair. Restriction to sets missing one coordinate determines it, so \(M(q)\le D(q-1)\), the Dedekind number. Conversely an upward closed intersecting family on $q$ coordinates, possibly empty, extends by adding sets containing a new coordinate exactly when their complements are absent. Upward closure excludes disjoint old and new sets, so the extension is maximal. Generating the old family by arbitrary subcollections of sets of size \(\lfloor q/2\rfloor+1\) gives \(M(q+1)\ge 2^V\) where \(V=\binom q{\lfloor q/2\rfloor+1}\).
+
+Use Hansel's bound \(D(s)\le3^{W_s}\) and \(\log_2 3<8/5\). For $q=9$, \(3^{70}2269<2^{126}\). For $q=10$, restriction gives \(D(9)\le D(6)^8<2^{184}\) using \(D(6)=7828354\), and \(5041<2^{13}\), while $V=210$. For odd $q$ at least eleven the ratio \(V/W_{q-1}\ge9/5\), and for even $q$ at least twelve it is at least \(12/7\). In each case \(V-(8/5)W_{q-1}\ge2q+2\) by substitution at the first index and doubling of \(W_{q-1}\) every two steps. This absorbs \(\log_2(2qW_q+1)\).
+
+Finally $q=0$ gives no incident pairs. If $q=1$ all edges pairwise intersect by connectivity. A star admits one outward orientation and the triangle requires three, explaining the exception.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/abs/1006.3692}{arXiv:1006.3692}.
+\bibitem{ref2} \href{https://arxiv.org/abs/2010.04450}{arXiv:2010.04450}.
+\bibitem{ref3} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v20i2p8}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,168 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Sharp Toughness at Binding Numbers with Even Denominator}{Sharp Toughness at Binding Numbers with Even Denominator}
+\paperabstract{We give a finite arithmetic formula for the remaining rational binding numbers between the golden ratio and two, and construct extremal graphs.}{binding number, toughness}
+
+\section{Introduction}
+
+For a finite simple graph \(G\), put \(\operatorname{bind}(G)=\min |N(S)|/|S|\), over nonempty \(S\) whose open neighborhood is not all of \(V(G)\). Let \(\tau(G)=\min |X|/c(G-X)\), where \(c(G-X)\) is the number of components and the minimum is over \(X\) for which this number is at least two. We adopt the convention \(\tau(K_n)=n-1\).
+
+Bauer, Kahl, Schmeichel, Woodall and Yatauro~\cite{ref1,ref2} determined the sharp lower bound on toughness in terms of the binding number except when \(\phi<b<2\), with \(\phi=(1+\sqrt5)/2\), and \(b\) has even denominator in lowest terms. We determine the attained minimum \(T(b)\) over graphs of binding number \(b\) throughout this remaining range. In particular, \(T(b)<2(b-1)\) for every such \(b\).
+
+\section{A Finite Formula}
+
+Write \(b=P/Q\) in lowest terms, with \(Q\) even. Put \(a=P-Q\), \(r=a/Q\), \(D=Pa-Q^2>0\) and \(L=Q^2/2\). For \(m_0=2,\ldots,L+1\), put
+
+\[ x_0=\lfloor 2am_0/Q\rfloor,\quad e=2am_0-Qx_0,\quad
+k_0=\lfloor x_0/Q\rfloor,\quad z_0=(P+Q)k_0-x_0-2m_0. \]
+
+Retain the residues with \(0<e\le a\). Choose the least integer \(t\ge0\) for which \(z_0+tD=0\) or \(z_0+tD\ge2\). Thus \(t=0\) if \(z_0=0\) or \(z_0\ge2\), and \(t=-z_0/D\) if \(z_0<0\) and \(D\) divides \(-z_0\). Otherwise \(t=\max\{0,\lceil(2-z_0)/D\rceil\}\). Put \(m=m_0+tL\) and \(x=x_0+taQ\). We shall prove
+
+\[ T(P/Q)=\min\left\{\frac{x}{m}:0<e\le a\right\}.\tag{1} \]
+
+The list is nonempty and has at most \(Q^2/2\) entries. This gives \(O(Q^2)\) arithmetic operations in the numerical denominator. For example \(T(13/8)=16/13\) and \(T(17/10)=11/8\).
+
+For any minimizing residue put \(k=\lfloor x/Q\rfloor\), \(s=kQ\), \(p=x+2m-kP\), \(q=s-p\) and \(R=x-s\). Using \(\vee\) for graph join and \(\cup\) for disjoint union, consider the graph
+
+\[ (mK_2)\vee\bigl[K_R\vee(K_q\cup pK_1)\bigr].\tag{2} \]
+
+This graph attains the bound. Here \(K_0\) is empty. We shall show that \(R\ge0\), \(p\ge1\), \(q\in\{0,2,3,\ldots\}\) and \(m\ge2\). Its order is \(x+2m\).
+
+\section{Reduction (Self-Contained; Recovers Prior Section 4.1 Structural Step)}
+
+Assume bind$(G)=b$ and $\tau (G)<2r$. $G$ is connected (a disconnected graph has binding number $\le 1$ by taking a whole component); $G$ is noncomplete because $b$ is noninteger. Choose $X$ realizing toughness, let $x=|X|$ and $m=c(G-X)\ge 2$. Then $x<2$rm$<2m$.
+
+First there can be no singleton component of $G$-X. If $j<m$ components are nonsingletons, for $S=V(G)-X$ we have $N(S) \ne  V$ (an outside singleton is not in $N(S)), |N(S)|\le x+|S|-(m-j$). Thus $r|S|\le x-m+j$. Since $|S|\ge m+j$,
+
+$x\ge  (1+r)m+(r-1)j > 2$rm,
+
+contradiction $(r<1)$.
+
+If all components have order at least 3, omit the smallest component from $V(G)-X$ to obtain S. It misses that component in its neighborhood, and $|N(S)|\le x+|S|$, so $r|S|\le x<2$rm. Thus $3(m-1)\le |S|<2m$, giving $m=2$ and both components size 3. For a vertex $v$ of any graph of order $n,\allowbreak S_{v}=V\setminus N(v)$ is nonempty, does not dominate $v$, and has $|N(S_{v})|\le n-1$. Therefore every vertex has $d(v)\ge n-(n-1)/b$. Here $n=x+6$, and $b>1+\frac{x}{4}$ from the strict toughness assumption; this implies $d(v)>x+1$ since $b>1+\frac{x}{5}$. Hence each outside vertex meets all other vertices in its own component and all of X. The graph is $H$ join $2K_{3}$ for $H$ of order $x$. Since $x<4,\allowbreak x=1,\allowbreak 2,\allowbreak 3$. Its binding number is $1+\frac{x}{3}$: every nonempty eligible set in $H$ alone has ratio $\ge 6/x\ge 1+\frac{x}{3}$; any set meeting both join sides dominates everything (excluded). For sets $U$ in the two-triangle side, if one triangle is untouched then $|U|\le 3$, with at most one selected point not in its neighborhood (only if $|U|=1$), so ratio $\ge 1+\frac{x}{3} (a$ singleton has ratio $x+2$). If both triangles met but some vertex missed, then at least one triangle has exactly one selected vertex, hence $|U|\le 4, |N(U)$ cap $2K_{3}|\ge |U|+1$ (one selected triangle vertex contributes 2 neighbors, other gives at least equal). Then ratio $\ge 1+(x+1)/4\ge 1+\frac{x}{3}$ for $x\le 3$. The full single triangle realizes equality. All possible reduced denominators are 3 or 1, contrary to $Q$ even.
+
+The remaining possibility is smallest component order 2. Select $S=V(G)\setminus (X\cup \{v\})$ with $v$ in that component. The other vertex of that component is not in $N(S)$; $|N(S)|\le x+|S|$ (at most $|S|$ outside vertices). Thus $r(|V(G)-X|-1)\le x<2$rm, implying $|V(G)-X|\le 2m$. All components are $K_{2}$, and $x\ge r(2m-1)$. At every vertex, the minimum-degree inequality above $(n=x+2m,\allowbreak b>1+x/(2m))$ gives $d(v)>x$. An outside vertex has at most $x+1$ possible neighbors, so each has exactly $x+1$. Thus
+
+\[ G=H\vee(mK_2),\qquad |V(H)|=x,\qquad r(2m-1)\le x<2rm. \tag{3} \]
+
+This argument also matches the original authors' case 3 in Section 4.1, but we state it to keep the reduction independently checkable.
+
+\section{Tight Binding Set in H and Saturation}
+
+In graph (3), any set meeting both join sides dominates the entirety and is ineligible. On the mK2 side the least eligible ratio is $1+x/(2m-1)$: every chosen point has a distinct partner, and eligibility requires selecting at most $2m-1$; equality at a set of that maximum size. This ratio cannot equal $b$, since its reduced denominator divides odd $2m-1$, whereas $Q$ is even. Since it is $\ge b$, it is strictly larger. A tight binding set $S$ lies wholly in $H$, so $|S|=$kQ, $|N_{H}(S)|=$kP$-2m,\allowbreak k$ a positive integer, and $N_{H}(S)\ne V(H)$.
+
+Let $P_{0}=S\setminus N_{H}(S),\allowbreak Q_{0}=S\cap N_{H}(S),\allowbreak R_{0}=N_{H}(S)\setminus S,\allowbreak W_{0}=V(H)\setminus (S\cup N_{H}(S))$.
+
+If $P_{0}$ were empty, then $|N_{H}(S)|\ge |S|$ gives $2m\le r|S|\le rx<2r^{2} m$, impossible. Thus $P_{0}$ nonempty.
+
+If $W_{0}$ were nonempty, by its definition there are no $H$ edges between $W_{0}$ and S. Adding $W_{0}$ to $S$ leaves every vertex of $P_{0}$ still undominated: none had a neighbor in $S$, nor does it have a neighbor in $W_{0}$. New neighbors can lie only in $R_{0}\cup W_{0}$, and $R_{0}$ was already dominated. Therefore for $S'=S\cup W_{0}$,
+
+$(2m+|N_{H}(S')|)/|S'| \le  (b|S|+|W_{0}|)/(|S|+|W_{0}|)<b$.
+
+This $S'$ is eligible, contradiction. Hence $W_{0}$ empty.
+
+Put $p=|P_{0}|=x+2m-$kP $\ge 1,\allowbreak q=|Q_{0}|=k($P$+Q)-x-2m\ge 0,\allowbreak R=|R_{0}|=x-$kQ $\ge 0$. We cannot have $q=1$: a vertex of $Q_{0}$ has a neighbor in $S$, which cannot be in $P_{0}$ (those vertices have no neighbors within $S$), so at least two vertices lie in $Q_{0}$ if nonempty.
+
+Add all missing edges inside $R_{0}$ and $Q_{0}$, and all edges from $R_{0}$ to $P_{0}\cup Q_{0}$. No edge can exist inside $P_{0}$ or between $P_{0}$ and $Q_{0}$, as $P_{0}$ members have no $S$-neighbors. The resulting $H$ is $K_{R}$ join ($K_{q} \cup$ pK1). This addition leaves exactly the same $N_{H}(S)$ and hence the same binding $b$ (all additions weakly increase binding number, and witness $S$ retains ratio $b$); it also retains the cut $X$ with ratio $x/m$.
+
+Conversely suppose $m\ge 2$ and integers $x,\allowbreak k$ satisfy (3) and the preceding conditions $R\ge 0,\allowbreak p\ge 1,\allowbreak q=0$ or $q\ge 2$. Create graph (2). The side mK2 has least eligible ratio $1+x/(2m-1)\ge b$; mixed sets are ineligible. Let $U$ be a nonempty eligible subset of the $H$ side. If $U$ contains a point of the universal $R$ class and another point in $H$, then $N_{H}(U)=H$, excluded. If $U$ is one universal $R$ point, its ratio is $2m+x-1\ge b$. For $U$ subset of $P_{0}\cup Q_{0}$ with no $Q_{0}$ vertex, its ratio is $(2m+R)/|U| \ge  (2m+R)/p \ge  (2m+R+q)/(p+q)=b$, since the last ratio equals $b>1$. If $U$ contains at least two $Q_{0}$ vertices then its ratio is $(2m+R+q)/|U|\ge b$. If $U$ contains exactly one $Q_{0}$ vertex, its denominator is $\le p+1$ and its numerator is $2m+R+q-1=b(p+q)-1$, which is $\ge b(p+1)$ since $q\ge 2$ and $b>1$. These are all cases. $S=P_{0}\cup Q_{0}$ gives ratio exactly $b$ and misses $P_{0}$, because $q=0$ or at least 2. Thus bind$(G)=b$ and $\tau (G)\le x/m$.
+
+\section{Arithmetic Minimization}
+
+The interval (3) has length $r<1$. Consequently \(x=\lfloor 2rm\rfloor\) and the slack \(e=2am-Qx\) satisfies \(0<e\le a\), and conversely these conditions give (3). If \(kQ\le x\), then \(kP\le(P/Q)x\), so \(kP-x\le rx<2r^2m<2m\). Thus \(p=x+2m-kP\ge1\) automatically. We need only $k\ge 1$, \(kQ\le x\) and \(q=k(P+Q)-x-2m\) equal 0 or $\ge 2$. As $q$ increases by \(P+Q>1\) per increment of $k$, this is feasible if and only if it holds at $k=\lfloor x/Q\rfloor$: if maximal $q<0$ no feasible $k$, and if maximal $q=1$ all smaller $q<0$. If maximal $k=0$ its $q<0$, so the positive-$k$ requirement is automatic.
+
+Set \(m=m_0+tL\) with $L=Q^{2}/2$ and \(m_0\in\{2,\ldots,L+1\}\). Increasing $t$ by one increases $x$ by \(aQ\) and \(k\) by \(a\), leaves $e$ unchanged, and increases $q$ by \(aP-Q^2=D\). $D>0$ is equivalent to $b(b-1)>1$ since $\varphi$ is the positive root of $b(b-1)=1$. Thus each eligible residue eventually passes the arithmetic test. At least one residue is eligible: $\gcd (a,\allowbreak Q)=1,\allowbreak Q$ even implies \(2am\bmod Q\) attains 2, and $a\ge 2$ (indeed in the exceptional range $Q\ge 4,\allowbreak a>0.618 Q$). There are no candidates with $m<2$ because toughness cuts require at least two components.
+
+Within a fixed eligible residue $x/m=2r-e/($Qm) strictly increases with $m$. The first feasible $t$ is therefore optimal in that residue and is given exactly by the three-branch formula in section 2. Let $T$ denote the finite minimum so obtained; every term is strictly below $2r$. For every graph of binding $b$ with $\tau \ge 2r,\allowbreak \tau >$T. For every graph with $\tau <2r$, the reduction gives a candidate $x/m=\tau \ge T$. For a minimizing candidate (2), bind$=b$ and $\tau \le T$. Combining both directions gives $\tau =T$, proving formula (1) and attainment. We did not need to assume that the specific cut $X$ is minimizing in an arbitrary candidate graph; global lower bound ensures that it is in each globally minimizing candidate.
+
+\section{A Finite Bound}
+
+The formula covers the interval left open in Section 4.1 of the original paper. Only rational values of \(b\) can occur for finite graphs.
+
+A cutoff if desired instead of the direct residue computation: all necessary first feasible candidates satisfy $m\le L+1+L \max _{eligible m0} \max (0,\allowbreak \lceil (2-z0)/D\rceil )$. This is finite explicitly from P,$Q$; later candidates have strictly larger ratio than the first of their residue. The formula works for all $Q$ even and all \(P\) coprime to \(Q\) satisfying \(\varphi Q<P<2Q\), not only a finite initial list.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.academia.edu/144061621/Toughness_and_binding_number}.
+\bibitem{ref2} \url{https://pure.psu.edu/en/publications/toughness-and-binding-number/}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,210 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Buffer-Optimal Single-Appearance Schedules for Multirate Dataflow}{Buffer-Optimal Single-Appearance Schedules for Multirate Dataflow}
+\paperabstract{With independent buffers, the delayless scheduling problem is strongly NP-complete even at depth two and with rates and repetitions at most two.}{dataflow graph, buffer allocation}
+
+\section{Introduction}
+
+Murthy~\cite{ref1} asked for the complexity of minimizing buffer memory over single-appearance schedules of a delayless multirate synchronous dataflow graph. Murthy, Bhattacharyya and Lee~\cite{ref2,ref3} also asked this question for acyclic networks. Their hardness argument for homogeneous networks uses initial delays. We prove hardness without initial delays, even with production and consumption rates at most two.
+
+\textbf{Theorem A.} Given a consistent delayless acyclic synchronous dataflow graph and an integer \(B\), deciding whether there is a single-appearance periodic schedule of total independent-buffer memory at most \(B\) is strongly NP-complete. This holds for connected simple digraphs of depth at most two, all rates and primitive repetition counts in \(\{1,2\}\), and budgets polynomial in the number of arcs.
+
+\textbf{Theorem $B$.} Without the single-appearance restriction the problem is strongly NP-hard on the same class. Its decision version is NP-complete when the primitive repetition counts are at most two. For every fixed \(k\ge2\), the primitive-period decision problem allowing at most \(k\) lexical appearances of each actor is also NP-complete on this class. For unrestricted binary inputs we obtain an upper bound of \(\Sigma_2^{\mathrm P}\).
+
+\section{Definitions and General Normalization of Single-Appearance Schedules}
+
+An SDF graph is a directed graph of actors with positive integer production $p_{e}$ and consumption $c_{e}$ on each arc $e=(u,\allowbreak v)$ and initial tokens $d_{e}$. Here delayless means $d_{e}=0$. A firing of $u$ produces $p_{e}$ tokens on every outgoing edge; a firing of $v$ requires and consumes $c_{e}$ tokens on each incoming edge. Vertices are distinct and all firings are sequential. The graph is consistent if a positive integer repetition vector $r$ satisfies $r_{u} p_{e}=r_{v} c_{e}$ on every edge; on a weakly connected consistent graph the primitive vector is the unique one with gcd 1. It is computable by multiplying rational ratios along a spanning tree, checking consistency along other edges, and clearing denominators; bit lengths are polynomial in binary input size. A valid schedule body fires every actor positively, never underflows a buffer, and returns every buffer to its initial state, so may be repeated indefinitely.
+
+For arc \(e\) let \(b_e(t)\) denote its token count after \(t\) firings in the schedule. Each arc has its own buffer, so the required memory is \(\sum_e\max_t b_e(t)\). The peaks for different arcs may occur at different times.
+
+A single-appearance schedule (SAS) is a nested loop expression with every actor occurring exactly once syntactically in the finite body of the outer infinite loop. The runtime firing sequence is the expansion of all finite loops. We allow arbitrary positive integer loop counts. In a connected graph every balanced body has total firings $R_{v}=h r_{v}$ for a positive integer $h$.
+
+We first prove that the use of primitive repetitions $r$ is without loss for delayless SAS. This is consistent with the factoring transformation (Facts 2 and 3) of the original paper, but the following argument gives an explicit normalization and cost formula.
+
+Consider the ordered tree of concatenations/loops of a SAS, with one leaf per actor. Because every edge has positive consumption and initially no tokens, the first firing of its producer precedes the first firing of its consumer. The lexical order of the leaves equals the order of first firings, hence is topological. In any fixed lexical tree shape with topological leaves, let $G(v)$ be the gcd of the primitive repetition counts of all descendant actors of a node $v$ (including $v$ itself for a leaf). Define the iteration count at each nonroot tree node to be $G(v)/G($parent$(v)$), integral since the parent gcd divides every child gcd. The root iteration count is one (primitive $\gcd =1$). If a leaf has loop count larger than one, implement it as that many successive actor firings. This gives exactly $r_{v}$ firings of each actor.
+
+For any original SAS with counts $R=h*r$, let $P_{e}$ be the product of iteration counts on the root-to-node path including the least common ancestor of the two endpoint leaves. Within each iteration of that least common ancestor, all producer occurrences are within an earlier distinct child and all consumer occurrences within a later one. There are $R_{u}/P_{e}$ producer firings, $R_{v}/P_{e}$ consumer firings, whose net token change is zero by balance. Hence on that edge the buffer starts each such local iteration at zero, rises to exactly $p_{e} R_{u}/P_{e}$ and then falls to zero. This argument proves both validity (for a topological lexical order) and exact cost of this nested-loop structure. The same balance and zero-net argument applies recursively regardless of the events on other edges.
+
+The number $P_{e}$ must divide the total $R_{v}$ of every leaf in that ancestor subtree, so $P_{e}\le h G(LCA_{e})$. The canonical primitive construction has prefix product $G(LCA_{e})$, and therefore buffer capacity exactly $p_{e} r_{u}/G(LCA_{e})$, no greater than the original $p_{e} h r_{u}/P_{e}$. Thus every SAS can be replaced by a primitive-period SAS of the same lexical tree shape with no larger cost. Unary nesting may be removed by joining its loop counts; after suppression of unary structural nodes, the tree has $O(|V|)$ nodes. This is a compact NP certificate: give the ordered leaf tree, check topological order, compute gcds and each edge's exact buffer max by the formula above. There is no dependence on exponentially long literal schedules in this verification. Disconnected graphs can be handled componentwise because independent-buffer memory is additive and projecting schedules to components preserves feasibility and cost.
+
+\section{Construction from a Bipartite Graph}
+
+Let $H=(S,\allowbreak T$;$E_{H}$) be any finite bipartite graph with both shores nonempty. Add one isolated vertex on the $S$ shore if necessary to guarantee a nonedge (we may always add one). This does not change the maximum number of edges of a biclique or of a chain subgraph. Construct a delayless SDF graph $D$.
+
+\entry{For each source shore vertex $s$, introduce a source actor $s$ with desired repetition 2. For each sink shore $t$ introduce sink actor $t$ with desired repetition 2.}
+
+\entry{For an edge st of $H$, introduce a direct arc $s\to t$ with production$=$consumption$=1$.}
+
+\entry{For each nonedge st, introduce a fresh private middle actor $z_{st}$ of desired repetition 1, with arcs $s\to z_{st}$ of production 1, consumption 2, and $z_{st}\to t$ of production 2, consumption 1.}
+
+There are no additional arcs. Let $M=|E(D)|=|E_{H}|+2(|S||T|-|E_{H}|)$. The graph is simple and acyclic, with every directed path of at most two arcs; it is connected as an undirected graph since every $S/T$ pair has either a direct edge or a private two-edge path. The displayed repetition assignment balances every edge, and at least one middle actor exists (padded isolated source). Connectedness and $\gcd =1$ show this is the primitive repetition vector. Every rate is 1 or 2. A flat topological schedule demonstrates delayless consistency, with memory exactly 2M. The number of actors and arcs is polynomial in the bipartite input size. The padding can ensure not well-ordered, e.g. at least two source actors.
+
+\section{Exact Single-Appearance Optimum: Maximum Edge Biclique}
+
+By normalization, take a primitive SAS. Since actor repetition counts are either 1 or 2, each nontrivial finite loop of repeat count two contains only actors of repetition two; two such loops cannot nest because then each enclosed leaf would fire at least four times. Suppress repetition-one loops. The syntax is a sequence of disjoint contiguous groups of repetition-two actors, each group repeated twice, interspersed with singleton repetition-one actors.
+
+The directed direct edge or two-edge path between each $s$ and $t$ forces all $S$ actors lexically before all $T$ actors. Hence at most one of these disjoint repeat-two groups can contain both source-shore and sink-shore actors. Indeed, if group 1 and later group 2 both contained both shores, a $t$ in group 1 would precede an $s$ in group 2 lexically, impossible. If the mixed group exists with shores A subset $S$ and $B$ subset $T$, then every pair A $x B$ must be a direct arc of $D$: otherwise its private middle actor is lexically between the corresponding $s$ and $t$, but cannot belong to the repetition-two group. This would violate contiguity. Thus A $x B$ is a biclique of $H$.
+
+For any direct arc $s\to t$:
+
+\entry{if its two endpoints belong to the same group, one token is produced then consumed in each iteration, so capacity 1;}
+
+\entry{otherwise all two occurrences of $s$ precede both occurrences of $t$ (lexical group order), so capacity 2.}
+
+Every nonedge two-arc path has buffer 2 on each of its arcs: its middle actor consumes two tokens at once and produces two tokens at once. Total tokens transferred on each arc over the primitive period equal 2, so this lower bound is also the exact peak. Consequently every SAS of $D$ has cost
+
+\[ 2M-|A||B| \]
+
+where the product is zero if no mixed group exists.
+
+Conversely, for any biclique A $x B$ of the padded graph, construct a legal SAS as follows:
+
+1. Fire each source actor in $S\setminus A$ twice individually.
+
+2. Fire each middle actor $z_{st}$ with $t$ in $B$ once. Its source is outside A, because A $x B$ is a biclique, so its two input tokens are already available.
+
+3. Run twice a loop containing once each source in A followed by once each sink in B. All arcs within the mixed group have unit rates; external sources have already produced their two tokens and earlier middle actors too, so this loop is feasible.
+
+4. Fire all remaining middle actors (their source actors have completed both firings).
+
+5. Fire every sink in $T\setminus B$ twice individually.
+
+All actors appear once syntactically; buffer occupancy returns to zero on every arc. Every direct arc of A $x B$ has buffer 1; all others have buffer 2, as described above. If the biclique is empty, use a flat schedule. Therefore
+
+\[ \operatorname{OPT}_{\mathrm{SAS}}(D)=2M-\max\{|A||B|: A\times B\subseteq E(H)\}. \]
+
+The source problem Maximum Edge Biclique is NP-complete on bipartite graphs: R. Peeters, "The maximum edge biclique problem is NP-complete," Discrete Applied Mathematics 131 (2003), 651–654, DOI 10.1016/S0166-218X(03)00333-0 (working paper 2000), primary PDF~\cite{ref4}. This is the maximum \textbf{edge} product, not maximum vertex biclique (that is polynomial on bipartite input). An instance asking for a biclique of at least $K$ edges maps to the threshold $2M$-K. As usual, trivial source thresholds may be handled directly. Numeric parameters and all repetitions in the reduction are polynomially bounded: the NP-hardness is strong, and NP membership follows from \S 2. This proves Theorem A.
+
+\section{Exact Unrestricted Optimum: Maximum Edge Chain Subgraph}
+
+Now allow arbitrary valid firing sequences (not only SAS), even with multiple primitive periods in the finite body. For an arbitrary schedule, define events $s_{1},\allowbreak s_{2}$ as the first two firings of each source $s$, and $t_{1}$ as the first firing of each sink $t$. These events exist because every balanced body has at least the displayed primitive repetition counts.
+
+If a direct edge $s\to t$ has buffer capacity one, $t_{1}$ must precede $s_{2}$: after two source firings without a sink firing the occupancy would be two. For a nonedge, the corresponding $z_{st}$ cannot first fire until $s_{2}$, and $t_{1}$ cannot fire before that middle actor because no initial tokens exist. Thus for every nonedge we have $s_{2}$ before $t_{1}$.
+
+Consider the edge relation $C$ between $S$ and $T$ defined by $t_{1}$ preceding $s_{2}$. For $T$ actors ordered by their first-firing times, the neighborhoods of $C$ are nested decreasingly; an earlier $t$ can precede every second source firing that any later $t$ precedes. Hence $C$ is a spanning bipartite chain graph (possibly with isolates), and $C$ is a subgraph of $H$ because no nonedge satisfies the relation. Every direct arc with capacity one belongs to C. Every other direct arc has capacity at least two, and every middle-path arc has capacity at least two. Consequently every valid schedule has total memory at least
+
+\[ 2M-\max\{|E(C)|: C\text{ is a chain subgraph of }H\}. \]
+
+For sufficiency, let $C$ be any spanning chain subgraph of H. Order the $T$ vertices $t_{1},\allowbreak \cdots ,\allowbreak t_{b}$ by decreasing $C$-neighborhood inclusion. For each source $s$, the neighbors in $C$ form a prefix of this $T$ order. Create an event order of all second source firings and all first sink firings by placing the second firing of $s$ immediately after its last $C$-neighbor's first firing (or before all first sink firings if its $C$-neighborhood is empty), breaking ties arbitrarily. Then $t$'s first firing precedes $s$'s second if and only if st belongs to C. In particular, every nonedge of $H$ has second-source event before first-sink event.
+
+Perform the schedule:
+
+\entry{first fire every source once;}
+
+\entry{follow the constructed event order; just before each sink's first firing, fire all its incoming private middle actors $z_{st}$ (their sources have already fired twice, by the nonedge comparison);}
+
+\entry{finally fire all sinks a second time.}
+
+All middle actors are fired exactly once, because each has one sink. At a sink's first firing all direct producers have fired at least once and every nonedge middle actor has fired, so all inputs are available. At its second firing every source has finished both firings and all middle actors have completed. Thus this is a valid primitive schedule. Every direct edge of $C$ has capacity exactly one (first source, first sink, second source, second sink on that edge), and direct edges outside $C$ have capacity two. Both arcs of each nonedge again have capacity two. Hence
+
+\[ \operatorname{OPT}_{\mathrm{all}}(D)=2M-\max\{|E(C)|: C\text{ is a chain subgraph of }H\}. \]
+
+Maximum-edge chain subgraph is equivalent to Minimum Chain Deletion asking to delete at most $|E(H)|-K$ edges to obtain a chain graph. This problem is NP-complete for a given bipartition, as proved in Natanzon–Shamir–Sharan, "Complexity classification of some edge modification problems", Discrete Applied Mathematics 113 (2001), \S 3.1 Corollary 11, DOI 10.1016/S0166-218X(00)00391-7, primary~\cite{ref5}. It also follows by complementing across the bipartition from Yannakakis' 1981 NP-complete Chain Completion: nested neighborhood order reverses under bipartite complement. Padding with isolated vertices does not change the maximum chain subgraph size.
+
+Thus the unrestricted scheduling problem is strongly NP-hard on repetition counts at most two, via threshold $2M$-K. The above construction yields a primitive schedule of length at most twice the number of actors, so the decision problem restricted to repetition counts at most two is NP-complete. More generally arbitrary binary repetitions can be exponentially large; we do not infer general NP membership directly from the restriction. The unrestricted algorithmic hardness is not a claim that all SDF NP-completeness literature was incorrect: the prior homogeneous delayed results address a distinct scope.
+
+Since each actor occurs at most twice in the primitive witness, the same reduction gives hardness for any fixed lexical appearance limit $k\ge 2$ on the restricted family (a plain sequence suffices). A primitive-period $k$-appearance loop expression has $O(k|V|)$ nodes after eliminating unary nesting, and all iteration counts are at most the maximum primitive repetition count. Net change and min/max prefix values of each channel for a concatenation or repeated expression can be computed by addition and comparison (a repeated expression's extremal prefix shifts by the first or last iteration net depending on its sign). Thus the primitive-period fixed-$k$ variant belongs to NP.
+
+\section{General Arbitrary-Schedule Upper Bound and Primitive Truncation}
+
+Even without SAS, larger blocking factors cannot improve the independent-buffer memory optimum. For a periodic schedule, retain only the first $r_{v}$ firings of each actor $v$ and delete its later firings. If the original prefix counts at an edge $(u,\allowbreak v)$ are P,$C$, new counts are $\min ($P,$r_{u}),\allowbreak \min (C,\allowbreak r_{v}$). Since $p_{e} r_{u}=c_{e} r_{v}=T_{e}$, the new edge occupancy is
+
+\[ \min(p_eP,T_e)-\min(c_eC,T_e), \]
+
+which lies between zero and the original occupancy $p_{e}$ P-$c_{e} C$ when the latter is nonnegative. Every original prefix produces a prefix of the truncated schedule; thus the truncated firing sequence never underflows and does not increase the maximum occupancy of any edge. It ends with equal production and consumption and contains the primitive firings of every actor. This proves the primitive-period property directly in the delayless case. (With initial delays, the clipping difference lies between zero and the original signed difference, so adding the initial occupancy preserves capacity bounds as well; self-loops need separate handling, not required for this DAG result.)
+
+For a fixed integer capacity vector $B_{e}$ on a delayless consistent graph, define a count vector $x_{v}$ between 0 and $r_{v}$. An unfinished actor $v (x_{v}<r_{v})$ is enabled at such a vector if for every incoming edge $u\to v$ the current token count $p_{e} x_{u}-c_{e} x_{v}$ is at least $c_{e}$, and for every outgoing edge $v\to w$ the free space $B_{e}-(p_{e} x_{v}-c_{e} x_{w})$ is at least $p_{e}$. The test has polynomial bit complexity. In particular, for each unfinished $v$ at fixed own count $x_{v}$, increasing any neighbor's count can only help its enablement.
+
+If there exists a count vector $x$ with $0\le x\le r$, not equal to $r$, at which all unfinished actors are disabled, then no valid primitive schedule exists with those capacities. In any hypothesized complete schedule, consider the first firing exceeding its coordinate of $x$. Just before that firing, that actor's count equals $x_{v}$, while all other counts are $\le x$. Monotonicity shows that it cannot be enabled, contradiction. Reachability of the claimed deadlock vector is not required for this certificate. Conversely if no valid primitive schedule exists, greedily fire any enabled unfinished actor within its quota, stopping after at most $\sum _{v} r_{v}$ firings. The end cannot be complete, hence produces precisely such a deadlock count vector. (If a capacity is smaller than initial occupancy the input can of course be rejected immediately; here initial occupancy zero.)
+
+Thus infeasibility for a specified capacity vector is in NP, and feasibility is in coNP, even when $r$ is exponentially large numerically (its binary encoding is polynomial). Guessing an integer $B_{e}\ge 0$ vector with $\sum \le$ the requested global memory bound gives a $\sum _{2}^{P}$ decision upper bound for arbitrary schedules and binary rates. This is not a claim of NP-completeness for the unbounded-repetition binary case. It clarifies the exact scope of the two hardness results and provides a polynomial-bit verification characterization of infeasibility.
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://ptolemy.berkeley.edu/publications/papers/96/murthyThesis/murthy.pdf#page=200}.
+\bibitem{ref2} \url{https://ptolemy.berkeley.edu/papers/97/jointCodeDataMinimize/jfm.pdf#page=29}.
+\bibitem{ref3} \url{https://ptolemy.berkeley.edu/publications/papers/97/jointCodeDataMinimize/}.
+\bibitem{ref4} \url{https://cgi.di.uoa.gr/~vassilis/co/biclique.pdf}.
+\bibitem{ref5} \url{https://www.cs.tau.ac.il/~roded/mod_dam.pdf}.
+\end{thebibliography}
+\end{document}

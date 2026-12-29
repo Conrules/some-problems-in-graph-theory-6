@@ -1,0 +1,268 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Connected Domination and Breadth-First Search in Random Graphs}{Connected Domination and Breadth-First Search in Random Graphs}
+\paperabstract{For \(p\to0\), conditional on connectivity of \(G(n,p)\), the connected and ordinary domination numbers are asymptotically equal if and only if \(np\to\infty\). In this range breadth-first search gives an asymptotically optimal connected dominating set simultaneously for all roots. For fixed \(p\in(0,1)\) we disprove the formula conjectured by Mahalingam. We also determine the limiting distribution of the number of internal vertices when \(p\to0\) and \(np-\ln n\to\infty\).}{connected domination, random graph, breadth-first search}
+
+\section{Introduction}
+
+For a graph \(G\), let \(\gamma\) be its domination number. If \(G\) is connected, let \(\gamma_c\) be the minimum size of a dominating set inducing a connected subgraph. We consider \(G=G(n,p)\), where each pair of vertices is joined independently with probability \(p=p_n\in(0,1)\). Put \(d=np\), \(q=1-p\) and \(\lambda=-\ln q\).
+
+Bacsó, Túri and Tuza~\cite{ref1,ref2} determined the asymptotics of \(\gamma_c\) for fixed \(p\). In Section 4 of their manuscript they asked when \(\gamma_c=(1+o(1))\gamma\) or \(\gamma_c=O(\gamma)\) holds as \(p\to0\). Since they exclude disconnected graphs, we distinguish conditioning on connectivity from requiring connectivity with high probability.
+
+\begin{theorem}
+
+Suppose that \(p\to0\). Conditional on connectivity, \(\gamma_c/\gamma\to1\) in probability if and only if \(d\to\infty\). In this case both parameters are asymptotic in probability to \(n\ln(d)/d\). The bound \(\gamma_c\le3\gamma-2\) holds for every connected graph. If we set \(\gamma_c=\infty\) on disconnected graphs, each of the two assertions of Bacsó, Túri and Tuza holds with high probability if and only if \(d-\ln n\to+\infty\).
+
+\end{theorem}
+
+On a connected graph of order at least three, perform breadth-first search from a specified root. Break ties by a fixed rule depending only on labels and information already exposed. Let \(\gamma_{\mathrm{BFS}}\) be the number of vertices having a child in the rooted tree. These vertices form a connected dominating set, since every leaf has a parent and every vertex on the path from an internal vertex to the root is internal. Counting the nonleaves of the unrooted tree changes the number by at most one.
+
+In 2005 Mahalingam~\cite{ref4,ref5} conjectured that if \(d/\ln n\to\infty\), then \(\gamma_{\mathrm{BFS}}\sim n\ln(d)/d\) with high probability. This holds for \(p\to0\), but every fixed \(p\in(0,1)\) gives a counterexample.
+
+\begin{theorem}
+
+If \(p\to0\) and \(d\to\infty\), then, conditional on connectivity, \(\gamma_{\mathrm{BFS}}\sim n\ln(d)/d\) in probability simultaneously for all roots. For fixed \(p\in(0,1)\), with high probability \(\gamma_{\mathrm{BFS}}\sim\ln(n)/\lambda\) simultaneously for all roots. In particular, the ratio to Mahalingam's proposed value tends to \(p/\lambda<1\), which equals \(1/(2\ln2)\) for \(p=1/2\).
+
+\end{theorem}
+
+Thus breadth-first search gives an asymptotically optimal connected dominating set in linear time in both regimes. We also determine the fluctuations for a prescribed root. Write \(\gamma_E\) for Euler's constant.
+
+\begin{theorem}
+
+If \(p\to0\) and \(d-\ln n\to+\infty\), then for a prescribed root
+
+\[
+\sqrt{\lambda}\left(\gamma_{\mathrm{BFS}}-\frac{\ln d+\gamma_E}{\lambda}\right)
+\ \xrightarrow{\mathrm d}\ \mathcal N(0,\ln2).
+\]
+
+In particular, \(\lambda\gamma_{\mathrm{BFS}}=\ln d+\gamma_E+o_{\mathbb P}(1)\).
+
+\end{theorem}
+
+\section{Two Bounds for Domination}
+
+We first recall the argument of Duchet and Meyniel for the deterministic bound.
+
+Let \(S\) be a dominating set of a connected graph \(G\), and let \(c\) be the number of components of \(G[S]\). Assign each vertex of \(S\) to itself and every other vertex to a neighbor in \(S\). If \(c>1\), some edge has endpoints assigned to different components, since \(G\) is connected. Adding both endpoints to \(S\) joins at least two components and introduces no new component. Thus at most \(2(c-1)\) additional vertices suffice. In particular, taking \(S\) to be a minimum dominating set gives \(\gamma_c\le3\gamma-2\).
+
+Let \(C\) denote the event that \(G\) is connected. For each \(j\ge2\), require that \(j\) have a neighbor among \(1,\ldots,j-1\). These events are independent, since each edge is tested only at its larger endpoint, and their intersection implies \(C\). It follows that
+
+\[
+-\ln\Pr(C)\le\sum_{i=1}^{n-1}-\ln(1-(1-p)^i)
+\le\frac1p\int_0^\infty-\ln(1-e^{-x})\,dx=\frac{\pi^2}{6p}.
+\]
+
+Indeed, the integrand is decreasing, and integration of its nonnegative power series gives \(\sum_{j\ge1}j^{-2}\).
+
+Suppose that \(p\to0\) and \(d=np\to\infty\). Fix \(0<\varepsilon<1\) and put \(\ell=\lfloor(1-\varepsilon)n\ln(d)/d\rfloor\). Every dominating set of size at most \(\ell\) extends to one of size \(\ell\). For a fixed set of this size, the events that the individual vertices outside the set have neighbors in it are independent. Since \(-\ln(1-p)/p\to1\), we have \((1-p)^\ell\ge d^{-1+\varepsilon/2}\) for all sufficiently large \(n\). Hence
+
+\[
+\Pr(\gamma\le\ell)\le\binom n\ell(1-(1-p)^\ell)^{n-\ell}
+\le\exp\left(-\frac14nd^{-1+\varepsilon/2}\right),
+\]
+
+where the last inequality follows from \(\ell=o(n)\) and \(\ell\ln(en/\ell)=O(n\ln^2(d)/d)\). Dividing by \(\Pr(C)\) gives \(\Pr(\gamma\le\ell\mid C)=o(1)\), since \(nd^{-1+\varepsilon/2}/(1/p)=d^{\varepsilon/2}\to\infty\).
+
+\section{Breadth-First Search and Geometric Random Variables}
+
+Fix a root and assign to each other vertex \(v\) a sequence \((X_{v,i})_{i\ge1}\) of independent Bernoulli random variables of parameter \(p\), with different sequences independent. At step \(i\), remove the first vertex of the queue. For each still undiscovered vertex \(v\), test its adjacency to this vertex using \(X_{v,i}\), and append the newly discovered vertices in the prescribed order. If the queue becomes empty before all vertices have been seen, restart at a prescribed unseen vertex. Sample any untested edges independently at the end.
+
+At each step the current vertex and the undiscovered vertices are determined by earlier tests. Neither endpoint of an edge being tested has previously been processed, so all these edges are unexposed. The construction therefore gives \(G(n,p)\). Put \(L_v=\min\{i:X_{v,i}=1\}\). On \(C\) there is no restart, so \(v\) is discovered at step \(L_v\). A processed vertex has a child precisely when its step is one of these values. Hence on \(C\) we have
+
+\[
+\gamma_{\mathrm{BFS}}=|\{L_v:v\text{ is not the root}\}|\le k+X_k,\qquad
+X_k=|\{v:L_v>k\}|
+\]
+
+for every integer \(k\ge0\). Before conditioning, the \(L_v\) are independent geometric random variables of parameter \(p\), and \(X_k\) has the binomial distribution with parameters \(n-1\) and \(q^k\).
+
+\section{The Sparse Case}
+
+Let \(k=\lceil\ln(d)/p\rceil\). Since \(\mathbb E X_k=(n-1)q^k\le n/d=o(k)\), for every fixed \(\varepsilon>0\) the binomial tail estimate gives
+
+\[
+\Pr(X_k\ge\varepsilon k)\le
+\left(\frac{e\mathbb E X_k}{\varepsilon k}\right)^{\varepsilon k}
+\le\exp(-\Omega_\varepsilon(k\ln\ln d)).
+\]
+
+We have \(k\ln\ln d\gg1/p\) and \(k\ln\ln d\gg\ln n\). For the latter, if \(d\le\sqrt n\) then \(k\ge\sqrt n\ln d\), and otherwise \(k\ge(\ln n)/(2p)\). Consequently multiplying the last probability by \(n\) and dividing by \(\Pr(C)\) still gives \(o(1)\). By the union bound over the roots and the conditional lower bound above, on \(C\) we have, simultaneously for all roots,
+
+\[
+(1-o_{\mathbb P}(1))k\le\gamma\le\gamma_c\le\gamma_{\mathrm{BFS}}\le(1+o_{\mathbb P}(1))k.
+\]
+
+\section{The Case of Fixed Density}
+
+Now fix \(0<p<1\) and take \(k=\lceil\ln(n)/\lambda\rceil\). We have \(\mathbb E X_k\le1\), so \(\Pr(X_k\ge\varepsilon k)\le(e/(\varepsilon k))^{\varepsilon k}=o(1/n)\). Also \(\Pr(C)\to1\). For \(\ell=\lfloor(1-\varepsilon)\ln(n)/\lambda\rfloor\) we have \(q^\ell\ge n^{-1+\varepsilon}\). Counting dominating sets as above gives
+
+\[
+\Pr(\gamma\le\ell)\le\binom n\ell(1-q^\ell)^{n-\ell}
+\le\exp\big(O(\ln^2n)-(1-o(1))n^\varepsilon\big)=o(1).
+\]
+
+The same inequalities between the three domination parameters give the required estimate. In particular \(np/\ln n\to\infty\), whereas the ratio to \(n\ln(d)/d\) tends to \(p/\lambda<1\).
+
+\section{The Necessity of Unbounded Average Degree}
+
+Suppose that along a subsequence \(d\le D\), where \(D\ge1\) is fixed. All probabilities and expectations in this section are conditional on \(C\). Put \(t=p/(1-p)\), so that \(nt\le2D\) for large \(n\). A connected labeled graph with \(m\) edges has probability proportional to \(t^m\).
+
+For a triple \(Z\) of vertices, let \(E_Z\) be the event that \(G-Z\) is connected. Let \(A_Z\) be the event that the only edges meeting \(Z\) are \(xa,ab,bc\), where \(Z=\{a,b,c\}\) and \(x\notin Z\). Fix a connected graph on the remaining vertices. Each connected extension adds at least three edges, as is seen by contracting this graph to one vertex. At most \(3n\) edges meet \(Z\), so the sum of the weights of the possible sets of new edges is at most
+
+\[
+\sum_{j\ge3}\binom{3n}{j}t^j\le\frac{(3nt)^3}{6}\exp(3nt),
+\]
+
+since \(j!\ge6(j-3)!\). Exactly \(6(n-3)\) extensions give \(A_Z\), each of weight \(t^3\). Comparing the two sums for each fixed graph on the remaining vertices gives, for \(n\ge6\),
+
+\[
+\Pr(A_Z)\ge\frac{36(n-3)}{27n^3\exp(3nt)}\Pr(E_Z)
+\ge\frac{\beta}{n^2}\Pr(E_Z),\qquad \beta=\frac23e^{-6D}.
+\]
+
+Let \(P\) and \(L\) count the triples satisfying \(A_Z\) and \(E_Z\), respectively. Thus \(\mathbb E P\ge\beta\mathbb E L/n^2\).
+
+The smaller part of a bipartition of any spanning tree dominates \(G\), so \(\gamma\le n/2\). If \(\Pr(\gamma_c>3n/5)\ge1/2\), then \(\gamma_c/\gamma>6/5\) with probability at least \(1/2\). Otherwise, with probability at least \(1/2\) there is a spanning tree with at least \(2n/5\) leaves. Indeed, take a tree spanning a minimum connected dominating set and attach each remaining vertex to a neighbor in the set. Deleting any three leaves preserves connectivity, so on this event \(L\ge\binom{\lceil2n/5\rceil}{3}\ge n^3/250\) for large \(n\). Consequently \(\mathbb E P\ge\beta n/500\).
+
+For \(n\ge7\) these pendant triples are disjoint. Each is determined by its terminal leaf and the next two vertices on the path from that leaf. If two such paths meet within their triples, the path joining the two leaves has all internal vertices of degree two and forms a component of order at most six. The same contradiction arises if the attachment vertex \(x\) belongs to another triple, since the only edge leaving each triple would then join the two triples. In particular \(P\le n\). Putting \(\alpha=\beta/1000\), we obtain \(\Pr(P\ge\alpha n)\ge\alpha\) from \(\mathbb E P\ge2\alpha n\).
+
+Every connected dominating set contains \(x,a,b\) for each such triple. Indeed, to dominate \(c\) it contains \(b\) or \(c\), and to dominate the vertices outside \(Z\) it contains a vertex outside \(Z\). Connectivity then forces the indicated vertices. Delete all the vertices \(a\) from a minimum connected dominating set. Each deleted vertex is adjacent to the retained vertex \(b\), and its only neighbor outside the triple is the retained vertex \(x\). Thus the remaining set still dominates \(G\). We have \(\gamma\le\gamma_c-P\), whence \(\gamma_c/\gamma\ge1+P/n\). In either case the ratio stays bounded away from one with probability bounded away from zero along the subsequence.
+
+\section{Unconditional Probabilities}
+
+By the Erdős--Rényi connectivity theorem, \(\Pr(C)\to1\) if and only if \(d-\ln n\to+\infty\). In this range \(d\to\infty\), and an event holding with conditional probability tending to one also holds with unconditional probability tending to one. Conversely, either assertion about \(\gamma_c\) requires \(\Pr(C)\to1\) under the convention \(\gamma_c=\infty\) on \(C^c\).
+
+\section{The Published Logarithmic Question}
+
+{Problem 1 of the published version}~\cite{ref3} asks a different question about the logarithmic bound. Count disconnected outcomes as failures. Fix \(b>1\), put \(k=\lfloor\log_b n\rfloor\), and assume \(p\to0\). Every dominating set of size at most \(k\) extends to one of size \(k\). Therefore
+
+\[  \Pr(\gamma_c\le k)\le\Pr(\gamma\le k)  \le\binom nk (1-(1-p)^k)^{n-k}  \le\exp(k\ln n-(n-k)(1-p)^k). \]
+
+Since \((1-p)^k=n^{-o(1)}\), this tends to zero. This calculation concerns the unconditional probability and says nothing by itself about conditioning on rare connectivity.
+
+\section{The Additive Term and the Limiting Distribution}
+
+Assume \(p\to0\) and \(d-\ln n\to\infty\). Take an infinite sequence of independent geometric random variables of parameter \(p\) and let \(K_m\) be the number of distinct values among the first \(m\). Put \(N=n-1\), \(a=Np\), \(x_j=pq^j\) and \(y_j=Nx_j=ae^{-\lambda j}\) for \(j\ge0\). By the preceding coupling it suffices to study \(K_N\), since \(\Pr(C)\to1\).
+
+We prove the more precise assertion
+
+\[
+\sqrt{\lambda}\left(K_N-\frac{\ln d+\gamma_E}{\lambda}\right)
+\ \xrightarrow{\mathrm d}\ \mathcal N(0,\ln 2).
+\]
+
+As \(\lambda\to0\), this also gives \(\lambda K_N=\ln d+\gamma_E+o_{\mathbb P}(1)\).
+
+Let \(M\) be a Poisson random variable of mean \(N\), independent of the sequence. Among the first \(M\) observations the counts of the values \(j+1\) are independent Poisson random variables of means \(y_j\). Thus \(K_M\) is a sum of independent indicators with expectations \(1-e^{-y_j}\). For the expectation the summand decreases in \(j\), and for the variance the summand \(e^{-y_j}-e^{-2y_j}\) is unimodal. Comparing each sum with its integral on each interval of monotonicity gives an error bounded by twice the maximum summand. The substitution \(y=ae^{-\lambda x}\) gives
+
+\[
+\begin{aligned}
+\lambda\mathbb E K_M&=\int_0^a\frac{1-e^{-y}}{y}\,dy+O(\lambda)
+=\ln a+\gamma_E+\int_a^\infty\frac{e^{-y}}y\,dy+O(\lambda),\\
+\lambda\operatorname{Var}(K_M)&=\int_0^a\frac{e^{-y}-e^{-2y}}y\,dy+O(\lambda)\longrightarrow\ln2.
+\end{aligned}
+\]
+
+Here we used the integral representation of Euler's constant. For the second limit, integrate \((e^{-y}-e^{-2y})/y=\int_1^2e^{-ty}\,dt\) over the positive real axis. Since \(\lambda\to0\), the variance tends to infinity. We may omit the indices with \(y_j\le p^3\), since the sum of their expectations is at most \(\sum_{y_j\le p^3}y_j\le p^2\), and the variance of their sum is at most the same quantity. The remaining centered indicators are bounded by one in absolute value and hence satisfy Lindeberg's condition. We conclude that \(\sqrt{\lambda}(K_M-\mathbb E K_M)\) converges in distribution to \(\mathcal N(0,\ln2)\).
+
+We next compare \(K_M\) and \(K_N\) on the same sequence. Put \(R=\lceil\sqrt N d^{1/4}\rceil\). We have \(R=o(N)\) and \(\Pr(|M-N|>R)\le N/R^2=o(1)\). On the complementary event, \(|K_M-K_N|\le K_{N+R}-K_{N-R}\). For \(N-R\le s<N+R\), observation \(s+1\) adds a new value with probability
+
+\[
+\sum_{j\ge0} x_j(1-x_j)^s\le\frac1s\sum_{j\ge0}z_je^{-z_j},
+\qquad z_j=sx_j.
+\]
+
+The terms with \(z_j\le1\) have sum at most \(\sum_{z_j\le1}z_j\le1/p\) in the last sum. For \(z_j>1\) use \(z_je^{-z_j}\le1/z_j\) and sum the reciprocals in reverse order to obtain the same bound. Thus \(\mathbb E(K_{N+R}-K_{N-R})=O(R/(Np))\). Since \(\lambda\sim p\), multiplication by \(\sqrt\lambda\) gives \(O(d^{-1/4})=o(1)\). Markov's inequality now gives \(\sqrt\lambda(K_M-K_N)=o_{\mathbb P}(1)\).
+
+Finally \(\ln a-\ln d=O(1/n)\) and \(\int_a^\infty e^{-y}/y\,dy\le e^{-a}/a\). Both errors are \(o(\sqrt\lambda)\), since \(d\ge\ln n\) eventually and \(\lambda\ge p=d/n\). Replacing \(\mathbb E K_M\) by \((\ln d+\gamma_E)/\lambda\) therefore preserves the limit. This proves the assertion.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://real.mtak.hu/162926/1/Bacso-Turi-Tuza---IndianJPureApplMath.pdf}.
+\bibitem{ref2} \url{https://insa.nic.in/writereaddata/UpLoadedFiles/IJPAM/Vol54_2023_2_ART12.pdf}.
+\bibitem{ref3} \url{https://insa.nic.in/writereaddata/UpLoadedFiles/IJPAM/Vol54_2023_2_ART12.pdf#page=7}.
+\bibitem{ref4} \url{https://digitalcommons.usf.edu/etd/2961/}.
+\bibitem{ref5} \url{https://www.ijagt.com/upload/d08d4990704123a974b99a691b33f29b.pdf}.
+\end{thebibliography}
+\end{document}

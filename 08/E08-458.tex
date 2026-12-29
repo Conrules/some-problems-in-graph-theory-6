@@ -1,0 +1,191 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{P-Completeness of Greedy Triangle-Free Edge Selection at Degree Five}{P-Completeness of Greedy Triangle-Free Edge Selection at Degree Five}
+\paperabstract{Ordered gate and fan-out gadgets establish P-completeness of membership in the lexicographically first maximal triangle-free subgraph of a graph of maximum degree five.}{greedy algorithm, triangle-free graph}
+
+\section{Introduction}
+
+Given a simple graph and a total order of its edges, scan the edges in order and retain an edge unless it completes a triangle with two edges already retained. This produces the lexicographically first maximal triangle-free subgraph, with inclusion preferred. Indeed, an accepted edge maintains triangle-freeness, and the two earlier witnesses blocking a rejected edge are present at every later stage.
+
+Miyano studied the same rule with a forbidden cycle of a specified length. The degree-five question for triangles appears in Greenlaw, Hoover and Ruzzo~\cite{ref1,ref2}, Problem $B$.1.8 and Appendix A.2.21. The known bounds are an \(\mathrm{NC}^2\) algorithm at maximum degree four and P-completeness at degree six. See also the problem listings~\cite{ref3,ref4}. Forbidding cycles of every length instead gives the greedy spanning forest problem.
+
+\begin{theorem}
+On simple graphs of maximum degree at most five, deciding whether a specified edge is retained is P-complete under deterministic logspace many-one reductions.
+\end{theorem}
+
+Thus computing the whole greedy subgraph is P-hard and belongs to P. The planar restriction is a separate question.
+
+\section{Greedy Edge Values}
+
+Write the value of an edge as 1 if retained, 0 if skipped. When a new edge uv is processed, its value is 0 if and only if some common vertex $w$ has both earlier edges uw,vw of value 1. This is exactly the triangle rule. Later edges never affect values already computed.
+
+We will simulate a given topologically sorted Boolean circuit of binary NAND gates and constant inputs. Circuit value in this form is P-complete under deterministic logspace many-one reductions (standard fan-in-two circuit value followed by constant-size NAND replacements; topologically sorted order can be included in the starting P-complete circuit value variant). Fanout is arbitrary. We allow duplicate input occurrences of a NAND gate and handle them as separate signal copies.
+
+An input edge $e=$uv of known value $x$ is used as a signal. All stated degrees include edges even if rejected; the graph is simple, and the degree bound is on the whole underlying input graph, not its greedy output. We construct gadgets with new vertices except for explicit interface identification. New gadget edges are placed after the relevant old signals; no unlisted edges occur.
+
+A Boolean constant 1 is an isolated fresh edge uv at its processing time. A constant 0 is represented by new vertices $u,\allowbreak v,\allowbreak z$ and edges uz,zv processed first, then uv; the first two edges are retained and the third is not. Either constant signal edge has endpoints of degree $\le 2$ before future gadgets.
+
+\section{NOT Relay, and an Isolated Equal-Value Wire}
+
+Given signal uv with value $x$, choose a fresh vertex $z$; process vz first (value 1, since $z$ has no earlier incident edges), then uz. Its value is $1-x$ since the only earlier common neighbor is $v$, with uz's two witnesses uv and vz. Thus we can negate and move the signal to uz, retaining endpoint $u$ and discarding $v$. No additional triangle can be formed through an old external neighbor, since $z$ is new.
+
+Suppose a signal edge's endpoint degrees are at most 4 and one is at most 3. Retain a lower-degree endpoint in the first NOT, then retain the fresh endpoint in the second NOT, so that the second output edge uses two freshly introduced vertices. The old lower endpoint gained exactly 2 incidences, the old higher endpoint exactly 1; both resulting degrees $\le 5$. The fresh output edge's endpoints have degree 3 and 2 respectively, and its value is the original signal (two negations). We call this a two-NOT equal-value relay. One can repeat it. In particular, two consecutive two-NOT relays (four NOTs in total) give a signal whose endpoints, and all their neighbors except a possible shared gate-port introduced below, are newly introduced for this relay sequence. Denote its output edge $q$–$p$ with $q$ the older endpoint (degree 3) and $p$ the last fresh endpoint (degree 2), and $p$'s other neighbor $w$; $w$ and $q$ are private to this relay, and $q$'s other neighbor is another private relay vertex. The only shared vertices between distinct unrelated relay sequences are the explicitly identified final $p$'s used in the NAND gate construction. In a four-NOT relay, the final $p$ has exactly two incident edges $p$–$q,\allowbreak p$–$w$ and both $q,\allowbreak w$ are introduced during that sequence (not preexisting source endpoints). This detail is useful to eliminate accidental triangles when the final $p$'s of two relays are identified.
+
+\section{A Degree-Five Fanout Gadget}
+
+Input edge 01 has value $x$; its two endpoints have degree $\le 3$ before the gadget, and all other vertices 2,...,8 are new. Process the following edges in this exact order; the third column records the value (0/1 truth function of $x$):
+
+\[
+\begin{array}{ccc@{\qquad}ccc}
+\text{Edge}&\text{Value}&\text{Earlier common neighbors}&
+\text{Edge}&\text{Value}&\text{Earlier common neighbors}\\ \hline
+02&1&\varnothing&45&x&2\\
+12&\neg x&0&56&1&\varnothing\\
+13&1&\varnothing&46&\neg x&5\\
+23&x&1&47&1&\varnothing\\
+03&\neg x&1,2&67&x&4\\
+34&1&\varnothing&78&1&\varnothing\\
+24&\neg x&3&68&\neg x&7\\
+25&1&\varnothing&58&x&6
+\end{array}
+\]
+
+Read down the left half of the table and then down the right half. Each earlier common neighbor completes a potential triangle.
+
+For example the edge 03 sees two possible earlier triangles: through 1 it is blocked when $x\cdot 1=1$, and through 2 it is blocked when $1\cdot x=1$. Both give the same condition. Every other nonconstant line is a single earlier triangle with one constant-1 input, yielding a negation. The table is directly checked on the ordered edge list. Outside existing neighbors cannot affect any inserted edge because it has a fresh endpoint, except possible edges between gadget's own new vertices, whose earlier neighbors are exactly listed. The input edge 01 alone is old.
+
+The input endpoints 0,1 each gain two new neighbors and therefore have final degree $\le 5$. Internal degrees at the end of this gadget (before using output ports) are
+
+$d(2)=5,\allowbreak d(3)=4,\allowbreak d(4)=5,\allowbreak d(5)=4,\allowbreak d(6)=4,\allowbreak d(7)=3,\allowbreak d(8)=3$.
+
+The two independent signal output ports are 67 and 58, disjoint edges both of value $x$ and each with endpoint degrees (4,3). They can independently use the two-NOT relay of Section 3; that relay only adds edges incident with that port's endpoints and fresh private vertices, so no port can consume the other's degree reserve. Earlier edges between ports (e.g. 5–6 and 7–8) do not form any new triangles containing a relay vertex from another port, as no cross-relay incidences are added. Consequently either or both output signals can be relayed to fresh endpoint degrees (3,2), allowing further fanout or use as gate inputs. This is a constant-size copying gadget, regardless of the truth value.
+
+\section{A Degree-Five NAND Gate}
+
+Let $e_{1},\allowbreak e_{2}$ be two available input copies (one endpoint of each degree $\le 3$, the other $\le 4$), with distinct signal edges and no shared endpoints. The edges can have arbitrary other adjacency to already constructed parts. For each copy run a four-NOT relay as in Section 3. The final two edges have the forms $q_{1} p_{1}$ and $q_{2} p_{2}$, values a and $b$ respectively; $q_{i}$ degree $3,\allowbreak p_{i}$ degree 2. Identify the two last fresh vertices $p_{1},\allowbreak p_{2}$ into one vertex $p$ from the outset. This is the only gluing between the two relays. Its degree is then 4, with two distinct neighbors $q_{i},\allowbreak w_{i}$ for each relay. This identification does not change the relay computation: only the terminal $p$ is shared; its two other-relay neighbors are private to the other relay and have no edges to the particular $q_{i}$ or $w_{i}$ whose edges are being processed. Process each complete relay, in either order, and all intrinsic triangle checks remain the same. The four-NOT isolation is important here: earlier edges at a source port never connect to any of these final private endpoint neighborhoods.
+
+Now introduce a fresh $r$ and process:
+
+$p$–$r (1)$;
+
+$q_{1}$–$r (\neg a),\allowbreak q_{2}$–$r (\neg b)$;
+
+$q_{1}$–$s_{1} (1),\allowbreak r$–$s_{1} (a)$;
+
+$q_{2}$–$s_{2} (1),\allowbreak r$–$s_{2} (b)$;
+
+$s_{1}$–$s_{2} (\neg (a b))$,
+
+where $s_{1},\allowbreak s_{2}$ are distinct new vertices. The edge $p$–$r$ is accepted ($r$ new). At $q_{i}$–$r$ there is exactly one earlier possible triangle, through $p$ (no $q_{1}$–$q_{2}$ edge), so its value is the negation of the ith input. At $q_{i}$–$s_{i}$ the new $s_{i}$ makes acceptance automatic; at $r$–$s_{i}$ its only earlier possible triangle is through $q_{i}$, giving the original ith input. At the output $s_{1}$–$s_{2}$, the two endpoints' only common earlier neighbor is $r$ (their other neighbors $q_{1},\allowbreak q_{2}$ are distinct), yielding the NAND exactly.
+
+Degrees. $p$ has 4 neighbors from the two isolated relays, plus $r$, giving 5. Each $q_{i}$ had degree 3 and gains $r,\allowbreak s_{i}$, giving 5. The new $r$ has exactly neighbors $p,\allowbreak q_{1},\allowbreak q_{2},\allowbreak s_{1},\allowbreak s_{2}$, giving 5. Both $s_{i}$ have degree 3 after the output is created, as each sees its $q_{i},\allowbreak r$ and the other $s$. All other relay degrees satisfy Section $3's$ bound. Therefore the output port is a signal edge with both endpoints degree 3, eligible for further fanout. The core gate itself is planar (a wheel around $r$), but this fact alone does not imply planarity of the full reduction.
+
+\section{Assemble a Deterministic Logspace Reduction}
+
+For each circuit input or NAND gate in given topological order, create its signal edge as above. If this circuit value has $d$ future input occurrences (counted with multiplicity), allocate $d$ separate copies of it:
+
+\entry{$d=0$: no extra gadget needed; its signal edge remains available as the designated query if this is the output gate.}
+
+\entry{$d=1$: use its signal edge directly.}
+
+\entry{$d\ge 2$: run $d-1$ fanout gadgets in a chain. Each gives two disjoint port edges of value $x$. Allocate the first port to one future occurrence; use the second as input to the next fanout after one two-NOT normalization relay, unless this is the last fanout (when both are allocated). Thus the allocated ports are pairwise disjoint and all have endpoint degrees (4,3), and the initial signal is consumed only once. Creation of new ports uses fresh vertices; they may be linked by old gadget edges, but there are no later cross incidences except those prescribed by a specific destination's private relays. If the same circuit gate feeds both input positions of another NAND, consume two distinct allocated ports.}
+
+When computing a destination NAND gate, consume exactly its two assigned copies, use their four-NOT isolated relays with last vertex identified as $p$, and apply Section 5. Each gadget's edges are processed after its input signals and in its local order. By induction over this processing schedule every circuit signal, including the designated circuit output signal, has its intended Boolean value. Its value is unaffected by subsequent insertions. Every edge is added to the construction only once; the interfaces reuse an existing signal edge, not duplicate it. The shared $p$ of two final relay terminals has distinct private neighbors, hence does not create a loop or parallel edge. All vertices of different gadget interiors are distinct except for this identification. These facts establish simplicity and rule out any new accidental triangle beyond the local checks. Degree reserves are consumed at most once for an allocated port; all complete-degree bounds in \S\S 1–4 are valid for the final graph.
+
+Construction size is $O($circuit number of gates plus total input occurrences), since each occurrence costs at most one fanout gadget and a constant number of NOTs. Every constructed vertex has a label consisting of the gate/occurrence identifier, gadget kind, local index, with the merged final $p$ named by the destination gate. To produce the ordered list in logspace, iterate gate indices in the given topological order, count each gate's future occurrences by repeated scans of the input with $O(\log  n)$-bit counters, emit its local gate and fanout list, and locate the particular numbered source occurrence of each incoming wire by a repeated input scan (e.g. lexicographic order of destination gate and input position). Relay labels and the source output-port formula use only these indices. Thus this is a deterministic logspace many-one transformation. Designate the original signal edge of the circuit's output gate (not a later copy), whose endpoint labels are directly known. Circuit value is YES if and only if that edge is retained by the greedy procedure.
+
+Membership in P follows by processing edges in order, checking common earlier-retained neighbors directly (in fact constant-size adjacency checks per edge under $\Delta 5$ when ordinary adjacency lists are supplied). Thus the decision problem is P-complete, and the search version P-hard and in P. The prior maximum degree-six completeness and degree-four $NC^{2}$ are both credited; this closes the intervening degree-five case.
+
+\section{The Planar Case}
+
+Hassan and Hemaspaandra~\cite{ref5} obtained a trichotomy for forbidden trees. The present reduction concerns a forbidden triangle and bounds the maximum degree by five. It leaves the planar question open. Although the NAND subgraph and each relay consisting of two NOT gates admit planar drawings, the fanout subgraph contains a \(K_4\) on \(0,1,2,3\) with outputs attached beyond the edge \(23\). The reduction does not provide a planar embedding of the whole graph.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf#page=242}.
+\bibitem{ref2} \url{https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf#page=159}.
+\bibitem{ref3} \url{https://yancouto.github.io/p-completeness-compendium/problems/lf3edge/}.
+\bibitem{ref4} \url{https://yancouto.github.io/p-completeness-compendium/problems/lfedge/}.
+\bibitem{ref5} \url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.92/LIPIcs.MFCS.2026.92.html}.
+\end{thebibliography}
+\end{document}

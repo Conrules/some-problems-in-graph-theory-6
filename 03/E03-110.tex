@@ -1,0 +1,110 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Fold Thickness of Wheels with Rim Length Congruent to Two Modulo Four}{The Fold Thickness of Wheels with Rim Length Congruent to Two Modulo Four}
+\paperabstract{For a wheel with rim length \(n\equiv2\pmod4\) we prove that its fold thickness equals \(n-3\) when \(n\ge10\), and equals one when \(n=6\). This disproves Conjecture 3.7 of Campeña and Gervacio.}{wheel, fold thickness}
+
+\section{Introduction}
+
+Campeña and Gervacio, {On the fold thickness of graphs}~\cite{ref1}, Conjecture 3.7, predict \(n-4\) for the wheel obtained from a rim of length $n$ by adjoining a universal hub, when $n$ is two modulo four. Their value two for the six-rim case also fails. A fold identifies two nonadjacent vertices having a common neighbor and merges parallel edges. A uniform sequence preserves the singular or nonsingular status of the initial adjacency matrix at every step.
+
+The rim adjacency matrix \(D\) has trivial kernel. Indeed, \(Dx=0\) gives \(x_{i+2}=-x_i\) with indices taken modulo \(n\). Since \(n/2\) is odd, iteration gives \(x_i=x_{i+n}=-x_i\). Its row sums are two, so the Schur complement at the hub is \(-n/2\). The hub persists and the rim quotient stays connected. At order four the rim is a triangle or a three-vertex path. The path yields duplicate rows and the triangle leaves no fold. Thus at most \(n-3\) uniform steps are possible.
+
+\section{Two Invertible Families}
+
+Let \(F_L\) consist of a triangle sharing a vertex $c$ with a cycle of odd length \(L=2k+1\), together with a universal hub $h$. For \(E_L\) add a vertex adjacent only to $h$ and $c$. Eliminate the two private triangle vertices by a Schur complement, leaving diagonal entries minus two and off-diagonal entries minus one at $h,\allowbreak c$. Eliminate the remaining path of length \(2k-1\), with matrix $T$ of determinant \((-1)^k\). Write $u$ for the all-ones vector and $v$ for the sum of the endpoint vectors. Solving \(z_{i-1}+z_{i+1}=b_i\) with zero external boundary values for \(b=u,v\) gives
+
+\[  (u^TT^{-1}u,u^TT^{-1}v,v^TT^{-1}v)= \begin{cases}(k+1,2,2)&k\ {\rm odd},\\(k,0,-2)&k\ {\rm even}.\end{cases}  \]
+
+Subtracting these three entries and restoring the factor \((-1)^{k+1}\) gives determinant \(4k+3\) or 1 respectively. Bordering the same two by two block by ones and a diagonal zero gives determinant \(k+1\) or \(-k\) for the second family after restoring the factor.
+
+\section{Attaining the Bound}
+
+Identify rim vertices three steps apart to obtain \(F_{n-3}\). For \(L\ge7\) identify $c$ with the vertex two steps along the long cycle, obtaining \(E_{L-2}\), and then identify the new rim leaf with a private triangle vertex to obtain \(F_{L-2}\). At \(F_5\) use hub 0, triangle 123 and cycle 14567. Merge successively the pairs (2,4), (4,6), (3,4), (1,4), deleting the larger label and closing the numbering gap each time. Direct determinants are 10, 3, minus two and minus three. All pairs are nonadjacent with common hub. This reaches the complete graph on four vertices for every admissible \(n\ge10\).
+
+For rim length six, folding at distance two gives a four-cycle with a leaf on the rim quotient, hence two equal rows. Distance three gives \(F_3\), invertible, but merging any private vertices from opposite triangles leaves the other two with equal rows. The exact maximum is one.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1007/s40065-020-00276-z}{doi:10.1007/s40065-020-00276-z}.
+\end{thebibliography}
+\end{document}

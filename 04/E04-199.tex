@@ -1,0 +1,193 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Power-Law Lower Bound on the Excess Size of Relaxed Broadcast Graphs}{A Power-Law Lower Bound on the Excess Size of Relaxed Broadcast Graphs}
+\paperabstract{A separator with bounded local attachment controls the cost of broadcasting from a remote source. We derive a lower bound on the cyclomatic number without a polylogarithmic loss.}{broadcast graph, excess size}
+
+\section{Introduction}
+
+Let \(G\) be a connected simple graph with \(n\) vertices, \(m\) edges and cyclomatic number \(r=m-n+1\). Let \(T\) be its worst-case broadcast time over all single initial vertices. Put \(\varphi=(1+\sqrt5)/2\), \(\beta=\log_2\varphi\) and \(\alpha=\beta^{-1}-1\). We prove both conjectures of Fraigniaud and Harutyunyan~\cite{ref1} on sparse relaxed broadcast graphs.
+
+\textbf{Theorem.} We have
+
+\[
+T\ge\log_2 n+\alpha\log_2\left(\frac{n}{2r+1}\right)-\log_\varphi 400. \tag{1}
+\]
+
+Equivalently,
+
+\[
+r\ge\frac12\,400^{-1/(1-\beta)}n\,2^{-(T-\log_2 n)/\alpha}-\frac12. \tag{2}
+\]
+
+For fixed \(0<\varepsilon<\alpha\), the condition \(T\le(1+\varepsilon)\log_2 n\) gives \(r=\Omega(n^{1-\varepsilon/\alpha})\). Together with the construction in~\cite{ref1}, this gives the sharp order of the excess. For any fixed integer \(c\ge1\), the bound \(T\le\lceil\log_2n\rceil+c\) implies \(r=\Omega_c(n)\).
+
+Each round is synchronous; one initially informed originator; an informed vertex may call at most one previously uninformed neighbor and the recipient becomes informed at the end of the round. The useful calls may be chosen as a matching each round. Delete redundant calls and choose the unique incoming informing call of each nonoriginator; the resulting directed rooted spanning tree $H$ has strictly increasing call times along every root-to-leaf path. A vertex informed at time $t$ can have at most $2^{T-t}$ descendants (including itself) by time T. The worst minimum over all originators is $T$, so in particular the specially selected originator below has a successful schedule in $T$ rounds.
+
+\section{A Small Separator Set with Bounded Tree Ports}
+
+We claim $G$ has a nonempty $X\subseteq V$ with $x=|X|\le 2r+1$ such that each connected component $C$ of $G-X$ is a tree of at most $\frac{n}{2}$ vertices, and at most three edges join $C$ to $X$.
+
+If $G$ is a tree $(r=0)$, choose a centroid $X=\{v\}$; every piece is a tree of size at most $\frac{n}{2}$ and has one attachment edge (if $n=1$ there are no pieces). Otherwise the 2-core $K$ is nonempty, connected, has the same cyclomatic number $r\ge 1$, and each component outside $K$ is a tree attached by a unique edge to K. These basic facts follow by repeatedly deleting leaves, preserving connectedness of the remaining core and edge-minus-vertex count. There cannot be a cycle or two attachment edges in a deleted component because such would survive the leaf pruning.
+
+For $r\ge 2$ choose $X$ initially as all vertices of $K$ with degree at least three in K. The degree sum gives $\sum _{v\in K}(\operatorname{deg}_{K}(v)-2)=2r-2$, so $1\le |X|\le 2r-2$. The remaining core pieces are paths (including singleton paths), each attached to $X$ by exactly two edges, possibly both to the same $X$ vertex; no cycle component can remain because $K$ is connected and $X$ nonempty. A component of $G-X$ consists of one such path with its hanging trees, or of a hanging tree incident directly to one $X$ vertex. It is a tree with at most two attachment edges. For $r=1$ the core is a cycle; choose one core vertex for $X$, with the same property. The argument uses incidences (edges), not just distinct $X$ endpoints.
+
+If one component of $G-X$ has more than $\frac{n}{2}$ vertices, it is unique. Add its tree centroid to X. The pieces created by this deletion have size at most half the old component size, hence at most $\frac{n}{2}$. Each receives at most the old two attachments plus the one edge to the new centroid. All other pieces unchanged. The final $x$ is at most $2r+1$ in every case, proving the claim.
+
+If $X=V$, the target inequality $n\le 400 x \varphi ^{T-\log _{2} x}$ is automatic since $T\ge \log _{2} n$. In the sequel assume $G-X$ nonempty and define the integer $d=\max _{v\in V} \operatorname{dist}_{G}(v,\allowbreak X)\ge 1$. Select as originator $u$ a vertex with $\operatorname{dist}(u,\allowbreak X)=d$, and let $C_{0}$ denote its component in $G-X$; $|C_{0}|\le \frac{n}{2}$.
+
+\section{The Bound for a Single Entrance into a Tree Component}
+
+Put $\lambda =1/\varphi$ and $z=1+\lambda =\varphi$. Thus $0<\lambda <1,\allowbreak 1<z<2$, and $\lambda  z=1$. Temporarily consider any component $C$ of $G-X$, and any rooted subtree of a broadcast tree of $G$ lying in $C$ whose first vertex a was informed at time $t$. Only descendants within this subtree are counted (the tree may later leave $C$ through a boundary); they receive within the remaining $L=T-t$ rounds.
+
+Let P$\subseteq C$ consist of the distinct endpoints in $C$ of attachment edges; $1\le |$P$|\le 3$. Every $v\in C$ has distance in the tree $C$ to its nearest P-vertex at most $d-1$, because a shortest path to $X$ reaches an attachment edge last. Partition $C$ into Voronoi cells for these port roots: assign each vertex to a nearest port, breaking ties by a fixed order of P. Each cell is a rooted subtree of $C$ (possibly a singleton) with height at most $d-1$.
+
+There are at most three cells. The unique tree path from a to any given cell enters it at a single fixed vertex $e$ (which may equal a). A broadcast descendant inside this cell also uses this path, since $C$ is a tree. Consider the ancestor chain from $e$ to its port-root in the rooted cell tree. For any possible descendant $w$ in the cell, the $e$-to-$w$ path ascends $i$ edges along this chain to their least common ancestor, then descends at most $d-1$ edges. For each $i$ there is only one chain vertex $e_{i}$, which cannot be informed before time $t+i$ (we even ignore the extra distance from a to $e$).
+
+The number of possible downward descendants at distance $h$ from $e_{i}$ reached by time $T$ is at most $\binom{L-i}{h}$: the strictly increasing $h$ call rounds along the path uniquely determine at most one recipient, because each vertex can send to at most one neighbor in a given round. Restrict to $L\ge i$; if not, there can be no such descendants. Summing over $h\le d-1$ and using $0<\lambda <1$ gives
+
+$\sum _{h=0}^{d-1} \binom{L-i}{h}$
+
+$\le  \lambda ^{-(d-1)} \sum _{h=0}^{L-i} \binom{L-i}{h}\lambda ^{h}$
+
+$= \lambda ^{-(d-1)} z^{L-i}$.
+
+This bounds the required descendants even if some such paths would leave the actual rooted subtree, since we are overcounting. Sum on the ancestor indices $i$ and use the geometric series $\sum _{i\ge 0}z^{-i}=z/(z-1)$. Then sum over the at most three cells. The number of descendants in $C$ assigned to an entry at round $t$ is therefore at most
+
+\textbf{A $\lambda ^{-d} z^{T-t}$, where $A=3 z/(z-1) <8$.}     (3)
+
+The bound is valid for entry at an arbitrary attachment vertex, for multiple attachments to the same $X$ vertex, and even if other entrances inform other vertices of the same tree component. We only count one rooted descendant group; no independence assumption on different groups.
+
+\section{Delayed Seeding and Cancellation by the Golden Ratio}
+
+Fix a $T$-round telephone schedule from our deepest source $u\in C_{0}$. Every vertex outside $C_{0}$ lies in the descendants of a first exit of the rooted transmission tree across an edge from $C_{0}$ to X. There are at most three such exits (one per boundary edge). Each exit reaches $X$ no earlier than time $d$. Thus the number of informed $X$ vertices at time $s$ before or after later reentries is at most $\min (x,\allowbreak 3\cdot 2^{s-d})$ for $s\ge d$; none is informed before $d$.
+
+Delete $X$ from the rooted transmission tree. For each $v$ outside $C_{0}\cup X$, follow its parent chain backward until the last $X$ vertex; the subsequent first child a is an entry into $v$'s component $C$ of $G-X$, and the rest of the path stays within C. Thus these vertices partition into rooted groups, each rooted at a call from $X$ into another component. In round $t>d$ the number of these entry calls is at most the number of informed $X$ vertices at the preceding time, hence $\le \min (x,\allowbreak 3\cdot 2^{t-1-d})$. This is true even if some $X$ vertices call inside $C_{0}$ or other $X$ vertices; those calls can simply reduce the number of entries. As $|C_{0}|\le \frac{n}{2}$, summing (3) and adding at most $x$ vertices of $X$ yields
+
+$\frac{n}{2} \le  x + A \lambda ^{-d} \sum _{t=d+1}^{T} \min (x,\allowbreak 3\cdot 2^{t-1-d}) z^{T-t}$.     (4)
+
+We bound the weighted sum elementary. Let $m_{0}=\lceil \log _{2} x\rceil ,\allowbreak U=T-d-1$, and $j=t-1-d$. For $j\ge 0$,
+
+$\min (x,\allowbreak 3\cdot 2^{j}) \le 3 \min (x,\allowbreak 2^{j})$.
+
+For $j<m_{0}$ use $2^{j}$ as upper bound, and for $j\ge m_{0}$ use $x$. Extending the finite positive sums to the indicated limits only increases them, even if $U<m_{0}$. Hence
+
+\[
+\begin{aligned}
+ \sum_{j=0}^U\min\{x,3\cdot2^j\}z^{U-j}
+ &\le3z^U\sum_{j=0}^{m_0-1}(2/z)^j+3xz^{U-m_0}\sum_{j=0}^{\infty}z^{-j}\\
+ &\le 3xz^{U-m_0}\left(\frac{2z}{2-z}+\frac{z}{z-1}\right),
+\end{aligned}
+\]
+where $2^{m_{0}}\le 2x$. If $U<0$ the original sum is empty and the inequality is still valid. Substitute into (4). Since $U=T-d-1$ and $\lambda  z=1$, the $d$-dependent factors cancel \textbf{exactly}:
+
+$\frac{n}{2} \le  x + B x z^{T-m_{0}},\allowbreak B=(3A/z)[2z/(2-z)+z/(z-1)] < 163$.
+
+Also $T\ge \lceil \log _{2} n\rceil \ge m_{0}$, since the number of informed vertices at most doubles in each round. Therefore
+
+$n \le  2(1+B) x z^{T-m_{0}} \le  400 x \varphi ^{T-\log _{2} x}$.     (5)
+
+No assumption that a chosen broadcast tree uses all of $G-X$ was made; its actual descendant groups alone were bounded. This is the key: the deepest originator delay exactly counterbalances the height factor of the bounded-port forest.
+
+\section{Consequences and Quantifiers}
+
+Write $\beta =\log _{2}\varphi$. Taking base-$\varphi$ logarithms of (5), or rearranging, gives
+
+$T \ge  \log _{2} x + \log _{\varphi }(n/x) - \log _{\varphi } 400$
+
+$= \log _{2} n + \alpha  \log _{2}(n/x) - \log _{\varphi } 400$.
+
+Using $x\le 2r+1$ gives (1); the inequality is still useful when $2r+1>n$ (the displayed bound then weakens and remains true). Equivalently $2r+1\ge 400^{-1/(1-\beta )} n\cdot 2^{-(T-\log _{2} n)/\alpha }$, proving (2).
+
+\entry{If $T\le (1+\varepsilon )\log _{2} n$ for fixed $0<\varepsilon <\alpha$, then $r\ge c_{0} n^{1-\varepsilon /\alpha }-\frac{1}{2}$ with absolute $c_{0}>0$. Thus $m=n-1+r\ge n+\Omega (n^{1-\varepsilon /\alpha })$ for sufficiently large $n$, stronger than the original tilde-$\Omega$. Together with Theorem $1.2's$ stated $O(n^{1-\varepsilon /\alpha })$ upper bound in arXiv:2607.07260, this gives the sharp power law of the overhead.}
+
+\entry{If $T\le \lceil \log _{2} n\rceil +c$ for fixed $c\ge 1$, then $T-\log _{2} n\le c+1$, so $r\ge c_{0}2^{-(c+1)/\alpha }n-\frac{1}{2}$. Thus $m\ge n+\Omega _{c}(n)$ for all sufficiently large $n$ as conjectured. This also covers $c=0$ as a much weaker than known statement.}
+
+\entry{More generally $T(n,\allowbreak r)\ge \log _{2} n+\alpha \log _{2}(n/(2r+1))-O(1)$ interpolates between the classical optimal tree scale $\log _{\varphi } n (r=0)$ and the information-theoretic lower bound $\log _{2} n (r=\Theta (n))$. It is uniform in $n,\allowbreak r,\allowbreak T$; no fixed-$\varepsilon$ limiting argument in the proof.}
+
+This does not determine the sharp multiplicative coefficient of $r$ in the one-additive-round case, nor improve the author's separate upper-bound constants.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/2607.07260v1\#S5}{arXiv:2607.07260v1}.
+\end{thebibliography}
+\end{document}

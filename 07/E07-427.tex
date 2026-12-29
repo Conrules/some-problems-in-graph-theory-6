@@ -1,0 +1,269 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Two-Point Concentration for Global Domination}{Two-Point Concentration for Global Domination}
+\paperabstract{We identify the concentration window and limiting probabilities for global domination and its total variant at constant edge density.}{global domination, random graph}
+
+\section{Introduction}
+
+Poghosyan and Zverovich~\cite{ref1,ref2,ref3} asked in Problem 1 of Section 5 for the concentration points of the total, global and Roman domination numbers of a random graph. Bonato and Wang proved two-point concentration for total domination. We consider the global domination number, its total variant and their joint behavior with the ordinary domination number near \(p=1/2\).
+
+For an integer \(r\ge1\), a set \(S\) is \(r\)-dominating if each vertex outside \(S\) has at least \(r\) neighbors in \(S\). It is globally \(r\)-dominating if each such vertex also has at least \(r\) nonneighbors in \(S\). Write \(\gamma_r,\gamma_{gr}\) for the corresponding minima. In the total variants impose the same conditions on every vertex, excluding the vertex itself from both counts. Throughout \(r\) is fixed, \(n\to\infty\) and \(\epsilon\le p\le1-\epsilon\) for a fixed \(\epsilon>0\).
+
+\section{The Two Concentration Points}
+
+Let \(q=1-p\) and \(u_s(p)=\Pr(\operatorname{Bin}(s,p)<r)\). For a fixed \(s\)-set the probability \(b_s\) that an outside vertex fails its requirement is \(u_s(p)\) for ordinary \(r\)-domination. For global \(r\)-domination it is \(u_s(p)+u_s(q)\) when \(s\ge2r-1\), since the two lower tails are disjoint, and is one otherwise. Put
+
+\[ N_s=\binom ns,\qquad \lambda_s=(n-s)b_s,\qquad \mu_s=N_s(1-b_s)^{n-s}. \]
+
+For either type, let \(X_s\) count valid \(s\)-sets and let \(\gamma\) denote the corresponding minimum. The conditions at different outside vertices involve disjoint edges, so \(\mathbb E X_s=\mu_s\). Let \(k\) be the least \(s\le n/2\) for which \(\mu_s\ge\exp(-\sqrt{\ln n})\). We show below that such a \(k\) exists for sufficiently large \(n\) and that
+
+\[ \Pr(\gamma=k)=1-e^{-\mu_k}+o(1),\qquad
+\Pr(\gamma=k+1)=e^{-\mu_k}+o(1). \]
+
+Moreover, the total version equals \(\gamma\) with probability tending to one. If \(\mu_k\to\lambda\in(0,\infty)\), then \(X_k\) converges in distribution to \(\operatorname{Poisson}(\lambda)\). If \(\mu_k\to\infty\), then \(X_k/\mu_k\to1\) in probability. The estimates are uniform over the indicated interval of probabilities and apply to other choices of \(k\) satisfying the conditions in the next section.
+
+For fixed \(p\), take \(P=p,Q=q\) in the ordinary case and \(P=\min\{p,q\},Q=\max\{p,q\}\) in the global case. Put \(a=\ln(1/Q)\) and \(C=(P/Q)^{r-1}/(r-1)!\), doubling \(C\) for the global case at \(p=1/2\). One may also take \(k=\lfloor t\rfloor+1\), where
+
+\[ t=\frac{\ln n+(r-3)\ln\ln n+\ln(Ca^{2-r})}{a}. \]
+
+In particular, for global domination with \(r=1\), \(t=(\ln n-2\ln\ln n+\ln a)/a+\mathbf 1_{\{p=1/2\}}\), since \(a=\ln2\) when \(p=1/2\). At this density each of the two candidate values is one larger than its ordinary counterpart. This comparison concerns the locations of the two windows.
+
+\section{Threshold Location and Adjacent-Size Reductions}
+
+For $p$ in the compact interval and any fixed $r$,
+
+$u_{s}(p)=(1+O(1/s))(p/q)^{r-1} s^{r-1} q^{s}/(r-1)$! uniformly as $s\to \infty$. This follows by the ratios of successive binomial masses, the last term dominating. It implies that $b_{s+1}/b_{s}$ lies between fixed positive constants and is at most $1-\varepsilon /2$ in all large $s$, for both types. The larger of the two tails determines the scale within a factor 2.
+
+Write $L=\ln  n$. Uniformly, $s=(L+(r-3)\ln  L)/a+O(1)$ gives $\lambda _{s}=\Theta (L^{2})$ and $\ln  N_{s}=(1+o(1))L^{2}/a$. For $s$ smaller/larger than this by a sufficiently large fixed constant, $\mu _{s}\le \exp (-\Omega (L^{2}))$ or $\ge \exp (\Omega (L^{2}))$, respectively. This follows from multiplying the dominant geometric factor $Q^{s}$ by the constant shifts and from ln $\mu _{s}=\ln  N_{s}-\lambda _{s}+o(1)$. For smaller $s,\allowbreak b_{s}$ decreases monotonically (adding a preliminary coordinate cannot hurt either row requirement$), (n-s)b_{s}$ decreases, and $\mu _{s}$ increases for $s\le \frac{n}{2}$ since both $N_{s}$ and $(1-b_{s})^{n-s}$ increase. Hence the least $k$ is in the displayed $O(1)$ window, simultaneously $\lambda _{k+i}=\Theta (L^{2})$ for fixed $i$, and
+
+\[ \lambda_k\le\ln N_k+\sqrt L+o(1), \]
+\[ \mu_{k-1}<\exp(-\sqrt L), \]
+\[ \lambda_{k+1}\le(1-\epsilon/3)\ln N_{k+1}\quad\text{eventually}. \]
+
+First moment excludes all satisfactory sets of size $k-1$ or smaller (can extend a smaller set to $k-1$). The second moment below gives a satisfactory $(k+1)$-set whp.
+
+For fixed $p$ and explicit $t$ in \S 2, the coefficient $C$ is correct even when the non-dominant tail has the same exponential rate (the fair case) as only then it doubles the coefficient. Expanding one term more at $s=t+O(1)$, put $d=s-t$:
+
+\[ \lambda_s=\frac{L^2}a e^{-ad}\bigg[1+(r-1)(r-3)\frac{\ln L}L+O(1/L)\bigg], \]
+\[ \ln N_s=\frac{L^2}a+\frac{(r-4)L\ln L}a+O(L). \]
+
+For nonfair fixed $p$, the smaller tail relative error is polynomially small in $n$ and can be absorbed in that error. These follow from the binomial-tail formula and Stirling's formula; the bounded $d$ contributes only $O(L)$ to the latter displayed expansion, and the square of $\ln  L/L$ contributes $O(\ln ^{2} L)=o(L)$ to $\lambda$. For $d\in [-1,\allowbreak 0],\allowbreak \exp (-ad)\ge 1$, so
+
+\[ \ln\mu_s\le(-r^2+5r-7)\frac{L\ln L}a+O(L)\longrightarrow-\infty, \]
+
+since the quadratic is strictly negative for all real $r$. Thus at $k=\lfloor t\rfloor +1,\allowbreak \mu _{k-1}\to 0$, and $k+1>t+1$ ensures $\mu _{k+1}\ge \exp (\Omega (L^{2}))$. If $k$ itself has $\mu _{k}$ too small, use first moment at $k$; the remaining probability law follows from \S 4–5 whenever its mean is not vanishing. These estimates justify the explicit $k$ and the conventional adjacent points $\lfloor t\rfloor +1$ and $\lfloor t\rfloor +2$.
+
+\section{Pair Overlap Control and Disjoint-Tuple Probabilities}
+
+Fix $s$ in the $O(1)$ window, and let $E_{S}$ be the row failure event at an outside vertex $x$ relative to $s$-set S. For distinct $S,\allowbreak T$ with $d=|S\setminus T|\ge 1$, all bits to $T\setminus S$ are independent of the event $E_{S}$. If $E_{T}$ occurs, the new bits necessarily already satisfy at least one relevant tail condition (fewer than $r$ successes or fewer than $r$ nonsuccesses). Therefore
+
+\[ \Pr(E_S\cap E_T)\le b_s C_r(d+1)^{r-1}(1-\epsilon)^d. \]
+
+Take $H=\lceil K \ln  L\rceil$ with $K$ a sufficiently large constant depending on $\varepsilon ,\allowbreak r$. For $d>H$ this is $o(b_{s}/L^{2})$, and since $n b_{s}=\Theta (L^{2})$ the intersection is $o(1/n)$. We also need a fixed gap for $d\le H$. Conditional on the low-success tail of $S$, with probability $1-O(1/s)$ exactly $r-1$ successes occurred, uniformly distributed over S. The probability any of these lies in $S\setminus T$ is $O(H/s)$. Except for these two failures, the shared coordinates already have $r-1$ successes, so the low-success tail of $T$ requires all new bits be zero, chance $q^{d}\le 1-\varepsilon$. A symmetric argument applies to the high-success tail. For the global case, opposite tail types cannot both occur for $S,\allowbreak T$ when $s-d>2r-2$: in their common coordinates it would require at most $r-1$ successes and at most $r-1$ nonsuccesses. Thus for $1\le d\le H$, regardless of type,
+
+\[ \Pr(E_S\cap E_T)\le(1-\epsilon/2)b_s, \]
+
+eventually. These bounds are uniform in $p$ in the compact interval.
+
+For a fixed tuple of $\ell$ distinct sets, form proximity components, joining sets within distance H. Let $c$ be the number of components. At any vertex outside their union all row failure events have the same marginal $b_{s}$. Inclusion–exclusion between components (only finitely many pairs) gives union failure probability $\ge c b_{s}-o(1/n)$. If any component has $\ge 2$ sets, the pair strict gap improves the lower bound to $(c+\varepsilon /2)b_{s}-o(1/n)$. Rows at different outside vertices use disjoint edge lists. Removing $\le \ell s$ vertices from the trial count changes the exponent by only $O(s b_{s})=o(1)$. Thus the tuple's joint success probability is bounded by $\exp (-c \lambda _{s}+o(1))$, or $\exp (-(c+\varepsilon /2)\lambda _{s}+o(1))$ if any proximity component is nonsingleton.
+
+Counting such tuples with $c$ components gives at most
+
+\[ N_s^c\exp(O_\ell(H\ln n)), \]
+
+by choosing one representative per component and generating remaining sets along a spanning forest, each from the at most $\sum _{i\le H} \binom{s}{i}\binom{n-s}{i}$ possibilities. The extra exponential factor is $\exp (o(L^{2}))$. Among tuples with singleton components, the fraction of those with any intersecting pair is $O_{\ell} (s^{2}/n)$ by the elementary pair union bound on independently uniform $s$-sets.
+
+For disjoint tuples, all exterior row events are independent across sets as they use disjoint edges at every exterior vertex. Joint probability that no outside-union row fails is $(1-b_{s})^{\ell (n-\ell s)}$, equal to $(1+o(1))(\mu _{s}/N_{s})^{\ell}$. The omitted conditions are for vertices inside other sets; they use only edges between sets, independent of exterior trials, and hold with probability $\ge 1-\ell (\ell -1)s b_{s}=1-o(1)$ by union bound. Consequently disjoint tuples have the matching relative probability $(1+o(1))(\mu _{s}/N_{s})^{\ell}$.
+
+\section{Second Moment, Factorial Moments, Total Equality}
+
+For $\mu _{s}\to \infty$, log $\mu _{s}=\ln  N_{s}-\lambda _{s}+o(1)$ implies $\lambda _{s}\le \ln  N_{s}+o(1)$. Disjoint pairs contribute $(1+o(1))\mu _{s}^{2}$ to $E[(X_{s})_{2}]$; far intersecting pairs contribute $o(\mu _{s}^{2})$ by \S 4. The near pair contribution divided by $\mu _{s}^{2}$ is at most
+
+\[ \exp(-\ln N_s+(1-\epsilon/2)\lambda_s+o(L^2))=o(1). \]
+
+Thus variance$=o(\mu _{s}^{2})$, yielding concentration and existence.
+
+For $\mu _{s}\to \lambda \in (0,\allowbreak \infty )$ and any fixed $\ell$, disjoint tuples contribute asymptotic $\mu _{s}^{\ell}$, far intersecting tuples $o(1)$, and nonsingleton-component tuples contribute at most
+
+\[ (N_s e^{-\lambda_s})^c\exp(-\epsilon\lambda_s/2+o(L^2))=o(1). \]
+
+Hence $\mathbb E[(X_s)_{\ell}]\to \lambda^{\ell}$ and the Poisson law follows (or enough Bonferroni bounds directly for the probability of zero). If $\mu _{s}\to 0$, first moment gives absence. The subsequence principle, including all values of lim $\mu _{s}$ in $[0,\allowbreak \infty ]$, now gives uniformly Pr$(X_{s}=0)=\exp (-\mu _{s})+o(1)$, as long as $s$ is in the $O(1)$ window. The threshold bounds in \S 3 give the main two-point law.
+
+For total versions at size $s,$ a satisfactory external set $S$ fails the additional internal condition with probability $\le s b_{s-1}$, conditional on external success, since internal edges of $G[S]$ are independent of all its external edges. This tends to zero. The expected number of external solutions failing total is $o(\mu _{s})$. When $\mu _{s}=O(1)$, whp none fails total. When $\mu _{s}\to \infty$, concentration $X_{s}/\mu _{s}\to 1$ and Markov show some total solution exists whp. Apply this at $s=k,\allowbreak k+1$, and handle oscillations by subsequences. Since the total minimum is at least the external minimum, equality follows with probability $1-o(1)$. This is stronger than just the known ordinary-total two points.
+
+\section{Fixed Biased p: Exact Equality with the Harder Complement Side}
+
+For fixed $p<\frac{1}{2}$, let $s$ be in the ordinary $r$-domination $O(1)$ window in G. The harder low-success tail is $u_{s}(p)$; the other tail $u_{s}(q)$ satisfies
+
+\[ nu_s(q)=n^{1-\ln(1/p)/\ln(1/q)+o(1)}=o(1). \]
+
+For any fixed external ordinary satisfactory $S$, condition on its row-success events outside S. Rows remain independent and the complementary failure probability per row is $u_{s}(q)/(1-u_{s}(p))$, because the low/high failures are disjoint for large $s$. Hence the conditional chance of any soft failure is $o(1)$. Expected number of such failures among ordinary satisfactory sets is $o(\mu _{s})$. The same bounded/divergent mean argument as in \S 5 gives a globally satisfactory set of the ordinary optimum cardinality whp, using ordinary optimal sizes $k,\allowbreak k+1$. Thus
+
+\[ \gamma_{gr}(G)=\gamma_r(G)=\max\{\gamma_r(G),\gamma_r(\overline G)\}\quad\text{with high probability}. \]
+
+For $p>\frac{1}{2}$ apply complement symmetry. This also holds for total variants by \S 5. The fixed unequal-$p$ global case is therefore governed by ordinary $r$-domination exactly, not merely to leading order.
+
+\section{Fair p, Ordinary r=1: Full Three-Variable Joint Law}
+
+Let $p=\frac{1}{2},\allowbreak a=$ln $2,\allowbreak t=(L-2\ln  L+\ln  a)/a,\allowbreak k=\lfloor t\rfloor +1$. Define precisely
+
+\[ \mu=\binom nk(1-2^{-k})^{n-k},\qquad \nu=\binom n{k+1}(1-2^{-k})^{n-k-1}. \]
+
+The second expression is the expected number of global $(k+1)$-sets, since their two disjoint failure patterns have total probability $2*2^{-k-1}=2^{-k}$. Therefore $\nu /\mu =(n-k)/(k+1)/(1-2^{-k})\sim n/k$. By \S 3 and \S 5, both ordinary minima are in $\{k,\allowbreak k+1\}$, the global minimum is in $\{k+1,\allowbreak k+2\}$; the latter also follows from the explicit global $t=t_{ordinary}+1$. In particular no global $k$-set exists whp.
+
+At $\mu \to \lambda \in (0,\allowbreak \infty )$, counts \(X_+,X_-\) of $k$-dominating sets of $G$ and \(\overline G\) converge jointly to independent Pois$(\lambda )$. To prove, use mixed factorial moments exactly as \S 4–5 with each set tagged + or $-$. On common outside rows both tags have equal failure probability $\theta =2^{-k}$. For same-tag pairs use \S 4; opposite tags and nonempty intersection make joint failure impossible (all bits 0 vs all 1 in a shared coordinate). Opposite tags on the \emph{same} underlying set, possible in a mixed factorial moment, also have disjoint failure events, gaining an even stronger gap; these repetitions are counted by the same proximity-component bound allowing distance zero. For disjoint sets all exterior edges are independent, and cross conditions fail with $O(\ell ^{2} k\theta )=o(1)$. Thus each mixed factorial moment tends to the product $\lambda ^{a+b}$. Individual divergence/absence cases follow from \S 5. Uniformly over all $n$, the indicators of ordinary success have joint probabilities those of independent Bernoulli$(1-\exp (-\mu ))$, up to $o(1)$.
+
+If $\nu \to \infty$, global $k+1$ exists whp. If $\nu$ remains bounded, $\mu \to 0$ and both ordinary minima are $k+1$ whp. Combining via subsequences obtains the following complete joint law (all entries have additive $o(1)$):
+
+\[ \begin{array}{cc}
+(\gamma(G),\gamma(\overline G),\gamma_g(G))&\text{Probability}\\ \hline
+(k,k,k+1)&(1-e^{-\mu})^2\\
+(k,k+1,k+1)&(1-e^{-\mu})e^{-\mu}\\
+(k+1,k,k+1)&(1-e^{-\mu})e^{-\mu}\\
+(k+1,k+1,k+1)&e^{-2\mu}-e^{-\nu}\\
+(k+1,k+1,k+2)&e^{-\nu}
+\end{array} \]
+
+All other triples total $o(1)$. In particular the global gap over max of the two ordinary minima can be 0 or 1, and its probability of being 1 is $(1-e^{-\mu })^{2}+e^{-\nu }+o(1)$. The same holds simultaneously for total versions.
+
+Each nondegenerate transition is genuinely realizable along integer $n$ for fixed $p$: for a fixed large integer $s$, vary real $n$ across the interval in which $(n-s)b_{s}$ is between (1/2) ln $\binom{n}{s}$ and 2 ln $\binom{n}{s}$, taking binomial as the falling-factorial polynomial. The mean crosses every fixed positive target by continuity, and one integer step changes log mean by $O((\ln  n)^{2}/n)=o(1)$. Here $t-s=O(\ln  L/L)$, and the sign estimate in \S 3 for $d\le 0$ excludes $s\le t$ when the mean tends to a positive constant. Consequently $s=\lfloor t\rfloor +1$. Use the ordinary type to tune $\mu$ and the global type at $s=k+1$ to tune $\nu$.
+
+\section{Near-Fair Density Crossover: Hard Ordinary Solutions Thinned by the Soft Side}
+
+Fix $r\ge 1$; by complement symmetry suppose $p\le \frac{1}{2}$ and $p$ in the compact interval, possibly tending to 1/2. Take any $s$ in the ordinary threshold $O(1)$ window. Put hard $\theta =u_{s}(p)$, soft $\psi =u_{s}(q)$, and let
+
+\[ \mu_H=N_s(1-\theta)^{n-s},\qquad\tau_n=(n-s)\psi. \]
+
+If $\mu _{H}\to \lambda \in (0,\allowbreak \infty )$ and $\tau _{n}\to \tau \in [0,\allowbreak \infty ]$, then counts of global satisfactory $s$-sets and hard-only satisfactory $s$-sets converge jointly to independent Poisson variables with means $\lambda  \exp (-\tau )$ and $\lambda (1-\exp (-\tau ))$; write $\exp (-\infty )=0$. This states the entire thinning law of the scarce ordinary optimum when the complementary constraint becomes relevant.
+
+To prove finite positive $\tau$, for one set conditional hard success, each soft failure has probability $\psi /(1-\theta )$, independently across outside rows. Its probability of no soft failure tends to $\exp (-\tau )$. For any disjoint tuple of $\ell$ sets marked global or hard-only, outside-union rows and marks are independent across sets, and replacing $n-s$ by $n-\ell s$ is relatively harmless: all needed row probabilities converge to nonzero limits and $s(\theta +\psi )=o(1)$. The omitted cross conditions may change a hard-only mark if its witnesses occur solely in the other chosen sets; or may destroy a hard-success condition. Both issues have probability $O(\ell ^{2}s(\theta +\psi ))=o(1)$ on the independent cross-edge space. Requiring every such cross row to satisfy both hard and soft conditions gives the relative lower bound; for upper bound, allow arbitrary cross conditions, assigning any changed hard-only mark only when there is a cross soft failure, chance $o(1)$, while all exterior hard conditions hold. The latter also yields relative $o(1)$ because the hard probability factors and the limiting mark probabilities are positive. Thus disjoint tuples of each prescribed mark have joint success asymptotic to $(\mu _{H}/N_{s})^{\ell}  e^{-\tau  a} (1-e^{-\tau })^{b}$ for a global, $b$ hard-only marks. All overlaps are negligible by \S 4–5 simply imposing hard satisfaction on all sets; distinct marks on the same set are mutually exclusive. Mixed factorial moments prove the claim. For $\tau =0$, expected hard-only count tends to zero; for $\tau =\infty$, expected global count tends to zero by $(1-\theta -\psi )/(1-\theta )\le \exp (-\psi )$. Combine ordinary Poisson at $\mu _{H}$ with these degenerate cases.
+
+For $\tau$ finite positive the asymptotic density crossover can be explicitly located. Write $p=\frac{1}{2}-\delta ,\allowbreak q=\frac{1}{2}+\delta$ with $\delta \ge 0,\allowbreak a0=$ln2. From ordinary critical $\mu _{H}\to \lambda$,
+
+\[ (n-s)\theta\sim L^2/a_0\qquad\text{if }\delta\to0, \]
+\[ \psi/\theta=(1+o(1))(q/p)^{2(r-1)}(p/q)^s. \]
+
+The hypothesis $\tau _{n}\to \tau \in (0,\allowbreak \infty )$ forces $\delta \to 0$ (otherwise the ratio is polynomially small), furthermore $s \ln (q/p)=2\ln  L-\ln (a0 \tau )+o(1)$ since the $r$-prefactor tends to one. The bounds $s\sim L/a0$ and $\ln (q/p)\sim 4\delta$ imply $\delta =O(\ln  L/L)$; this in turn yields $s=L/a0+O(\ln  L)$ and error $o(1)$ when replacing $s \ln (q/p)$ by $4\delta  L/a0$. Therefore
+
+\[ \delta=\frac{a_0}{4L}\big(2\ln L-\ln(a_0\tau)\big)+o(1/L). \]
+
+Conversely under ordinary criticality this explicit bias gives the specified finite $\tau$. The above marked law then applies. This crossover refines the fixed-$p$ identity in \S 6 and the symmetric case in \S 7.
+
+\section{Further Remarks}
+
+The exact global concentration question in PZ is answered for its fixed-$p$ model, including $p=\frac{1}{2}$ and unequal $p$, and stronger global-total equality holds. Ordinary total two concentration points are prior work and Roman fixed-$p$ distribution was already supplied separately; no duplicate claim. Uniform compact $p_{n}$ and the simultaneous fixed-$r$ extension are new scope within this report subject to no exact prior. This does not claim all sparse $p\to 0$ or $p\to 1$ regimes.
+
+\section{Fair p, Arbitrary Fixed r: the Special Simultaneous Critical Law at r=2}
+
+For $p=\frac{1}{2}$ take the ordinary center $t$ in \S 2 and $k=\lfloor t\rfloor +1$, and now set
+
+\[ \theta=u_k(1/2),\qquad d=\Pr(\operatorname{Bin}(k,1/2)\le r-2),\qquad \rho=d/\theta, \]
+\[ \mu=N_k(1-\theta)^{n-k},\qquad\nu=N_{k+1}(1-\theta-d)^{n-k-1}. \]
+
+Because $u_{k+1}(\frac{1}{2})=(\theta +d)/2$ exactly, $\nu$ is the expected number of global $(k+1)$-sets. The explicit global center again exceeds the ordinary center by exactly 1. Thus both ordinary $r$-minima lie in $\{k,\allowbreak k+1\}$, and global $r$-minimum in $\{k+1,\allowbreak k+2\}$, whp.
+
+All three indicators that these respective lower values are attained are jointly asymptotic to independent Bernoulli indicators with respective probabilities $1-e^{-\mu },\allowbreak 1-e^{-\mu },\allowbreak 1-e^{-\nu }$. Here independence means the difference of each of the eight joint probabilities from the indicated product tends to zero, even for oscillating means. The case $r=1$ was \S 7, but $r=2$ is exceptional because all three can be genuinely random at the same time.
+
+Indeed, $n\theta ^{2}=o(1),\allowbreak \rho \le 1$, and $n\theta =\ln  N_{k}-$ln $\mu +o(1)$; taking the ratio of the two exact binomial means gives
+
+\[ \ln\nu=(1+\rho)\ln\mu+L-\ln(k+1)-\rho\ln N_k+o(1). \]
+
+For $r=1$ this is \S 7. For $r=2,\allowbreak \theta =(k+1)2^{-k},\allowbreak d=2^{-k}$, hence $\rho =1/(k+1)$. By Stirling,
+
+\[ \frac{\ln N_k}{k+1}=L-\ln k+1-\frac{L-\ln k+1}{k+1}+o(1)=L-\ln k+1-\ln2+o(1). \]
+
+Therefore ln $\nu =(1+1/(k+1))$ ln $\mu +$ln$2-1+o(1)$. In particular when $\mu \to \lambda \in (0,\allowbreak \infty ),\allowbreak \nu \to (2/e)\lambda$; if $\mu \to 0$ or $\infty ,\allowbreak \nu$ has the same respective limit. For $r\ge 3,\allowbreak \rho =(r-1)/k+O(1/k^{2})$, and the offset $L-\ln (k+1)-\rho  \ln  N_{k}$ is $(2-r)L+O(\ln  L)\to -\infty$. Thus whenever $\mu$ remains bounded, $\nu \to 0$; whenever $\nu$ tends to a finite positive limit or diverges, $\mu \to \infty$. In all cases except $r=2$ with a finite positive limit of $\mu$, at least one of the ordinary/global lower-value conditions has asymptotically deterministic truth. The marginal existence laws and mixed ordinary/complement Poisson from \S 7 (with the same low/high-tail pair argument now at fixed $r$) prove the claimed independent Bernoulli representation in these cases.
+
+It remains the simultaneous critical case $r=2$. Consider the three counts: ordinary satisfactory $k$-sets of $G$, ordinary satisfactory $k$-sets of bar $G$, global satisfactory $(k+1)$-sets. The same mixed factorial moment calculation applies with the following explicit modifications. Define proximity by $\min (|S\setminus T|,|T\setminus S|)\le H$; the set sizes differ by at most one. The new-coordinate proof for far overlaps still works because each difference has $\ge H+1$ coordinates. All marginals are $\theta (1+O(1/k))$; thus far joint row failure is $o(1/n)$. For near pairs of the same ordinary tag or of two global sets use \S 4. For opposite ordinary tags, even equal underlying sets, shared coordinates prohibit the opposite tails (their size exceeds $2r-2$). For a mixed ordinary and global set, condition on the ordinary failure row. Except probability $O((H+1)/k)$, the shared coordinates already contain exactly $r-1$ successes in the applicable orientation. The global set has at least one additional coordinate not in the smaller ordinary set. It requires all these new bits be zero for the same failure tail; the opposite failure tail is impossible in the shared coordinates. Consequently the mixed pair intersection has probability $\le (\frac{1}{2}+o(1))\theta$. Every nonsingleton proximity component thus gains at least $(\frac{1}{3})\theta$ over one marginal. This gives the analogue of the bound $\exp (-(c+\frac{1}{3})n\theta +o(1))$ for component tuples, ignoring beneficial differences in marginal probabilities.
+
+In the critical case both $\mu$ and $\nu$ tend to finite positive means; $\ln  N_{k}=n\theta +O(1)$ and $\ln  N_{k+1}$ differs from $\ln  N_{k}$ by $O(L)$. Using $N_{k+1}$ instead of $N_{k}$ in counting representatives changes the bound by $\exp (O(L))$, negligible compared with the saved $\exp (-n\theta /3)$ with $n\theta =\Theta (L^{2})$. Thus all near tuples contribute $o(1)$. For far intersecting tuples use each set's precise row marginal in inclusion–exclusion (sum minus $o(1/n)$), and their $O(k^{2}/n)$ relative counting fraction, giving $o(1)$. Disjoint tuples have exact outside-union factorization with each prescribed marginal, and the $O(k\theta )$ omitted cross-condition error. Hence mixed factorial moments tend to the products of means $\lambda ,\allowbreak \lambda$ and $(2/e)\lambda$. These three counts converge jointly to independent Poisson variables and the claimed probability representation follows.
+
+The $r=2$ simultaneous critical case is realizable for every fixed $\lambda >0$ by the integer-sequence argument in \S 7 using the $r=2$ ordinary tail. This gives, for example, a positive limiting probability for a two-unit gap between the global minimum and max of the two ordinary minima: $(1-e^{-\lambda })^{2} e^{-2\lambda /e}$. For $r\ge 3$ the two-unit gap instead appears throughout the interval in which the ordinary counts diverge but the global mean still vanishes. This qualitative distinction between $r=1,\allowbreak 2,\allowbreak \ge 3$ is a further consequence of the exact counting law, not a separate historical problem closure.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/0901.2862}{arXiv:0901.2862}.
+\bibitem{ref2} \href{https://doi.org/10.1007/s00373-010-0992-z}{doi:10.1007/s00373-010-0992-z}.
+\bibitem{ref3} \url{https://uwe-repository.worktribe.com/output/972543}.
+\end{thebibliography}
+\end{document}

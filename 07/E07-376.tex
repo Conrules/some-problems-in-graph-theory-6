@@ -1,0 +1,143 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Robust Distance-Constrained Labeling of Disk Graphs}{Robust Distance-Constrained Labeling of Disk Graphs}
+\paperabstract{A semidefinite certificate and a representation-free algorithm extend the offline labeling guarantee to inputs supplied only as graphs.}{disk graph, distance labeling}
+
+\section{Introduction}
+
+Fishkin~\cite{ref1,ref2} asked whether the first-fit labeling algorithm for disk graphs could be made robust. Fiala, Fishkin and Fomin~\cite{ref3} gave a robust algorithm for unit disks with distance constraints \((2,1)\). We answer Fishkin’s question for arbitrary distance constraints and a prescribed bound on the ratio of the diameters. The input consists of the graph and the parameters, without a geometric representation.
+
+Let \(k\ge1\) and let \(p_1\ge\cdots\ge p_k\ge1\) be integers. An \(L(p_1,\ldots,p_k)\)-labeling of a graph \(G\) assigns positive integers \(f(v)\) to its vertices so that \(|f(v)-f(w)|\ge p_d\) whenever \(d=d_G(v,w)\) lies in \(\{1,\ldots,k\}\). Let \(L^*\) denote the least possible maximum label. A \(\sigma\)-disk graph is the intersection graph of disks of positive diameters such that the largest diameter is at most \(\sigma\) times the smallest.
+
+\begin{theorem}
+Let \(\sigma\ge1\) be rational. For any prescribed order of the vertices, a deterministic polynomial-time algorithm either certifies that \(G\) is not a \(\sigma\)-disk graph or returns the first-fit labeling in this order with maximum label at most \((4C-2)L^*\), where \(C=(\lceil3k\sigma\rceil+1)^2\).
+\end{theorem}
+
+The approximation guarantee holds whenever the algorithm returns a labeling, even if the input has no disk representation with the prescribed diameter ratio. The same ratio holds if the objective is span rather than maximum label. Empty graph uses no labels, and a nonempty edgeless graph uses label 1; both are trivially represented by disjoint congruent disks. These can be handled immediately. If $k>n-1$ truncate the relevant distance prefix (but read the input); the stated original bound still follows. All arithmetic is polynomial in the bit lengths of the integers and of $\sigma$.
+
+\section{Geometry Implies Local Clique Covers}
+
+Scale a disk representation so the smallest diameter is 1. Every intersecting pair has centers at distance at most $\sigma$, by the triangle inequality and the radii bounds. Hence, for each vertex $v$, centers of the disk family corresponding to the closed graph-distance ball $B(v,\allowbreak k)$ all lie in the square centered at $v$ of side length $2k\sigma$. More precisely, if $w$ is in this ball, follow a path of length $\le k$ and sum center distances. Tile the square using half-open cells of side 2/3, including an extra endpoint cell when necessary. Along each dimension at most $\lceil 3k\sigma \rceil +1$ cells are used. The diagonal of a cell is $(\frac{2}{3})\sqrt{2}<1$. Any two disks whose centers lie in the same cell intersect, since their radii sum is at least 1. Thus $G[B(v,\allowbreak k)]$ is partitionable into at most $C$ cliques, not necessarily known to the algorithm. This is stronger than the neighborhood size bound in the original FFL theorem.
+
+\section{A Robust Uniform Polynomial-Time Certificate}
+
+For a nonempty graph $H$ with $m$ vertices define
+
+\[ \theta(H)=\max\sum_{i,j}X_{ij} \]
+
+where \(X\) is symmetric and positive semidefinite, \(\operatorname{tr}X=1\), and \(X_{ij}=0\) whenever \(ij\in E(H)\). This is the trace-normalized semidefinite program for the Lovász $\theta$ function.
+
+If I is independent, its normalized characteristic vector outer product gives a feasible matrix with objective $|I|$. Hence $\alpha (H)\le \theta (H)$. If the vertices are partitioned into $r$ cliques, represent any feasible $X$ as a Gram matrix of vectors $z_{i}$. Vectors within each clique are pairwise orthogonal, so the sum of squared norms of the $r$ clique-vector-sums is trace$(X)=1$. Cauchy-Schwarz bounds the squared norm of the total sum, i.e. the objective, by $r$. Consequently $\theta (H)\le r$. In particular each distance ball in a $\sigma$-disk graph has $\theta \le C$.
+
+For each closed ball $H$, if $m\le C$ no test is needed. Otherwise compute $\theta (H)$ to absolute error at most 1/4 and reject if the approximation exceeds $C+\frac{1}{2}$. In that case $\theta >C$, so $G$ cannot be the specified disk graph. If not rejected, $\theta \le C+\frac{3}{4}<C+1$ and consequently $\alpha (H)\le C$ (integrality). No disk representation is needed.
+
+For precision and bit complexity, polynomial-time additive approximation to $\theta$ is classical (Grötschel, Lovász, Schrijver, \emph{Geometric Algorithms and Combinatorial Optimization}, 1988, ch.11; see also Laurent and Rendl, \emph{Semidefinite Programming and Integer Programming}, survey \S 4.2,~\cite{ref4} ). Here are explicit quantitative well-boundedness details to avoid assumptions about arbitrary SDP instances. The affine space trace 1 and prescribed edge zeros contains $I/m$; within it the Frobenius ball of radius $1/(2m)$ around $I/m$ is positive definite. Every feasible $X$ has Frobenius norm $\le$ trace$(X)=1$. Thus the ellipsoid optimization theorem with exact rational separation applies: PSD separation uses rational symmetric elimination, finding a vector $u$ with $u^{T}$Xu$<0$ when a rational matrix fails PSD; separation is the rational linear inequality $u^{T}$Xu $\ge 0$. Linear equality constraints are eliminated first, for example eliminate the last diagonal coordinate and retain all permitted off-diagonals; the Euclidean/Frobenius norm distortion is at most $2m$. All coordinate radii and requested precision have polynomial-size binary encodings.
+
+Alternatively, no approximate-value oracle at all is required beyond the standard rational ellipsoid feasibility-with-volume-guarantee theorem. Test the convex region of the above feasible $X$ satisfying $\sum  X_{ij}\ge C+\frac{1}{2}$. If a rational feasible point is found, reject, and $X$ is an exactly checkable nonmembership certificate (objective$>C$). If no point is found after the ellipsoid volume falls below that of a ball of relative Frobenius radius $1/(16m^{2})$, accept that H. Indeed, if $\theta \ge C+1$, take an optimum $X*$, and put $Y=(1-1/(8m))X*+(1/(8m)) I/m$. Its least eigenvalue is at least $1/(8m^{2})$, and its objective at least $\theta -\frac{1}{8}\ge C+\frac{7}{8}$, since $\theta \le m$. A relative Frobenius perturbation of size $1/(16m^{2})$ changes the objective by at most $m/(16m^{2})$ and preserves positivity. Thus the tested region contains that full-dimensional ball and cannot have been discarded by a valid ellipsoid search. In the rational free coordinates of the affine space the guaranteed radius is at least $1/(32m^{3})$, with outer radius $2m$. The standard polynomial-bit-length rounded ellipsoid algorithm for separation with a known volume lower bound is applicable; no exact SDP optimizer is assumed. This second implementation can return an explicit PSD rejection certificate. A zero-dimensional affine space simply tests its unique matrix. Both implementations yield the same accept/reject guarantees, though they may differ within the harmless gap.
+
+For fixed $k,\allowbreak \sigma$ a simpler purely combinatorial implementation can replace the $\theta$ test by enumerating independent $(C+1)$-subsets in each closed ball; a found subset itself certifies rejection. This costs $n^{C+O(1)}$, whereas the SDP version is uniform polynomial in all input parameters. The combinatorial version is verified independently below.
+
+\section{First-Fit Approximation on All Accepted Graphs}
+
+Let $M=\max _{v} |B(v,\allowbreak k)|$, and let $h=\chi (G)\ge 2$ since $G$ has an edge. Every color class of a proper $h$-coloring intersects each ball in at most $C$ vertices, so $M\le Ch$. Every valid labeling of maximum $L$ yields an ordinary proper coloring by the integer bins $\lfloor(f(v)-1)/p_1\rfloor$, since labels on an edge differ by at least $p_1$. In particular $L^*\ge 1+p_1(h-1)$.
+
+Run first-fit in any vertex order. An already colored vertex at distance $d\le k$ excludes a contiguous integer interval of length $2p_{d}-1\le 2p_1-1$. For each new vertex at most $M-1$ such vertices are relevant. Hence the least permissible positive label is at most $1+(2p_1-1)(M-1)$. Since
+
+\[ Ch-1\le(2C-1)(h-1),\qquad\text{since }(C-1)(h-2)\ge0, \]
+
+the maximum label produced is at most
+
+\[ 1+2p_1(Ch-1)\le1+(4C-2)p_1(h-1)\le(4C-2)L^*. \]
+
+Subtracting 1 from the first and last bounds gives the same ratio for span. This argument uses only the checked $\alpha$ bounds and works for arbitrary accepted input graphs. Every graph with a $\sigma$-disk representation passes the tests in Section 3.
+
+Compute distances by BFS. For binary $p_{i}$, never enumerate individual forbidden integers: sort the forbidden intervals $[f(w)-p_{d}+1,\allowbreak f(w)+p_{d}-1]$, truncate to the positive integers, and find the first gap by scanning. This implements exactly the original FFL choice, using at most $n$ intervals per vertex. Label bit length is \(O(\log n+\log p_1)\) by the elementary bound $1+(2p_1-1)(n-1)$. All tests and output are consequently deterministic polynomial bit complexity.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://d-nb.info/97162707X/34#page=147}.
+\bibitem{ref2} \url{https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/dissertation_derivate_00000773/d773.pdf#page=147}.
+\bibitem{ref3} \url{https://fedorvf.github.io/articles/2004/2004e.pdf}.
+\bibitem{ref4} \url{https://homepages.cwi.nl/~monique/ow-seminar-sdp/laurent-rendl.pdf}.
+\end{thebibliography}
+\end{document}

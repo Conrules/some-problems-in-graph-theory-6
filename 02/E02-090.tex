@@ -1,0 +1,110 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Minimum-Degree Greedy Independent Sets at High Average Degree}{Minimum-Degree Greedy Independent Sets at High Average Degree}
+\paperabstract{For \(np\to\infty\) and \(1-p\) bounded away from zero, we determine the asymptotic size of the independent set found by the minimum-degree greedy algorithm on \(G(n,p)\). At fixed density we prove a conjecture of Goldberg, Hollinger and Magdon-Ismail on three independent-set algorithms.}{greedy algorithm, independent set, average degree}
+
+\section{Adaptive Histories}
+
+Goldberg, Hollinger and Magdon-Ismail~\cite{ref1} conjectured that the three algorithms considered in Section 1 of their paper give independent sets of asymptotically equal order for fixed edge probability. We first treat the minimum-degree rule in a wider range. Let \(q=1-p\ge c_0>0\), \(d=np\to\infty\) and \(a=-\log q\). Greedy repeatedly keeps a minimum-degree vertex, breaking ties by independent random priorities, and deletes its closed neighborhood. Its output divided by \(\log d/a\) converges to one in probability.
+
+Fix the priorities and record each chosen vertex and its entire current star. The stars determine the surviving sets. Given their edge values, the remaining restriction on the product measure is increasing. These inequalities characterize the recorded choices exactly. No edge within the current set has been exposed. Harris's inequality therefore bounds any decreasing event there by its probability in a fresh binomial graph of the same size. This remains true conditional on a history at a stopping round.
+
+\section{Upper and Lower Bounds}
+
+Set \(D=\log^2 d,\ h=(\log D)/4,\ k=\lceil h/a\rceil\). Starting with \(s\ge D/p\) active vertices, surviving more than \(x=s\exp(-(1-\epsilon)h)\) vertices after $k$ selections requires some $k$-set with over $x$ common outside nonneighbors. This decreasing event has probability at most
+
+\[  \exp\{k\log(es/k)-x(\epsilon h-1)\}  \]
+
+by the binomial bound with mean at most \(se^{-h}\). Writing \(t=ps\ge D\), the entropy to loss ratio is \(O(D^{1/4}\log(t)/t)=o(1)\), since \(c_0h/p\le k\le(h+1)/p\). Thus all \(J=\lceil\log(d/D)/((1-\epsilon)h)\rceil+1\) phases succeed with high probability by the union bound with error \(J\exp(-\epsilon hD^{3/4}/(4p))\). Once below \(D/p\), the probability of an independent set of size \(r=\lceil6\log D/a\rceil\) is at most \(\binom{s}{r}q^{\binom r2}=o(1)\) by the same domination. This gives at most \(Jk+r\) choices.
+
+Conversely all subsets of size \(s\ge D/p\) have average degree at most \((1+\delta)ps\) with high probability, by summing \(\exp(s\log(ed)-c_\delta ps^2)\). Hence each step leaves at least \((q-(\delta+1/D)p)s\) vertices. The negative logarithm of this factor is \(a(1+O_{c_0}(\delta+1/D))\). Letting both small constants decrease proves the assertion.
+
+\section{Other Choices}
+
+For a uniformly random scan, the waiting times after $j$ acceptances are independent geometrics of parameter \(q^j\) by fresh exposure. The expected time to \(\lfloor(1-\eta)\log d/a\rfloor\) is at most \(d^{1-\eta}/p=o(n)\). After \(\lceil(1+\eta)\log d/a\rceil\) acceptances the expected further count is at most \(n d^{-1-\eta}\), negligible by Markov. Finally at fixed $p$ the modified greedy rule differs only at minimum degree two. Before the cutoff, conditional probability of minimum degree at most two is \(O_p(s^3 e^{-as})\), summable over $n$ steps. Thereafter the same independent-set tail bound applies. This proves equivalence for all three algorithms at fixed p.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.cs.rpi.edu/~goldberg/publications/wea.pdf}.
+\end{thebibliography}
+\end{document}

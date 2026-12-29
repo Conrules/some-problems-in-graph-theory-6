@@ -1,0 +1,117 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Airport and Orchard Crossings}{Airport and Orchard Crossings}
+\paperabstract{We determine the orders of growth of the maximum difference and the maximum ratio between the orchard and airport crossing numbers, with the ratio taken over graphs of positive airport crossing number. Our construction for the ratio is planar.}{orchard crossing number, rectilinear drawing}
+
+\section{Introduction}
+
+For a straight-line drawing in general position count intersections of each actual edge with all lines determined by pairs of other vertices. Minimizing gives the orchard number \(O\). Using segments in place of lines gives the airport number \(A\), so crossings of actual edges count twice. We address the extremal growth questions in {Elyse Yeager's REGS 2012 presentation, Question 4}~\cite{ref1}.
+
+The note following the airport definition equates the two numbers for complete graphs. That equality is inconsistent with the definitions. For four convex points the two diagonals contribute two to both counts. For a point inside a triangle the extended lines through it and the three corners cross the three opposite sides, contributing three to the orchard count and zero to the airport count. Hence \(O(K_4)=2\) and \(A(K_4)=0\). This correction concerns the question sheet. For the orchard formula see {Feder and Garber}~\cite{ref2}.
+
+\section{General Bounds}
+
+Summing over quadruples gives \(O(K_n)=2\binom n4\), attained in convex position. In a given drawing the airport count of the complete graph is twice the number of convex quadruples. Place four nearly equal clusters near the corners of a triangle and one interior point, using one cluster per location. By strict containment and continuity, any transversal is nonconvex. General position is obtained by avoiding finitely many lines at each placement. Thus \(O(K_n)-A(K_n)\ge2\lfloor n/4\rfloor^4\). Deleting edges gives \(O(G)\le2\binom n4\), proving the quartic order.
+
+In an airport-minimizing drawing of cost \(a>0\) there are at most \(a/2\) crossing pairs of actual edges. Removing one edge per pair leaves a plane graph, so \(m\le3n-6+a/2\). Each edge contributes at most \(\binom{n-2}2\) to the orchard count. Therefore the ratio is \(O(n^3)\). For planar graphs the gap itself is \(O(n^3)\) by the edge bound.
+
+\section{A Connected Planar Construction}
+
+Take a copy of \(K_4\) with one pendant leaf and an \(m\)-leaf star. Join a clique vertex to one star leaf by a bridge. This gives \(m+6\) vertices.
+
+Any drawing of a clique of order four with a fifth point has positive airport cost. A convex clique has crossing diagonals. Otherwise join the interior clique point to the fifth point if the latter is outside the outer triangle. If inside, join the fifth point to the outer corner missing from the small triangle containing it in the subdivision by the interior point. In both cases the segment crosses a clique edge.
+
+A line through the star center has at least \(\lceil m/2\rceil\) leaves strictly on one side for a suitable direction. For each triple of these leaves the center is outside their triangle. Either a spoke is a diagonal of a convex quadruple or an interior leaf leaves two spokes on the outer triangle. Each triple contributes at least one orchard crossing. Thus \(O\ge\binom{\lceil m/2\rceil}{3}\).
+
+For an airport cost at most six put the five clique-and-leaf vertices from left to right on \(y=-x^2\) in \([-1,1]\), including both endpoints. The first four form the clique and the last attaches to the fourth. The five convex quadruples contribute \(2+4\). Every upward vertical ray from a vertex misses all nonincident edges by strict concavity.
+
+In separate coordinates put the star leaves on \(y=-\varepsilon x^2\), with \(0<\varepsilon<1/2\), in the same interval, including both endpoints and avoiding zero. Put the center at \((0,1)\). The spoke to abscissa \(t>0\) lies above the curve at \(0\le x<t\) by \((t-x)(1/t-\varepsilon x)>0\), and likewise by reflection on the left. Leaf chords lie below the curve. The star has zero internal airport cost and every downward ray from a vertex misses all nonincident spokes.
+
+Translate the star vertically upwards by a sufficiently large height. Within fixed bounding boxes about each cluster, the cross-cluster segments converge to the indicated rays. Finitely many disjoint ray and edge portions have positive clearance, so all crossings with nonincident local edges are avoided simultaneously. Choose distinct abscissas within each cluster and avoid collinearities locally. Each mixed triple then excludes at most one translation height. Join the two leftmost points at \(x=-1\). This bridge is supporting and creates no crossing. Hence \(1\le A\le6\), giving cubic order for both the positive-denominator ratio and the planar gap. The equality classification in Question 4 remains separate.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dwest.web.illinois.edu/regs/crossnum.html}.
+\bibitem{ref2} \href{https://arxiv.org/abs/math/0303317}{arXiv:math/0303317}.
+\end{thebibliography}
+\end{document}

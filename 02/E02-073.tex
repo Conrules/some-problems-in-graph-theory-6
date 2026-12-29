@@ -1,0 +1,148 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Sharp Irregular Coloring Bound for Trees}{A Sharp Irregular Coloring Bound for Trees}
+\paperabstract{We prove Conjecture 4.7 of Okamoto, Radcliffe and Zhang on the minimum irregular chromatic number of a tree of order \(n\). For every \(n\ge5\) we construct an extremal caterpillar of maximum degree at most four.}{irregular coloring, tree}
+
+\section{Introduction}
+
+An irregular coloring of a tree is a proper vertex coloring in which every vertex is determined by its own color and the multiset of colors of its neighbors. Let \(\chi_{\rm irr}(T)\) be the smallest number of colors required. We prove Conjecture 4.7 of Okamoto, Radcliffe and Zhang~\cite{ref1}. Escuadro, Okamoto and Zhang~\cite{ref2} recorded the conjecture as Theorem 6.21 for orders up to 100. For irregular colorings of paths and other graph classes, see Anderson et al.~\cite{ref3}.
+
+\textbf{Theorem.} For \(n\ge5\), the minimum of \(\chi_{\rm irr}(T)\) over all trees \(T\) of order \(n\) equals the unique integer \(k\ge3\) satisfying
+
+\[
+\frac{k^3-7k+4}{2}\le n\le\frac{k^3+3k^2-4k-4}{2}.
+\]
+
+The minimum is attained by a caterpillar of maximum degree at most four.
+
+\section{Lower Bound (Known)}
+
+Write $N_{k}=(k^{3}+3k^{2}-4k-4)/2$. At most $k(k-1)$ leaves have distinct records, and at most $k \binom{k}{2}$ degree-two vertices have distinct records (a multiset of size two from $k-1$ other colors). Any tree with at least two vertices has at most (\#leaves$-2$) vertices of degree $\ge 3$, from the degree sum. Hence $n\le N_{k}$. This is Proposition 4.6. Observe $N_{k-1}+1=(k^{3}-7k+4)/2$. It is enough to build a tree for every $N_{k-1}<n\le N_{k}$ with $k\ge 3$.
+
+\section{A Cyclic Word of All Nonrepeated Degree-Two Records}
+
+Fix $k\ge 3$ colors. Put $M0=k(k-1)(k-2)/2$. Construct the auxiliary simple graph whose vertices are the unordered pairs of distinct colors. Two vertices are adjacent when the pairs share a color, and label that auxiliary edge by the shared color. This graph is $L(K_{k})$ and is connected. At a pair $\{a,\allowbreak b\}$, there are exactly $k-2$ incident edges labeled a and $k-2$ labeled $b$.
+
+Pair the incidences at every vertex by a bijection between its two label groups. These transitions partition the auxiliary edges into closed circuits, considered as edge-disjoint cycles in the graph of transitions. If there are two or more circuits, connectivity gives a pair-vertex shared by distinct circuits. Select one transition from each, each consisting of an a-edge and a $b$-edge, and switch their $b$-edge partners. Removing the two old transitions cuts their respective cycles into two paths; the exchanged transitions splice those paths into one cycle. The number of circuits decreases by one, so eventually there is a single closed Euler traversal.
+
+In cyclic order let $c_{i}$ be the label of its ith traversed edge (indices modulo $M0$). The intervening pair of colors between consecutive edges is precisely $\{c_{i},\allowbreak c_{i+1}\}$, since the paired incidences have opposite labels at that vertex. Moreover $c_{i-1}\ne c_{i+1}$: otherwise the two endpoints of auxiliary edge $i$ would be the same pair. Thus the resulting cyclic color sequence has length $M0$, proper adjacent colors, and each possible record (color $c$, two distinct neighbor colors other than $c$) appears exactly once, in bijection with the auxiliary edges. Each unordered distinct color pair occurs as adjacent colors, since each auxiliary vertex occurs in the traversal.
+
+\section{From the Word to Trees}
+
+Cut one adjacency in the cyclic sequence, of color type $\{a,\allowbreak c\}$, and regard the sequence as a path. Attach new leaf of color $c$ at the a endpoint and leaf of color a at the $c$ endpoint. The original $M0$ records are restored, now on degree-two vertices; there are two leaf records of cut type. The order is $M=M0+2$. Each unordered pair still occurs on an edge (for the cut type this includes the two freshly added leaf edges).
+
+For each noncut pair $\{p,\allowbreak q\}$, choose one edge of type $p-q$, and perform one of five operations. Replacing $p-q$ by $p-q-p-q$ or by $p-q-p-q-p-q$ preserves the original endpoints' records. New interior vertices occur in alternating colors. The available options add respectively:
+
+\entry{0: no change.}
+
+\entry{2: two internal vertices, no leaves.}
+
+\entry{3: two internal vertices, one opposite-color leaf attached to the first.}
+
+\entry{4: two internal vertices, one opposite-color leaf attached to each.}
+
+\entry{6: four internal vertices, one opposite-color leaf attached to each of the first two.}
+
+Every new internal degree-two record has repeated neighbor color; every new degree-three record has three neighbors of the same opposite color. Each such record occurs at most once, as does each ordered leaf record. Across distinct unordered pairs the new records differ because own color together with the repeated/same color identifies the pair. The original records had two distinct neighbor colors, and the initial leaf records belong only to the cut pair. On the cut pair use only the operations adding 0 or 2 (on either of its existing edges). Even if an edge is a leaf edge, replacement leaves its old endpoint records unchanged. Therefore all records remain unique, the tree remains proper, and maximum degree is at most three.
+
+Put $m=\binom{k}{2}-1\ge 2$. The sums of $m$ independent choices from $\{0,\allowbreak 2,\allowbreak 3,\allowbreak 4,\allowbreak 6\}$ are $\{0\}\cup [2,\allowbreak 6m-2]\cup \{6m\}$, where integer intervals are understood. For $m=2$ this follows by direct five-by-five addition; inductively translate the integer interval by 0,2,3,4,6, which overlaps or abuts and covers $[2,\allowbreak 6(m+1)-2]$. 1 and $6m-1$ are excluded because 1 is absent and the deficit set is the same. Including the cut choice $\{0,\allowbreak 2\}$ gives $\{0\}\cup [2,\allowbreak 6m]\cup \{6m+2\}$; the missing deficits are exactly the increments 1 and $6m+1$ in the full range. The maximum order is
+
+\[ M+6\left(\binom k2-1\right)+2=N_k.\]
+
+For $k\ge 4$, required $n-M$ begins at $3k(k-3)/2\ge 6$, so increment1 is irrelevant. For $k=3$ it is $n=6$, addressed by the path color word 0,1,0,2,1,2 (six different records).
+
+\section{\texorpdfstring{Fill the order $N_{k}-1$}{Fill the order N k-1}}
+
+Use the same chosen cut pair $\{a,\allowbreak c\}$; choose a third color $b$. Run the maximal construction (all noncut operations $+6$ and cut $+2$), except for the two noncut pairs $\{a,\allowbreak b\}$ and $\{b,\allowbreak c\}$ use only $+2$. This loses eight vertices, specifically four leaves and four degree-three vertices, while retaining both repeated-neighbor degree-two records in each of those two pairs.
+
+On any edge of type $a-c$ replace $a-c$ by $a-c-b-a-c$ (three new interior vertices of colors $c,\allowbreak b,\allowbreak a$ in that order). At its internal $c$ and a vertices attach a leaf of color $b$; at the internal $b$ attach two leaves of colors $a,\allowbreak c$. This adds seven vertices. The four leaf records are exactly those missing for pairs ab and bc. New degree-three records have center $c$ and neighbors $a,\allowbreak b,\allowbreak b$, and center a and neighbors $b,\allowbreak b,\allowbreak c$ respectively. They differ from all earlier degree-three records, which had all three neighbor colors identical. The new degree-four record has center $b$ and neighbors $a,\allowbreak a,\allowbreak c,\allowbreak c$; it is the unique degree-four record. Other records are preserved. This proves existence at order $N_{k}-1$ for every $k\ge 3$, including $k=3$.
+
+Together these constructions and the lower bound prove the exact conjecture. For $n=2,\allowbreak 3,\allowbreak 4$ the respective minima 2,3,2 are already in the original article. No claim is made about finding irregular colorings of arbitrary input trees.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.math.cmu.edu/~mradclif/papers/icn3.pdf#page=13}.
+\bibitem{ref2} \url{https://www.tandfonline.com/doi/pdf/10.1080/09728600.2007.12088842#page=22}.
+\bibitem{ref3} \url{https://portal.mardi4nfdi.de/wiki/Irregular_colorings_of_some_graph_classes}.
+\end{thebibliography}
+\end{document}

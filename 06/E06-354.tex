@@ -1,0 +1,169 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Exact Bandwidth of Random Band Graphs}{Exact Bandwidth of Random Band Graphs}
+\paperabstract{Let each edge at distance at most \(b\) in a fixed ordering of \(n\) vertices be present independently with probability \(p\). For fixed \(0<p<1\) we prove that the bandwidth is \(b\) with high probability whenever \(n-2b\to\infty\), answering a question of Feige.}{random band graph, bandwidth}
+
+\section{Introduction}
+
+Let \(G_{n,b,p}\) be the graph on \(\{1,\ldots,n\}\) in which pairs \(i,j\) with \(0<|i-j|\le b\) are edges independently with probability \(p\), and all other pairs are nonedges. The bandwidth \(\operatorname{BW}(G)\) is the minimum over bijective labelings by \(\{1,\ldots,n\}\) of the largest difference between labels at the ends of an edge. The original order gives \(\operatorname{BW}(G_{n,b,p})\le b\).
+
+Feige~\cite{ref1,ref2} asked in Question 3 of Section 6 whether equality holds with high probability for fixed density and \(b=o(n/\log n)\). For related results and the semirandom model see~\cite{ref3,ref4}. We prove equality in a larger range.
+
+\textbf{Theorem 1.} If \(0<p<1\) is fixed and \(b\ge1\) satisfies \(n-2b\to\infty\), then \(\Pr(\operatorname{BW}(G_{n,b,p})=b)\to1\).
+
+\textbf{Theorem 2.} For \(0<p\le1\) and \(n\ge2b\ge2\), we have
+
+\[
+\Pr(\operatorname{BW}(G_{n,b,p})<b)\le(1-\exp(-20/p^4))^{\lfloor n/(2b)\rfloor}. \tag{1}
+\]
+
+In particular, equality holds with high probability when \(\lfloor n/(2b)\rfloor\exp(-20/p^4)\to\infty\). Adding edges within the band preserves both assertions by monotonicity. A restriction on the width is necessary. For \(b=n-1\), equality holds precisely when the graph is complete, since a nonadjacent pair can occupy the two extreme positions. Its probability is then \(p^{\binom n2}\), which tends to zero for fixed \(p<1\).
+
+\section{Diameter-Two Witness with Uniformly Positive Probability}
+
+The original ordering always certifies $BW\le b$. Any connected subgraph $H$ with $2b$ vertices and diameter at most 2 certifies BW$(G)\ge b$: under any labeling, its minimum and maximum occupied labels differ by at least $2b-1$; their graph distance within $H$ is at most two, so some edge along a connecting path has label difference at least $\lceil (2b-1)/2\rceil =b$. This is the ordinary local-density bandwidth lower bound.
+
+Consider $G_{2b,\allowbreak b,\allowbreak p}$. Put $q=1-p^{2}$. For $b\ge 2$, every pair $i<j$ with $j-i\le b$ has at least $b-1$ possible common neighbors in the band graph before random thinning: the candidate interval
+
+\[ [\max (1,\allowbreak j-b),\allowbreak \min (2b,\allowbreak i+b)] \]
+
+has at least $b+1$ vertices when $j-i\le b$, and we discard $i,\allowbreak j$. For $j-i>b$, this interval has exactly $2b-(j-i)+1$ vertices, none of which is $i,\allowbreak j$. The prospective two-edge paths through different candidate middle points have disjoint sets of edge marks, hence independently fail with probability $1-p^{2}=q$ for each candidate. Thus the probability that a particular pair lacks distance $\le 2$ is at most $q^{b-1}$ for the near pairs, and exactly $q^{k+1}$ for distant pairs with $k=2b-(j-i)\in [1,\allowbreak b-1]$. The number of pairs in that distant class is $k$.
+
+Each event "pair has a path of length at most two" is increasing in the independent edge bits. By the Harris positive association inequality for a product Bernoulli measure, the probability of their simultaneous occurrence is at least the product of their individual probabilities. Hence
+
+\[ \Pr(\operatorname{diam}\le2)\ge(1-q^{b-1})^{2b^2}\prod_{k=1}^{b-1}(1-q^{k+1})^k.\tag{2} \]
+
+For fixed $p\in (0,\allowbreak 1)$, the first factor tends to one as $b\to\infty$, and the infinite product over $k\ge 1$ is strictly positive since $\sum_{k\ge1}kq^{k+1}<\infty$. Together with finitely many smaller $b$, for which retaining every band edge has positive probability, this proves a lower bound $c(p)>0$ independent of $b$. For $b=1$ the witness consists of two vertices with their edge, of probability p.
+
+Partition $[n]$ into $\lfloor n/(2b)\rfloor$ consecutive disjoint intervals each of size $2b$. The induced random subgraphs use disjoint edge bits and are independent. If any has diameter at most two, bandwidth equals $b$ by the first paragraph. This immediately proves Theorem 1 for $b=o(n)$, including bounded $b$.
+
+\section{\texorpdfstring{Sliding intervals, up to $n-2b\to\infty$}{Sliding intervals, up to n-2btoinfty}}
+
+It remains to remove the requirement $n/b\to\infty$. We show the result whenever $b\to\infty$ and $n-2b\to\infty$; bounded $b$ is handled above (a subsequence argument covers oscillating $b$).
+
+Fix a positive integer $K$, and for any interval $I_{a}=[a+1,\allowbreak a+2b]$ call a pair extreme if its distance in index is $\ge 2b-K$, thus $k=2b-(j-i)\le K$. Assume $b>$K. The event $E_{a}$ that all extreme pairs have distance $\le 2$ within $I_{a}$ depends only on edges from a window of $K$ vertices at the left end or $K$ vertices at the right end to a middle window of width at most $2K+2$. Indeed in coordinates relative to the interval, the endpoints satisfy $i\le K,\allowbreak j\ge 2b-K+1$, and their possible common neighbors lie in $[j-b,\allowbreak i+b]\subset [b-K+1,\allowbreak b+K]$. Their direct edge is forbidden. Thus $E_{a}$ uses only edges among these three indicated windows (in fact only end-to-middle edges). Its probability is at least
+
+\[ c_{*}= \prod _{k\ge 1} (1-q^{k+1})^{k} >0, \]
+
+independently of $K$ and $b$, again by Harris applied to the finitely many extreme pairs.
+
+Choose shifts $a=0,\allowbreak L,\allowbreak 2L,\allowbreak \cdots$ up to $A=\min (n-2b,\allowbreak \lfloor \frac{b}{4}\rfloor )$, where $L=4K+4$. For fixed $K$, the number $M$ of these shifts tends to infinity as $n-2b$ and $b$ do. For sufficiently large $b$ all three windows for different shifts are disjoint: same-category windows have width at most $2K+2$ and shifts differ by $L$; distinct categories are separated by a gap $b-O(K)$, larger than the full shift range $\frac{b}{4}$. In particular the edge-bit sets governing $E_{a}$ are disjoint. Therefore the number $N_{E}$ of successful extreme events is a sum of independent Bernoulli variables with means $\ge c_{*}$ (they are identically distributed, but this is not needed). With probability tending to one $N_{E}\ge c_{*} \frac{M}{2}$, by variance $\le M$ or a Chernoff bound.
+
+Let $F_{a}$ be the event that some \emph{nonextreme} pair fails to have distance $\le 2$ within $I_{a}$. Its probability is at most
+
+\[ 2b^{2} q^{b-1} + \sum _{k>K} k q^{k+1}, \]
+
+by the union bound and \S 2. In particular if $N_{F}$ counts intervals with $F_{a}$ true, $E N_{F}\le M(2b^{2}q^{b-1}+\operatorname{tail}_K$). No independence is claimed for these events or between them and $E_{a}$. By Markov,
+
+\[ \Pr(N_F\ge c_* M/2)\le\frac{2}{c_*}(2b^2 q^{b-1}+\operatorname{tail}_K). \]
+
+If $N_{E}\ge c_{*}\frac{M}{2}$ and $N_{F}<c_{*}\frac{M}{2}$, there is an $E_{a}$ success not among the $F_{a}$ failures, and its interval has diameter at most two. For any $\varepsilon >0$ choose fixed $K$ large so $(2/c_{*})\operatorname{tail}_K<\varepsilon$. Let $n\to\infty$ (on $b\to\infty$), and then $\varepsilon \to 0$. This yields probability tending to one for such a witness. The argument is valid even if $n-2b$ grows arbitrarily slowly. It proves the full Theorem 1 without any independence assumption about the nonextreme failures.
+
+\section{Uniform Variable-p Version}
+
+Take $s=p^{2}$ and use $q\le \exp (-s)$. For the first factor of $(2),\allowbreak b\ge 2$ and $x=s(b-1)>0$. Its negative log is at most $2b^{2}[-\log (1-\exp (-x))]\le 8 s^{-2} x^{2}[-\log (1-\exp (-x))]$. The power-series expansion of the logarithm shows
+
+\[ x^{2}[-\log (1-\exp (-x))] \]
+
+\[ = \sum _{m\ge 1} x^{2} \exp (-mx)/m \]
+
+\[ \le  (4/e^{2}) \sum _{m\ge 1} m^{-3} <2. \]
+
+Thus the negative log is at most $16/s^{2}$. For the product over $k\ge 1$ use
+
+\[ \sum _{k\ge 1} k [-\log (1-\exp (-sk))] \]
+
+\[ = \sum _{m\ge 1} (1/m) \exp (-sm)/(1-\exp (-sm))^{2} \]
+
+\[ \le  s^{-2} \sum _{m\ge 1} m^{-3} < 2/s^{2}, \]
+
+where $\exp (-u)/(1-\exp (-u))^{2}=1/[4$ sinh$^{2}(\frac{u}{2})]\le u^{-2}$. Replacing $k+1$ by $k$ only increases this negative log. Therefore (2) is $\ge \exp (-18/p^{4})$ for $b\ge 2$, and $\ge \exp (-20/p^{4})$ also for $b=1$ because $p\ge \exp (-20/p^{4})$. The independent disjoint intervals now yield (1). This is an explicit uniform version of the witness, not asserted optimal.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.academia.edu/1456432/Algorithm_theory_SWAT_2000_7th_Scandinavian_Workshop_on_Algorithm_Theory_Bergen_Norway_July_5_7_2000_proceedings}.
+\bibitem{ref2} \href{https://doi.org/10.1007/3-540-44985-X_2}{doi:10.1007/3-540-44985-X\_2}.
+\bibitem{ref3} \href{https://doi.org/10.1137/0215041}{doi:10.1137/0215041}.
+\bibitem{ref4} \url{https://www.cs.yale.edu/homes/spielman/BAP/lect10/lect10.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,126 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Two Obstructions for Regular Path Decompositions of Odd Degree}{Two Obstructions for Regular Path Decompositions of Odd Degree}
+\paperabstract{For every odd degree at least seven we construct a regular graph decomposable into paths of that length with no perfect matching. In a second construction the central edges form a perfect matching but an outer type fails to form a two-factor.}{path decomposition, regular graph}
+
+\section{Path Types and a Lifting Operation}
+
+In {Regular path decompositions of odd regular graphs}~\cite{ref1}, Favaron, Genest and Kouider ask Problems 3 and 6 in Section 6. A decomposition of an \(r\)-regular graph into simple paths of \(r\) edges assigns each edge a type, its distance in the edge order from the middle edge. A decomposition is rainbow-making when each positive type forms a two-factor. We give connected examples at every odd degree at least seven.
+
+Partition the vertices of an $r$-regular graph with such a decomposition, $r$ odd, into groups of size at least \(6r+2\). There are exactly half as many paths as vertices. Every vertex is an endpoint an odd number of times by degree parity, hence exactly once. Write \(P(u)\) for the unique path ending at \(u\).
+
+Within each group forbid the old edges and forbid uv if $v$ lies on P$(u)$ or $u$ lies on P$(v)$. At most \(3r\) other vertices are forbidden to $u$. Indeed $u$ lies on \((r+1)/2\) paths with altogether $r$ endpoints other than $u$. The allowed graph has minimum degree at least half the group order, so Dirac's theorem supplies a Hamilton cycle. Orient each cycle and write $f$ for the resulting successor permutation. Extend each path from $u$ to $v$ by prepending $f(u)$ and appending $f(v)$. The two new vertices are distinct and outside the old path. Every new edge occurs once, and every old edge keeps its type. The degree rises by two.
+
+\section{An Obstruction to a Perfect Matching}
+
+For the initial degree five, use the following paths in disjoint seven-vertex blocks, with the numerals interpreted locally. Consecutive digits give the edges. A has degree four at 0 and five elsewhere. $C$ has degree four at 0,1,2 and five elsewhere. The strings in each row have no repeated edges.
+
+\[
+ \begin{array}{c@{\qquad}lllll}
+ A&031&041526&216354&324605\\
+ C&02&13&23546&062514&163405
+ \end{array}
+\]
+Take two copies of A with offsets 0,7 and one $C$ with offset 14. Introduce a vertex 21 joined to all five deficient vertices. Retain the eight full paths and concatenate the short pieces using the following three paths.
+
+\[ (1,3,0,21,14,16) \]
+
+\[ (8,10,7,21,15,17) \]
+
+\[ (21,16,17,19,18,20) \]
+
+This decomposes the connected five-regular graph. Form one group per block, placing 21 in the first. Pad each group with disjoint copies of the complete graph on six vertices until its size is at least $6d$ for the desired odd degree $d$. Each copy has a decomposition given by the strings 051423, 102534 and 213045. Apply the lift at degrees \(5,7,\ldots,d-2\). The first lift connects all padding. Removing vertex \(21\) leaves three groups with no edges between groups. Each has odd order, since the original block has seven vertices and each added copy of \(K_6\) contributes six. A perfect matching would need at least three edges incident with 21.
+
+\section{Failure of the Two-Factor Condition}
+
+The following four strings partition the edges of the complete graph of order eight into Hamilton paths.
+
+\listingline{01234567    13075264    51402736    24716053}
+
+Their middle edges are 34,75,02,16 and form a perfect matching. The type-one degrees in vertex order are \(3,1,3,1,2,2,1,3\). This settles degree seven. For larger $d$ take disjoint copies totalling at least $6d$ vertices, put them in one group and lift from seven to $d$. Connectivity follows after the first lift. The middle matching and the obstructing type-one degrees persist. The assertion concerns the specified decomposition.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1002/jgt.20413}{doi:10.1002/jgt.20413}.
+\end{thebibliography}
+\end{document}

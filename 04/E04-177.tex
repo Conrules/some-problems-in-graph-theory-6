@@ -1,0 +1,145 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Limit Law for the Travelling Salesman Problem on Euclidean Tournaments}{A Limit Law for the Travelling Salesman Problem on Euclidean Tournaments}
+\paperabstract{For independent uniform points in a square with independent fair orientations we prove almost sure convergence of the normalized shortest directed tour length, with convergence in all finite positive moments.}{Euclidean tournament, traveling salesman problem}
+
+\section{The Directed Tour}
+
+Place \(n\) labeled points independently and uniformly in the unit square and orient each pair by a fresh fair coin, independently of the points. Let \(D_n\) be the minimum Euclidean length of a directed Hamiltonian cycle, with value \(\sqrt2 n\) if none exists. Steele, \emph{Probabilistic Algorithm for the Directed Traveling Salesman Problem} (1986), {DOI}~\cite{ref1}, obtained the limit in expectation \(\mathbb E D_n/\sqrt n\to\gamma\). Díaz, Petit and Serna asked whether this convergence holds almost surely in \emph{Random Geometric Problems on the Unit Square}, {Section 3}~\cite{ref2}.
+
+\begin{theorem}
+For any coupling of the experiments for different values of \(n\), \(D_n/\sqrt n\to\gamma\) almost surely and in \(L^p\) for every finite \(p>0\).
+\end{theorem}
+
+We shall obtain an error probability \(O_R(n^{-R})\) for each fixed positive tolerance and each fixed \(R>0\). Throughout, measurable choices among finite alternatives can be made by the first admissible label ordering.
+
+\section{Concentration with a Penalty}
+
+Allow both directions, charging an additional \(\lambda=n^{-1/10}\) for each traversal against the orientation. Denote the resulting optimum by \(L_n\). Any \(k\) points admit an ordinary tour of length \(O(\sqrt k)\) by traversing \(\lceil\sqrt k\rceil\) vertical strips alternately upwards and downwards. The horizontal travel within strips is \(O(\sqrt k)\), as is the sum of vertical travel and connections. Hence \(L_n\le D_n\) even in the infeasible case for large \(n\).
+
+Round positions down on a mesh of width \(n^{-3}\), changing the optimum by \(O(n^{-2})\). Use independent blocks consisting of a position and all coins incident to that label with smaller opposite label. Partition the square into \(q^2\) cells with \(q=\lceil1/\lambda\rceil\). Call a rounded configuration good if every cell contains at least \(2\lceil\lambda^{-2}\rceil+2\) points. Each cell has probability bounded below by a constant times \(\lambda^2\). A Chernoff bound and a union bound give failure probability \(\exp(-\Omega(n^{4/5}))\).
+
+For good configurations at Hamming distance \(k\) in blocks, deleting the \(k\) changed vertices leaves the same instance with the original penalty. Shortcutting increases the cost by at most \(k\lambda\) by the triangle inequality, with zero cost for the empty or singleton instance. If \(k\le\lceil\lambda^{-2}\rceil\), reinsert each missing vertex next to a survivor in its cell at cost at most \((2\sqrt2+2)\lambda\). For larger \(k\), make a separate tour of the changed vertices for \(O(\sqrt k)+k\lambda\), joining it to the survivors for bounded extra cost. In either case the difference of optima is at most \(Ck\lambda\).
+
+Extend the rounded optimum from good configurations to the entire finite space by minimizing its value at a good configuration \(w\) plus \(C\lambda\) times the distance to \(w\). This extension agrees on good configurations, is \(O(n)\), and changes by at most \(C\lambda\) per block. Its mean differs from \(\mathbb E L_n\) by \(O(n^{-2})\). McDiarmid's inequality and the exceptional probability give, for fixed \(\epsilon>0\),
+
+\[   \Pr(|L_n-\mathbb E L_n|>\epsilon\sqrt n)  \le \exp(-\Omega_\epsilon(n^{1/5})).  \]
+
+\section{A Preliminary Directed Tour}
+
+A fair tournament on \(h\) vertices fails to be strongly connected with probability at most
+
+\[   2\sum_{i=1}^{\lfloor h/2\rfloor}\binom hi2^{-i(h-i)}  \le 4h2^{-h/2}  \]
+
+for large \(h\), by counting directed cuts. A strongly connected tournament has a Hamiltonian cycle by Camion's theorem.
+
+For \(M\) independent points, take \(q=\lfloor\sqrt{M/(C\log M)}\rfloor\) cells per side. With probability \(1-O_R(M^{-R})\) all cells have at least \(C\log M/2\) points and admit directed cycles through their points, choosing \(C\) sufficiently large. Join these cycles in a snake order of adjacent cells. For original internal arcs \(a\to b,c\to d\) in the last visited and next cells, replace them by \(a\to d,c\to b\) if available. At most one original arc of the last cell was lost in its attachment. Greedy selection of vertex-disjoint arcs discards at most three arcs per choice, yielding \(\Omega(C\log M)\) pairs of arcs to test. The crossing coins for these adjacent cells are fresh, so each trial succeeds independently with probability \(1/4\). A union bound gives the same error order. Internal lengths are at most \(\sqrt2/q\), and each new crossing costs at most \(\sqrt5/q\). The total is \(O_R(\sqrt{M\log M})\).
+
+\section{Repair of the Penalized Optimum}
+
+Reserve \(m=\lfloor n^{9/10}\rfloor\) vertices, splitting them into \(A\) of size \(\lfloor m/16\rfloor\) and the remainder \(B\). Solve the penalized problem on the main \(N=n-m\) vertices with penalty \(N^{-1/10}\). By Section 3, except with probability \(O_R(n^{-R})\), at most \(K=\lceil C_R n^{3/5}\sqrt{\log n}\rceil\) arcs need repair.
+
+Expose the positions of \(A\), using \(q_A=\lfloor\sqrt{|A|/(200K)}\rfloor\) cells per side. Every cell has at least \(100K\) such vertices except with exponentially small probability in \(K\). For any ordered pair \(u,v\) of distinct main vertices take \(40K\) disjoint pairs \(a,b\) of reserve vertices in the respective cells of \(u,v\), also when these cells agree. The events \(u\to a\to b\to v\) have independent probabilities \(1/8\) for this fixed pair \(u,v\). By Chernoff and a union bound, each main pair has at least \(4K\) successes except with probability \(O_R(n^{-R})\). Greedy repairs can avoid all previously used reserve vertices, fewer than \(2K\) in total before each step. By the triangle inequality the added length is \(O(K/q_A)=O_R(n^{9/20}(\log n)^{3/4})\). No coin involving \(B\) has been used.
+
+\section{The Remaining Vertices}
+
+Write \(A'\) for the unused part of \(A\). On a finer grid with \(q_B=\lfloor\sqrt{m/(C\log n)}\rfloor\) cells per side, simultaneous Chernoff bounds on the original counts of \(A,B\) give at least \(h\ge C\log n/2\) vertices of \(B\) in each cell and at most \(h/2\) vertices of \(A\) there, writing \(h\) for that cell's actual count of \(B\). These are unconditional high-probability bounds and can be combined with the earlier successes by a union bound.
+
+Expose within-cell coins inside \(B\) and between \(A'\) and \(B\). Except with probability \(O_R(n^{-R})\), each local tournament on \(B\) is strongly connected and every local vertex of \(A'\) has both an incoming and an outgoing neighbor there, since each such vertex fails with probability \(2^{1-h}\). Thus every cell has a directed spanning cycle. With \(j\le h/2\) vertices of \(A'\) in a cell, at least \(h+j-2j\ge h/2\) cycle arcs lie within \(B\). Use only these arcs for the adjacent-cell joins of Section 3. The requisite crossing coins within \(B\) remain independent even conditional on all previous repairs. The reserve cycle costs \(O_R(\sqrt{m\log n})\).
+
+Fix one arc of the repaired main cycle. Test a switch with each of a disjoint family of \(\Omega(C\log n)\) surviving internal arcs of \(B\) in the last cell. The two relevant coins for each switch join main-cycle vertices to \(B\), so these are again independent trials with success probability \(1/4\). The final additional length is bounded. Taking \(C\) large enough at every step yields
+
+\[   L_n\le D_n\le L_N+O_R(n^{9/20}(\log n)^{3/4})  \]
+
+except with probability \(O_R(n^{-R})\).
+
+\section{Identification of the Limit}
+
+All costs are \(O(n)\), so the inequalities also hold in mean with an additional \(o(\sqrt n)\) error. Steele's limit gives \(\limsup \mathbb E L_n/\sqrt n\le\gamma\) and \(\liminf \mathbb E L_N/\sqrt N\ge\gamma\), since \(N/n\to1\). The integer sequence \(n-\lfloor n^{9/10}\rfloor\) is unbounded with increments zero or one. The second bound therefore applies to the entire sequence. Concentration of both penalized optima now gives the stated polynomial error bounds of arbitrary order for the directed optimum. Borel–Cantelli gives almost sure convergence because the first Borel--Cantelli lemma does not require independence across orders. For \(L^p\) convergence use the deterministic \(O(\sqrt n)\) bound on the normalized variables on the exceptional event with \(R>p/2+1\), then send the tolerance to zero.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1287/moor.11.2.343}{doi:10.1287/moor.11.2.343}.
+\bibitem{ref2} \href{https://doi.org/10.1007/3-540-49543-6_23}{doi:10.1007/3-540-49543-6\_23}.
+\end{thebibliography}
+\end{document}

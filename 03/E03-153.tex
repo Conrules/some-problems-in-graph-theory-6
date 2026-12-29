@@ -1,0 +1,165 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Common Differences of Friendly Index Progressions}{Common Differences of Friendly Index Progressions}
+\paperabstract{We prove that the possible common differences of nonconstant arithmetic progressions occurring as friendly index sets of connected graphs are exactly two, four and eight. This answers a question of Salehi and Lee.}{friendly index, arithmetic progression}
+
+\section{Introduction}
+
+Let \(G=(V,E)\) be a connected simple graph of order \(n\) and size \(m\). A friendly labeling assigns signs \(s_v\in\{1,-1\}\) to the vertices so that the two class sizes differ by at most one. Since reversing all signs preserves every product \(s_us_v\), we may take \(S=\{v:s_v=1\}\) to have size \(\lfloor n/2\rfloor\). Write
+
+\[
+D(S)=\sum_{uv\in E}s_us_v=m-2e(S,V\setminus S),\qquad
+\operatorname{FI}(G)=\{|D(S)|:|S|=\lfloor n/2\rfloor\}.
+\]
+
+Salehi and Lee~\cite{ref1,ref2,ref3} asked after Theorem 2.5 whether every even integer greater than two is the common difference of a friendly index set that is an arithmetic progression. This differs from the question of whether the friendly index set of every tree is an arithmetic progression, answered negatively by Salehi and De~\cite{ref4}.
+
+\textbf{Theorem.} If \(\operatorname{FI}(G)\) is an arithmetic progression with at least two terms, then its common difference belongs to \(\{2,4,8\}\). Each of these three values occurs.
+
+\section{Swap Lemma}
+
+Suppose FI is a nontrivial arithmetic progression of step $d$. All values have parity $m$, so $d$ is even. If a swap of a positive and negative vertex changes $D$ by a nonzero amount of magnitude less than $d$, then the absolute values must be equal (reverse triangle inequality), and the signed values are opposite. In that case FI contains half that magnitude. More generally, if FI is congruent a modulo $d$, every absolute signed change is either 0 or $2a$ modulo $d$, since it is a difference or sum of magnitudes, with a difference possibly negative but divisible by $d$.
+
+For distinct $u,\allowbreak v$ fix $u$ positive, $v$ negative. On the $N=n-2$ other vertices let $c_{x}=A_{ux}-A_{vx}$ in $\{-1,\allowbreak 0,\allowbreak 1\}$. If $B$ is the set of positive vertices among them, $|B|=\lfloor \frac{N}{2}\rfloor$. The signed change of swapping $u$ and $v$ equals $2 \sum  c_{x} -4 \sum _{x in B}c_{x}$. The attainable subset sums have consecutive integer values if any $c_{x}$ is zero, and consecutive values of the appropriate parity if all $c_{x}$ are $\pm 1$. Indeed take a sorted list; a minimum subset of a fixed size changes into a maximum subset by exchanging adjacent occupied/unoccupied positions in that sorted list. When zero is present, adjacent differences $\le 1$; otherwise they are 0 or 2. Thus the attainable changes form an AP (possibly singleton) of spacing 4 or 8 respectively. Its midpoint is 0 for even $n$, and 2 times the median entry for odd $n$, lying in [-2,2]; this follows by adding the extrema of the two disjoint subsets of size $\lfloor \frac{N}{2}\rfloor$.
+
+Call a pair twins when all $c_{x}=0$, anti-twins when all $c_{x}$ are $\pm 1$. Every change is congruent 2(deg $u$-deg $v$) modulo 4. For $n\le 3$ inspect the four possible connected graphs $(K_{1},\allowbreak K_{2},\allowbreak P_{3},\allowbreak K_{3})$: all FI are singleton except $P_{3}$ with $\{0,\allowbreak 2\}$, so assume $n\ge 4$.
+
+\section{D>8 Impossible}
+
+For a non-antitwin pair, if any change has magnitude at least $d>8$, the spacing-4 AP centered in [-2,2] contains changes of two distinct nonzero magnitudes less than $d$: 4,8 if congruent 0 mod4, and 2,6 otherwise. Each forces its half to lie in FI by the swap lemma, which is impossible. Hence all its swaps have magnitude $<d$, so preserve absolute D. If the graph on $V$ joining all non-antitwin pairs is connected, its edge transpositions generate the full symmetric group (along a path, conjugate successive transpositions to swap its endpoints), and every balanced subset is obtained from every other by them. A same-sign transposition has no effect and an opposite-sign one preserves absolute D. FI is then singleton.
+
+Otherwise all pairs in distinct components are antitwins. There cannot be three antitwins pairwise, since any fourth vertex would require its three binary adjacency bits pairwise unequal. There are exactly two components (modules), and all their cross edges have one fixed bit $\varepsilon$, all internal edges the opposite bit: for two vertices $a,\allowbreak b$ on one side and $c$ on the other, anti-twin conditions give $A_{ca}=A_{cb}=1-A_{ab}$; same on the other side. A singleton side causes no change to this conclusion. Connectedness requires $\varepsilon =1$, giving complete bipartite $K_{h,\allowbreak j},\allowbreak h\le j$. For even $n$ write $s=$sum signs on smaller shore. $D=-s^{2}$, and $s$ runs -$h,-h+2,\allowbreak \cdots ,\allowbreak h$. The first gap of squares is 4 (even $h$) or 8 (odd $h$) whenever nontrivial. For odd $n D=-s(s+1)$, with the same feasible $s$; its magnitudes are all $i(i+1),\allowbreak 0\le i\le h$, smallest gap 2. None has $d>8$.
+
+\section{D=6, m Even Impossible}
+
+Opposite degree parities give a swap progression congruent 2 mod4. If it has spacing4, its midpoint in [-2,2] forces magnitude2. If spacing$8,\allowbreak n$ must be odd since antitwins have degree $\sum  n-2+2A_{uv}$, and midpoint $\pm 2$ with either odd/even number of terms again forces magnitude2 (midpoint or one endpoint of the central pair). This implies FI contains1, impossible for even $m$. All degrees thus have the same parity. The cut parity is $\sum _{v in S}\operatorname{deg}(v)$ mod2, fixed because $|S|$ fixed. Therefore $D$ is constant modulo4. Since $D$ is even, $|D|$ is constant modulo4 as well, ruling out nontrivial (6)
+
+\section{D=6, m Odd: Twin Modules}
+
+Any same-degree-parity pair which is neither twin nor antitwin has spacing4 changes, congruent0 mod4, containing magnitude4 (nonconstant, centered in [-2,2]). This would put even2 in FI, impossible. Thus every same-parity pair is twins or antitwins.
+
+Twin equivalence is transitive: equal adjacency outside pairs forces equality to every external vertex and the three mutual edges agree. Each twin class is a clique or independent set, and between any two classes adjacency is uniform. Common antitwin neighbors force twins: if $a,\allowbreak b$ each anti to $c$, their adjacencies to external vertices agree, and evaluating the anti conditions at the remaining endpoint gives $A_{ac}=A_{bc}=1-A_{ab}$. Twin/anti relations propagate across twin classes. Since three pairwise anti vertices impossible, each degree parity has at most two twin classes.
+
+If $n$ is odd, antitwins have opposite degree parity, so each parity is a single twin class. Thus connected $G$ is complete, complete bipartite, or complete split (clique joined to independent set). For complete split with independent shore $b<n,\allowbreak D(K_{n})=-\lfloor \frac{n}{2}\rfloor$, and deleting the edges of $K_{b}$ gives $D=-\lfloor \frac{n}{2}\rfloor -(s^{2}-b)/2 \le 0$. Feasible $s$ on the independent shore is a consecutive parity sequence between the bounds imposed by the other shore, and its absolute values start at 0 or 1 and increase by 2: for odd $n$ an extra asymmetry of one in the bounds does not skip the smallest value. Hence the smallest gap in absolute $D$ is 2 or 4 if nontrivial. The bipartite case was treated above. Complete FI singleton.
+
+If $n$ is even and only one parity occurs, again there are at most two twin classes, and the same argument applies. Otherwise even $n,\allowbreak m$ odd, at least two degree parities. A cross-parity pair is neither twin nor antitwin because antitwins have even degree sum. Its swap progression contains magnitude2, so FI contains1. Since $d=6$, every FI value is congruent1 mod6. No signed change can have magnitude congruent4 mod6 (by the swap lemma).
+
+\section{D=6: Bound All but One Module by 4}
+
+For an antitwin pair of the same parity, attainable changes have spacing8 and midpoint0. If the number of terms is even, magnitude4 occurs, forbidden; if it is odd and at least 5, magnitude16 occurs, forbidden. Thus there are 1 or 3 terms. With $c_{x}=\pm 1$ and $N$ even, number of terms is $\min$ (number $+1$, number -$1)+1$. Hence the smaller of these counts is 0 or 2, and one endpoint has degree at most 3 (the possible uv edge is extra). Consequently two twin modules of the same parity cannot both have sizes $\ge 5$: their pair is antitwin, and if cross edges complete both endpoints have degree $\ge 5$; if cross edges empty, both internal shores are cliques and degree $\ge 4$. Both contradict smaller degree $\le 3$.
+
+For a cross-parity pair, the change progression has spacing4, midpoint0 and terms congruent2 mod4; magnitude10 is forbidden, so maximum magnitude $\le 6$. For any median integer $c0$ of the $N$ even entries, the maximum magnitude equals $2*($sum largest $\frac{N}{2}$ minus sum smallest $\frac{N}{2})=2 \sum _{x} |c_{x}-c0|$. Thus at most 3 entries differ from median $c0$.
+
+If two opposite-parity modules $A,\allowbreak B$ both had sizes $\ge 5$, take $u$ in $A,\allowbreak v$ in B. Each group of $\ge 4$ other vertices within A or $B$ yields the same $c$ value, so both must equal $c0$. These two constants are internal$_{A}$-cross and cross-internal$_{B}$, and cannot both equal $+1$ or both -1. Hence $c0=0$. Exactly 1 or 3 other vertices outside $A,\allowbreak B$ have $c=\pm 1$ because $\sum  c$ is odd. Fix signs of the outside vertices as nearly balanced as possible, also obtaining $\sum  c_{x} s_{x}=\pm 1$. For one exceptional vertex this is automatic; for three choose one or two positives among the exceptional triple with weighted sum $\pm 1$ (among the six patterns at most two give weighted sum $\pm 3$), then balance all other outside signs. Such a choice always allows outside total sign 0 (even outside order) or $\pm 1$ (odd order), including when outside consists solely of the exceptions. The total signs on $A+B$ are then 0 or $\pm 1$. Given both sizes $\ge 5$, there are at least three consecutive feasible choices for number of positives in A (indeed at least five), with remaining positives in B. From one to the next transfer a positive label between A and $B$ using one swap; all $c$ within the two modules vanish, and outside signs are fixed. The same signed increment $\pm 2$ occurs at every such swap. Three successive signed $D$ residues modulo6 then include 3, contradicting FI $\equiv 1$ mod6.
+
+Therefore at most one of the at most four twin modules has size $\ge 5$. This is the key uniform compression.
+
+\section{Exact Bounded Certificate}
+
+It remains to exclude even $n$, odd $m$, in blowups with $r\le 4$ modules, modules $1,\allowbreak \cdots ,\allowbreak r-1$ having sizes $n_{i}$ in $\{1,\allowbreak 2,\allowbreak 3,\allowbreak 4\}$, and distinguished module 0 of arbitrary positive size a. Enumerate every symmetric binary matrix $E$ of order $r$, including its diagonal; the diagonal selects clique/independent within a module, off-diagonals select complete/empty bipartite joins. For connected graphs the off-diagonal quotient must be connected ($r=1$ permitted). This enumeration overcovers the possible module systems, harmlessly. Put $K=\sum  n_{i}$. Enumerate each tuple $s_{i}=-n_{i},-n_{i}+2,\allowbreak \cdots ,\allowbreak n_{i}$ for $i\ge 1$, and $s_{0}=-\sum  s_{i}$. At even $n=a+K$, tuple feasibility is exactly $|s_{0}|\le a$ (its parity matches a automatically). For every tuple compute
+
+$z=E_{00}*s_{0}^{2} + \sum _{i\ge 1} E_{ii}*(s_{i}^{2}-n_{i}) + 2 \sum _{i<j} E_{ij}*s_{i}*s_{j}$.
+
+Then $2D=z-E_{00}*a$. This follows directly by summing edges of the blowup: internal clique contributes $(s_{i}^{2}-n_{i})/2$ and complete join contributes $s_{i}*s_{j}$. All tuples are actually attained by selecting the appropriate number of positive vertices in each module.
+
+It suffices to check $a\le K+4$ if $E_{00}=0$ and $a\le \max (K,\allowbreak \max  z,\allowbreak 0)+4$ if $E_{00}=1$. Indeed for $a\ge K$ all possible small tuples are feasible. If diagonal0, the resulting FI set is constant as a grows; if diagonal1 and $a\ge \max  z$, the resulting twice-FI is a fixed set translated by a. The property of being a nontrivial AP of step12 in twice-FI is translation invariant. Edge count
+
+$m=E_{00}*a(a-1)/2 + a \sum _{i\ge 1}E_{0}i n_{i} + \sum _{i\ge 1}E_{ii}$ choose$(n_{i},\allowbreak 2) + \sum _{1\le i<j} E_{ij} n_{i} n_{j}$
+
+has parity periodic mod4 in a; even $n$ also periodic mod4. Thus each possible class of a modulo4 in the stable regime has a representative within the bound. The check deliberately considers every FI residue modulo6, not just residue1, so translation does not compromise completeness.
+
+The $C++$ verifier enumerates all quotient matrices, small sizes, and integer a bounded as above. For each with even $n$ and odd $m$ it forms \(2\operatorname{FI}(G)\). It rejects only if the set is nontrivial, every term has one common residue mod12, and the span equals $12*($number of distinct terms-1); these conditions are exactly AP (12) It finds zero offending instances. Counts: 646 connected matrices, 39442 small-size vectors, 459828 even-order tests, 226618 even-order odd-edge tests. The independent Python checker uses sign-count products rather than recursion, and checks consecutive differences of the complete set directly, with a conservative $+8$ bound.
+
+\section{Attainment}
+
+For \(P_4\), choosing two vertices of positive sign gives one, two or three edges with opposite signs at their ends. Thus \(\operatorname{FI}(P_4)=\{1,3\}\). For \(K_{r,r}\), let \(a\) be the number of positive vertices in one part. There are \(r-a\) positive vertices in the other part, and hence \(D(S)=(2a-r)(r-2a)\). Taking \(r=2,3\), we obtain \(\operatorname{FI}(K_{2,2})=\{0,4\}\) and \(\operatorname{FI}(K_{3,3})=\{1,9\}\), respectively. This gives all three common differences. The complete bipartite examples also follow from the formula of Lee and Ng recorded by Gallian~\cite{ref5}.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://salehi.faculty.unlv.edu/pubs.html}.
+\bibitem{ref2} \url{https://citeseerx.ist.psu.edu/document?doi=67a33cec4302d3ab3a6472ffe7d074190e05e2bf&repid=rep1&type=pdf#page=5}.
+\bibitem{ref3} \url{https://www.academia.edu/68577112/On_Friendly_Index_Sets_of_Trees}.
+\bibitem{ref4} \url{https://combinatorialpress.com/ars-articles/volume-090-ars-articles/on-a-conjecture-concerning-the-friendly-index-sets-of-trees/}.
+\bibitem{ref5} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS6/pdf/}.
+\end{thebibliography}
+\end{document}

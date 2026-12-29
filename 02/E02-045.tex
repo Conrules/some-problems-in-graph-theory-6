@@ -1,0 +1,192 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Monotonicity of the Ratio of Tournament Score-Sequence Counts}{Monotonicity of the Ratio of Tournament Score-Sequence Counts}
+\paperabstract{Let \(S_n\) be the number of tournament score sequences of length \(n\). We prove the conjecture of Bent and Narayana that the ratios \(S_{n+1}/S_n\) are nondecreasing for \(n\ge2\). We determine all cases of equality and prove eventual strict log-convexity for the counts of strong score sequences.}{tournament, score sequence, enumeration}
+
+\section{Introduction}
+
+Let \(S_n\) denote the number of distinct nondecreasing sequences of outdegrees of tournaments on \(n\) vertices, and let \(Q_n\) denote the corresponding count for strongly connected tournaments. Put \(S_0=1\) and \(Q_0=0\). Moon~\cite{ref1} records a conjecture of Bent and Narayana~\cite{ref2} that the ratios \(S_{n+1}/S_n\) are nondecreasing for \(n\ge2\) and tend to four. The limit follows from Kolesnik's estimate \(S_n\sim c4^n n^{-5/2}\). We prove the monotonicity assertion and determine all cases of equality.
+
+\textbf{Theorem.} For every \(n\ge1\) we have \(S_{n-1}S_{n+1}\ge S_n^2\), with equality exactly for \(n=1,3\). Moreover, \(Q_{n-1}Q_{n+1}>Q_n^2\) for \(n\ge8\), and the reverse strict inequality holds at \(n=3,5,7\).
+
+\section{Enumeration Formulas}
+
+By A. Claesson, M. Dukes, A.F. Franklín, $S$.Ö. Stefánsson, \emph{Counting tournament score sequences}, {arXiv:2209.03925}~\cite{ref3}, Corollary12, also reproduced as formula (2) in B. Kolesnik, \emph{The asymptotic number of score sequences}, Combinatorica 43 (2023), 827–844 ({DOI}~\cite{ref4},~\cite{ref5}), we know
+
+$n S_{n} = \sum _{k=1}^{n} N_{k} S_{n-k},\allowbreak S_{0}=1$,
+
+where $N_{n}$ counts $n$-subsets of $\{1,\allowbreak \ldots ,\allowbreak 2n-1\}$ with sum divisible by $n$. Kolesnik formula $(3),$ a special case of von Sterneck's old enumeration, gives
+
+$N_{n}=(1/(2n)) \sum _{k=1}^{n} (-1)^{n+\gcd (n,\allowbreak k)} \binom{2\gcd(n,k)}{\gcd(n,k)}$.
+
+These results are explicitly used as black boxes, not credited to the present work. They imply for normalized generating function
+
+$A(z)=\sum _{n\ge 0} \alpha _{n} z^{n},\allowbreak \alpha _{n}=S_{n}/4^{n}$,
+
+$A(z)=\exp (F(z)+R(z))$,
+
+$F(z)=\sum _{n\ge 1} \binom{2n}{n} z^{n}/(2 n^{2} 4^{n})$,
+
+$R(z)=\sum _{n\ge 1} [N_{n}-\binom{2n}{n}/(2n)]z^{n}/(n4^{n})$.
+
+The proper gcd terms have $d\le \frac{n}{2}$, so $|N_{n}-\binom{2n}{n}/(2n)|\le  2^{n}/2$ for all $n\ge 1 (n=1$ remainder zero). Thus $R$ analytic on $|z|<2$, real coefficients, with $|R(z)|\le  -(\frac{1}{2})\ln (1-|z|/2) \le$ ln2 on $|z|\le \frac{3}{2}$.
+
+\section{Slit Disk Analytic Continuation and Uniform Bound}
+
+For $|z|<1$, central binomial generating function gives
+
+$z F'(z) = \sum _{n\ge 1} \binom{2n}{n}z^{n}/(2n4^{n}) = -\log ((1+\sqrt{1-z})/2)$.
+
+To verify, differentiate the latter with $z d/$dz and get $((1-z)^{(-\frac{1}{2})}-1)/2$; both sides zero at $z=0$. Principal square root on $C\setminus [1,\allowbreak \infty$), principal logarithm on right half-plane. The derivative expression divided by $z$ is analytic also at $z=0$ (removable). It defines a unique analytic primitive $F$ on the slit disk $|z|<2$ excluding [1,2), agreeing with original germ, since slit disk simply connected. Along radial line from origin to $z$ not on slit, integrate. For $|z|\le \frac{1}{2}, |F(z)|\le  F(\frac{1}{2})\le \Sigma  2^{-n}/(2n^{2})\le \frac{1}{2}$. At arbitrary $|z|\le \frac{3}{2}$ off slit, $\Re \sqrt{1-z}\ge 0$ implies modulus of $(1+\sqrt{1-z})/2$ between 1/2 and $(1+\sqrt{\frac{5}{2}})/2 < \frac{3}{2}$; its argument absolute $\le \pi /2$. Hence |zF'$(z)|\le$ ln$2+\pi /2$. Integrating radially from radius 1/2 to $\le \frac{3}{2}$ gives
+
+$|F(z)| \le  \frac{1}{2}+($ln$2+\pi /2$)ln$3 < 3.1$,
+
+$|F(z)+R(z)| < 4$,
+
+$|A(z)|$ and $|1/A(z)| \le  e^{4} <55$.
+
+Bounds extend to upper/lower lips by continuity. The principal square root has finite limits there and at branch point $z=1$, with $F$ derivative bounded near that point. All quantities remain finite. No other singularity in the slit disk.
+
+On $x\in (1,\allowbreak \frac{3}{2})$, crossing upper lip means $\sqrt{1-(x+i0)}=-i\sqrt{x-1}$, so Im[xF'$(x+i0)]=$arctan$\sqrt{x-1}$. As $F$ continuous real at 1 and $R(x)$ real, the imaginary part of logarithm $F+R$ along upper lip is exactly
+
+$H(x) = \int _{1}^{x}$ arctan$\sqrt{u-1}$ du$/u$.
+
+Since $t=x-1\le \frac{1}{2}$, arctan$\sqrt{s}$ lies between $\sqrt{s}/2$ and $\sqrt{s}$, while $u\in [1,\allowbreak \frac{3}{2}]$,
+
+$(\frac{2}{9})t^{\frac{3}{2}} \le  H(x) \le  (\frac{2}{3})t^{\frac{3}{2}} \le  \frac{1}{3}$.
+
+Thus sin $H\ge \frac{H}{2}$. Define $w(x)=$Im $A(x+i0)/\pi$. This is positive and obeys, using $e<3,\allowbreak \pi <4$,
+
+$(x-1)^{\frac{3}{2}}/3000 \le  [e^{-4}/(9\pi )](x-1)^{\frac{3}{2}} \le  w(x) \le  e^{4}/\pi  <18$.
+
+The first inequality follows $e^{4}\cdot 9\pi <81\cdot 36=2916<3000$. The upper bound $e^{4}<55$ and $\pi >3.1$ imply $<18$.
+
+\section{Moment Representation with Exponentially Small Error}
+
+By Cauchy's coefficient formula deform inner circle around 0 to circle $|z|=\frac{3}{2}$ with cuts above/below [1,3/2] and small circular/tiny connecting arcs near endpoints. Those connecting arcs vanish in limit because A bounded and endpoints at positive distance from 0. Upper lip traversed toward increasing $x$, lower opposite, their integrands conjugate. Therefore for all $n\ge 0$
+
+$\alpha _{n} = M_{n} + \eta _{n}$,
+
+$M_{n} = \int _{1}^{\frac{3}{2}} w(x)x^{-n-1}$ dx,
+
+$|\eta _{n}| \le  e^{4}(\frac{3}{2})^{-n} <55(\frac{2}{3})^{n}$.
+
+Outer arc length $\le 2\pi (\frac{3}{2})$; integrand $A(z) z^{-n-1}/(2\pi i)$ proves error. This derivation can equivalently be performed first on smaller outer circles $1<R<\frac{3}{2}$ avoiding branch point with a thin slit and then take $R\uparrow \frac{3}{2}$ by dominated convergence. $M_{n}$ positive Hausdorff moments after $y=1/x$, not asserting $\alpha _{n}$ itself a moment sequence. In particular $0\le M_{n}\le 9$ for every $n\ge 0$.
+
+Quantitative strict log-convexity of $M_{n}$:
+
+$M_{n-1}M_{n+1}-M_{n}^{2}=(\frac{1}{2})\int \int  w(x)w(y)x^{-n-1}y^{-n-1}(x-y)^{2}/(xy)$ dxdy.
+
+For $n\ge 8$ restrict $x\in [1+1/n,\allowbreak 1+2/n],\allowbreak y\in [1+3/n,\allowbreak 1+4/n]$, plus transpose rectangle, which cancels factor 1/2. Each interval length $1/n$; $(x-y)^{2}\ge 1/n^{2}$; xy$<3$; each $w \ge (\frac{1}{3000})n^{-\frac{3}{2}}$; $x^{-n-1},\allowbreak y^{-n-1}\ge \exp (-4(n+1)/n)\ge e^{-5}$. Therefore determinant $\ge  e^{-10}/(3\cdot 3000^{2})n^{-7} >10^{-13} n^{-7}$, since $e<3$ and $3^{10}\cdot 3\cdot 3000^{2}<10^{13}$.
+
+With $a=\frac{2}{3}$, error in replacing $M$ by $\alpha$ in determinant has absolute value $\le  M_{n-1}|\eta _{n+1}|+M_{n+1}|\eta _{n-1}|+2M_{n}|\eta _{n}|+|\eta _{n-1}\eta _{n+1}|+|\eta _{n}|^{2}$
+
+$\le  9\cdot 55(a^{2}+1+2a)a^{n-1}+2\cdot 55^{2} a^{2n} < 10000 a^{n-1}$ for $n\ge 1$.
+
+For $n\ge 500,\allowbreak 10000(\frac{2}{3})^{n-1}<10^{-13}n^{-7}$. Check the exact integer inequality $10^{17}\cdot 500^{7}\cdot 2^{499}<3^{499}$, then observe that multiplying $n$ by one step increases $n^{7}(\frac{2}{3})^{n-1}$ by $\le (\frac{501}{500})^{7}\cdot (\frac{2}{3})<1$. Both integer inequalities verified independently. Thus $\alpha _{n-1}\alpha _{n+1}-\alpha _{n}^{2}>0$ for $n\ge 500$, and multiplying by $4^{2n}$ yields strict log-convexity of $S_{n}$ in this entire infinite tail.
+
+\section{The Remaining Orders}
+
+For completeness, we describe the finite computation for \(1\le n<500\). Starting with \(S_0=1\), for \(j=1,\ldots,500\) in turn, evaluate
+
+\[
+N_j=\frac1{2j}\sum_{d\mid j}(-1)^{j+d}\varphi(j/d)\binom{2d}{d},
+\qquad S_j=\frac1j\sum_{d=1}^j N_dS_{j-d}.
+\]
+
+Here the first formula groups the terms in Kolesnik's formula by \(d=\gcd(j,k)\). There are \(\varphi(j/d)\) indices in each group. The divisions are exact by the counting identities above. The first ten values of \(S_j\), beginning with \(j=0\), are \(1,1,1,2,4,9,22,59,167,490\). Computing \(S_{j-2}S_j-S_{j-1}^2\) after each iteration \(2\le j\le500\) gives zero for \(j=2,4\) and a positive integer for every other \(j\). Together with the tail estimate this proves the first assertion. The limit \(S_{n+1}/S_n\to4\) follows from Kolesnik's asymptotic formula.
+
+\section{Supplement: Strong Score Sequences}
+
+Every score sequence splits uniquely into strong score subsequences by equality in proper prefix Landau inequalities (equivalently ordinal sum of strong components). Therefore $Q(z)=\sum _{n\ge 1}(Q_{n}/4^{n})z^{n} = 1-1/A(z)$, as in Stockmeyer 2023, Theorem 11, {published full text}~\cite{ref6}. On the same upper lip Im $Q=$Im $A/|A|^{2}=\exp (-$Re$(F+R)$) sin H. Thus its jump density obeys exactly the same lower and upper bounds as $w$, and on $|z|\le \frac{3}{2}$ off slit, $|Q(z)|\le 1+e^{4}<56$. All preceding determinant arguments apply verbatim with 56 instead of 55; numerical error bound still $<10000 a^{n-1} (9\cdot 56(a^{2}+1+2a)+2\cdot 56^{2}<10000)$. Therefore $Q_{n-1}Q_{n+1}>Q_{n}^{2}$ for $n\ge 500$. Exact recurrence $Q_{n}=S_{n}-\sum _{i=1}^{n-1}Q_{i} S_{n-i}$ checks $n=2$..499; negative only $n=3,\allowbreak 5,\allowbreak 7$, all others strictly positive. In particular strong sequence count strictly log-convex from $n=8$ onward. The known Kolesnik asymptotic includes $Q_{n}$, hence ratios also tend to 4.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://ftp.gwdg.de/pub/misc/gutenberg/4/2/8/3/42833/42833-pdf.pdf}.
+\bibitem{ref2} \href{https://doi.org/10.4153/CMB-1964-015-1}{doi:10.4153/CMB-1964-015-1}.
+\bibitem{ref3} \href{https://arxiv.org/abs/2209.03925}{arXiv:2209.03925}.
+\bibitem{ref4} \href{https://doi.org/10.1007/s00493-023-00037-4}{doi:10.1007/s00493-023-00037-4}.
+\bibitem{ref5} \url{https://wrap.warwick.ac.uk/id/eprint/190177/1/s00493-023-00037-4.pdf}.
+\bibitem{ref6} \url{https://cs.uwaterloo.ca/journals/JIS/VOL26/Stockmeyer/stock14.pdf}.
+\end{thebibliography}
+\end{document}

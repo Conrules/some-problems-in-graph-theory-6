@@ -1,0 +1,169 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Isometric Dimension of Odd Cycles in Real Normed Spaces}{Isometric Dimension of Odd Cycles in Real Normed Spaces}
+\paperabstract{We prove that the least dimension of a real normed space admitting an isometric embedding of \(C_{2m+1}\) is \(m+1\), as conjectured by Linial, London and Rabinovich. The same formula holds for positive edge lengths if every arc of \(m\) edges is shorter than half the perimeter.}{cycle, isometric embedding, normed space}
+
+\section{Introduction}
+
+For a finite metric space \(X\), let \(\dim(X)\) be the least dimension of a real normed space into which \(X\) embeds isometrically. For a connected graph we use its shortest-path metric. Linial, London and Rabinovich~\cite{ref1} proved \(\dim(C_{2m})=m\). In Remark 5.11 they conjectured that \(\dim(C_{2m+1})=m+1\). We establish the lower bound for arbitrary real norms. The known upper bound for the unweighted cycle also follows from an embedding in a space with the maximum norm~\cite{ref2}.
+
+\begin{theorem}
+Let \(m\ge1\), and give the edges of \(C_{2m+1}\) positive lengths. If every arc of \(m\) consecutive edges has length less than half the perimeter, then the isometric dimension is \(m+1\). In particular the conjectured equality holds for the ordinary cycle.
+\end{theorem}
+
+\section{Norming Functionals and a Signed Increment Matrix}
+
+Use indices modulo $n=2m+1$. Write $\ell _{j}>0$ for the length of the directed edge $j\to j+1$ around the cycle, and $W=\sum _{j} \ell _{j}$. Assume every $m$-edge arc has length $<\frac{W}{2}$ (for unit lengths this is automatic). Then the $m$-edge arc $i\to i+m$ is its shorter metric path, of length $L_{i}=\sum _{j=i}^{i+m-1}\ell _{j}$.
+
+Suppose the vertices are mapped isometrically to points $x_{j}$ of a real $d$-dimensional normed space. Since $x_{i+m}-x_{i}$ has norm $L_{i},$ a norm-one linear functional $\lambda _{i}$ attains $\lambda _{i}(x_{i+m}-x_{i})=L_{i}$. This is the standard supporting-functional property of a nonzero vector in a normed space: define the desired norm-one functional on its one-dimensional span and extend with the Hahn–Banach theorem. No assumption on the shape of the ambient norm is made.
+
+Form the real increment column $f_{i}\in R^{n}$ with entries
+
+\[ f_{i}(j)=\lambda _{i}(x_{j+1}-x_{j}). \]
+
+Every actual cycle edge is a shortest path between its endpoints (each edge is contained in a short $m$-arc, so its length is less than $\frac{W}{2}$). Hence $|f_{i}(j)|\le \ell _{j}$. Also $\sum _{j} f_{i}(j)=0$ by telescoping around the cycle.
+
+The sum of the increments on the indicated $m$-edge arc equals $L_{i}$, the sum of all their individual upper bounds. Therefore every increment on that arc attains its upper bound:
+
+\[ f_i(j)=\ell_j\qquad(j=i,\ldots,i+m-1). \]
+
+On the remaining $m+1$ edge indices write $f_{i}(j)=-\ell _{j}+\alpha _{i}(j)$ with $\alpha _{i}(j)\ge 0$; define $\alpha _{i}(j)=0$ on the positive arc. Telescoping gives
+
+\[ \sum _{j} \alpha _{i}(j)=W-2L_{i}>0. \]
+
+In the unweighted cycle this sum is exactly 1. The strict weighted assumption ensures the support of every nonnegative vector $\alpha _{i}$ is nonempty.
+
+If $F$ is the matrix with columns $f_{i}$, then rank $F\le d$. Indeed in any choice of linear coordinates on the ambient space, $F$ is the product of the $n\times d$ edge-displacement matrix and the $d\times n$ functional-coefficient matrix. This applies even when the norm is not polyhedral.
+
+\section{A Directed Laplacian Obtained from Disjoint Short Arcs}
+
+For each gap index $g$ (which is an edge index of the cycle), form
+
+\[ v_{g} = f_{g+1} + f_{g+1+m}. \]
+
+The two positive $m$-edge arcs here are disjoint and together cover every edge index other than $g$. For $j\ne g$, one of the two increment columns equals $+\ell _{j}$, the other equals $-\ell _{j}+\alpha (j)$; their sum is nonnegative. Each $v_{g}$ has total sum zero, so its entry at $g$ is nonpositive, even for variable edge weights. Let $V$ be the square matrix of these columns:
+
+\[ V_{jg}\ge0\quad(j\ne g),\qquad\sum_j V_{jg}=0. \]
+
+Thus $V$ is a negative column-oriented directed Laplacian, with nonnegative transition weights off the diagonal and possible zero columns. Since every column of $V$ is a sum of columns of $F$, rank $V\le$ rank $F\le d$.
+
+Define a digraph $D$ on the $n$ gap indices, drawing arc $g\to j$ for $j\ne g$ if and only if $V_{jg}>0$. A terminal strongly connected component is an SCC with no outgoing arc to another SCC, including an isolated vertex with no outgoing arc. Let $s$ be their number.
+
+\textbf{Rank lemma.} rank $V\ge n-s$.
+
+\emph{Proof.} any vector $z$ in the left kernel of $V$ satisfies, for each $g$ with at least one outgoing arc,
+
+\[ z_{g} = \sum _{j\ne g} (V_{jg}/\sum _{k\ne g}V_{kg}) z_{j}. \]
+
+This is a strictly positive weighted average over the out-neighbors. On any terminal SCC it is constant by the maximum principle: take a vertex maximizing $z$ on that SCC. All successors must also maximize it, so by strong connectivity every vertex in the SCC has that value. A singleton terminal SCC is of course constant. Furthermore a harmonic vector is uniquely determined by its values on terminal SCCs: if those values are all zero but some $z_{g}$ is nonzero, take a vertex attaining the global positive maximum or negative minimum. Every outgoing successor must attain the same extremum, and a finite digraph has a directed path from every vertex to some terminal SCC (condense the graph to a finite DAG). This propagates the nonzero extreme to a terminal SCC, a contradiction. Therefore the left-kernel dimension is at most $s$, proving the rank lemma. We do not need the opposite rank inequality.
+
+\section{Odd Cycle of Gaps Bounds the Number of Terminal Components}
+
+Fix $i$. The increment column $f_{i}$ appears in two columns of $V$: $v_{i-1}$ and $v_{i-1-m}=v_{i+m}$, since $n=2m+1$. Let $a=i-1$ and $b=i+m$. These are two distinct gap indices with cyclic difference $m+1$, equivalently an undirected step of size $m$.
+
+Suppose a belongs to a terminal SCC $T_{a}$ of D. For any $j$ in the nonempty support of $\alpha _{i}$, either $j=a$, which is already in $T_{a}$, or $j\ne a$. In the latter case $j$ is outside the positive arc of $f_{i}$, so it is on the positive arc of the other column making up $v_{a}$ (these two arcs cover every index except a). Consequently
+
+\[ V_{ja}=\alpha _{i}(j)>0. \]
+
+There is an arc $a\to j$ in $D$, and terminality gives $j\in T_{a}$. Hence $\operatorname{supp}(\alpha _{i})\subset T_{a}$. Applying exactly the same argument to $b$, if $b$ belongs to a terminal SCC $T_{b}$ then $\operatorname{supp}(\alpha _{i})\subset T_{b}$. Nonempty support means $T_{a}$ and $T_{b}$ cannot be two distinct terminal SCCs.
+
+Now choose a representative from each of the $s$ terminal SCCs. Two representatives from different SCCs cannot be of the form $i-1$ and $i+m$ for any $i$. The undirected graph on gap indices in which such pairs are adjacent is a cycle on all $n$ vertices: its step is $m$ modulo $n$ and $\gcd (m,\allowbreak 2m+1)=1$. Every independent set in this odd cycle has size at most $\lfloor \frac{n}{2}\rfloor =m$ (no two chosen vertices consecutive, so each needs a distinct following unchosen vertex). The representatives are such an independent set, giving $s\le m$.
+
+Combining with section 3,
+
+\[ d\ge\operatorname{rank} F\ge\operatorname{rank} V\ge n-s\ge 2m+1-m=m+1. \]
+
+This proves the conjectured arbitrary-norm lower bound for all $m\ge 1$, including the triangle, and for the stated weighted class.
+
+\section{Matching Upper Bound (Known for Unit Lengths)}
+
+Choose $m+1$ consecutive vertices as landmark roots, say $0,\allowbreak 1,\allowbreak \cdots ,\allowbreak m$, and map each vertex $x$ to its vector of shortest-path distances from these roots in $\ell \infty ^{m+1}$. Every coordinate is 1-Lipschitz by the triangle inequality. If either endpoint of a pair is a chosen root, that coordinate realizes its distance exactly. If neither is chosen, the endpoints lie among the other $m$ consecutive vertices $m+1,\allowbreak \cdots ,\allowbreak 2m$. The paths from root $m$ along that complementary interval to each endpoint have at most $m$ edges, so their lengths are strictly less than $\frac{W}{2}$ by the hypothesis and positive lengths (and certainly for unit lengths). They are the shorter paths; their difference is the length of the intervening subarc, also the shorter path between the two endpoints. Thus that coordinate realizes the pair distance. The map is an isometry into $\ell \infty ^{m+1}$. It is precisely the known LLR upper construction in the unweighted setting, and proves the matching weighted upper bound.
+
+The arbitrary-norm dimension and the infinity-norm dimension of the odd cycles under the strict short-arc condition therefore coincide at $m+1$. The even-cycle dimension theorem is not reproved or counted as new.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.cs.kent.edu/~dragan/ST/papers/LinLonRab.pdf}.
+\bibitem{ref2} \url{https://users.fmf.uni-lj.si/klavzar/preprints/FJKK4c.pdf}.
+\end{thebibliography}
+\end{document}

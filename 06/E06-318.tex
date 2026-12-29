@@ -1,0 +1,145 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Lattice Inequality for Locally Restricted Graph Colorings}{A Lattice Inequality for Locally Restricted Graph Colorings}
+\paperabstract{We characterize the graphs satisfying Zhou's inequality for all admissible inputs. They are precisely the bipartite graphs.}{restricted coloring, lattice inequality}
+
+\section{Introduction}
+
+Let \(G\) be a finite simple graph. A function \(f\) on \(V(G)\) is proper if its values are integers with \(1\le f(v)\le d_G(v)+1\). Let \(\chi_f(G)\) be the least number of colors in a coloring in which each vertex \(v\) has fewer than \(f(v)\) neighbors of its own color. Write \(f\vee g\) and \(f\wedge g\) for the pointwise maximum and minimum.
+
+In Problem 2, Zhou~\cite{ref1} asked whether the following inequality holds for every pair of proper functions and, if it fails in general, for conditions ensuring it. We give a characterization.
+
+\begin{theorem}
+A graph \(G\) is bipartite if and only if for all proper functions \(f,g\) on \(G\),
+\[
+\chi_{f\vee g}(G)+\chi_{f\wedge g}(G)\le\chi_f(G)+\chi_g(G).
+\]
+\end{theorem}
+
+If \(G\) is nonbipartite, one can choose \(f,g\) such that \(\chi_f(G)=\chi_g(G)=\chi_{f\vee g}(G)=2\) and \(\chi_{f\wedge g}(G)=3\).
+
+\section{Proof of the Main Result}
+
+We use two elementary facts. If $f\le g$ pointwise, then $\chi _{f}\ge \chi _{g}$, since enlarging allowances cannot invalidate a coloring. For a nonempty graph, $\chi _{f}=1$ holds if and only if $f(v)=d(v)+1$ at every vertex, i.e., $f$ is the largest proper function: monochromatic coloring has $d(v)$ neighbors of its own color at $v$. The empty graph has $\chi _{f}=0$ under the usual convention (and the assertion is trivial under the alternative convention).
+
+If $G$ is bipartite and nonempty, ordinary proper two-coloring shows $\chi _{f}\le 2$ for every function $f$. If either $\chi _{f}$ or $\chi _{g}$ is one, then its function equals the largest proper function, so the pair is comparable and the displayed inequality is equality. Otherwise both right-hand terms are two, while both left-hand terms are at most two. This proves the property for every bipartite graph.
+
+Conversely suppose $G$ is nonbipartite. In particular some nonisolated vertex exists. Work in the sublattice $B$ of proper functions given by
+
+\[ 1\le f(v)\le d(v)\qquad\text{if }d(v)>0, \]
+
+\[ f(v)=1\qquad\text{if }d(v)=0. \]
+
+Every member of $B$ needs at least two colors, because a single-color coloring fails at any nonisolated vertex.
+
+For each vertex $u$, construct a two-coloring $c_{u}$ (not necessarily proper) in which $u$ is opposite in color to all its neighbors, and every nonisolated vertex has at least one neighbor of the opposite color. To do this, fix $u$ to color zero and all its neighbors to color one. Choose all other vertex colors to maximize the number of differently colored edges under these fixed constraints. Each fixed nonisolated vertex has an opposite neighbor: $u$ is opposite all its neighbors, and every fixed neighbor sees $u$. A free nonisolated vertex having no opposite neighbor could be flipped to increase the cut size by its positive degree, contradicting maximality. In fact no global optimization is needed: start with any assignment respecting the fixed colors and repeatedly flip a free nonisolated vertex with no opposite neighbor, until there are none. Each flip increases the cut by at least one, so at most $|E|$ such flips are needed. The argument includes isolated $u$, for which fixing its color has no effect on constraints.
+
+Define
+
+\[ f_u(v)=1+\big|\{w\in N(v):c_u(v)=c_u(w)\}\big|. \]
+
+Every $f_{u}$ belongs to $B$ by the opposite-neighbor property; $c_{u}$ proves $\chi _{(f_{u})}\le 2$ and the preceding lower bound yields equality. Also $f_{u}(u)=1$. Thus the meet of all $f_{u}$ is the constant one function, whose $f$-chromatic number is the ordinary $\chi (G)\ge 3$.
+
+Order the vertices arbitrarily and take successive prefix meets of the functions $f_{u}$. The first prefix has $f$-chromatic number two, and the final prefix has number at least three. Let the first transition from two to greater than two take place by meeting $f$ (the preceding prefix) with $g$ (the next $f_{u}$). Then $f,\allowbreak g$ both lie in $B$ and have $f$-chromatic number two, but $h=f\wedge g$ needs at least three colors. Their join lies in $B$ and is at least $f$ and $g$, so its chromatic number is exactly two. Already this proves a strict violation of (13).
+
+For the stronger exact-one violation, let $b=f\vee g$. Follow any coordinate-unit-increasing lattice path from $h$ to $b$. At each single-coordinate increment the chromatic number is nonincreasing and drops by at most one: take a coloring for the increased function, recolor that one vertex with a fresh color, and obtain a coloring under the older allowance, since other vertices can only lose monochromatic neighbors. Since the path begins at a function needing at least three colors and ends with a function needing exactly two, it contains a function $z$ with $\chi _{z}=3$. Set
+
+\[ f'=f\vee z, g'=g\vee z. \]
+
+Both are in $B$, at least $f$ or $g$ respectively, hence each has chromatic number exactly two. Their join is $b$. Pointwise distributivity gives
+
+\[ f'\wedge g' = (f\wedge g)\vee z = h\vee z = z. \]
+
+Consequently the two sides are $2+3=5$ and $2+2=4$, establishing the stronger statement. \hfill\(\square\)
+
+\section{Smallest Explicit Example}
+
+The triangle $K_{3}$ is the smallest possible nonbipartite graph. Its degrees are all two. Take $f=(2,\allowbreak 2,\allowbreak 1),\allowbreak g=(1,\allowbreak 2,\allowbreak 2)$. Under $f$, the first pair can share a color and the third vertex receives another; similarly under $g$. Under $f\wedge g=(1,\allowbreak 2,\allowbreak 1)$ no adjacent pair may share a color because at least one endpoint has allowance one, so three colors are necessary. Under $f\vee g=(2,\allowbreak 2,\allowbreak 2)$, two colors are necessary and sufficient. Hence $5>4$.
+
+The result is stronger than merely the three-vertex counterexample: every nonbipartite graph fails the universal pairwise inequality, always with a witness using two colors on both original functions.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/jcmcc/Volume%20043/vol-043-paper%2010.pdf}.
+\end{thebibliography}
+\end{document}

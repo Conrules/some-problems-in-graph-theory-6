@@ -1,0 +1,119 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Dominating Random Points in the Euclidean Unit Ball}{Dominating Random Points in the Euclidean Unit Ball}
+\paperabstract{For a fixed dimension, both the domination number and the connected domination number of the unit-distance threshold graph equal the dimension with high probability.}{domination, random geometric graph}
+
+\section{The Unit Ball Model}
+
+Hansen, Schmutz and Sheng, {Covering Random Points in a Unit Ball}~\cite{ref1}, \S 5, ask for a connected dominating set of $m$ points in the following model. Choose $n$ independent uniform points in the Euclidean unit ball in fixed dimension \(m\ge2\), joining pairs at distance at most one. The {published paper}~\cite{ref2} concerns the disk. We show that with probability tending to one the ordinary and connected domination numbers are both $m$.
+
+\section{A Small Simplex}
+
+Take $m$ unit vectors forming a regular simplex centred at zero in a hyperplane. Choose small disjoint open balls \(U_i\) around them. Any \(m-1\) vertices of the simplex are linearly independent. By continuity, we may choose the balls so that the volume of the parallelotope spanned by any \(m-1\) vectors from distinct balls is bounded below by a positive constant. Consider \(x_i=r y_i\) with \(y_i\in U_i\) and \(|\det(y_1,\ldots,y_m)|\le r\). For $W$ spanned by the first \(m-1\) vectors, the last has distance \(O(r)\) from $W$ by the volume formula. The original simplex contains a relative ball about zero in its affine span. Taking the \(U_i\) small enough, continuity of the facet distances gives a fixed \(c>0\) such that the convex hull of the projections of the \(y_i\) onto \(W\) contains the ball of radius \(c\) about zero in \(W\). Consequently for all unit $u$,
+
+\[  \max_i u\cdot y_i\ge c\|P_Wu\|-Cr .  \]
+
+If the projection exceeds a large constant times $r$, the maximum is at least \(2r\). As \(\|y_i\|\le2\), one unit ball centred at the selected points covers the segment from zero to $u$. Otherwise the same calculation covers that segment up to radius \(1-O(r^2)\), since the maximum is at least \(-Cr\). The exceptional directions form two caps of total measure \(O(r^{m-1})\). The missed volume fraction is thus \(O(r^{m+1})\). The centers form a clique.
+
+Choose \(r=n^{-a}\) with \(1/(m+1)<a<m/(m^2+1)\). Reveal membership in the small regions \(rU_i\) inside the radius \(2r\) ball. With high probability each contains at least \(N=\lfloor c n r^m\rfloor\) points for small fixed $c$. The first $N$ in each are conditionally independent uniforms in their respective regions. For one tuple the determinant event has probability of order $r$. Indeed fixing all but one column gives a slab of thickness of order $r$ by conditioning of the others. A lower bound follows by taking the first columns close enough to the prototype that their span intersects the inner half of the last ball. Two distinct overlapping tuples have joint probability \(O(r^2)\) by conditioning on all but a private column from each. Thus the count of good tuples has relative variance \(O(1/(N^m r)+1/N)=o(1)\). Choose the first such tuple using only points in the radius \(2r\) ball. These points are all covered, and the remaining independent exterior uniforms miss coverage with total probability \(O(nr^{m+1})=o(1)\).
+
+\section{Excluding Smaller Sets}
+
+It suffices to exclude \(k=m-1\) points, since a smaller set can be enlarged. For fixed nonzero centers \(r_i v_i\) in order of increasing radii with unit directions, the missed volume fraction satisfies
+
+\[  \ell\ge c r_1^2\prod_{i=2}^k r_i .  \]
+
+To see this, orthogonalize the directions starting at the second. For a standard Gaussian vector require each new orthonormal coordinate introduced at index $i$ to be bounded in modulus by \(r_i/(4m)\) and the norm of the orthogonal remainder to exceed one. Independence gives probability at least \(c\prod_{i=2}^k r_i\), including dependent directions. After normalization the unit vector $u$ satisfies \(|v_i\cdot u|\le r_i/4\) for \(i\ge2\). By symmetry also require \(v_1\cdot u\le0\) at cost at most a factor two. On these rays radii from \(1-r_1^2/8\) to one miss every ball by squaring distances.
+
+Fix small positive \(\epsilon\), and put \(b=n^{-1/m-\epsilon}\), \(R=n^{-1/m+(m+1)\epsilon}\). With high probability all radii exceed $b$. If the largest selected radius exceeds $R$, then \(n\ell\ge c n b^k R=c n^{2\epsilon}\). This suffices even for $k=1$. For a fixed tuple the conditional probability of covering all remaining points is at most \(\exp(-(n-k)\ell)\). A union bound excludes these tuples.
+
+At most \(n^{K\epsilon}\) points have radius below $R$ with high probability by Markov's inequality, where \(K=m(m+1)+1\). Given the radii their directions are independent uniforms. Set \(D=kK+2\), \(\delta=n^{-D\epsilon}\). The chance that a chosen tuple has direction matrix $V$ of smallest row singular value below \(\delta\) is \(O(\delta^2)\). Indeed in a unit linear combination of norm below \(\delta\) a coefficient has modulus at least \(1/\sqrt k\). Its direction is within \(\sqrt k\delta\) of a subspace of codimension at least two generated by the others. The stated spherical measure bound follows in orthogonal coordinates. A union bound excludes such tuples.
+
+Otherwise solve \(Vw=-\mathbf1\) with norm at most \(\sqrt k/\delta\). A cap of angular radius \(c\delta\) around the direction of $w$ has every dot product at most \(-c'\delta\). A shell of thickness \(c''b\delta\) on this cap is missed, giving \(\ell\ge c b\delta^m\). Choose \(\epsilon(1+mD)<(1-1/m)/2\). Then \(n\ell\) grows polynomially. Apply the earlier union bound conditioning only on the chosen centers, imposing the good radii and singular-value tests only on that tuple. This avoids conditioning the remaining points on a global event and finishes the proof.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.math.drexel.edu/~eschmutz/PAPERS/dcg.pdf}.
+\bibitem{ref2} \href{https://doi.org/10.1239/aap/1208358884}{doi:10.1239/aap/1208358884}.
+\end{thebibliography}
+\end{document}

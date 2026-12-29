@@ -1,0 +1,167 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Three-Consecutive Edge Colorings of Block Graphs and Highly Connected Graphs}{Three-Consecutive Edge Colorings of Block Graphs and Highly Connected Graphs}
+\paperabstract{A weighted independent set gives sharp bounds on block graphs. At prescribed connectivity at least two, the decision problem remains NP-complete even on graphs without four-cliques.}{consecutive edge coloring, block graph}
+
+\section{Introduction}
+
+Three edges are consecutive if they form a path on four vertices in the given order or a triangle in cyclic order. In a $3$-consecutive edge coloring the middle edge of each such triple has the color of one of the other two. Write \(h(G)\) for the largest possible number of colors.
+
+Bujtás, Sampathkumar, Tuza, Dominic and Pushpalatha~\cite{ref1,ref2} asked for sharp bounds on \(h(G)\) when all blocks are complete and for the complexity of deciding whether \(h(G)\ge k\) at fixed connectivity \(\kappa\). We answer their Problems 30 and 34. We obtain an exact expression for block graphs and prove NP-completeness for every fixed \(\kappa,k\ge2\), even on \(K_4\)-free graphs.
+
+Isolated vertices have no effect and \(h(G)=0\) for an edgeless graph. For a graph without isolated vertices, Theorem 2 of Bujtás et al. gives
+
+\[ h(G)=\max\{c(G-S): S\subseteq V(G)\text{ is independent}\}, \]
+
+where \(c(G-S)\) denotes the number of components of \(G-S\).
+
+For completeness, the edge-color condition is equivalent to every edge having at least one monochromatic endpoint, where a vertex is monochromatic if all its incident edges have one color. If edge xy had neither endpoint monochromatic, choose edges ux,yv differing from xy; their three edges form a prohibited path or triangle $(u=v)$. Conversely a monochromatic endpoint of the middle edge ensures the condition. Thus the nonmonochromatic vertices form an independent set S. Each component outside $S$ has a single color on edges incident to its vertices, and every color occurs at a monochromatic endpoint. This proves the upper bound. Conversely, assign one distinct color to each component of $G-S$ and use that color for every edge incident to a vertex in that component. No edge joins different components, and each edge has at least one such endpoint because $S$ is independent. Every color is used, because $G$ has no isolated vertices. This proves the equality and gives a construction. Merging colors preserves the property; hence precisely $k$ and at least $k$ are equivalent for existence.
+
+\section{The Exact Value for Block Graphs}
+
+Assume $G$ connected, having at least one edge, and every block a complete graph ($K_{2}$ is a block for a bridge). Let $b(v)$ be the number of blocks containing $v$, and let A be the set of articulation vertices (those with $b(v)\ge 2$). For $v\in A,\allowbreak w(v)=b(v)-1$. Then
+
+\textbf{$h(G)=1+\alpha _{w}(G[A])$},
+
+where $\alpha _{w}$ is maximum independent-set weight.
+
+To see this, use the incidence tree whose nodes are the blocks and all original vertices, and join each block node to each vertex belonging to it. This is a tree: it is the usual block-cut tree with pendant non-articulation vertex nodes added. An independent set $S$ meets each block clique in at most one vertex, so each block retains at least one vertex and the surviving vertices of that block are connected. Consequently the components of $G-S$ are precisely those of the incidence tree after deleting the original vertex nodes S. Deleted vertex nodes are pairwise nonadjacent in this tree, so deleting them changes the component count by the sum of their degrees minus 1:
+
+$c(G-S)=1+\sum _{v\in S}(b(v)-1)$.
+
+Vertices outside A have weight zero; dropping them from $S$ preserves feasibility and weight. Maximize this identity and apply Section 2.
+
+This is an exact solution through the block tree, not merely an estimate. It has a linear-time implementation with the block tree computed by DFS and either a clique-wise tree DP or the weighted independent-set algorithm described below.
+
+For genuine two-parameter tight estimates, let $k$ be the number of blocks and $\sigma$ be the maximum number of articulation vertices in a single block. If $k=1$ then $h=1$. Otherwise $1\le \sigma \le k-1$. The articulation graph is a (possibly singleton) block graph, with clique number $\sigma$, and can be properly colored with $\sigma$ colors. The sum of all $w$ equals $k-1$: use incidence tree edge count, or $\sum  b(v)$ over original vertices. Thus some independent color class has weight at least $\lceil (k-1)/\sigma \rceil$. Conversely a block containing $\sigma$ articulation vertices forces at least $\sigma -1$ of these positive-weight vertices to be omitted by every independent set. Therefore
+
+\textbf{$1+\lceil (k-1)/\sigma \rceil  \le  h(G) \le  k-\sigma +1$.}
+
+Both bounds are attained for every feasible integer pair $k\ge 2,\allowbreak 1\le \sigma \le k-1$. Start with a central clique on $\sigma$ vertices (use a $K_{2}$ with one designated vertex when $\sigma =1$). Attach $t_{i}\ge 1$ pendant $K_{2}$ blocks to the $i$-th designated vertex, with $\sum _{i} t_{i}=k-1$. These are exactly the articulation vertices and they form a clique. Formula gives $h=1+\max _{i} t_{i}$. Distributing $t_{i}$ as equally as possible gives the lower bound; distributing $k-\sigma$ to one vertex and 1 to each other gives upper bound. This additionally identifies both absolute extrema at fixed $k$ and explains exactly when the old upper $k$ is attained: precisely when all articulation vertices are independent. Disconnected graphs are treated by summing $h$ of nontrivial connected components; isolated vertices contribute zero.
+
+\subsection{Stronger Chordal Algorithm (a Response to the Broad P32, Not Another Counted Question)}
+
+The exact formula $1+\alpha _{w}(G[A])$ actually holds for every connected chordal $G$ with edges. Indeed, every block is chordal and either a bridge $K_{2}$ or 2-connected. Each chordal 2-connected block remains nonempty and connected after removing an independent set: if the remainder were disconnected, a minimal separator inside that independent set would be a clique (standard chordal property), hence would have size one, contradicting 2-connectivity. Alternatively the source's Proposition 24 proves $h=1$ on biconnected chordal graphs, which by Section 2 yields precisely the same stable-deletion fact. Thus the incidence-tree argument applies unchanged. The induced graph on A is chordal and has a perfect elimination order, obtainable by standard linear-time chordal recognition.
+
+For clarity, maximum-weight independent set on this graph can be computed directly with the elimination order. If $v$ simplicial in the current subgraph, put $t=\max (0,\allowbreak w(v))$; remove $v$ and subtract $t$ from each remaining neighbor's weight. Add $t$ to the answer. Indeed, any independent set in the remaining graph meets its clique-neighborhood in at most one vertex. If it meets none, restoring $v$ when its weight is positive adds exactly $t$, and if it meets one, restoring $v$ is unnecessary or prohibited; the subtraction cancels the additive constant. This proves both directions of the recurrence, and repeated elimination takes $O(n+m)$ arithmetic operations. Reverse the choices to reconstruct an optimum independent set, then color by Section 2. We credit the standard chordal structure and weighted independent-set technique; the point here is the exact expression for this coloring parameter.
+
+\section{P34: All Fixed Exact Connectivity Values}
+
+For graphs of vertex connectivity exactly $\kappa \ge 2$ and every fixed $k\ge 2$, deciding whether $h(G)\ge k$ is NP-complete. This remains true even for $K_{4}$-free graphs. We distinguish exact connectivity from at least $\kappa$ throughout.
+
+\subsection{Hard Source}
+
+Brandstädt, Dragan, Le and Szymczak, \emph{On stable cutsets in graphs}, Discrete Applied Mathematics 105 (2000), 39–50, primary~\cite{ref3}, Theorem 7 and the following remark, prove NP-completeness of stable cutset even for $K_{4}$-free 3-connected graphs. They note the transformation attaching one degree-2 vertex adjacent to the two endpoints of an existing edge gives connectivity exactly 2 and preserves stable-cutset existence. To verify, the new vertex cannot create a separated surviving component because its two adjacent neighbors cannot both be deleted in a stable set; any stable cutset of the original graph still separates since the new vertex cannot join two different surviving components across an edge. The resulting graph remains $K_{4}$-free, and the neighbor pair is a cut. Thus we use this precise NP-complete source: $K_{4}$-free graphs of exact connectivity2, noncomplete, at least four vertices. Finite exceptional small graphs may always be decided separately.
+
+\subsection{Stage 1: Stable Cutsets at Arbitrary Exact Connectivity}
+
+Given an input connected noncomplete $G$ of exact connectivity2, find any 2-vertex cut $\{a,\allowbreak b\}$ by testing all pairs (not necessarily an independent cut). For a target $\kappa \ge 2$, write $\kappa =2s$ or $\kappa =2s+1,\allowbreak s\ge 1$. Replace each $v$ by a nonempty independent fiber; join two fibers completely exactly when their original vertices are adjacent. For even $\kappa$ use fiber size $s$ everywhere; for odd $\kappa$ use size $s$ at a and $s+1$ at all other vertices. Call the result $G*$.
+
+The connectivity is exactly $\kappa$. Deleting both entire fibers $a,\allowbreak b$ separates, costing $\kappa$. Conversely, let a deletion disconnect $G*$. If the set of original vertices whose fibers survive is connected and includes at least two vertices, the surviving blown-up graph is connected: each surviving fiber has a neighbor within the support, permitting routes between its clones, and base paths lift. If support is disconnected, at least two entire base fibers were deleted since $G$ is 2-connected. If support consists of at most one vertex, at least $|V(G)|-1\ge 3$ entire fibers were deleted. In either case the cost is at least $\kappa $ (the two smallest distinct weights sum to $\kappa$). This proves exact connectivity, including odd values.
+
+Stable-cutset existence is preserved in both directions. Given an independent cut in $G$, delete its whole fibers. Conversely any stable set $S*$ that disconnects $G*$ has an independent set $S$ of fully deleted fibers in $G$ (adjacency of base vertices means all cross edges between their fibers). The surviving support cannot be singleton or empty: then $S$ would contain all but at most one base vertex, yet $G-v$ is connected with at least three vertices for each $v$ by 2-connectivity, and hence has an edge. Therefore the support has at least two vertices. If it were connected, the surviving blown-up graph would be connected. It follows that $S$ is a stable cutset of G. Cliques of a blowup use at most one vertex in each fiber, so $K_{4}$-freeness is preserved. The construction has $O_{\kappa }(|V(G)|)$ vertices and is polynomial for fixed $\kappa$. By Section 2 it proves $P_{34}$ for $k=2$.
+
+\subsection{\texorpdfstring{Stage 2: increase the color count by one while preserving exact $\kappa$ and $K_{4}$-freeness}{Stage 2: increase the color count by one while preserving exact kappa and K 4-freeness}}
+
+The source Proposition 35 gives a conditional gadget for arbitrary $\kappa$ using a new clique of size $\kappa$. We give a $K_{4}$-free variant. Choose $\kappa$ distinct vertices $Z$ in a $\kappa$-connected graph $H$ (possible by definition). Add an independent port set P of size $\kappa$, matched bijectively to $Z$, plus two further independent sets $U,\allowbreak W$ each of size $\kappa$. Make P,$U,\allowbreak W$ induce a complete tripartite graph $K_{\kappa ,\allowbreak \kappa ,\allowbreak \kappa }$, and add no other edges. Let $H+$ denote the resulting graph.
+
+The new graph has connectivity exactly $\kappa$. Removing P separates $H$ from $U\cup W$. Deleting fewer than $\kappa$ vertices leaves both old $H$ and the complete tripartite gadget connected and nonempty, and cannot cover all $\kappa$ pairwise disjoint matching edges, so the whole graph remains connected. If $H$ was $K_{4}$-free then $H+$ is $K_{4}$-free: within the gadget the clique maximum is three, and a cross-clique can have at most two vertices because cross edges form a matching.
+
+We have \textbf{$h(H+)=h(H)+1$}. Given any independent deletion $S$ in $H$, additionally delete those ports whose matched old vertices survive. All such ports are independent and nonadjacent to S. No cross edge survives, and the surviving gadget is connected, contributing exactly one component. Conversely, for any independent set $S+$ of $H+$, the surviving gadget is nonempty and connected: a stable set meets at most one of its three shores, leaving the two other shores whole, and all survivors adjacent to those shores as needed. Thus when restricting the deletion to old $H$, at most one additional component can have arisen from the gadget; connections to $H$ may only merge components. The identity follows using Section 2.
+
+Repeat $k-2$ times, obtaining a $K_{4}$-free graph of exact connectivity $\kappa$ with $h\ge k$ if and only if the stable-cutset source has $h\ge 2$. The color count equivalence and certificates give NP membership. This proves every fixed $\kappa \ge 2,\allowbreak k\ge 2$ case, with no use of any conjectured complexity result.
+
+\subsection{Connectivity 1, and Connectivity 0}
+
+For connected graphs of connectivity$1,\allowbreak k=2$ is easy: if $n\ge 3$ there is an articulation vertex, a stable cutset; $K_{2}$ is the only exception and has $h=1$. For each fixed $k\ge 3$, hardness follows from the exact-2 source by attaching $k-2$ pendant length-two paths in succession (the graph now has connectivity1). Each attachment $x-y-z$ to an old vertex $x$ increases $h$ by exactly one: if $x$ survives, delete $y$ to separate $z$; if $x$ is deleted, keep $y,\allowbreak z$, again a separate new component. In either case stability is preserved and the increase is at least 1. Conversely at most one new component can occur for any stable deletion: if $x$ deleted, $y$ survives and $y,\allowbreak z$ (if both survive) are adjacent, while if $x$ survives and $y$ deleted, only $z$ can be new. This is also the source's Proposition 9. $K_{4}$-freeness is preserved. Thus the natural problem for $\kappa \ge 2$ is answered affirmatively and the $\kappa =1$ exception explicitly classified. If the class of graphs of connectivity0 is included literally allowing isolated vertices, adding one isolated vertex leaves $h$ unchanged, so the decision is NP-complete for each $k\ge 2$ there too (if isolates are forbidden, disconnected-graph conventions need separate handling).
+
+The construction applies to every prescribed connectivity. Brandstädt et al.\ considered the cases of connectivity three and exactly two. For related bounds on vertex and edge colorings of line graphs see~\cite{ref4}.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.disc.2011.04.006}{doi:10.1016/j.disc.2011.04.006}.
+\bibitem{ref2} \url{https://www.academia.edu/41434640/3_CONSECUTIVE_Edge_Coloring_of_a_Graph}.
+\bibitem{ref3} \url{https://www.cs.kent.edu/~dragan/StCutSet.pdf}.
+\bibitem{ref4} \url{https://real.mtak.hu/44501/1/3c_edgvert_R_u.pdf}.
+\end{thebibliography}
+\end{document}

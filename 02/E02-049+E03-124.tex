@@ -1,0 +1,282 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Minimum Linear Arrangement in Random Geometric Graphs}{Minimum Linear Arrangement in Random Geometric Graphs}
+\paperabstract{We determine the limit of the minimum linear arrangement cost divided by \(n^3r^3\) for uniform points in the unit square joined at maximum-norm distance at most \(r\). The convergence holds almost surely and in every fixed positive moment whenever \(r\to0\) and \(nr^2\ge c\log n\) for some \(c>0\). We give a variational formula for the limit, bound it between \(31/40\) and \(8/9\) with a strict upper bound, and prove a variance estimate.}{linear arrangement, random geometric graph, variational limit}
+
+\section{Introduction}
+
+Let \(X_1,X_2,\ldots\) be independent uniform points in \(\Omega=(0,1)^2\). Join two of the first \(n\) points when their distance in the maximum norm is at most \(r=r_n\). For a graph \(G\) on \(n\) vertices and a bijection \(\sigma:V(G)\to\{1,\ldots,n\}\), let
+
+\[
+L(G,\sigma)=\sum_{ij\in E(G)}|\sigma(i)-\sigma(j)|,\qquad
+L(G)=\min_\sigma L(G,\sigma).
+\]
+
+Denote the minimum for the random geometric graph by \(F_n\).
+
+Díaz, Petit and Serna~\cite{ref1,ref2} asked in Section 6 for the order of the expected minimum, concentration about this mean, and a deterministic limit after normalization. Díaz, Penrose, Petit and Serna studied subcritical graphs~\cite{ref3} and obtained bounds and approximation results when \(r\to0\) and \(nr^2/\log n\to\infty\)~\cite{ref5,ref6}. See also the discussion of the fixed-density regime in Petit's thesis~\cite{ref4} and Penrose's monograph~\cite{ref7}. We shall allow any fixed positive lower bound on \(nr^2/\log n\). In particular, the graph need not be connected.
+
+Define
+
+\[   \phi(v)=\int_{[-1,1]^2}|z\cdot v|\,dz,\qquad  \mathrm{TV}_\phi(u)=\int_\Omega \phi(dDu/d|Du|)\,d|Du|.  \]
+
+We use variation inside the open square and the distributional derivative \(Du\). If \(a=\max |v_i|>0,\ b=\min |v_i|\), integrating first in the larger coordinate gives \(\phi(v)=2a+2b^2/(3a)\).
+
+\begin{theorem}
+Suppose \(r_n\to0\) and \(nr_n^2\ge c\log n\) for some fixed \(c>0\). Almost surely and in every fixed \(L^p\), \(p>0\),
+\[   \frac{F_n}{n^3r^3}\longrightarrow  K=\frac12\min\{\mathrm{TV}_\phi(u):u\in BV(\Omega),\ u_\# dx=\mathrm{Unif}[0,1]\},  \qquad \frac{31}{40}\le K<\frac89.  \]
+\end{theorem}
+
+The minimum exists by compactness in \(L^1\) for bounded sequences in \(BV\), the closed distribution constraint, and lower semicontinuity. The coordinate projection is admissible. This identifies the limit by a variational formula. A closed form for \(K\) remains open.
+
+In particular, \(\mathbb E F_n\sim Kn^3r^3\). For \(r=\sqrt{C\log n/n}\), this is \(KC^{3/2}(n\log n)^{3/2}\). We also prove that \(\operatorname{Var}(F_n)=O(n^5r^4)\), and that ordering by first coordinate gives a constant-factor approximation with probability tending to one.
+
+Our proof uses the same grid for compactness and for the lower bound. At the logarithmic scale some cells may be empty. We first extend the cell averages across these exceptional cells, then estimate the variation of their level sets to retain the leading constant. To obtain the upper bound we order the random points by the values of a minimizer.
+
+\section{Random Cells and Defects}
+
+Fix an integer \(L\ge4\) and rational \(0<\varepsilon<1/2\). Divide the square into \(m^2\) cells with \(m=\lceil L/r\rceil\), expected count \(\lambda=n/m^2\ge c_1\log n\), and \(s=L-2\). A cell is good if its count differs from \(\lambda\) by at most \(\varepsilon\lambda\). Distances of cells refer to maximum norm on their indices. All pairs of points from cells at distance at most \(s\) are adjacent. Use ordinary adjacency for shared sides and star adjacency for shared sides or corners.
+
+Almost surely, eventually every star component of bad cells has at most a fixed \(B\) cells, the proportion of bad cells tends to zero, and every count is at most \(D\lambda\) for a suitable constant \(D\). We also need a uniform estimate on sets of ordinary grid edges. Declare edges near if two of their endpoints have distance at most a fixed \(R\). Given fixed \(S,R\) and rational \(\eta>0\), every connected set of at least \(b_0=b_0(S,R,\eta,L,\varepsilon,c)\) edges in this adjacency has at most fraction \(\eta\) of its edges with an endpoint within \(S\) of a bad cell.
+
+To prove these events Poissonize with mean total \(n\). Independent cell counts have bad probability at most \(2e^{-\varepsilon^2\lambda/3}\le n^{-\kappa}\) for some \(\kappa>0\). Conditioning on total \(n\) costs \(O(\sqrt n)\) by Stirling. Connected star sets of size \(h\) number at most \(m^2 8^{2h}\) by a traversal of a spanning tree. A union bound with large fixed \(h\) gives summable failure. For every fixed \(\xi>0\), the probability of at least \(\xi m^2\) bad cells is at most \(2^{m^2}(2e^{-\varepsilon^2\lambda/3})^{\xi m^2}\), which decays exponentially in \(n\) since \(\lambda\to\infty\) and \(m^2\lambda=n\). This proves the vanishing proportion after conditioning, and the Poisson tail \(\exp(-\lambda(D\ln D-D+1))\) permits any prescribed polynomial failure bound for the count cap. For the edge assertion connected sets of size \(h\) number at most \(2m^2 C_R^{2h}\) by bounded degree. If \(\eta h\) edges are affected then at least \(\eta h/C'_S\) distinct bad cells occur among at most \(C_S h\) candidates. The additional probability factor is bounded by \(2^{C_S h}n^{-\kappa\eta h/C'_S}\). Summing for \(h\ge b_0\) with large fixed \(b_0\) gives summable failure after conditioning. Apply Borel–Cantelli and take a countable intersection for the parameters.
+
+\section{Extension for Compactness}
+
+For a finite star-connected set \(C\) in the infinite grid let \(Q(C)\) be the set obtained by filling all bounded ordinary complementary components. Its exterior ring consists of cells in the infinite ordinary component at distance one from \(C\). The ring is ordinary connected and includes every ordinary exterior neighbor of \(Q(C)\).
+
+Here are details of the planar observation. Expand the closed unit squares of \(C\) in maximum norm by \(1/10\). Star contacts acquire interior overlap and previously separated squares stay apart. The outer boundary is a simple rectilinear polygon, since the expansion eliminates all point contacts. Complementary cell centers remain connected across shared sides in the complement of the expansion. Conversely the unoccupied part of each complementary cell connects to its center by straight segments, as the removed parts are narrow side strips and corner squares. A connection across a corner between complementary cells can be followed through side neighbors unless the expansion already blocks the corner. Thus the unbounded component corresponds exactly to the ordinary exterior. Its contour visits each exterior cell touching \(C\) in a side or corner, since that cell contains both expanded material and its exterior center. It meets no grid corner, so consecutive cells share a side. This proves ring connectivity. The filled set lies within the bounding box of \(C\). Disjoint bad star components have disjoint expanded sets, so their outer contours by planar separation give disjoint or nested filled sets. Distinct maximal filled sets cannot share a side since their touching boundary cells would both be bad.
+
+Fill maximal bad components in this sense and consider the interior grid at distance at least \(B+2\) from its boundary. For each maximal filled set meeting this interior, choose one anchor in its ring, which consists of good cells and lies inside the grid. Map its cells to that anchor by \(P\), and leave other interior cells fixed. Extend good cell values \(t_C\in[0,1]\) to \(v_n\) by \(t_{P(C)}\) on the interior and zero in the boundary strip. For neighboring interior cells their images can be joined by an empty path, their original edge, or a simple path along one ring. Each such path stays within \(B+2\) of the initial edge, so each good edge is used at most \(O(B^2)\) times. Consequently
+
+\[   \sum_{C\sim D}|v_n(C)-v_n(D)|\le  C_B\left(\sum_{\substack{C\sim D\\ C,D\ \mathrm{good}}}|t_C-t_D|+m\right).  \]
+
+At most \(B^2\) times the number of bad cells plus \(O(Bm)\) cells are affected, hence \(o(m^2)\). Call cells outside these filled sets and the strip reliable. Every unreliable interior cell lies within \(B\) of a bad cell.
+
+\section{Compactness of Arrangements}
+
+Take a subsequence realizing a finite lower limit \(A=\liminf F_n/(n^3r^3)\), the infinite case being immediate. For an optimal arrangement put \(x_i=\sigma(i)/n,\ E_n=F_n/n\), and average these values within every good cell to obtain \(t_C\). For directed shifts \(z\in\mathbb Z^2\) with \(0<\|z\|_\infty\le s\), put
+
+\[   J(t)=\sum_z\sum_{C,C+z\ \mathrm{good}}|t_C-t_{C+z}|.  \]
+
+By complete bipartite adjacency and Jensen,
+
+\[   E_n\ge(1-\varepsilon)^2\lambda^2 J(t)/2,\qquad  \frac1n\sum_{C\ \mathrm{good}}\sum_{i\in C}|x_i-t_C|  \le \frac{2E_n}{n(1-\varepsilon)\lambda}=O(rL^2).  \]
+
+The second inequality averages pairwise deviations inside each clique. Since \(\lambda^2m/(n^2r^3)=(mr)^{-3}\to L^{-3}\), we have \(J(t)=O(m)\). The extension viewed as a cellwise constant function has bounded variation because each ordinary interface has length \(1/m\). Pass to \(v_n\to v=v_{L,\varepsilon}\) in \(L^1\).
+
+For any function \(h\) bounded by one with Lipschitz constant at most one, the empirical ranks, the within-cell estimate and the cell cap give
+
+\[   \left|\int_\Omega h(v)\,dx-\int_0^1 h(t)\,dt\right|\le\varepsilon .  \]
+
+Indeed unreliable cells carry \(o(n)\) points and on reliable cells the relative discrepancy between cell count and \(\lambda\) is at most \(\varepsilon\).
+
+\section{Controlling the Cost of Defective Cells}
+
+A bounded extension constant alone would lose the sharp coefficient. Apply the same extension to an arbitrary binary labeling \(f\) on good cells, obtaining \(g\). Write \(j=J(f)\). At most \(A_B(j+m)\) ordinary edges have different endpoint labels. Call these interface edges. Form clusters using the edge adjacency above with \(T=4s+4,\ R=2T+1\), and use the uniform estimate with \(S=B+2s+4\) and arbitrary fixed rational \(\eta>0\).
+
+Consider a cluster with fewer than \(b_0\) edges and every endpoint at least \(T+2s+4\) from the boundary. Enlarge its endpoint set \(C\) by distance \(T\) in the grid and fill bounded ordinary holes. The enlargement before filling is star-connected by the choice of \(R\). The filled region \(Q\) lies within the enlarged bounding rectangle of its cluster and contains \(O_{L,b_0}(1)\) cells. Its exterior ring is ordinary connected with every ring cell at distance \(T+1\) from \(C\). Within distance \(2s+2\) of the ring all distances from \(C\) are between \(T-2s-1>0\) and \(T+2s+3\le R\). There are no interface endpoints there, since any other cluster is farther than \(R\). Thus the ring has one label.
+
+Set all of \(Q\) to this label. No binary difference at distance at most \(s\) increases. This is immediate inside or outside \(Q\). For a crossing pair a coordinate-monotone grid path of length at most \(2s\) passes through an exterior ring cell. The whole path was already constant by the interface-free band. Thus at least the selected cluster disappears, and no interface edge is created. Recompute clusters and repeat. There are at most \(A_B(j+m)\) steps, changing at most \(C_{B,L,b_0}(j+m)\) cells in total. Every remaining small cluster lies in a fixed boundary strip of width \(W=O(Rb_0+T+2s+B+1)\), enlarged if necessary.
+
+Let \(g'\) be the resulting labeling. Write \(J_{\rm int}(g')\) for the sum over all directed short pairs with both endpoints farther than \(W+2s+2\) from the boundary, including bad cells. For a disagreeing pair with an unreliable endpoint, a monotone path meets an interface edge within \(S\) of a bad cell. This edge belongs to a large cluster since it is away from the boundary. At most \(C_s\) directed short pairs can use any one such edge. The uniform estimate bounds these pairs by \(C_s\eta A_B(j+m)\). Pairs with both endpoints reliable have total difference at most \(j\) by the pairwise nonincrease. Thus for \(H=C_s A_B\) independent of \(\eta,b_0\),
+
+\[   (1+H\eta)j\ge J_{\rm int}(g')-H\eta m .  \]
+
+\section{The Lower Limit}
+
+After a further subsequence, almost every level \(t\) satisfies \(\mathbf1_{v_n>t}\to w=\mathbf1_{v>t}\) in \(L^1\) by the layer-cake identity. At each such level use the preceding construction on the binary good-cell values. If \(\liminf j/m<\infty\), take a subsequence attaining it with \(j=O(m)\). Since only \(O(m)\) cells change, the modified functions still converge to \(w\). For each fixed shift \(z\),
+
+\[   \liminf_n \frac1m\sum_{C,C+z\ \mathrm{interior}}|g'(C)-g'(C+z)|  \ge |D_z w|(\Omega),  \]
+
+where \(D_z\) is directional differentiation in direction \(z\) without normalization. Indeed test the difference quotient under translation by \(z/m\) against \(\psi\in C_c^1(\Omega)\), \(|\psi|\le1\). Its limit is \(-\int w z\cdot\nabla\psi\) by translation of the test function. The fixed-width cell strip eventually misses its support. Take the supremum. Summing finitely many shifts, then letting \(\eta\downarrow0\), gives \(\liminf j/m\ge\sum_z |D_z w|(\Omega)\), also immediate for infinite lower limit. Layer-cake, Fatou and directional coarea by slicing yield
+
+\[   A\ge \frac{(1-\varepsilon)^2}{2L^3}\sum_{0<\|z\|_\infty\le L-2}|D_z v_{L,\varepsilon}|(\Omega).  \]
+
+No nesting of modified levels is required.
+
+The norms \(L^{-3}\sum_z|z\cdot a|\) converge uniformly for unit \(a\) to \(\phi(a)\) by Riemann sums. They therefore bound the Euclidean norm below uniformly for large \(L\). Take \(L\to\infty,\ \varepsilon\downarrow0\) after the preceding fixed-parameter limits. The variation bound gives an \(L^1\)-convergent subsequence with limit \(v_*\), whose distribution is uniform by the test-function estimate. Uniform relative norm approximation and lower semicontinuity give \(A\ge\mathrm{TV}_\phi(v_*)/2\ge K\).
+
+\section{Ranking a Continuum Minimizer}
+
+Choose a fixed minimizing \(u\) and let
+
+\[   h_r(x,y)=\mathbf1_{\|x-y\|_\infty\le r}|u(x)-u(y)|,\qquad  H_n(r)=\sum_{i<j} h_r(X_i,X_j).  \]
+
+Changing variables \(y=x+rz\) and using one-dimensional \(BV\) difference quotients on slices gives \(r^{-3}\int_{\Omega^2}h_r\to\mathrm{TV}_\phi(u)\). Convexity of the square gives interval slices and bounds the directional quotient integral by \(|z||Du|(\Omega)\), justifying dominated convergence. Thus \(\mathbb EH_n(r)/(n^2r^3)\to K\). Since \(h_r\le1\), its mean is \(O(r^3)\) and its conditional mean given one point is at most \(4r^2\). Counting pairs of summands sharing an index gives
+
+\[   \mathrm{Var}(H_n(r))/(n^4r^6)=O(1/(n^2r^3)+1/(nr)).  \]
+
+We use a geometric grid in both the number of points and the radius, since \(r_n\) need not be monotone. Fix rational \(0<\delta<1\), set \(a=1+\delta\), and write \(n_j=\lfloor a^j\rfloor\). For \(n_j\le n\le n_{j+1}\) we have
+
+\[
+r_n\ge b_j=\sqrt{c\log n_{j+1}/n_{j+1}}
+\]
+
+for large \(j\). Consider the radii \(a^{-i}\) with \(i\ge0\) and \(a^{-i}\ge b_j/a\). There are \(O_\delta(j)\) such radii. For both endpoint sizes \(N=n_j,n_{j+1}\) and every such radius \(s\), the preceding variance estimate for \(H_N(s)/(N^2s^3)\) is \(O_{c,\delta}(n_j^{-1/2})\). Here the bound \(\int h_s=O(s^3)\) is uniform for \(0<s\le1\) by the same slicing inequality. Since \(\sum_j j n_j^{-1/2}<\infty\), Chebyshev's inequality and Borel--Cantelli show that the maximum absolute deviation of the normalized sums from their expectations on this grid tends to zero almost surely.
+
+Choose consecutive grid radii \(s\le r_n\le as\). Monotonicity gives
+
+\[
+H_{n_j}(s)\le H_n(r_n)\le H_{n_{j+1}}(as).
+\]
+
+Both grid radii tend to zero. The corresponding normalized expectations therefore tend to \(K\), and comparison of the normalizing factors gives lower and upper limits between \(a^{-5}K\) and \(a^5K\). Letting \(\delta\) decrease to zero through a countable sequence proves almost sure convergence to \(K\).
+
+Rank by the independent uniform values \(u(X_i)\). The empirical distribution law of the iterated logarithm gives maximum normalized rank error \(O(\sqrt{\log\log n/n})=o(r)\) almost surely. The cell cap gives \(O(n^2r^2)\) edges, so ranking costs \(o(n^2r^3)\) in normalized edge differences. This proves the upper limit. For moment convergence, order instead by first coordinate on the count-cap event. Each edge spans \(O_L(1)\) grid columns and hence rank distance \(O_{D,L}(nr)\), giving a bounded normalized optimum. The cap fails with probability at most \(n^{-A}\) for any prescribed \(A>0\) on increasing \(D\). Outside this event the normalized optimum is at most \(r^{-3}=O_c(n^{3/2})\). Choosing any required polynomial failure exponent proves uniform integrability of all fixed powers.
+
+\section{Explicit Bounds on the Variational Constant}
+
+Let \(W_\phi\) be the convex body with support function \(\phi\). On \(0\le\theta\le\pi/4\) the angular support is \(h=(4/3)\cos\theta+(2/3)\sec\theta\), with \(h+h''=(4/3)\sec^3\theta\). The first derivatives match by symmetry. The support-function area formula gives
+
+\[   |W_\phi|=4\int_0^{\pi/4} h(h+h'')\,d\theta=320/27 .  \]
+
+Reflect a set of area \(t\) in the square to the flat torus of side two. Area and internal anisotropic perimeter quadruple since traces match across seams. For a smooth torus set of area \(s\), any noncontractible boundary curve lifts with displacement \((2i,2j)\ne0\). Convexity and \(\phi(v)\ge2\|v\|_\infty\) give cost at least four on its rotated displacement. Total boundary homology is zero, requiring at least two such curves if any occur. Otherwise the outermost contractible curves bound disjoint disks, outside which the phase is constant. The disks cover area at least \(\min(s,4-s)\). Lift each disk and apply the planar Wulff inequality \(P_\phi\ge2\sqrt{|W_\phi|\cdot\mathrm{area}}\), then sum. Smooth approximation by periodic convolution and coarea extends the bound to sets of finite perimeter. Dividing by four gives the square bound \(\min(2,\sqrt{|W_\phi|t},\sqrt{|W_\phi|(1-t)})\). Integrating over levels of a uniformly distributed function gives \(2-(4/3)(4/|W_\phi|)=31/20\) by coarea. Hence \(K\ge31/40\).
+
+For the strict upper bound let \(u_0=F(x+y)\) with \(F\) the distribution function of the coordinate sum. Its density is \(f(t)=\min(t,2-t)\) on \([0,2]\). Then \(u_0\) is uniform and \(\mathrm{TV}_\phi(u_0)=(8/3)\int_0^2 f^2=16/9\). Set \(b(x)=x^2(1-x)^2,\ a(y)=y(1-y)^2,\ \psi=b(x)a(y)\). The field \(V=(\psi_y,-\psi_x)\) is divergence free and tangent to the boundary. Its flow \(\Phi_\theta\) preserves area and the square. Since \(\nabla\phi(1,1)=(4/3,4/3)\) and \(\nabla u_0=f(x+y)(1,1)\), differentiation at zero gives
+
+\[   \left.\frac{d}{d\theta}\mathrm{TV}_\phi(u_0\circ\Phi_\theta)\right|_0  =\int_\Omega (4/3,4/3)\cdot\nabla(\nabla u_0\cdot V)  =-\frac43 a'(0)\int_0^1 x b(x)\,dx=-1/45.  \]
+
+The bounded piecewise Hessian of \(u_0\) and Lipschitz continuity of the norm justify differentiation by domination. Only the bottom side contributes in the boundary integral. Small positive time gives a strictly better admissible function and proves \(K<8/9\).
+
+\section{Concentration and Projection Orders}
+
+The same ranking argument gives an exact expectation for projection onto the first coordinate. Conditional on the endpoints of an edge, the expected rank difference is \(1+(n-2)|x_i-x_j|\), where \(x_i\) is the first coordinate of \(X_i\). The difference in absolute value of two independent uniform coordinates has density \(2(1-s)\) on \([0,1]\). Independence of the two coordinates now gives
+
+\[
+\mathbb E L(G,\sigma_x)=\binom n2\left((2r-r^2)^2+(n-2)(r^2-2r^3/3)(2r-r^2)\right).
+\]
+
+The cell-count bound in the proof of the theorem gives \(L(G,\sigma_x)=O_c(n^3r^3)\) with probability tending to one. Since \(K>0\), this proves the approximation assertion.
+
+Replace \(X_i\) by an independent copy to obtain \(G_i'\), and let \(D_i,D_i'\) be the two degrees of vertex \(i\). Any fixed order changes cost by at most \(n(D_i+D_i')\), since only edges incident with \(i\) can change. Applying this to an optimal order in either graph gives the same estimate for the absolute difference of the optima. Conditional on \(X_i\), the degree \(D_i\) is binomial with success probability at most \(4r^2\). Hence \(\mathbb E D_i^2\le4nr^2+16n^2r^4=O(n^2r^4)\). By the Efron--Stein inequality,
+
+\[
+\operatorname{Var}(F_n)\le\frac12\sum_i\mathbb E(L(G)-L(G_i'))^2
+\le2n^3\mathbb E D_1^2=O(n^5r^4).
+\]
+
+Thus the relative variance is \(O_c(1/(nr^2))\). For any fixed \(\ell_p\)-norm with \(1\le p<\infty\), the graph lies between the maximum-norm graphs of radii \(r/2\) and \(r\). This gives the same expectation order and approximation guarantee. The direct variance argument still applies since the neighborhood area is at most \(4r^2\).
+
+\section{A Grid Construction}
+
+For comparison, we give a direct combinatorial proof of the lower bound of order \(n^3r^3\). It also gives a grid minor witnessing the known order of the treewidth, as in the work of Müller~\cite{ref8}. In this section let \(Q=[0,1]^2\).
+
+For integers \(q\ge2,\ t\ge1\), consider the $t$-clique blow-up $W$ of the $q$-by-$q$ nearest-neighbor square grid: one clique of $t$ vertices per cell, complete bipartite connections between horizontally/vertically adjacent cells. Let $N=tq^{2}$. For every partition $S,\allowbreak T$ with $|S|,|T|\ge \frac{N}{4}$, there are at least $t^{2}\frac{q}{16}$ edges of $W$ across the partition.
+
+\emph{Proof.} route every ordered pair of different vertices in $W$ by first traveling horizontally along the source row then vertically along the destination column, choosing independent uniform intermediate vertex indices at each cell. Pairs whose cells coincide use the direct clique edge. Each ordered coarse cell-pair sends $t^{2}$ units and contributes exactly one unit on each individual real edge of an oriented coarse step, by the uniform choices (also true for a path consisting of only one step). A horizontal coarse edge can be used by at most $q^{3}$ ordered coarse cell-pairs: the source row is prescribed, the two columns have at most $q^{2}$ choices, the destination row at most $q$ choices. The vertical case has destination column prescribed and analogous bound. Each undirected real clique edge has load 2 from the two orders, so the maximal total undirected load is at most $q^{3}$ for $q\ge 2$. Every routed $S$-to-$T$ pair must cross a cut edge, giving $|S||T|\le q^{3}|E(S,\allowbreak T)|$. Since $|S||T|\ge N^{2}/16$ the claim follows. For $q\ge 2$ and $N\ge 4$, at least $\frac{N}{4}$ integer cuts of every ordering have both sizes $\ge \frac{N}{4}$. Summing their crossing counts (each edge contributes exactly its label difference) gives $L(W)\ge t^{3}q^{3}/64$. (These constants are not optimized.)
+
+\subsection{Routing Through Occupied Cells}
+
+We now use \(K\) as an integer parameter for the grid construction.
+
+Take $K_{0}$ independent Poisson$(\frac{n}{2})$ and use the first $K_{0}$ points of an infinite iid uniform sequence. This is a homogeneous Poisson point configuration on $Q$; disjoint cells have independent Poisson counts. With probability $1-\exp (-\Omega (n)),\allowbreak K_{0}\le n$, so this graph is a subgraph of the $n$-point graph. MinLA is monotone under taking subgraphs: restrict any layout to the subgraph vertices, compress its ranks, and discard omitted edges; no edge distance increases.
+
+Take $M=\lceil 2/r\rceil$, partition $Q$ into $M^{2}$ equal square cells. Distances between any vertices of one cell or of orthogonally adjacent cells are at most $2/M\le r$. Their mean occupancy $\mu =n/(2M^{2})$ is at least $nr^{2}/18$ for $r\le 1$. Set $t=\lfloor \mu /2\rfloor$. Declare a cell bad if its occupancy is below $t$. Its bad probability is at most $\exp (-\mu /8)\le n^{-\varepsilon },\allowbreak \varepsilon =\frac{c}{144}$, by the Poisson Chernoff bound, and these bad indicators are independent.
+
+Choose an integer $K$ with $\varepsilon (K+1)>3$; put $B=K+2$ and $q=\lfloor M/B\rfloor$. Within the lower-left qB-by-qB cells, use disjoint $B$-by-$B$ coarse blocks. Consider each block and each union of two horizontally/vertically neighboring blocks. Each contains $\le 2B^{2}$ cells; probability of $>K$ bad cells is at most $\binom{2B^{2}}{K+1}n^{(-\varepsilon (K+1))}$. There are at most $3M^{2}=O_{c}(n)$ such regions for large $n$. Hence with probability $1-O_{c}(n^{-2})$ every region has $\le K$ bad cells. Below work on that event ($q\ge 2$ eventually).
+
+In each block choose a full good row and a full good column, possible since $B>K$; their intersection is its representative cell. For two adjacent blocks horizontally there is a common good row across their union: each bad cell excludes only its row. Join representatives along their own good columns, then this common row, then the other column. The vertical case uses a common good column and the representatives' good rows. Remove repetitions if needed. Every path is within its two endpoint blocks and uses only good cells with consecutive cells orthogonal. Every fine-grid edge belongs to at most 4 paths: if within one block, the path must correspond to a coarse edge incident to that block $(\le 4)$; if crossing blocks, it belongs only to their coarse-edge route. Length $\le 4B$; length bound itself is not needed.
+
+Select $t$ distinct points in every good cell. Consider grid graph \(W\) defined above on the selected $t$ points in each representative. Every abstract edge within a representative clique is a true edge already. Every abstract edge between adjacent coarse cell representatives routes along the fixed good-cell path, with uniform independent intermediate vertex indices at each fine cell. The endpoint sets are distinct; no requirement that paths are disjoint, since this is fractional routing. For each coarse edge, sending one unit for each of the $t^{2}$ unordered cross-cell edges (orienting the coarse edge arbitrarily) makes the expected edge load exactly one on any used edge between the selected $t$-subsets of consecutive fine cells. Thus all abstract edges together have load at most 4 on every true graph edge; clique routes contribute only to within-cell edges, load 1. In any labeling of the entire graph, the triangle inequality on the labels along a routed path yields
+
+$\sum _{uv in E(W)} |$pi$(u)$-pi$(v)| \le  4 \sum _{xy in E(G)} |$pi$(x)$-pi$(y)|$.
+
+Compressing the labels on $W$'s $N$ vertices cannot increase the left sum. By the cut bound above, $L(G)\ge t^{3}q^{3}/256$. Since $q=\Theta _{c}(1/r)$ and $t=\Theta (nr^{2})$, this is $\Omega _{c}(n^{3}r^{3})$. Coupling to the binomial model proves the lower bound with probability $1-O_{c}(n^{-2})-\exp (-\Omega (n))$, hence the expectation lower bound. This circumvents needing every fine cell populated, an assumption that fails for small constants in the critical radius.
+
+\subsection{A Grid Minor}
+
+For completeness the routing blocks also yield a direct proof of tw$(G)=\Omega _{c}(nr)$. Select $t'=\lfloor \frac{t}{5}\rfloor$ separate vertices in each fine good cell for every coarse path using it internally, plus $t'$ for its representative when it is one. There are at most four relevant coarse incident paths for any cell and at most one representative, so the reserve suffices. Endpoint representatives are shared, but all internal paths have their own disjoint index-lanes; any internal traversal through another representative cell uses distinct vertices there. For each coarse edge orient its path arbitrarily and contract each $t$'-index lane of its intermediate vertices into the corresponding source representative vertex. The lane's last vertex is adjacent to every target representative, so $W'$ (the $t$'-clique grid blowup) is a minor after deleting unwanted edges. A balanced separator of $W'$ must have size $\ge$ qt'/4: otherwise fewer than $\frac{q}{4}$ cells become empty. More than $3q/4$ complete rows and columns remain nonempty, and their union of surviving vertices is connected by intersections, containing $>3q^{2}t'/4-$qt'$/4>q^{2}t'/2$ for $q\ge 2$. The standard balanced-separator bag property implies tw$(W')\ge$ qt'$/4-1$. Conversely a path decomposition of $G$ sweeps the $x$-coordinate, retaining current/previous vertices whose $x$-coordinate lies within $r$ of current point. Each vertex appears over a contiguous sequence of bags, every edge is covered at the later endpoint. Maximal bag size is $O(nr)$ whp by partitioning the square into columns of width \(1/\lceil1/r\rceil\). Each interval of length \(r\) meets at most four columns, and a Chernoff bound followed by a union bound shows that every column has \(O(nr)\) points except with probability \(\exp(-\Omega(nr))\), hence $E tw=\Theta _{c}(nr)$. This also proves the same treewidth order for every fixed \(\ell_p\)-norm by the radius comparison above.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1007/3-540-49543-6_23}{doi:10.1007/3-540-49543-6\_23}.
+\bibitem{ref2} \url{https://www.academia.edu/103755415/Random_Geometric_Problems_on_0_1_2}.
+\bibitem{ref3} \href{https://doi.org/10.1017/S0963548300004454}{doi:10.1017/S0963548300004454}.
+\bibitem{ref4} \url{https://cs.au.dk/~gerth/alcom-ft/TR/ALCOMFT-TR-01-157.pdf#page=147}.
+\bibitem{ref5} \href{https://doi.org/10.1006/jagm.2000.1149}{doi:10.1006/jagm.2000.1149}.
+\bibitem{ref6} \url{https://cs.au.dk/~gerth/alcom-ft/TR/ALCOMFT-TR-01-157.pdf#page=161}.
+\bibitem{ref7} \href{https://doi.org/10.1093/acprof:oso/9780198506263.003.0012}{doi:10.1093/acprof:oso/9780198506263.003.0012}.
+\bibitem{ref8} \url{https://www.math.rug.nl/~tobias/Papers/twRGG.pdf}.
+\end{thebibliography}
+\end{document}

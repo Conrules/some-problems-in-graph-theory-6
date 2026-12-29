@@ -1,0 +1,162 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Parallel Fill-in and Treewidth on Distance-Hereditary Graphs}{Parallel Fill-in and Treewidth on Distance-Hereditary Graphs}
+\paperabstract{Given a fragment tree, an exclusive-read exclusive-write algorithm computes both optima in logarithmic time with linear total work.}{parallel fill-in, treewidth}
+
+\section{Introduction}
+
+Broersma, Dahlhaus and Kloks~\cite{ref1} gave linear-time algorithms for minimum fill-in and treewidth on distance-hereditary graphs. In Section 6 they conjectured that, given the fragment tree, both problems can be solved in \(O(\log n)\) time with \(O(n/\log n)\) processors on an EREW PRAM. We prove their conjecture by expressing the two recurrences in a form closed under tree contraction. We use their structural lemmas and weight identities. The output includes a compact representation of an optimal triangulation and an elimination ordering, since a list of all fill edges can have quadratic size. For disconnected graphs we sum the fill-in values and take the maximum of the treewidths over the components.
+
+Model: standard EREW PRAM, $O(\log  n)$-bit words sufficient up to a constant factor, unit-cost addition, comparison, and multiplication of such words (weights polynomially bounded). A rooted labeled fragment tree of $O(n)$ nodes is supplied in ordinary parent/child adjacency lists with edge incidences, children in any fixed order (can be linked lists). We use standard deterministic optimal list-ranking/tree-contraction primitives: Cole–Vishkin, \emph{The accelerated centroid decomposition technique for optimal parallel tree evaluation in logarithmic time}, Algorithmica 3 (1988), 329–346; Anderson–Miller, \emph{Deterministic parallel list ranking}, Algorithmica 6 (1991), 859–868; Abrahamson–Dadoun–Kirkpatrick–Przytycka, \emph{A simple parallel tree contraction algorithm}, J. Algorithms 10 (1989), 287–302 (UBC TR87-30~\cite{ref2}). These give deterministic $O(\log  n)$ time, $O(n/\log  n)$ processors, linear work for list ranking and bounded-degree tree contraction; we shall show that the two recurrences, the preprocessing and the output construction all meet the same bounds.
+
+\section{Fragment-Tree Representation and Preprocessing}
+
+Source \S 3, Lemma 13, Proposition 14: each node $F$ either carries label 0, 1, or a single original vertex, and may additionally carry $M$ marking an $m$-set root. Removing edges whose child has $M$ decomposes the tree into extended cotrees. Within one such component $C$, vertex leaves represent original vertices, each node $F$ represents $V_{F}$ (set of same-component vertex descendants); adjacency inside $C$ is exactly LCA label1, and each nonroot $M$-component $C$ is completely joined to $V_{Parent(C)}$ in parent component, with no other intercomponent edges. A singleton-labeled node may have $M$-children in the full tree; within its component it represents one vertex. Size $s_{F}=|V_{F}|$ is the subtree sum counting original vertex labels in its cut-edge-deleted forest.
+
+Call a child $M$ if its node is $M$-labeled, $D$ otherwise. By Lemma 34 and Lemma 51 in source, define $x_{F}=\sum _{M-child C} s_{C}$; $u_{F}=\sum _{proper same-component ancestors H of F} x_{H}$; $a_{F}=$number of vertices outside $V_{F}$ in same component having adjacency to all $V_{F}$; $b_{F}=s_{Parent(C)}$ where $C$ is component root (0 if global root). For non-$M$ node $F$ with parent $B$ in same component,
+
+$a_{F}=a_{B}+[B$ has label$1](s_{B}-s_{F})$,
+
+and $a_{C}=0$. All terms nonnegative. Then
+
+Co$(F)$ weight $= [($label $F$ is $0)] ((\sum _{D} s_{D})^{2}-\sum _{D} s_{D}^{2})/2$,
+
+NC$(F)$ weight $= (x_{F}^{2}-\sum _{M} s_{C}^{2})/2 + x_{F}(u_{F}+a_{F}+b_{F})$.
+
+These are source's four disjoint noncompletion contributions: pairs in different $M$-children, pairs from ancestor-attached $M$-children, pairs from same component adjacent outside $V_{F}$, pairs from earlier-level attached neighborhood. Source associated clique weights $q_{A}=|Q_{A}|$: for an $M$-child A of $B,\allowbreak q_{A}=s_{A}+s_{B}$; for a non-$M$ child A of a $0$-labeled $B,\allowbreak q_{A}=s_{A}+u_{A}+a_{B}+b_{A}$. No other $q_{A}$ needed. Here $u_{A}$ includes all proper same-component ancestors, i.e. $B$ and its ancestors. Forest roots are resets. These formulas credit the 2000 paper, not new structural characterization.
+
+Parallel implementation: for a rooted ordered forest, Euler-tour ranking and ordinary array prefix sums provide all subtree sums (difference between entry and exit prefix) and ancestral path-prefix sums (signed contribution on entry, negative on exit) in $O(\log  n)$ time, $O(n/\log  n)$ EREW processors ($O(n)$ work); add a virtual root to concatenate forest components. This standard primitive uses two event records per node and a constant number per edge, so no high-degree concurrent reads. Forest obtained by deleting $M$ edges; make an ordered child list for virtual root from $M$ nodes via compaction. For any high-degree sibling reductions or broadcasts, each incidence occupies its own slot: segmented prefix reductions on concatenated sibling lists, then broadcast one parent value to all its incidence slots by segmented propagation (not simultaneous reading of shared cell). Incidence list ranks found by list ranking or Euler tour; number of slots linear. Compute $s_{F}$ by forest subtree sums; $x_{F},\allowbreak \sum _{D} s_{D}^{2}$ and $\sum _{M} s_{C}^{2}$ by sibling sums; $u_{F}$ and $a_{F}$ by signed entry/exit prefix in forest (root reset). Values $s_{B}$ read by children via sibling broadcast; $b_{F}$ first broadcast to component roots from their original parent, then by segmented prefix over component-contiguous forest order. This is a constant number of work-optimal primitives. All node weights above now follow using constant scalar arithmetic per node, $q$ weights per edge. All integers $O(n^{2})$ (or fixed polynomial upper when forming intermediate sums); infinity treated as sentinel with min/plus/max laws. No listing of fill edges or cliques.
+
+\section{Shared Dynamic-Programming Framework}
+
+Use a completion state $t_{F}\in \{0,\allowbreak 1\}$ for each fragment F. A singleton forces $t_{F}=1$, including global root. Source \S 4.3 Lemma 35 and Theorem 36: allowed configurations:
+
+\entry{if $t_{F}=1$, all $D$ children must be 1; $M$ children arbitrary;}
+
+\entry{if $t_{F}=0$, all $M$ children must be $1,\allowbreak D$ children arbitrary for label0; for label1 at most one $D$ child has state0.}
+
+Optimum fill is minimum of $\sum _{F} (t_{F}$?Co$(F)$:NC$(F)$) over these configurations. This is exactly the original triangulation representative characterization/cost. No requirement that all complete labels of a fill graph be explicitly declared.
+
+For treewidth use strong representatives (\S 5.3 Lemma 52, Corollary50): same rules except $t_{F}=0$ for label1 requires \emph{exactly} one $D$-child state0. Cost now maximum of 1 and $q_{A}$ for the local witness jumps: child A with $t_{A}=1$ contributes $q_{A}$ if A is $M$ and $t_{parent}=1$, or A is $D$ and its parent has $t_{parent}=0$ and label0. These are exactly strong representative cliques of source. Width is min maximum clique weight minus1.
+
+Write both as semiring programs. Fill is (min,+) on nonnegative integers extended by $\infty$, multiplicative identity 0, additive zero $\infty$. Width is (min,max) on nonnegative integers extended by $\infty$, multiplicative identity 0, additive zero $\infty$. Both distribute and multiplication absorbs $\infty$. For each fragment vector $V_{F}(t)$ contains best cost for fixed $t$. For child A of $F$, create a vector $W_{A}(s,\allowbreak h)$ indexed by parent completion $s\in \{0,\allowbreak 1\}$ and $h\in \{0,\allowbreak 1,\allowbreak 2\}$, where $h=\min (2$, \#non-$M$ children not complete) captures its local contribution. For each permitted child state $t$ use $V_{A}(t)$ multiplied in semiring by the edge cost (0 for fill; width $q_{A}$ if jump, 0 otherwise); minimize over $t$ yielding the given $h=[A$ non-$M$ and $t=0]$. Prohibit $t=0$ for $D$ when $s=1$ and for $M$ when $s=0$. No local cardinality test yet. This wrapper is a constant-dimensional semiring matrix times $V_{A}$, with infeasible entries $\infty$.
+
+Combine two aggregate vectors for disjoint groups of children:
+
+$W(s,\allowbreak h)=\min _{h1,\allowbreak h2: \min (2,\allowbreak h1+h2)=h} (W_{1}(s,\allowbreak h1) \otimes  W_{2}(s,\allowbreak h2))$.
+
+Identity empty vector $W(s,\allowbreak 0)=0,\allowbreak W(s,\allowbreak \frac{1}{2})=\infty$. This is a constant-dimensional bilinear map over the chosen semiring. Aggregate all children by any binary tree (e.g. a comb with one new node per child, $O(n)$ total nodes). At $F$, finalize $V_{F}(s)$ by minimum over $h$, restricting singleton $s=1$; when $s=0$,label1 use $h\le 1$ for fill or $h=1$ for width. Multiply by node weight Co/NC for fill or node 1 for width. This is again a constant-dimensional semiring matrix times W. Thus all nodes have constant-size vectors, all internal binary operations bilinear, unary operations linear, constants at leaves. Dimensions at most six (pad smaller vectors with infeasible coordinates as needed). For empty child lists use identity. At global root read $V_{R}(1)$; by cited results equals minimum fill or treewidth$+1$. This construction uses only original nodes and $O(1)$ wrappers/aggregate nodes per child incidence. Comb shape unrestricted; construction by fixed child-list order uses incidence pointers with constant local operations.
+
+\section{Optimal EREW Tree Contraction, Including Witnesses}
+
+For a bilinear map $B(X,\allowbreak Y)$, fixing $Y$ turns into a semiring-linear matrix $M_{Y}$ with constant number of entries (likewise fixing $X$); produce it in constant time. Composing two unary matrices along a chain is constant-dimensional semiring matrix multiplication, hence constant time and closed size. Evaluating a unary matrix on a constant vector is also constant time. Thus standard rake (absorb evaluated leaf into its parent as a unary matrix) and compress (compose adjacent unary matrices) preserve semantics in constant local work and time. Any contractions of a prescribed optimal deterministic EREW schedule can be simulated with fixed-size record operations, a constant factor time overhead (matrix entries resident or duplicated a constant number of times; simultaneous records disjoint as in schedule). The standard bounded-degree optimal tree-contraction theorem cited above gives $O(\log  n)$ time on $O(n/\log  n)$ processors, linear work. This is why a raw recursive implementation or balance by duplicating expressions is unnecessary.
+
+For witness reconstruction, view each binary tensor, unary matrix, or leaf vector as a cost factor on its incident finite-state edges. A contraction merges factors and minimizes over their common internal edge state, recording, for each possible remaining boundary tuple (constantly many), one achieving state. After rooting the whole product and choosing the minimizing root state, undo the operations in reverse of the recorded contraction schedule; each undo receives its boundary tuple from the surviving factor and recovers the chosen eliminated states in constant time. This is standard traceback on a tree, but the recorded merge witnesses make the reverse parallel traversal use exactly the same work and time bound as forward contractions. At no step does a fragment broadcast to unbounded child set: all aggregation nodes binary and the recovered completion bits appear at their own incident wrappers. Thus obtain each $t_{F}$ for minimum fill or width, with independent optimal solutions for the two objectives.
+
+\section{Compact Triangulation and Elimination Ordering}
+
+Source Lemma 40 gives direct fragment tree $T'$ of the represented chordal supergraph. In each original component relabel 0-fragments included in Compl as 1 (downward closure to $D$ children already enforced; this is equivalent to relabeling all their same-component 0-descendants). For each original excluded neighborhood fragment $F$ (state0 with $M$-children), insert new 1-labeled parent $F'$ between $F$ and its original parent, move $F$'s $M$-children to $F'$ and remove their $M$ flags; if $F$ was $M$, transfer its $M$ flag to $F'$. These edits are independent local operations on original nodes/edges: an excluded $F$ has all its $M$-children included, so no two edits try to insert a parent above the same moved $M$-child. If $F$ is root it is included, so no special parentless edit needed. Original non-$M$ child edges are retained. Make new child lists by per-parent segmented incidence partition ($M$-first vs other), insertion of a constant node and its edge slots per edit; each pointer has unique owner. The resulting labeled tree has $O(n)$ nodes and represents the source's valid optimal chordal triangulation. This is a compact output, not a quadratic edge listing.
+
+To output a perfect elimination ordering without any global integer sort, cut $M$ edges in $T'$ and compute for each fragment whether its same-component subtree has a zero label (Euler subtree sum of indicators). Thus we know complete/noncomplete children; by source Lemma 24, each 1-labeled fragment has at most one noncomplete $D$-child, and every attachment neighborhood (parent fragment of an $M$-child) is complete. Locally order children at every fragment: all $M$ children first; then (for label1) its unique noncomplete $D$-child, if any; then all remaining $D$ children in any fixed order. For label0 and vertex labels $D$ children arbitrary. Visit this ordered tree depth-first, outputting original vertex labels in postorder. This is a PEO:
+
+\entry{Within one extended cotree, ignoring $M$-child visits, disjoint union (0) imposes no cross adjacency. For join (1), all but at most one child complete; process noncomplete one first, then complete children, so for each vertex its later neighbors in the current cotree form a clique by induction.}
+
+\entry{A vertex $v$ in component $C$ has all earlier-level neighbors precisely $V_{Parent(C)},$ a clique. These are output after every vertex in $C$ since $M$-children of Parent$(C)$ visited before its $D$ children or its own singleton label. They are adjacent to all same-component neighbors of $v$.}
+
+\entry{A neighboring vertex in a later-level component must be in $M$-child A attached to some fragment $F$ containing $v$ (an ancestor of $v$ in $C$). It is output before $v$ since the $M$-child is visited first at F. Other components are not neighbors by Proposition 14. Thus no later neighbors outside the same component or its preceding-level parent clique. Together they form a clique.}
+
+This proves the order is a PEO of the optimal triangulation, hence a minimum elimination ordering for fill (and a width-optimal one for width). For a nonminimal triangulation achieving optimal width, the order still yields width at most optimum and therefore exactly optimum on original graph. Local child ordering computed by stable partition into at most three categories (segmented list prefix or rank), not a general comparison sort. An Euler tour ranking of this final ordered tree followed by prefix-compacting vertex-output events yields the permutation in $O(\log  n)$ EREW time with $O(n/\log  n)$ processors. Therefore full compact witnesses and numeric optima meet the original 2000 bounds.
+
+\section{The Parallel Evaluation}
+
+We use the fragment tree supplied in the problem. The representative, the triangulated fragment tree, the elimination ordering and the optimum values have total size \(O(n)\), so it suffices to output these objects without listing all fill edges.
+
+For clarity, the scheduling follows Theorems 3.1 and 3.2 of Miller and Teng~\cite{ref3}. They partition the tree into \(O(n/\log n)\) parts of size \(O(\log n)\), each with at most one exposed leaf variable. Each part is evaluated locally. The constant-time projection and composition operations established above permit contraction of the smaller tree in \(O(\log n)\) depth. After tracing the choices back through the contracted tree, we recover the witnesses in each part in reverse order. Thus both evaluation and recovery meet the stated time and work bounds.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://ris.utwente.nl/ws/files/6852721/Broersma00linear.pdf}.
+\bibitem{ref2} \url{https://www.cs.ubc.ca/tr/1987/tr-87-30}.
+\bibitem{ref3} \url{https://www.cs.cmu.edu/~glmiller/Publications/MillerTengUnpub90.pdf}.
+\end{thebibliography}
+\end{document}

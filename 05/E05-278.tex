@@ -1,0 +1,359 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Binary Minimum Rank of the Uniform Random Graph}{Binary Minimum Rank of the Uniform Random Graph}
+\paperabstract{For the uniform random graph on \(n\) vertices, we prove that both the binary minimum rank and the odd-intersection number differ from \(n-\sqrt{2n}\) by a bounded amount in mean absolute deviation. For every fixed edge probability strictly between zero and one the expected rank deficit has order \(\sqrt n\).}{minimum rank, random symmetric matrix}
+
+\section{Introduction}
+
+For a graph \(G\), let \(\operatorname{mr}_2(G)=\min_D\operatorname{rank}_{\mathbb F_2}(A(G)+D)\), where \(D\) ranges over the binary diagonal matrices. Thus all off-diagonal entries are prescribed by adjacency. Write \(\theta_{\rm odd}(G)\) for the least size of a ground set admitting subsets \(S_v\), one per vertex, such that \(|S_u\cap S_v|\) is odd exactly when \(uv\) is an edge, for \(u\ne v\).
+
+Eaton and Grable~\cite{ref1} obtained a lower bound on the odd-intersection number with a deficit of order \(\sqrt n\). Friedland and Loewy~\cite{ref2} proved that the expected binary minimum rank is \((1-o(1))n\). Jeong~\cite{ref3} asked for a nontrivial upper bound on this expectation. We obtain a bounded error in the uniform model.
+
+\begin{theorem}
+Let \(G\) be uniform among the labeled graphs of order \(n\) or among their isomorphism classes. For \(X=\operatorname{mr}_2(G)\) and \(X=\theta_{\rm odd}(G)\), we have
+\[
+\mathbb E\,|X-(n-\sqrt{2n})|=O(1).
+\]
+\end{theorem}
+
+In particular, \(X=n-\sqrt{2n}+O_{\mathbb P}(1)\) and \(\mathbb EX=n-\sqrt{2n}+O(1)\). The first estimate follows by Markov's inequality and the second by the triangle inequality. We also determine the order of the expected deficit in \(G(n,p)\) for each fixed \(0<p<1\).
+
+\section{Counting Subspaces in the Kernel}
+
+For a binary matrix \(M\), put \(\nu(M)=\dim\ker M\). Write \(\genfrac{[}{]}{0pt}{}{N}{j}_2\) for the number of \(j\)-dimensional subspaces of \(\mathbb F_2^N\), taking it to be zero for \(j<0\) or \(j>N\). Counting ordered independent \(j\)-tuples and dividing by the number of ordered bases of a \(j\)-space gives
+
+\[
+\genfrac{[}{]}{0pt}{}{N}{j}_2=2^{j(N-j)}\prod_{i=0}^{j-1}\frac{1-2^{i-N}}{1-2^{i-j}},
+\qquad 2^{j(N-j)}\le \genfrac{[}{]}{0pt}{}{N}{j}_2\le C_0\,2^{j(N-j)}
+\]
+
+for \(0\le j\le N\), where \(C_0=\prod_{i\ge1}(1-2^{-i})^{-1}<\infty\). The lower bound holds since each numerator is at least its denominator.
+
+Let \(M\) be uniform among the symmetric binary matrices of order \(n\), including the diagonal. For a fixed \(s\)-dimensional subspace \(T\) of \(V=\mathbb F_2^n\), put
+
+\[
+P_s=\Pr(T\subseteq\ker M)=2^{-ns+s(s-1)/2}.
+\]
+
+Indeed, take an invertible matrix \(F\) whose first \(s\) columns span \(T\). Congruence by \(F\) preserves the uniform law. The event in question fixes the first \(s\) rows and columns of \(F^{\mathsf T}MF\) to zero, prescribing \(ns-\binom s2\) independent bits. The remaining block is a uniform symmetric matrix of order \(n-s\). More generally, prescribing \(M|_T\) has probability \(P_s\) whenever the prescription is consistent with symmetry, since it fixes the same entries.
+
+Write \(S_N\) for a uniform symmetric matrix of order \(N\). If \(\nu(S_N)\ge j\), at least one \(j\)-space lies in its kernel. The expected number of such spaces therefore gives
+
+\[
+\Pr(\nu(S_N)\ge j)\le \genfrac{[}{]}{0pt}{}{N}{j}_2\,2^{-Nj+j(j-1)/2}
+\le C_0\,2^{-j(j+1)/2}.
+\]
+
+The off-diagonal entries of \(M\) give a uniform labeled graph \(G\), and \(Z=\max_D\nu(M+D)=n-\operatorname{mr}_2(G)\), where \(D\) ranges over all binary diagonal matrices. Since \(M+D\) is uniform for each \(D\), a union bound gives
+
+\[
+\Pr(Z\ge k)\le C_0\,2^{n-k(k+1)/2}.
+\]
+
+Put \(r=\sqrt{2n}\) and \(x_+=\max\{x,0\}\). Summing the last bound over integers \(k\ge\lceil r\rceil\) gives \(\mathbb E(Z-r)_+=O(1)\).
+
+\section{A Truncated Count and its Second Moment}
+
+Fix integers \(k\ge1\) and \(L\ge0\), with \(2k\le n\). For each diagonal matrix \(D\), count the \(k\)-spaces in \(\ker(M+D)\) only when its dimension is at most \(k+L\). More precisely, put
+
+\[
+Y_D=\genfrac{[}{]}{0pt}{}{\nu(M+D)}{k}_2\mathbf 1_{\{\nu(M+D)\le k+L\}},\qquad
+X=\sum_D Y_D,\quad A=\genfrac{[}{]}{0pt}{}{n}{k}_2 P_k.
+\]
+
+Conditional on annihilating a specified \(k\)-space, the nullity of \(M+D\) has the law of \(k+\nu(S_{n-k})\). Hence
+
+\[
+\mathbb E Y_D=Ab,\quad b=\Pr(\nu(S_{n-k})\le L),\qquad
+1-b\le C_0\,2^{-(L+1)(L+2)/2}.
+\]
+
+In particular \(\mathbb E X=2^nAb\), and \(X>0\) implies \(Z\ge k\).
+
+For diagonal matrices \(D,E\), translating \(M\) by \(D\) gives \(\mathbb E(Y_DY_E)=\mathbb E(Y_0Y_\Delta)\), where \(\Delta=D+E\). By invariance under simultaneous permutations of rows and columns, the last expression depends only on \(h=\operatorname{rank}\Delta\). Denote it by \(B_h\). There are \(\binom nh\) choices of \(\Delta\) of rank \(h\), so
+
+\[
+\frac{\mathbb E X^2}{(\mathbb E X)^2}
+=\frac{2^{-n}}{b^2}\sum_{h=0}^n\binom nh\frac{B_h}{A^2}.
+\]
+
+\subsection{Pairs of Subspaces}
+
+Fix \(\Delta\) of rank \(h\), and put \(S=\ker\Delta\). Suppose that \(k\)-spaces \(U,W\) contribute to \(Y_0,Y_\Delta\), respectively. Write \(t=\dim(U\cap S)\), \(j=\dim(U\cap W)\) and
+
+\[
+U^{\perp_\Delta}=\{w\in V:u^{\mathsf T}\Delta w=0\text{ for all }u\in U\}.
+\]
+
+Since \(Mu=0\) on \(U\) and \(Mw=\Delta w\) on \(W\), we have \(U\cap W\subseteq S\). Also \(u^{\mathsf T}\Delta w=u^{\mathsf T}Mw=(Mu)^{\mathsf T}w=0\) for \(u\in U,w\in W\), so \(W\subseteq U^{\perp_\Delta}\). Conversely, these two inclusions make the prescriptions on \(U+W\) consistent. They agree on \(U\cap W\), their cross pairings vanish and both restrictions are symmetric. Thus the joint probability before truncation is \(P_{2k-j}\).
+
+We have \(\dim U^{\perp_\Delta}=n-k+t\), since \(\Delta U\) has dimension \(k-t\). Moreover \(W+(U\cap S)\subseteq\ker(M+\Delta)\). Its dimension is \(k+t-j\), which is at most \(k+L\) by truncation. Consequently
+
+\[
+\max\{0,k-h\}\le t\le k,\qquad 0\le j\le t,\qquad t-j\le L.
+\]
+
+To choose \(U\), choose \(U\cap S\) and the image of \(U\) in \(V/S\). After fixing a complement of \(S\), the remaining choice is a linear map from this image to \(S/(U\cap S)\). Thus the number of choices is
+
+\[
+\genfrac{[}{]}{0pt}{}{n-h}{t}_2\genfrac{[}{]}{0pt}{}{h}{k-t}_2\,2^{(n-h-t)(k-t)}
+\le C_0^2\,2^{k(n-k)-t(h-k+t)}.
+\]
+
+For fixed \(U\), choose \(J=U\cap W\) in \(U\cap S\) and then \(W/J\) in \(U^{\perp_\Delta}/J\). Ignoring the requirement that \(W\) meet \(U\) only in \(J\) gives the upper bound
+
+\[
+\genfrac{[}{]}{0pt}{}{t}{j}_2\genfrac{[}{]}{0pt}{}{n-k+t-j}{k-j}_2
+\le C_0^2\,2^{j(t-j)+(k-j)(n-2k+t)}.
+\]
+
+Multiplying these bounds by \(P_{2k-j}\) and using \(A\ge2^{k(n-k)}P_k\), we find that the contribution of \((t,j)\) to \(B_h/A^2\) is at most
+
+\[
+C_1\,2^{t(2k-h-t)-j(j-1)/2},\qquad C_1=C_0^4.
+\]
+
+Indeed \(P_{2k-j}/P_k^2=2^{nj+k^2-2kj+j(j+1)/2}\). For \(t=j=0\) we use the sharper bound obtained by allowing all \(U\) and at most \(\genfrac{[}{]}{0pt}{}{n-k}{k}_2\) choices of \(W\) for each \(U\). By the product formula, this contribution is at most
+
+\[
+2^{k^2}\frac{\genfrac{[}{]}{0pt}{}{n-k}{k}_2}{\genfrac{[}{]}{0pt}{}{n}{k}_2}
+=\prod_{i=0}^{k-1}\frac{1-2^{i-(n-k)}}{1-2^{i-n}}\le1.
+\]
+
+\subsection{Summing over the Rank of the Difference}
+
+If \(h\ge3k\), summing the preceding estimate over \(t\ge1\) and \(0\le j\le t\) gives
+
+\[
+\frac{B_h}{A^2}\le1+C_1\sum_{t\ge1}(t+1)2^{-kt-t^2}\le1+C_2\,2^{-k}.
+\]
+
+For smaller \(h\), we use \(t-j\le L\). Since \(j^2\ge t^2-2Lt\) and \(j\le t\), the exponent in the bound for a pair \((t,j)\) is at most
+
+\[
+t(2k-h-3t/2)+(L+1/2)k.
+\]
+
+For \(h\le k/2\), the quadratic in \(t\) is nonincreasing on \(t\ge k-h\), because its derivative at \(k-h\) is \(-k+2h\le0\). Its value at \(k-h\) is \((k^2-h^2)/2\). For \(k/2<h\le2k\), its unrestricted maximum is \((2k-h)^2/6\le3k^2/8\), and for \(h>2k\) it is nonpositive on \(t\ge0\). There are at most \((k+1)^2\) pairs \((t,j)\). Using \(\binom nh\le n^h\), we obtain
+
+\[
+\begin{aligned}
+2^{-n}\sum_{0\le h<3k}\binom nh\frac{B_h}{A^2}
+&\le C_1(k+1)^2 2^{-n+k^2/2+(L+1/2)k}\\
+&\quad{}\times\left(\sum_{h\le k/2}2^{h\log_2n-h^2/2}+
+\sum_{k/2<h<3k}2^{h\log_2n-k^2/8}\right).
+\end{aligned}
+\]
+
+For \(k=\Theta(\sqrt n)\), the first sum in parentheses is at most \((3k+1)2^{(\log_2n)^2/2}\) by completing the square, and the second is \(o(1)\), since \(3k\log_2 n=o(k^2)\). Thus the left side is at most
+
+\[
+C_3(k+1)^3\,2^{-n+k^2/2+(L+1/2)k+(\log_2n)^2/2}.
+\]
+
+\section{The Expected Absolute Deviation}
+
+For each integer \(8\le a\le r/4\), take \(k=\lfloor r-a\rfloor\) and \(L=\lfloor a/4\rfloor\). Then \(n-k^2/2\ge ak\), since \(r\ge k+a\). Also \((\log_2n)^2/2+3\log_2(k+1)+\log_2 C_3\le k\) for large \(n\), uniformly in this range. The last bound is therefore at most \(2^{-(a-L-3/2)k}\le2^{-ak/2}\). Adding the terms with \(h\ge3k\) yields
+
+\[
+\frac{\mathbb E X^2}{(\mathbb E X)^2}\le b^{-2}(1+C_2\,2^{-k}+2^{-ak/2}).
+\]
+
+By Cauchy--Schwarz, \(\Pr(X>0)\ge(\mathbb E X)^2/\mathbb E X^2\). Recalling the estimate on \(1-b\), we have
+
+\[
+\begin{aligned}
+\Pr(Z<\lfloor r-a\rfloor)
+&\le 1-\Pr(X>0)\le 2(1-b)+C_2\,2^{-k}+2^{-ak/2}\\
+&\le C_4\,2^{-ca^2}+C_5\,2^{-c'\sqrt n}
+\end{aligned}
+\]
+
+for absolute constants \(c,c'>0\). For \(a>r/4\), monotonicity gives the bound at \(\lfloor r/4\rfloor\), exponentially small in \(\sqrt n\). As \(Z\ge0\), there are at most \(\lceil r\rceil\) nonzero terms in the sum of the lower tail. Allowing one unit for rounding, we obtain \(\mathbb E(r-Z)_+=O(1)\). Together with the upper tail estimate this proves \(\mathbb E|Z-r|=O(1)\).
+
+\section{Odd Intersections and Unlabeled Graphs}
+
+If \(G\) has a representation by subsets of a set of size \(t\), let \(B\) be their binary incidence matrix. The off-diagonal entries of \(BB^{\mathsf T}\) prescribe adjacency, so \(\operatorname{mr}_2(G)\le t\). Conversely, a binary symmetric matrix of rank \(s\) can be written as \(BB^{\mathsf T}\) with at most \(s+1\) columns in \(B\).
+
+To see this, split off the radical of the corresponding bilinear form and work on a nonsingular complement. A vector of norm one splits off a one-dimensional orthogonal summand. If no such vector exists, the form is alternating. Pair any nonzero vector with one having pairing one with it, split off the resulting hyperbolic plane and continue. A unit vector \(e\) orthogonal to a hyperbolic pair \(a,b\) gives an orthonormal basis \(e+a,e+b,e+a+b\) of their span. Thus whenever a unit vector occurs we can successively replace all hyperbolic planes by orthonormal vectors. In the purely alternating case, \(s\) is even and the even-weight subspace of \(\mathbb F_2^{s+1}\) is nonsingular and alternating for the ordinary dot product. Indeed its orthogonal complement is spanned by the all-ones vector of odd weight. By the same hyperbolic decomposition the two forms are isometric. In either case mapping the radical to zero gives the asserted Gram representation. It follows that
+
+\[
+\operatorname{mr}_2(G)\le\theta_{\rm odd}(G)\le\operatorname{mr}_2(G)+1.
+\]
+
+To pass to the unlabeled model, let \(P\) be uniform on labeled graphs and put \(a(G)=|\operatorname{Aut}(G)|\). Choosing an isomorphism class uniformly and then a labeling uniformly within that class gives the law \(Q(G)=P(G)a(G)/\mathbb E_P a(G)\), since the class of \(G\) has \(n!/a(G)\) members.
+
+A permutation moving \(s\ge2\) vertices moves all \(s(n-s)\) pairs with just one moved endpoint. Of the remaining \(\binom s2\) pairs of moved vertices, at most \(s/2\) are fixed, as these must be transposition pairs. An orbit of length \(j\ge2\) removes \(j-1\ge j/2\) independent binary choices. Thus the probability that the permutation preserves \(G\) is at most \(2^{-s(n-s)/2-s(s-2)/4}\le2^{-s(n-2)/4}\). Summing over at most \(n^s\) permutations for each \(s\) gives \(\mathbb E_P(a-1)=\exp(-\Omega(n))\). Consequently
+
+\[
+\|P-Q\|_{\rm TV}=\frac{\mathbb E_P|a-\mathbb E_Pa|}{2\mathbb E_Pa}
+\le\frac{\mathbb E_P(a-1)}{\mathbb E_Pa}.
+\]
+
+Since both parameters are \(O(n)\), their expected absolute deviations change by an exponentially small amount. This proves the theorem.
+
+\section{Other Fixed Edge Probabilities}
+
+For every fixed \(0<p<1\), we prove that there are positive constants \(c_p,C_p\) such that, with probability tending to one,
+
+\[
+n-C_p\sqrt n\le\operatorname{mr}_2(G(n,p))\le n-c_p\sqrt n.
+\]
+
+Moreover \(\mathbb E\operatorname{mr}_2(G(n,p))=n-\Theta_p(\sqrt n)\). Both assertions also hold for \(\theta_{\rm odd}\). Jeong~\cite{ref3} obtained bounds on the lower side. We give a proof of both estimates to include the bounds on the expectation. In view of the preceding theorem we may assume \(p\ne1/2\). Put \(q=\max\{p,1-p\}\).
+
+\subsection{A Schur Complement with Nearly Uniform Entries}
+
+Let \(m=\lfloor\varepsilon n\rfloor\), where \(\varepsilon>0\) will be chosen in terms of \(p\), and put \(N=n-m\). Partition the vertices into sets of sizes \(N,m\). Choose the diagonal of the first block \(A\) so that it is invertible, using only its internal edges. Indeed, start with diagonal entry one and extend an invertible leading principal block by choosing the next diagonal entry so that the scalar Schur complement equals one. Let \(B\) be the second block with diagonal zero and let \(R\) be the \(N\times m\) matrix of edges between the parts. For each diagonal \(D'\) of order \(m\), block elimination gives
+
+\[
+\operatorname{rank}\begin{pmatrix}A&R\\ R^{\mathsf T}&B+D'\end{pmatrix}
+=N+\operatorname{rank}(B+D'+R^{\mathsf T}A^{-1}R).
+\]
+
+Thus it suffices to find a large nullity by adjusting the diagonal of \(B+R^{\mathsf T}A^{-1}R\). We show that the law of its upper off-diagonal entries has total variation distance \(\exp(-\Omega_p(n))\) from independent fair bits.
+
+Conditional on \(A\), the entries of \(R\) are independent Bernoulli variables of mean \(p\). For a nonzero \(c\in\mathbb F_2^m\) of Hamming weight \(j\), the coordinates of \(Rc\) are independent with probability \((1-(1-2p)^j)/2\) of being one. The probability of either value is at most \(q\). Since \(A\) is invertible, each specified value of \(A^{-1}Rc\) has probability at most \(q^N\). Write \(H_2\) for the binary entropy function and \(\operatorname{wt}\) for Hamming weight. The binomial bound \(\sum_{i\le\delta N}\binom Ni\le2^{NH_2(\delta)}\) for \(0<\delta<1/2\) gives
+
+\[
+\Pr\big(\exists c\ne0:\operatorname{wt}(A^{-1}Rc)\le\delta N\mid A\big)
+\le 2^{m+NH_2(\delta)}q^N.
+\]
+
+Choose \(\delta\) with \(H_2(\delta)<\frac12\log_2(1/q)\), and then choose \(\varepsilon\) sufficiently small that
+
+\[
+\frac mN<\min\left\{\frac14\log_2(1/q),\frac{\delta}2\log_2(1/|1-2p|)\right\}.
+\]
+
+The probability above is exponentially small uniformly in \(A\). Outside that event the same weight bound holds for every initial segment of the columns of \(R\), by extending a coefficient vector by zeros.
+
+Reveal the columns \(r_1,\ldots,r_m\) of \(R\) in order. Given \(A\) and \(R_{<j}=(r_1,\ldots,r_{j-1})\), let \(W_j=(r_j^{\mathsf T}A^{-1}r_i)_{1\le i<j}\). For \(c\in\mathbb F_2^{j-1}\), independence of the coordinates of \(r_j\) gives
+
+\[
+\mathbb E\!\left[(-1)^{c^{\mathsf T}W_j}\mid A,R_{<j}\right]
+=(1-2p)^{\operatorname{wt}(A^{-1}R_{<j}c)}.
+\]
+
+If the initial segment satisfies the weight bound, the absolute value is at most \(|1-2p|^{\delta N}\) for every \(c\ne0\). In the Fourier inversion formula
+
+\[
+\Pr(W_j=x\mid A,R_{<j})
+=2^{1-j}\sum_c(-1)^{c^{\mathsf T}x}\mathbb E[(-1)^{c^{\mathsf T}W_j}\mid A,R_{<j}],
+\]
+
+the term \(c=0\) gives the uniform law. Summing the absolute differences over all \(x\) bounds the total variation distance by \(2^{j-1}|1-2p|^{\delta N}\), exponentially small by the choice of \(\varepsilon\).
+
+The exceptional initial segments have exponentially small probability. Adding the independent entries of \(B\) does not increase the distance from uniformity, since each fixed translation preserves the uniform law. Conditioning only on the earlier entries of the Schur complement gives a mixture of the conditional laws just considered. By convexity the expected conditional distance is still exponentially small. Replacing the successive conditional distributions by uniform ones, starting with the last column, changes the joint law by at most the sum of these expected distances. This proves the assertion for the entire upper triangle.
+
+The diagonal of the Schur complement is free. By the uniform result its maximum nullity is \(\sqrt{2m}+O_{\mathbb P}(1)\), with expectation \(\sqrt{2m}+O(1)\), since the error in total variation is exponentially small and the nullity is at most \(m\). The original maximum nullity is at least this large by block elimination. This proves the desired upper bounds on the minimum rank.
+
+\subsection{An Upper Bound on the Nullity}
+
+Fix a deterministic diagonal \(D\). Reveal the leading principal blocks of the adjacency matrix plus \(D\) one vertex at a time. Suppose the current block \(M\) has nullity \(k\), and let \(u\) be the vector of new off-diagonal entries. Its coordinates are independent Bernoulli variables of mean \(p\). The probability that \(u\) lies in any fixed subspace of codimension \(k\) is at most \(q^k\). Indeed, row reduction gives \(k\) pivot coordinates whose values are prescribed once the other coordinates have been exposed.
+
+The column space of \(M\) has codimension \(k\). If \(u\) lies outside it, the new rank increases by two and the nullity decreases by one. Otherwise the rank increases by zero or one. To see this, split \(M\) by congruence into a nonsingular block and a zero block. After eliminating the coordinates of \(u\) in the nonsingular block, the new row and column add rank two precisely when the remaining vector is nonzero.
+
+Put \(F(k)=4^{-k}q^{-k(k-1)/2}\). For \(k\ge k_0(p)\) sufficiently large, \(F(k+1)\ge F(k)\), and the next nullity \(k'\) satisfies
+
+\[
+\frac{\mathbb E[F(k')\mid M]}{F(k)}
+\le q^k\frac{F(k+1)}{F(k)}+\frac{F(k-1)}{F(k)}
+=\frac14+4q^{k-1}\le\frac12.
+\]
+
+For \(k<k_0\), \(F(k')\) is bounded by \(\max_{j\le k_0}F(j)\). Iterating the resulting inequality starting from nullity zero gives a uniform bound \(C'_p\) on the expectation of \(F\) of the current nullity. Markov's inequality and monotonicity above \(k_0\) give
+
+\[
+\Pr(\nu(A(G)+D)\ge k)\le C'_p4^kq^{k(k-1)/2}.
+\]
+
+Taking a union bound over the \(2^n\) choices of \(D\), the resulting bound tends to zero exponentially in \(\sqrt n\) for \(k\ge\sqrt{2n/\log_2(1/q)}+C''_p\), with \(C''_p\) sufficiently large. Indeed the base-two logarithm of the bound is \(n+2k-\binom k2\log_2(1/q)+O_p(1)\), and the ratio at successive integers is \(4q^k\). The tail is therefore summable with bounded sum. This gives the required lower bounds on the minimum rank and completes the proof.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://digitalcommons.uri.edu/math_facpubs/123/}.
+\bibitem{ref2} \href{https://arxiv.org/abs/1006.0770}{arXiv:1006.0770}.
+\bibitem{ref3} \url{https://mathsci.kaist.ac.kr/~jisujeong/thesis%20presentation.pdf}.
+\end{thebibliography}
+\end{document}

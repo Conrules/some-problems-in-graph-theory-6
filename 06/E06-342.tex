@@ -1,0 +1,141 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Hardness of Locally Constrained Homomorphisms at Smaller Pathwidth}{Hardness of Locally Constrained Homomorphisms at Smaller Pathwidth}
+\paperabstract{We lower the pathwidth bounds for hardness of locally bijective and locally surjective homomorphisms. Both reductions use hosts of pathwidth at most two.}{graph homomorphism, pathwidth}
+
+\section{Introduction}
+
+A homomorphism \(f:G\to H\) is locally bijective or locally surjective if for every vertex \(v\) the map from \(N_G(v)\) to \(N_H(f(v))\) induced by \(f\) is a bijection or a surjection, respectively. We denote the corresponding decision problems by LBHom and LSHom. When the host is connected and the guest is nonempty, local surjectivity implies surjectivity, since the image is closed under taking neighbors.
+
+Chaplick et al.~\cite{ref1,ref2} proved NP-completeness for guest and host pathwidth bounds \((5,3)\) in LBHom and \((4,3)\) in LSHom. They asked whether these bounds could be lowered. We answer both questions affirmatively.
+
+\begin{theorem}
+LBHom is NP-complete for guest and host pathwidth at most four and two, respectively. LSHom is NP-complete for pathwidth at most three and two, respectively. Both statements hold for connected simple bipartite graphs. LSHom is also NP-complete on connected outerplanar graphs with fan hosts.
+\end{theorem}
+
+Membership in NP follows by checking the map and its restrictions to neighborhoods. In the first two reductions we use the star construction of \emph{An Algorithmic Framework for Locally Constrained Homomorphisms}~\cite{ref4} with a direct edge from each leaf to a hub. For LBHom a balanced array of order three enforces local bijectivity. For outerplanar graphs we give a separate reduction from hypergraph coloring.
+
+\section{LBHom via a Balanced Count Array}
+
+Use strongly NP-complete 3-PARTITION: $3m$ positive integers $a_{i}$ strictly between $\frac{b}{4}$ and $\frac{b}{2}$ with sum mb, $m\ge 2,\allowbreak b>3$ (excluded trivial cases can be handled separately). Input size polynomial in mb on the strong NP-hard restriction. Define host $H$:
+
+\entry{one hub $h$;}
+
+\entry{$m$ centers $d_{j}$ with $b$ private leaves $v_{j,\allowbreak l},\allowbreak l=1,\allowbreak \cdots ,\allowbreak b$, each leaf adjacent to both $d_{j}$ and $h$.}
+
+Define guest $G$:
+
+\entry{three global hubs $x,\allowbreak y,\allowbreak z$;}
+
+\entry{$3m$ item centers $c_{i}$ with $b$ private leaves each, each leaf adjacent to $c_{i}$ and exactly one hub;}
+
+\entry{split the $b$ leaves at item $i$ into $x,\allowbreak y,\allowbreak z$ counts respectively $a_{i},\allowbreak a_{i},\allowbreak b-2a_{i}$.}
+
+Both graphs connected: each item center has at least one path to each of the three hubs (positivity), host likewise. Degrees in $H$ are mb (hub$),\allowbreak b$ (centers), 2 (leaves), pairwise distinct. $G$ has same three degrees by counts: $x,\allowbreak y$ each have mb and $z$ has 3mb$-2mb=$mb. Thus any locally bijective map sends $x,\allowbreak y,\allowbreak z$ to $h$, centers to centers, leaves to leaves. The $b$ leaves of an item map bijectively to the $b$ leaves of its assigned bin by local bijectivity at its center. Local bijectivity at $x$ says precisely that marked $a_{i}$ leaves of items assigned to each bin cover its $b$ leaves once, hence the sum in that bin is $b$. Since $a_{i}\in (\frac{b}{4},\allowbreak \frac{b}{2})$, each bin contains exactly three items. This is a $3$-partition.
+
+Conversely suppose the items are grouped into triples of $\sum  b$. For each triple, form its $3\times 3$ integer matrix (rows the items, columns $x,\allowbreak y,\allowbreak z$), row $i = (a_{i},\allowbreak a_{i},\allowbreak b-2a_{i})$. Every row sum is $b$ and every column sum is $b$. Therefore this matrix is a sum of $b$ permutation matrices: regard its entries as multiplicities in a $b$-regular bipartite multigraph on two sets of 3 vertices, which has a perfect matching by Hall, delete one and induct. For each target leaf $l$, take one permutation matrix. Assign one leaf from each of the three items to $l$, using precisely the hub indicated by its row in that permutation. Hence within each item every leaf is used once and maps to a distinct bin leaf; at each target bin leaf there is one preimage adjacent to each of $x,\allowbreak y,\allowbreak z$. Every hub therefore has exactly one neighbor mapping to each target leaf; every item center has the required neighborhood bijection; every guest leaf has two neighbors mapping to the distinct $h$ and its bin center. All local conditions hold.
+
+$|G|=3+3m(b+1)=3|H|$, so this is 3-FoldCover hardness with ordinary simple graphs. Pathwidth decomposition of guest consists in sequence of all bags $\{x,\allowbreak y,\allowbreak z,\allowbreak c_{i},\allowbreak u_{ij}\}$, ordering leaves of each item consecutively. Host analogous $\{h,\allowbreak d_{i},\allowbreak v_{ij}\}$. All vertices' bag intervals connected, all edges covered, width 4/2. Treedepth decomposition of guest takes chain $x-y-z$, attaches all item centers below $z$, and their leaves below them: depth5. Host root $h$, centers children, leaves grandchildren: depth3. This uses only adjacency-to-ancestor containment (forest edges themselves need not all belong to graph). Consequently LBHom remains NP-complete on these sharper simultaneous limits. No claim of 2-fold cover hardness.
+
+\section{LSHom via Direct Stars}
+
+Same H. Guest has two hubs $x,\allowbreak y$ and $3m$ item stars, each of their $b$ leaves adjacent to its center and exactly one hub; $a_{i}$ leaves adjacent to $x,\allowbreak b-a_{i}$ to $y$. Leaf degrees2; host only leaves degree $\le 2$. Thus every guest leaf must map to a host leaf. The neighbors of each guest hub or center are all leaves; local surjectivity rules out mapping any such hub or center to a host leaf (its required neighbor images would be $h$ and a center). A guest center degree $b<$mb cannot map $h$, so maps bin center. Guest hub $x$ or $y$ cannot map a bin center: if it did, every neighbor leaf would have its two adjacent guest vertices (hub, item center) mapped to centers, but a host leaf requires distinct neighbors $h$ and a center. Since guest hubs have nonempty neighborhoods, both must map $h$. The $b$ item leaves map surjectively, hence bijectively, onto their assigned $b$ bin leaves. $x$ has mb leaves, and covering all mb distinct target leaves requires exactly a bijection, forcing each bin marked $\sum  b$. Conversely with 3-partition assign marked leaves of each triple to disjoint intervals partitioning the bin, then complete each item mapping by any bijection of unmarked leaves to the other leaf positions. Each bin leaf now has one marked and two unmarked preimages, satisfying local surjectivity for both $x$ and $y$. Centers and leaves satisfy local conditions as above.
+
+Guest bags $\{x,\allowbreak y,\allowbreak c_{i},\allowbreak u_{ij}\}$, host same as before, widths3/2. Treedepth4/3. This is the simple direct synthesis of the 2015 two-hub LSHom construction and 2022/24 substitution of stars; the independent next proof additionally yields outerplanarity.
+
+\section{LSHom on Outerplanar Graphs via Hypergraph 2-Coloring}
+
+Use NP-completeness of proper 2-coloring of 3-uniform hypergraphs (Lovasz 1973, see also~\cite{ref3} p.2). Let hypergraph have $m\ge 2$ distinct triples (trivial smaller cases handled separately), delete isolated variables. Host $H$ is the fan consisting of path $P_{L}$ with vertices $1,\allowbreak \cdots ,\allowbreak L=2m$ plus apex $h$ adjacent to every path vertex. A positive variable has its own disjoint $L$-vertex item path; mark position $j (1\le j\le m)$ exactly if variable is in triple $j$. Every triple $j$ has associated mirrored positions $j,\allowbreak L+1-j$.
+
+First use a guest with global $x,\allowbreak y$, each marked path vertex adjacent $x$ and each unmarked adjacent $y$; add another full unmarked $L$-path all adjacent $y$. All path vertices degree $\le 3$, so none can map to $h$ of degree $L\ge 4$ under LSHom. The nonempty neighborhood of each guest hub consists entirely of such path vertices, so local surjectivity forces $x,\allowbreak y$ to $h$: any other $H$ vertex has $h$ in its neighborhood, but no guest path vertex maps $h$. Now restrict the mapping to any item path. Every vertex maps to the host path, and has exactly one hub neighbor mapping $h$. Therefore, its other (path) neighbors must map surjectively to its image's neighbors within the host path. This is a locally surjective homomorphism from $P_{L}$ to $P_{L}$; it is globally onto since target connected, same order, hence bijective. A bijective homomorphism between two copies of the same finite graph preserves all edges in both directions, so it is the identity or reversal of the path coordinates. Interpret these choices as two colors. For each triple $j$ the neighbors of $x$ cover both mirror positions if and only if some variable on that triple is identity and some reversed, i.e. triple not monochromatic. No other marked vertex maps into these positions. Thus $x$'s local surjectivity is equivalent to a valid hypergraph 2-coloring. $y$'s local surjectivity is automatic from the extra unmarked full path (which can map identically), and all low vertices' local conditions hold. This also gives $pw\le \frac{3}{2}$ via bags $x,\allowbreak y$ plus path-edge pair.
+
+To additionally get outerplanarity, retain $x$ and the item paths with only marked vertices adjacent $x$; remove $y$ and its extra path. For \textbf{each} unmarked vertex $u$ introduce private apex $y_{u}$ attached by edge to $u$, and a private full $L$-path adjacent entirely to $y_{u}$. All item and filler path vertices still degree $\le 3$, all hubs forced to $h$ by same local surjectivity argument. Every $y_{u}$ has neighbors covering all host path positions via its private full path; no interaction with other items. The equivalence proof for $x$ and item path orientations is unchanged. Host fan outerplanar and has treewidth2. Guest consists initially of partial fans joined along $x$ (each path has at least one mark after deleting isolated variables), hence connected outerplanar: each partial fan can be drawn in disjoint sectors at $x$ with its vertices on outer face. Every private fan joins by a bridge from $y_{u}$ to $u$, preserving connected outerplanarity by gluing drawings at outer faces. Thus both graphs outerplanar and guest has $tw\le 2$. Known tree cases P, hence threshold sharp. No claim $pw\le 3$ for this variant; earlier variant provides its own pw3.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://pimvanthof.github.io/homomorphisms.pdf}.
+\bibitem{ref2} \href{https://arxiv.org/abs/1408.6676}{arXiv:1408.6676}.
+\bibitem{ref3} \url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol107-icalp2018/LIPIcs.ICALP.2018.46/LIPIcs.ICALP.2018.46.pdf}.
+\bibitem{ref4} \url{https://eprints.whiterose.ac.uk/207046/1/SIDMAM151329R.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,132 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Black-Edge Quotient of a Star Transposition Graph}{The Black-Edge Quotient of a Star Transposition Graph}
+\paperabstract{We determine the component count, their interconnections and the multiplicities of the connecting edges, correcting the component count in Dejter’s description.}{star graph, quotient graph}
+
+\section{Introduction}
+
+Dejter~\cite{ref1,ref2} decomposed a star transposition graph into smaller copies and asked in Section 4 how the black edges connect these copies for \(k>3\). Related decompositions for fixed sets of colors appear in his subsequent work~\cite{ref3}. We determine the components, the multiplicity of each edge in the quotient and the endpoints of the corresponding matching.
+
+Let \(k\ge2\), \(A=\{0,\ldots,k-1\}\) and \(P=\{0,\ldots,2k-1\}\). The vertices of \(X_k=ST_k^2\) are words in which each symbol of \(A\) occurs twice. For \(r\in P\setminus\{0\}\), swapping positions \(0\) and \(r\) gives an edge of color \(r\) precisely when \(v_0\ne v_r\). Thus \(X_k\) is \((2k-2)\)-regular. Let \(b(v)\) be the unique nonzero position repeating \(v_0\). Fix a color \(i\ne0\), which we call black, and put \(\Sigma_i=\{v:b(v)=i\}\). No black edge has an endpoint in \(\Sigma_i\). Let \(E_i\) be the black edges, \(Y=X_k-\Sigma_i\), and \(Z=Y-E_i\).
+
+\section{The Components and Their Interconnections}
+
+Write \(J=P\setminus\{0,i\}\). For \(a\in A\) and \(j\in J\), put \(C_{a,j}=\{v:v_i=v_j=a\}\). We prove the following assertions.
+
+\entry{The components of \(Z\) are the \(2k(k-1)\) copies of \(X_{k-1}\) induced by the sets \(C_{a,j}\), each of order \((2k-2)!/2^{k-1}\). The expression \(k2^{k-1}\) in the earlier count agrees for \(k=2,3\), whereas for \(k=4\) the number is \(24\) instead of \(32\).}
+
+\entry{Contracting the components and retaining black edges gives the direct product \(K_k\times K_{2k-2}\), with each edge replaced by \(M_k=(2k-4)!/2^{k-2}\) parallel edges. Two components \(C_{a,j}\) and \(C_{b,l}\) are joined precisely when \(a\ne b\) and \(j\ne l\), so every component has \((k-1)(2k-3)\) neighbors.}
+
+\entry{The endpoints in \(C_{a,j}\) of the matching to \(C_{b,l}\) are precisely the words with \(v_0=v_l=b\). Swapping positions \(0,i\) determines their mates and leaves all other entries unchanged. These sets of endpoints partition \(C_{a,j}\) as \((b,l)\) ranges over neighboring components.}
+
+\emph{Proof.} A word in $Y$ satisfies $v_{0}\ne v_{i}$. Its unique other mate $j$ of $v_{i}$ lies in $J$, giving a unique pair $(a,\allowbreak j)$. In $Z$ an edge swap $0\leftrightarrow r,\allowbreak r\ne i$, cannot use $r=j$: that swap makes the initial symbol equal to $v_{i}$, leading into $\sum _{i}$. Hence every $Z$-edge preserves the fixed positions $i,\allowbreak j$ and their symbol. Conversely any permitted star swap in the remaining positions preserves this pair and stays in Z. Removing the two fixed occurrences and relabeling positions and symbols identifies the induced subgraph with $X_{k-1}$. These graphs are connected: the transpositions $(0 r)$ generate all position permutations, so any prescribed reordering has a word of such swaps; when a swap exchanges equal symbols, discard that step, since it leaves the word unchanged. (For $k-1=1$ the graph is a singleton.) This proves 1.
+
+Every $v\in Y$ has exactly one $i$-edge, since $v_{0}\ne v_{i}$; swapping preserves inequality. Let $a=v_{i},\allowbreak j$ its mate, $b=v_{0},\allowbreak l$ its mate. Necessarily $a\ne b$ and $j\ne l$ and both mate indices lie in J. Swapping changes the component to $(b,\allowbreak l)$; it changes no other entries. Conversely if $a\ne b,\allowbreak j\ne l$, set positions $i,\allowbreak j$ to a and $0,\allowbreak l$ to $b$, and freely arrange the $k-2$ remaining pairs of symbols in the remaining $2k-4$ positions. Every resulting word supplies one $i$-edge, and different words supply distinct such edges. The number is $M_{k}$. The description is symmetric, and because $j,\allowbreak l$ are uniquely defined partners, all ports partition their component. This proves 2 and 3. The quotient is connected for $k\ge 3$, e.g. for any two vertices choose a symbol distinct from their symbol coordinates and an index distinct from their position coordinates; that supplies a common neighbor. Thus $Y$ is connected for $k\ge 3$. For $k=2$ its two components are single black edges.
+
+\section{All Alternating Hexagons and Quotient Triangles}
+
+For $k\ge 3$, fix $r\notin \{0,\allowbreak i\}$. Consider the spanning subgraph of $Y$ using only colors $i$ and $r$. It decomposes into disjoint 6-cycles and isolated $i$-edges. More precisely: a $v\in Y$ lies on a $6$-cycle if and only if $v_{0},\allowbreak v_{i},\allowbreak v_{r}$ are distinct. When they are all different, alternating swaps $(0 i),(0 r)$ traverse precisely their six permutations at these positions, with all other positions fixed. Each intermediate word remains in $Y$, and both colors are legal, so this is a whole component. In the other case $v_{r}$ equals one of $v_{0},\allowbreak v_{i}$. If it equals $v_{0}$ there is no $r$-edge; if it equals $v_{i}$ the $r$-edge leads to $\sum _{i}$. After the $i$-swap these two cases interchange. So only the black edge remains.
+
+Every fixed-$r$ hexagon is indexed uniquely by an unordered triple of symbols and a word placing one remaining copy of each of those three symbols and two of each other symbol in the remaining $2k-3$ positions. Therefore the number is
+
+$H_{r} = \binom{k}{3} (2k-3)! / 2^{k-3}$.
+
+The total over all nonblack $r$ is $(2k-2)H_{r}$, with no duplicate cycles (each uses its own nonblack color). For $k=3$ this gives 24, as in the author's diagram. Every black edge belongs to $2k-4$ such hexagons: exclude $i$ and both nonzero mates of its two switched symbols from possible nonblack swap positions.
+
+The three $r$-edges of a hexagon are internal to three distinct components of $Z$; contracting those edges gives a triangle of the quotient. Conversely select any triangle with component indices $(a,\allowbreak j),(b,\allowbreak l),(c,\allowbreak t)$. Its symbol coordinates and position coordinates are each pairwise distinct. Choose $r$ outside $\{0,\allowbreak i,\allowbreak j,\allowbreak l,\allowbreak t\}$, of which there are $2k-5$ possibilities. Put the three symbols once each at the fixed mates $j,\allowbreak l,\allowbreak t$ corresponding to their component coordinates, and once each in the variable positions $0,\allowbreak i,\allowbreak r$. Put both copies of the other $k-3$ symbols in the remaining $2k-6$ positions arbitrarily. Permuting the three variable positions yields precisely one alternating hexagon with the desired triangle. All hexagons over that quotient triangle arise this way, with a unique $r$ and fixed residual word. Hence the exact number per quotient triangle (counting across all $r$) is
+
+$(2k-5)(2k-6)! / 2^{k-3}$.
+
+There are $6 \binom{k}{3} \binom{2k-2}{3}$ quotient triangles (two unordered triples and a bijection), which gives the same total hexagon count. In particular the answer is independent of the specific black color $i$.
+
+\section{A Related Coloring Condition}
+
+Theorem 1.1 of the original paper uses degree \(h-2\) and \(h-1\) colors. Its coloring condition alone does not characterize the star graphs. To see this, let \(m\ge5\) be odd and delete the natural perfect matching from \(K_{m,m}\). Label each part by \(\mathbb Z/m\mathbb Z\). Give each vertex its label as color and give an edge joining labels \(u,v\) the color \((u+v)/2\) modulo \(m\). Since 2 is invertible, the edge colors at \(u\) run through all colors except \(u\), each once. The same holds for the colors on its neighbors. Thus this connected triangle-free \((m-1)\)-regular graph satisfies the required condition. It has \(2m\) vertices and differs from \(X_{(m+1)/2}\). Deleting an edge color class still leaves a bipartite graph. For \(m=3\) one can also take \(C_{3t}\), \(t\ge3\), give the vertices colors \(0,1,2\) cyclically and give each edge the color missing at its endpoints.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/ars-articles/volume-161/total-coloring-and-efficient-domination-applications-to-non-cayley-non-shreier-vertex-transitive-graphs/}.
+\bibitem{ref2} \href{https://arxiv.org/abs/2007.09736}{arXiv:2007.09736}.
+\bibitem{ref3} \href{https://arxiv.org/pdf/2602.09965}{arXiv:2602.09965}.
+\end{thebibliography}
+\end{document}

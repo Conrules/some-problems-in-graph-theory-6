@@ -1,0 +1,179 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Color Classes of Size Two in Bicolorings of Steiner Systems}{Color Classes of Size Two in Bicolorings of Steiner Systems}
+\paperabstract{We prove that if \(k\ge4\) and \(k^2\le v\le2k^2-2k+1\), then no bicoloring of a Steiner system \(S(2,k,v)\) has a color class of size two. In particular, a bicoloring of an \(S(2,4,25)\) with class sizes \(2,11,12\) does not exist. This answers a question of Gionfriddo, Milazzo, Rosa and Voloshin. The proof uses the intersection graph of two partitions outside a block.}{Steiner design, bicoloring}
+
+\section{Introduction}
+
+A Steiner system \(S(2,k,v)\) consists of a set \(V\) of \(v\) points and a family of \(k\)-element subsets, called blocks, such that each pair of points lies in exactly one block. A bicoloring is a coloring of the points in which precisely two colors occur on each block. The total number of colors is unrestricted.
+
+Gionfriddo, Milazzo, Rosa and Voloshin~\cite{ref1} asked in Section 3.1 whether there is a bicoloring of an \(S(2,4,25)\) with color classes of sizes \(2,11,12\). We prove the following more general result.
+
+\begin{theorem}
+Let \(k\ge4\) and \(k^2\le v\le 2k^2-2k+1\). No bicoloring of a Steiner system \(S(2,k,v)\) has a color class of size two.
+\end{theorem}
+
+\begin{corollary}
+A Steiner system \(S(2,4,25)\) admits no bicoloring with color classes of sizes \(2,11,12\).
+\end{corollary}
+
+Indeed, \(4^2\le25=2\cdot4^2-2\cdot4+1\). We first give the argument for these parameters, and then prove the connectivity lemma that accounts for the general bound.
+
+\section{The Case of 25 Points}
+
+Suppose that \(p,q\) form a color class, and let \(W\) be the block containing them. Each point lies in \(24/3=8\) blocks. The seven blocks through \(p\) other than \(W\) therefore partition the 21 points outside \(W\) into triples after \(p\) is removed. Each triple is monochromatic, since the color of \(p\) occurs nowhere else on its block. The same holds for \(q\).
+
+Form a bipartite graph with these two partitions as its parts, joining intersecting triples. Two triples from opposite parts meet in at most one point, since otherwise the two blocks would share a pair of points. Consequently, the graph is simple and 3-regular, with one edge for each point outside \(W\). All points corresponding to edges of the same component have the same color.
+
+If the graph were disconnected, each component would contain at least three vertices in each part, and the two part sizes in any component would agree by regularity. The only possible sizes on each side are therefore three and four. The components partition the points outside \(W\) into sets \(X,Y\) of sizes 9 and 12. There are 108 pairs with one point in \(X\) and the other in \(Y\), and none belongs to a block through \(p\) or \(q\).
+
+Of the 50 blocks, one is \(W\), and 28 others meet \(W\) in one point. The 14 blocks through the other two points of \(W\) account for at most two cross pairs each. For each of the remaining 21 blocks \(B\) disjoint from \(W\), let \(a_B=|B\cap X|\). Each point of \(X\) lies on four blocks meeting \(W\), one for each point of \(W\), and hence on four blocks disjoint from \(W\). Thus \(\sum_B a_B=36\). Since each \(a_B\) is an integer,
+
+\[
+\sum_B a_B(4-a_B)
+=84-\sum_B(2-a_B)^2
+\le84-\sum_B(2-a_B)=78.
+\]
+
+This accounts for at most \(28+78=106\) of the 108 cross pairs, a contradiction. The bipartite graph is therefore connected, so all 21 points outside \(W\) have the same color. Any one of the 21 blocks disjoint from \(W\) now gives a contradiction.
+
+\section{The Two Partitions Outside a Block}
+
+Let \(p,q\) be any two distinct points of an \(S(2,k,v)\), let \(W\) be their common block, and put \(t=(v-k)/(k-1)\). Each point lies on \(t+1\) blocks, since these blocks partition the other \(v-1\) points into sets of size \(k-1\) after the point is removed. The blocks through \(p\) other than \(W\) give a partition of \(V\setminus W\) into \(t\) sets of size \(k-1\). Define the second partition using \(q\), and let \(H\) be the bipartite graph joining intersecting sets of the two partitions. Each point outside \(W\) gives a unique edge of \(H\), and \(H\) is simple and \((k-1)\)-regular.
+
+\begin{lemma}
+If \(k\ge4\) and \(k\le t\le2k-1\), then \(H\) is connected.
+\end{lemma}
+
+\textit{Proof.} Suppose otherwise. Each component has at least \(k-1\) vertices in each part, and equally many in the two parts. Thus \(t\ge2k-2\). The total number of blocks is \(v(t+1)/k\). Since \(v=k+(k-1)t\), it follows that \(k\mid t(t+1)\). For \(t=2k-2\) the product is congruent to two modulo \(k\), which is impossible. Hence \(t=2k-1\).
+
+There are exactly two components, of orders \(2(k-1)\) and \(2k\). Their edges partition the points outside \(W\) into sets \(X\) and \(Y\) of sizes \((k-1)^2\) and \(k(k-1)\). No block through \(p\) or \(q\) contains a pair from \(X\times Y\). Let \(\mathcal A\) consist of the blocks meeting \(W\) in one point other than \(p,q\), and let \(\mathcal B\) consist of the blocks disjoint from \(W\). Then
+
+\[
+|\mathcal A|=(k-2)t,\qquad
+|\mathcal B|=\frac{v(t+1)}k-1-kt=(k-1)t.
+\]
+
+The second equality uses \(t=2k-1\). For \(B\in\mathcal A\cup\mathcal B\), write \(a_B=|B\cap X|\) and \(d_B=|B\setminus W|\). Since every point in \(X\) lies on exactly one block with each point of \(W\), it lies on \(k-2\) blocks of \(\mathcal A\) and \(t+1-k=k\) blocks of \(\mathcal B\). In particular,
+
+\[
+\sum_{B\in\mathcal A}a_B=(k-2)(k-1)^2,\qquad
+\sum_{B\in\mathcal B}a_B=k(k-1)^2.
+\]
+
+Each block accounts for \(a_B(d_B-a_B)\le\lfloor d_B^2/4\rfloor\) cross pairs. Set \(\Delta_B=\lfloor d_B^2/4\rfloor-a_B(d_B-a_B)\). Counting each cross pair once gives
+
+\[
+\sum_{B\in\mathcal A\cup\mathcal B}\Delta_B
+=(2k-1)\left((k-2)\left\lfloor\frac{(k-1)^2}4\right\rfloor
++(k-1)\left\lfloor\frac{k^2}4\right\rfloor\right)-k(k-1)^3
+=\left\lfloor\frac k2\right\rfloor^2 .
+\]
+
+Indeed, the two floors in parentheses are \(k(k-2)/4,\ k^2/4\) for even \(k\), and \((k-1)^2/4,\ (k^2-1)/4\) for odd \(k\).
+
+When \(d_B\) is even, \(\Delta_B=(d_B/2-a_B)^2\ge d_B/2-a_B\) by integrality. If \(k\) is even, use this inequality on \(\mathcal B\) to obtain
+
+\[
+\sum_{B\in\mathcal B}\Delta_B\ge\frac{k(k-1)(2k-1)}2-k(k-1)^2
+=\frac{k(k-1)}2>\frac{k^2}4 .
+\]
+
+If \(k\) is odd, then \(k\ge5\). Applying the same inequality on \(\mathcal A\) gives
+
+\[
+\sum_{B\in\mathcal A}\Delta_B\ge\frac{(k-1)(k-2)(2k-1)}2-(k-2)(k-1)^2
+=\frac{(k-1)(k-2)}2>\frac{(k-1)^2}4 .
+\]
+
+Both contradict the total, since \(\Delta_B\ge0\) for every block. \(\square\)
+
+\textit{Proof of the theorem.} Suppose \(p,q\) form a color class. Each set of either partition must be monochromatic, since the corresponding block already contains one point of the color of \(p,q\). Intersecting sets have the same color. Our bounds on \(v\) are equivalent to \(k\le t\le2k-1\), so the lemma implies that all points outside \(W\) have one color. However, each point outside \(W\) lies on \(t+1\) blocks, of which only \(k\) meet \(W\). At least one block is therefore monochromatic, a contradiction. \(\square\)
+
+The conclusion can fail at the preceding admissible order. In a projective plane of order \(k-1\), there are \(k^2-k+1\) points and each line has \(k\) points. Color two points of a line with one color, the other points of this line with a second color, and all remaining points with a third color. Each other line meets the chosen line in exactly one point, so this is a bicoloring. In a Steiner system \(S(2,k,v)\) the order satisfies \(v\equiv1\pmod{k-1}\). Thus \(k^2-k+1\) is the preceding possible order below \(k^2\).
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.iris.unict.it/retrieve/handle/20.500.11769/69842/23561/GMRVDM.pdf#page=4}.
+\end{thebibliography}
+\end{document}

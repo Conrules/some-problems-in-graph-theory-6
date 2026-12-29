@@ -1,0 +1,137 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Joint Realization of Four Coloring Parameters}{Joint Realization of Four Coloring Parameters}
+\paperabstract{We characterize the attainable quadruples of chromatic, Grundy, achromatic and pseudoachromatic numbers and isolate the exceptional connected case.}{graph coloring, simultaneous realization}
+
+\section{Introduction}
+
+Let \(\chi(G)\) and \(\Gamma(G)\) be the chromatic and Grundy numbers of \(G\), respectively. Thus \(\Gamma(G)\) is the largest number of colors in a greedy coloring, or equivalently in a proper coloring where each vertex sees every smaller color. A coloring is complete if an edge realizes each pair of distinct colors. The largest number of colors in a complete coloring is the pseudoachromatic number \(P(G)\), and requiring properness as well gives the achromatic number \(A(G)\). Every greedy coloring is complete, so \(\chi(G)\le\Gamma(G)\le A(G)\le P(G)\).
+
+Yegnanarayanan~\cite{ref1} asked whether every quadruple satisfying these inequalities and starting at two or more is realizable. We also characterize the quadruples realizable by connected graphs.
+
+\begin{theorem}
+For all integers \(2\le a\le b\le c\le d\) there is a finite simple graph \(G\) with \((\chi(G),\Gamma(G),A(G),P(G))=(a,b,c,d)\). Such a graph can be chosen connected if and only if \(a=b=2<c\) does not hold.
+\end{theorem}
+
+\section{The Bipartite Construction}
+
+Suppose first that \(a=2\). Put \(t=b-2\), \(s=c-t\ge2\), \(p=\lfloor s/2\rfloor\), \(q=\lceil s/2\rceil\) and \(m=\binom p2+\binom q2\). Delete a matching of size \(t\) from \(K_{t+p,t+q}\) to obtain \(H\). We call the endpoints of the deleted edges defective. Each of the remaining \(p+q\) vertices is adjacent to the whole opposite side. Let \(G_0\) be the disjoint union of \(H\) and \(m\) independent edges. Form \(G_{i+1}\) from \(G_i\) by adding a vertex adjacent to the entire opposite side of the bipartite component, alternating sides and leaving the \(m\) independent edges unchanged.
+
+A color in $H$ appearing on both shores in a proper coloring (a mixed color) is confined to the endpoints of one of the $t$ missing edges. Distinct mixed colors use distinct missing edges.
+
+\textbf{Chromatic and Grundy numbers.} Every $G_{i}$ is bipartite with an edge, so $\chi =2$. In a Grundy coloring of its $H$ component there can be at most one color occurring exclusively in each shore: a vertex with the greater of two such colors could not see the smaller one. Thus at most $t+2$ colors can occur. This remains true after adjoining independent $K_{2}$ components, since the Grundy number of a disjoint union is the maximum of its components' Grundy numbers (every color occurring in a component forces all smaller colors there). For the lower bound, assign one mixed color to each of the $t$ defective pairs, using colors $1,\allowbreak \cdots ,\allowbreak t$; assign color $t+1$ to all universal vertices on the left and $t+2$ to all universal vertices on the right. Every vertex sees each smaller color, proving $\Gamma =b$.
+
+\textbf{Achromatic number.} Use $t$ mixed colors on defective pairs as before, distinct colors on the $p$ left and $q$ right original universal vertices, and duplicate any corresponding shore color on the added vertices. The only missing pairs in $H$ are between two universal colors on the same shore. Use the $m$ separate edges for exactly these pairs. This establishes $A\ge t+p+q=c$.
+
+Conversely, suppose a proper complete $k$-coloring, $k>c$. Among its $k$ labels, at most $t$ are mixed in H. Assign each of the remaining labels to the shore where it occurs, and arbitrarily assign an absent label to either shore. Two such labels assigned to the same shore cannot occur together on any edge in H. If their counts on the two shores are $x,\allowbreak y$, then $x+y\ge k-t\ge s+1$. The number of missing pairs is at least $C(x,\allowbreak 2)+C(y,\allowbreak 2)$, minimized at a balanced split. The balanced minimum is strictly increasing for total $\ge 2$, so it is greater than $m$. Each separate edge can supply at most one missing pair, impossible. Thus $A=c$ for every $i$.
+
+\textbf{Initial pseudoachromatic number.} Suppose, seeking a contradiction, a complete coloring (not necessarily proper) of $G_{0}$ with $k=c+1$ colors. Excluding larger $k$ suffices: merging labels arbitrarily preserves pseudocompleteness, so any larger one would yield $k$. In $H$, of order $n_{H}=2t+s=c+t$, let $z$ labels occur exactly once and $h$ not occur at all. Since all others occur at least twice, $2h+z\ge 2k-n_{H}=s+2$.
+
+A singleton label on the left can meet at most $t+q$ other labels through its incident edges, and similarly one on the right meets at most $t+$p. Hence every singleton has at least $p$ missing pairs incident to its label. Each absent label has $k-1=c=t+s\ge 2p$ missing pairs incident to it. Counting missing pairs at most twice, $H$ is missing at least $p(z+2h)/2\ge p(s+2)/2$ distinct pairs. This is strictly greater than $m$: for $s=2p,\allowbreak m=p(p-1)$; for $s=2p+1,\allowbreak m=p^{2}$. Since only $m$ edges outside $H$ can supply missing pairs, contradiction. Therefore P$(G_{0})=c$.
+
+\textbf{Every final pseudoachromatic value.} For any graph $F$ and vertex $v$, \(P(F-v)\le P(F)\le P(F-v)+1\) provided $F-v$ is nonempty. For the first inequality, extend any coloring arbitrarily to $v$. For the second, remove the color of $v$ entirely by recoloring any remaining vertices of that color arbitrarily with surviving colors. No edge witnessing a pair of two surviving labels is lost. If P$(F)=1$ the inequality is immediate. Thus along the nested sequence $G_{i}$, P is nondecreasing and increases by at most one. Eventually each shore contains at least $d$ universal vertices, and all $d$ colors can be assigned among the universal vertices on each shore; every pair is witnessed by an edge. Consequently P$(G_{i})$ reaches $d$ at some finite index. The construction can be made fully effective by enumerating finite vertex partitions to find the first such index (no polynomial-time claim for this step). The index need not exceed $2d$, since alternating universal additions suffice. At this index all four desired parameters hold.
+
+\section{Connected Strengthening}
+
+If $t\ge 1$, modify $G_{i}$ as follows: replace the $m$ disjoint $K_{2}'s$ by $m$ pendant edges, one for each missing same-shore pair of the original $p$ or $q$ universal vertices, with its new leaf attached to one endpoint's universal vertex. Attach no leaves to defective vertices. The graph is connected: $H$ with $t\ge 1$ and $p,\allowbreak q\ge 1$ is connected, since a universal vertex exists in each shore. The upper and lower achromatic and initial pseudoachromatic arguments are unchanged: the only fact about the extra edges used by the bounds was their count $m$, and each can realize its designated missing pair by giving the leaf the color of the other universal vertex. The added universal vertices can use a same-shore color. Thus $A=c$ and P initially $c$, and P again increases to every $d$ as the universal sets expand.
+
+For the Grundy lower bound, use the coloring of $H$ already specified; assign every leaf the smallest color different from its parent's. The whole coloring is Grundy. To justify the upper bound, a leaf has color at most 2; a leaf of color 2 must have parent color 1. In particular, a vertex of $H$ of color greater than 2 cannot have a leaf neighbor of color 2 (nor any higher color). Every color $\ge 2$ occurring anywhere in the graph occurs in $H$: colors above 2 cannot occur on leaves; if color 2 were absent from $H$ then no $H$ vertex of color above 2 could see color 2 (the only possible other neighbors are leaves, which can be colored 2 only if their parent is 1). This would force all $H$ vertices to have color 1, contrary to the presence of an edge. Thus there are at most $t$ mixed colors $\ge 2$ in $H$ and at most one pure color $\ge 2$ per shore. Indeed two pure colors $\ge 2$ on one shore would require a vertex of the greater color to see the smaller; no $H$ neighbor can do that, and no leaf can do it either.
+
+Consequently $\Gamma \le t+3$. Equality would require exactly $t$ distinct mixed colors $\ge 2$ in $H$ (all defective pairs used), exactly two pure colors $\ge 2$, and color 1. If color 1 is absent in $H$, any defective endpoint could not see it, because defective endpoints have no leaves. If 1 occurs on only one shore, the defective endpoints of that shore again cannot see it. If 1 is mixed in $H$, it needs a missing-edge pair already occupied by a different mixed color. All cases contradict equality, since $t\ge 1$. Therefore $\Gamma \le t+2=b$ and equality holds.
+
+If $a=b=2,$ a connected graph of Grundy number 2 is complete bipartite. It is bipartite; if connected but not complete bipartite, a shortest path between nonadjacent vertices on opposite shores has length $\ge 3$, whose first four vertices induce a $P_{4}$. Such a $P_{4}$ has Grundy number 3, and Grundy number is monotone under induced embeddings by processing the induced subgraph first. Conversely every complete bipartite graph has Grundy number and achromatic number 2. Thus $c=2$ is necessary. If $c=2$, the construction above has $t=m=0$ and is a connected complete bipartite graph at every step, realizing each $d$. This proves the asserted connected spectrum at $a=2$.
+
+\section{General a by Clique Join}
+
+Reduce $(a,\allowbreak b,\allowbreak c,\allowbreak d)$ by subtracting $a-2$ from each, construct a bipartite graph $F$ as above, and take $J=K_{a-2}$ join $F$, interpreting $K_{0}$ as empty. The chromatic and achromatic numbers add because proper palettes of two joined factors are disjoint, and the cross pairs are all realized. Grundy also adds: restricting any Grundy coloring to a factor and relabeling its used colors in increasing order leaves a Grundy coloring, and concatenating the two factor colorings attains the sum.
+
+For pseudoachromatic number, join with $K_{r}$ increases P by exactly $r$. The lower bound uses disjoint optimal palettes of the clique and F. For any pseudocomplete coloring of the join, at most $r$ labels appear on the clique. All other labels must realize every pair inside F. Recolor vertices of $F$ bearing one of the clique labels arbitrarily with one of the other labels, if any; this leaves all witnessing pairs intact. Hence at most P$(F)$ labels do not occur on the clique, giving the upper bound. As $a\ge 3$ implies $r\ge 1$, the join is connected regardless of F. This finishes both classifications.
+
+For comparison, Chartrand et al.\ classified the connected triples \((\chi,\Gamma,A)\) in 2010, and Bacsó, Borowiecki, Hujter and Tuza determined their minimum order in 2015. The triples considered by Yegnanarayanan~\cite{ref2} omit the Grundy number. Here all four parameters are prescribed simultaneously.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.asiamath.org/issue1/vol3iss1/AM-1904-4102.pdf}.
+\bibitem{ref2} \url{https://www.researchgate.net/publication/226450904_The_Pseudoachromatic_Number_of_a_Graph}.
+\end{thebibliography}
+\end{document}

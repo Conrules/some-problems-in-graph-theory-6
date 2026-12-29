@@ -1,0 +1,199 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Variational Exponent for Irregular Loopless Multigraphs}{A Variational Exponent for Irregular Loopless Multigraphs}
+\paperabstract{Let \(f_n\) count loopless multigraphs with degree sequence \(1,\ldots,n\). We prove that \(\log f_n/n^2\) converges along the admissible orders, give a variational formula for the limit \(c\), and show that \(0.401<c<0.426\). In particular \(e^c>\sqrt2\), disproving a conjecture of Atkins, Sárközy and Selkow.}{multigraph, irregularity, enumeration}
+
+\section{Introduction}
+
+Let \(f_n\) count isomorphism classes of loopless multigraphs with degree sequence \(1,\ldots,n\). Since the degrees are distinct, labeling each vertex by its degree identifies these graphs with symmetric nonnegative integer matrices having zero diagonal and row sums \(1,\ldots,n\). We take \(n\equiv0,3\pmod4\), as the sum of the degrees must be even. Atkins, Sárközy and Selkow~\cite{ref1} conjectured that \(f_n^{1/n^2}\to\sqrt2\).
+
+Put \(h(z)=(1+z)\log(1+z)-z\log z\) for \(z>0\), with \(h(0)=0\). For \(k\ge2\), let \(U_k\) be the maximum of
+
+\[
+\frac1{2k^2}\sum_{r,s=1}^k h(Z_{rs}),\quad
+Z_{rs}=Z_{sr}\ge0,\qquad \frac1k\sum_s Z_{rs}\le\frac r k.
+\]
+
+Define \(L_k\) by replacing \(r/k\) by \((r-1)/k\). Diagonal entries here represent block averages, so they are unrestricted by the exclusion of loops.
+
+\begin{theorem}
+The limit \(c=\lim_{n\to\infty}(\log f_n)/n^2\) exists and satisfies \(L_k\le c\le U_k\) and \(0\le U_k-L_k\le h(2/k)/2\). Moreover, \(0.401<c<0.426\).
+\end{theorem}
+
+We first obtain the lower bound \(L_k-h(1/(2k))/2\), which already suffices for convergence because both error terms tend to zero. The continuum formulation then gives the stronger lower bound \(L_k\).
+
+\section{Elementary Entropy Facts}
+
+A nonnegative integer random variable $X$ of mean $z$ has entropy $H(X)\le h(z)$. Indeed compare its law to geometric probabilities P$(G=j)=z^{j}/(1+z)^{j+1}$, whose negative expected log under $X$ equals $h(z)$, and use nonnegativity of relative entropy. If $z=0,\allowbreak X=0$. Entropy of a vector is at most the sum of marginal entropies. These facts are elementary and we credit the standard maximum-entropy principle; no modern asymptotic enumeration theorem is assumed. The function $h$ is increasing and concave with $h(0)=0$, so $h(a+b)\le h(a)+h(b)$.
+
+\section{Upper Bound}
+
+Let $X$ be a uniform random irregular multigraph on degree-labeled vertices $1,\allowbreak \cdots ,\allowbreak n$. Write $M_{ij}=E X_{ij},\allowbreak i\ne j,\allowbreak M_{ii}=0$. Its expected row sums are exactly $i$. Consequently
+
+\[ \ln  f_{n} = H(X) \le  \sum _{i<j} h(M_{ij}). \]
+
+Turn $M$ into a symmetric nonnegative step function $W_{n}$ on $[0,\allowbreak 1]^{2}$, constant $M_{ij}$ on intervals ($(i-1)/n,\allowbreak i/n]\times ((j-1)/n,\allowbreak j/n]$. Then its row integral is $i/n$ on the ith interval, $i/n\le x+1/n$ there, and $\ln  f_{n}/n^{2}\le (\frac{1}{2})\int h(W_{n})$. Averaging $W_{n}$ over the $k^{2}$ equal rectangular blocks yields a symmetric matrix $Z^{n}$, with row means $\le r/k+1/n$, by integrating the row bound. Jensen bounds the integral by the objective for $Z^{n}$. For fixed $k$, all entries are $\le k+o(1)$ and any convergent subsequence has a feasible limit for $U_{k}$. Continuity proves limsup $\le U_{k}$.
+
+Alternatively Jensen on the whole square and $\int W_{n}=(n+1)/(2n)$ yields limsup $\le h(\frac{1}{2})/2$.
+
+\section{Lower Bound with Exact Degree Repair}
+
+Fix $k\ge 2,\allowbreak \eta \in (0,\allowbreak 1)$. Choose an optimal $L_{k}$ matrix $Z$ (compact feasible set, continuous objective). Every row budget is attained: if row $r$ is deficient, increase $Z_{rr}$, strictly increasing the objective without changing any other row. In particular first row is identically zero. Partition vertices of degrees $i$ into bins $B_{r}$ by $(r-1)/k < i/n \le r/k$. Each bin size is $n/k+O(1)$. For every unordered pair $i,\allowbreak j$ of different vertices in bins $r,\allowbreak s$ draw independent geometric $X_{ij}$ of mean $(1-\eta )Z_{rs}$. If the mean is zero, put $X_{ij}=0$.
+
+For fixed $k,\allowbreak \eta$ all means belong to a fixed finite set bounded from above. Degrees $D_{i}$ have expectations
+
+\[ E D_{i}=(1-\eta )n(r-1)/k + O_{k}(1) \]
+
+(the omitted self-loop adjusts by at most a constant). In bin$1 D_{i}=0$. In every other bin there is slack $i-ED_{i}\ge \eta  n/k-O_{k}(1)$. Independent geometric variables with bounded means have a common exponential moment near zero; Taylor expansion gives $E \exp (t(X-$EX$))\le \exp$ (Ct$^{2}$) for sufficiently small fixed $|t|$, with $C$ independent of $i,\allowbreak j,\allowbreak n$. Chernoff bound, choosing fixed sufficiently small $t>0$, proves P$(D_{i}>i)\le \exp (-c_{k,\allowbreak \eta }n)$, so all degree inequalities hold with probability $1-o(1)$.
+
+The total sampled degree sum has expectation
+
+\[ \sum _{i} E D_{i}=(1-\eta )n^{2}(k-1)/(2k)+O_{k}(n). \]
+
+Its variance is $O_{k,\allowbreak \eta }(n^{2})$, since it is twice the sum of independent bounded-variance edge variables. Chebyshev implies deviation $o(n^{2})$ with probability $1-o(1) ($e.g. $n^{(\frac{3}{2})}$). Therefore the residual degrees $R_{i}=i-D_{i}$ are all nonnegative, and simultaneously
+
+\[ \Sigma  R_{i}=n^{2}(1/k+\eta (1-1/k))/2+o(n^{2}). \]
+
+For the allowed residues of $n$ this sum is even, since both exact target and sampled degree sums are even. It is $\Omega (n^{2})$ and $\max  R_{i}\le n$, hence $\max  R_{i}\le \Sigma R_{i}/2$ for sufficiently large $n$.
+
+Any nonnegative integer list of even $\sum  S$ with $\max \le \frac{S}{2}$ is the degree sequence of a loopless multigraph: if $S>0$, take two largest positive residual degrees, reduce each by one and place an edge between them. The new maximum is $\le (S-2)/2$, since any degree equal to $\frac{S}{2}$ was among the largest two; iterate. Thus every sampled graph meeting these events can be repaired by adding a loopless multigraph, with at most
+
+\[ B=n^{2}(1/k+\eta (1-1/k))/4+o(n^{2}) \]
+
+edges. Use a deterministic degree-repair tie rule.
+
+There are $\exp (n^{2} F_{k}((1-\eta )Z)-o(n^{2}))$ admissible sample outcomes, where $F_{k}$ is the objective. To see this, let $Y=-$ln P$(X),$ a sum of independent random variables, one for each unordered pair with positive mean. Its expectation is $\Sigma h((1-\eta )Z_{rs})=n^{2}F_{k}((1-\eta )Z)+O_{k}(n)$. Because there are only finitely many possible geometric means for fixed $k,\allowbreak \eta$, its variance is $O(n^{2})$; zero-mean edges give constant zero. Chebyshev yields a typical event of probability $1-o(1)$ on which $Y\ge\mathbb E Y-n^{3/2}$. Intersect with the degree events; each outcome then has probability $\le \exp (-$EY$+n^{(\frac{3}{2})}$). This proves the count.
+
+For any given repaired graph, each preimage is determined by the added edge multiplicities, a vector of $N=\binom{n}{2}$ nonnegative integers of sum at most B. Thus the number of preimages is at most $\binom{N+\lfloor B\rfloor}{\lfloor B\rfloor}$. Stirling or the elementary binomial entropy bound gives its logarithm$/n^{2}$ at most
+
+\[ (\frac{1}{2})h((1/k+\eta (1-1/k))/2)+o(1). \]
+
+The repaired outcomes are distinct degree-labeled irregular multigraphs. Dividing the typical count by this bound, then taking liminf and $\eta \downarrow 0$, proves the claimed lower bound.
+
+\section{Width of the Intervals, and Exact Limit}
+
+For $U_{k}$ take an optimal Z. Put $a_{r}=(r-1)/r$ and $W_{rs}=a{_{ra}}_{s} Z_{rs}$. Since $W\le a_{r} Z$ rowwise, $W$ is feasible for $L_{k}$. The mean removed mass is
+
+\[ (1/k^{2})\sum (Z_{rs}-W_{rs}) \]
+
+\[ \le  (1/k^{2})\Sigma [(1-a_{r})+(1-a_{s})]Z_{rs} \]
+
+\[ \le  (2/k)\sum _{r} (1-a_{r})(r/k) = 2/k. \]
+
+By symmetry, subadditivity of $h$ and Jensen,
+
+\[ U_{k}-L_{k} \le  F_{k}(Z)-F_{k}(W) \]
+
+\[ \le  (1/(2k^{2}))\Sigma  h(Z_{rs}-W_{rs}) \le  h(2/k)/2. \]
+
+So the gap between the limsup and liminf is at most $(h(2/k)+h(1/(2k)))/2\to 0$. This also gives computable intervals for the limit without any unknown compactness or graphon regularity. Each finite optimum can itself be approximated effectively: take rational grids for all symmetric independent coordinates, rounding down a feasible real matrix preserves nonnegativity and all row upper bounds; uniform continuity on the compact cube $[0,\allowbreak k]{^{k}}^{2}$ and rational log bounds give converging lower and upper certificates. Enumerative rational optimization may be slow, but arbitrariness of precision is genuine.
+
+Our variational formula can equally be described as the supremum of $\frac{1}{2}\int h(W)$ over symmetric nonnegative measurable functions $W$ with row integral $x$ a.$e$. Indeed any such function yields block averages feasible $U_{k}$. Conversely take $L_{k}$ optimizer as a balanced step graphon with mean row $(r-1)/k$. Add the nonnegative product kernel $d(x)d(y)/\int d$, where $d(x)=x-(r-1)/k$ on interval $r$; this restores row integral $x$ and increases entropy. Since $L_{k}-U_{k}\to 0$, the supremum equals the limit. (No need to prove attainment of this continuum supremum.)
+
+\section{Strict Rational Contradiction to Sqrt(2)}
+
+The kernel $W(x,\allowbreak y)=2$xy has exactly marginal $x$. Since $h$ increases, its integral is bounded below by the lower Riemann sum from the $16\times 16$ equal partition:
+
+\[ c\ge\frac1{2\cdot16^2}\sum_{i,j=0}^{15}h\left(\frac{2ij}{16^2}\right). \]
+
+The supplied verify.py uses exact rational arithmetic for the logarithm bounds. It certifies this lower sum $>\frac{37}{100}$; separately ln$\frac{2}{2}<\frac{35}{100}$. No floating-point quantity is needed for the negative answer. As a numerical guide, actual rank-one integral is $\sim 0.4112556$, so $\exp (c)\ge \sim 1.5087$; the certified weaker 0.37 yields $\exp (c)>1.447$.
+
+\subsection{Additional Rigorous Numerical Bracket}
+
+For any $0<a<1$, put $q(x)=$ax. The geometric entropy inequality (relative entropy against geometric parameter $q(x)q(y)$) gives
+
+\[ h(z) \le  -z \ln (q(x)q(y)) - \ln (1-q(x)q(y)). \]
+
+For feasible continuum $W$, integrating and using its marginal yields
+
+\[ c \le  \frac{1}{4} - (\ln  a)/2 + (\frac{1}{2}) \sum _{j\ge 1} a^{2j}/(j(j+1)^{2}). \]
+
+The integral of $x \ln  x$ is $-\frac{1}{4}$; the series follows from monotone expansion of $-\ln (1-a^{2}$xy). At $a=\frac{97}{100},$ a rational truncation and tail bound ($j>100$ use denominator $\ge 101\cdot 102^{2}$ and geometric tail) certify this $<\frac{426}{1000}$. The same rank-one lower sum with $k=64$ certifies $c>\frac{401}{1000}$. These bounds give a convenient rigorous interval $0.401<c<0.426$, in addition to the arbitrary-precision formula. The continuum characterization also improves the final finite bracket to $L_{k}\le c\le U_{k}$.
+
+For related applications of maximum entropy, Barvinok–Hartigan arXiv:0910.2497 and 1003.0356 use the geometric/Bernoulli maximum-entropy approach with additional hypotheses for precise enumeration; Greenhill–McKay arXiv:1303.4218 concerns sparse multigraph enumeration requiring max degree $o(M^{(\frac{1}{3})})$, outside the present $d_{i}=i$ regime. Greenhill–McKay uniform-row-sum symmetric integer matrix enumeration (J. Austral. Math. Soc. 2013) is regular, not this degree profile. Our proof explicitly gives only leading logarithmic asymptotics, and does not claim new general maximum-entropy methods.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://web.cs.wpi.edu/~gsarkozy/Cikkek/11.pdf}.
+\end{thebibliography}
+\end{document}

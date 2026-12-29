@@ -1,0 +1,161 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Two Visibility Conditions in Random Sector Graphs}{Two Visibility Conditions in Random Sector Graphs}
+\paperabstract{We answer two questions of Díaz, Sanwalani, Serna and Spirakis. In the semicircular model the largest set of mutually visible points has size asymptotic to \(\frac{\log n}{3\log\log n}\). For fixed aperture below \(\pi\), under ordinary adjacency the clique number and chromatic number are both asymptotic to \(\frac{\log n}{\log\log n}\). A common occupancy argument gives both lower bounds.}{random sector graph, clique number, chromatic number}
+
+\section{Introduction}
+
+Choose \(n\) independent uniform points in the unit square. Give each point an independent uniform direction and a sector of aperture \(\alpha\) and radius \(r=\sqrt{\log n/n}\) centred on that direction. A point sees a second point if the latter lies in its sector. In \(G_\alpha\) two points are adjacent if at least one sees the other. In \(H_\alpha\) they must see each other.
+
+Díaz, Sanwalani, Serna and Spirakis~\cite{ref1,ref2} asked about mutual visibility at the transition angle \(\pi\) and the ratio of the chromatic and clique numbers for narrower sectors. Write \(L=\log n\), \(l=\log L\) and \(K=L/l\). We prove that, with probability tending to one,
+
+\[ \omega(H_\pi)=\left(\frac13+o(1)\right)K,\qquad
+\omega(G_\alpha)=(1+o(1))K,\qquad
+\chi(G_\alpha)=(1+o(1))K \]
+
+for each fixed \(0<\alpha<\pi\) in the last two assertions.
+
+\section{A Common Lower Bound}
+
+\begin{lemma}
+Fix \(a>1\), \(0<\epsilon<1/(a-1)\) and \(k=\lfloor(1/(a-1)-\epsilon)K\rfloor\). Suppose there are at least \(c_0r^{-2}\) disjoint regions, each containing \(k\) disjoint sets of positions and directions of probability at least \(c_1r^2/k^a\) each, where \(c_0,c_1>0\) are fixed. With probability tending to one there is a region in which all \(k\) sets are occupied.
+\end{lemma}
+
+\textit{Proof.} First take a Poisson number of points with mean \(n/2\). The counts in the prescribed sets are independent. Since \(L/k^a\to0\), each set is occupied with probability at least \(cL/k^a\) for some \(c>0\). Thus the probability of success in one region is at least
+
+\[ (cL/k^a)^k=\exp\{k(\log L-a\log k+O(1))\}=n^{-1+(a-1)\epsilon+o(1)}. \]
+
+The product of this bound and the number of regions tends to infinity. By independence the probability of no success tends to zero. Coupling to the first points of an infinite independent sequence gives the result for \(n\) points, since the Poisson count exceeds \(n\) with probability tending to zero and occupancy persists when points are added.
+
+For ordinary adjacency take \(a=2\). In each of \(\Theta(r^{-2})\) disjoint squares of side \(r/2\), place \(k\) small squares of side \(c_\alpha r/k\) at horizontal spacing \(r/(3k)\), and require directions within \(\alpha/8\) of east. For \(c_\alpha\) sufficiently small, the direction of any segment from a left square to a right square is within \(\alpha/4\) of east, and its length is less than \(r\). Thus all chosen points form a clique in \(G_\alpha\). Each prescribed set has probability \(\Theta_\alpha(r^2/k^2)\).
+
+For mutual visibility take \(a=4\).
+
+In each of order \(r^{-2}\) disjoint disks of radius \(r/3\), prescribe $k$ boxes in position and direction. Put \(R=r/6\). For box $j$ the radial distance differs from $R$ by at most \(R/(100k^2)\), the polar angle differs from \(2\pi j/k\) by at most \(1/(10k)\), and the viewing direction differs from inward radial by at most \(1/(100k)\). Each mass is of order \(r^2/k^4\). All distances are less than $r$. For two chosen points at smaller angular separation $t$ we have \(t\ge6/k\). The inward projection of their displacement is at least \(R(1-\cos t)-2R/(100k^2)\), while changing direction costs at most \(R(t+2/(100k^2))/(100k)\). Since \(1-\cos t\ge 2t^2/\pi^2\), both projections stay positive.
+
+The lemma applies to these disks since the angular intervals are disjoint. We obtain the two asserted lower bounds by letting \(\epsilon\) be arbitrarily small.
+
+\section{Mutual Visibility at the Semicircle}
+
+Consider a specified set of \(k\) mutually visible points. With probability one no pair lies on the boundary line of a semicircle.
+
+The set is in convex position since a supporting line through each point strictly separates the others from its backward half-plane. At a vertex with interior angle a the admissible axial directions have angular measure \(\pi-a\). The exterior angles sum to \(2\pi\), so the conditional probability is at most \(k^{-k}\) by arithmetic-geometric means.
+
+A family of \(O(r^{-2})\) squares of side $3r$ covers all possible sets of diameter $r$, by taking a mesh of spacing $r$ and adjoining neighboring cells. Valtr's formula for convex position of $k$ independent uniform points in a square gives probability
+
+\[  \left(\binom{2k-2}{k-1}/k!\right)^2\le(C/k)^{2k}.  \]
+
+For boundary squares enlarge the domain of integration to the full square. The chance of a mutual clique of size $k$ is therefore at most
+
+\[  Cr^{-2}\binom nk(9r^2)^k(C/k)^{2k}k^{-k} \le\exp\{L+k(\log L-4\log k+O(1))+O(l)\}.  \]
+
+This tends to zero for \(k=\lceil(1/3+\epsilon)L/l\rceil\).
+
+\section{Coloring Narrow Sectors}
+
+We give an upper bound on \(\chi(G_\alpha)\), which also bounds \(\omega(G_\alpha)\). Fix \(0<\alpha<\pi\) and \(0<\epsilon<1\).
+
+Partition directions into a constant $J$ of intervals so narrow that the union of directions visible from each class has width less than \(\pi\). Rotate each class to make its middle direction horizontal. For sufficiently small fixed $c$, the strict order
+
+\[  i\prec j\quad\Longleftrightarrow\quad y_j-y_i>0,\quad |x_j-x_i|<c(y_j-y_i)  \]
+
+has only nonadjacent comparable pairs. Transitivity follows by addition. Let $D$ on a region be the sum of the widths of these orders. Dilworth's theorem colors that region in at most $D$ colors.
+
+In a square of side \(O(r)\), specified $k$ labels forming an antichain in one class have probability at most \((Cr^2)^k\exp(-k\log k+O(k))\). Indeed enlarge the rotated region to an axis-aligned square and order the positions by horizontal coordinate. Consecutive vertical differences cannot exceed the horizontal gaps divided by $c$. Conditional integration of successive vertical positions gives a product of gap lengths times fixed constants in rescaled coordinates. Their sum is bounded, giving the estimate by arithmetic-geometric means. For arbitrary classes sum over at most \(J^k\) assignments and use \(\sum k_i\log k_i\ge k\log(k/J)\). Taking all label sets gives
+
+\[  \Pr(D\ge k)\le\exp\{-k\log(k^2/\log n)+O(k)\}.  \]
+
+For $q$ disjoint cells simultaneously the exponent multiplies by $q$, since the witnesses use disjoint labels and there are at most \(\binom nk^q\) assignments. At \(k=\lceil aK\rceil\) this bound is \(n^{-qa+o(1)}\).
+
+\subsection{Combining the Cells}
+
+Use cells of side $\frac{r}{2}$, adjoining indices within three in both coordinates. The resulting graph has degree at most 48 and includes every possible cross-cell edge. Call a cell bad at width at least \(\lceil\delta K\rceil\). Any connected $q$-cell set can be encoded by a starting cell and a depth-first traversal of at most $2q$ steps. For fixed \(q>3/\delta\) the simultaneous estimate excludes all connected bad $q$-sets with high probability. Each bad component then fits in a square of side \(O_q(r)\) about one of the cells. By the single-square estimate all such enlarged squares have width below \(\lceil(1+\epsilon/3)K\rceil\) with high probability. Use one palette for all bad components, which have no intervening edges. The remaining cells need just sixteen more palettes of size \(\lceil\delta K\rceil\), indexed by their two coordinates modulo four. Take \(\delta=\epsilon/64\).
+
+The total number of colors is at most \(\lceil(1+\epsilon/3)K\rceil+16\lceil\delta K\rceil\le(1+\epsilon)K\) for all sufficiently large \(n\). This completes the proof.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.tcs.2005.09.050}{doi:10.1016/j.tcs.2005.09.050}.
+\bibitem{ref2} \url{https://upcommons.upc.edu/server/api/core/bitstreams/88ead310-864c-40f3-8244-860e3a7ec9ac/content}.
+\end{thebibliography}
+\end{document}

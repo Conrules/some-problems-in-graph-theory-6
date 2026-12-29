@@ -1,0 +1,292 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Strictly Dominating Cliques in Random and Deterministic Graphs}{Strictly Dominating Cliques in Random and Deterministic Graphs}
+\paperabstract{We determine the threshold for the existence of a clique \(S\) in \(G(n,p)\) such that every vertex outside \(S\) is adjacent to more than \(\alpha|S|\) vertices of \(S\). At the critical probability the clique exists with high probability. For each fixed rational \(0<\alpha<1\), we also establish NP-completeness and parameterized hardness.}{dominating clique, random graph}
+
+\section{Introduction}
+
+For \(0<\alpha<1\), an \(\alpha\)-threshold dominating clique in a graph \(G\) is a clique \(S\) such that each vertex outside \(S\) has strictly more than \(\alpha|S|\) neighbors in \(S\). In Section 6, Gao~\cite{ref1} asked for the threshold in \(G(n,p)\) and for the complexity of the decision problem. We answer both questions.
+
+\section{The Random Threshold}
+
+For \(0<p<1\), put \(L=-\log p\) and let
+
+\[
+D(\alpha\Vert p)=\alpha\log\frac{\alpha}{p}+(1-\alpha)\log\frac{1-\alpha}{1-p}.
+\]
+
+There is a unique \(p_c\in(\alpha,1)\) satisfying \(2D(\alpha\Vert p_c)=-\log p_c\). Indeed, the derivative of \(D(\alpha\Vert p)\) with respect to \(p\) is \((p-\alpha)/(p(1-p))\). Hence the left side increases from zero to infinity and the right side decreases to zero.
+
+\textbf{Theorem.} For fixed \(0<p<1\), the probability that \(G(n,p)\) has an \(\alpha\)-threshold dominating clique tends to zero if \(p<p_c\) and to one if \(p\ge p_c\).
+
+In particular at $\alpha =\frac{1}{2},\allowbreak 2D=\log (1/[4p(1-p)])$, giving $p_{c}=\frac{3}{4}$. Gao's Theorem 1 therefore yields a one-interval-per-directed-edge routing scheme with additive stretch at most 1 for every fixed $p\ge \frac{3}{4}$ whp, improving the original sufficient probability $>0.765$. The completely shortest-path one-interval problem has not been resolved by this implication.
+
+All logarithms are natural.
+
+\subsection{Estimates for Ordinary Cliques}
+
+For any $p$ in a compact subinterval of (0,1), define
+
+\[
+R=R_n(p)=\frac2L\left(\log n-\log\log n+\log\frac L2+1\right)+1.
+\]
+
+For $k=R+O(1)$, ordinary $k$-clique count expectancy $M_{k}=\binom{n}{k}p^{\binom{k}{2}}$ satisfies
+
+\[
+\log M_k=(R-k)\log n+O(\log\log n).\tag{A}
+\]
+
+This follows from Stirling: $\log  M_{k}=k[\log  n-\log  k+1-(\frac{L}{2})(k-1)]-(\frac{1}{2})\log (2\pi k)+O(1/k+k^{2}/n)$, and substituting R. All error estimates below are uniform on compact subintervals of fixed probabilities and bounded $k-R$.
+
+In particular whp no clique has size $\ge \lceil R+1\rceil$, by first moment and heredity. For $k=\lfloor R-2\rfloor ,\allowbreak M_{k}\ge n^{(2+o(1))}$. In the second moment of ordinary $k$-cliques, the overlap $j$ of two uniform $k$-subsets contributes
+
+\[
+B_j=\Pr(J=j)p^{-\binom j2}=\frac{\binom kj\binom{n-k}{k-j}}{\binom nk}p^{-\binom j2}.
+\]
+
+For $1\le j\le \lfloor \frac{k}{2}\rfloor$, the hypergeometric factor is at most $(k^{2}/n)^{j}$ by union over $j$-subsets of the first set. The log of $(k^{2}/n)^{j} \exp (L j(j-1)/2)$ is convex in $j$, attaining maximum on that interval at 1 or $\lfloor \frac{k}{2}\rfloor$; the values are $O(k^{2}/n)$ and $\exp (-\Omega ((\log  n)^{2}))$, respectively. So the whole contribution is $n^{(-1+o(1))}$. For $j>\lfloor \frac{k}{2}\rfloor$, put $s=k-j$, and reexpress
+
+\[
+M_k B_j=\binom ks\binom{n-k}s p^{s(2k-s-1)/2}\le(kn)^s\exp(-Ls(2k-s-1)/2).
+\]
+
+The $s=0$ term is exactly 1. For $1\le s\le \lceil \frac{k}{2}\rceil$, the logarithm is again convex and endpoint values are $n^{(-1+o(1))}$ and $\exp (-\Omega ((\log  n)^{2}))$; hence the sum over $s\ge 1$ is $o(1)$. Together
+
+\[ \sum _{j\ge 1} B_{j} = n^{(-1+o(1))}+M_{k}^{-1}(1+o(1))=n^{(-1+o(1))} \]
+
+\[ (B) \]
+
+for $k=\lfloor R-2\rfloor$. The separate high-overlap contribution is $M_{k}^{-1}(1+o(1))$ also for any $k=R-s$ with $s$ bounded, as used in the appendix.
+
+\subsection{Failure Probability at One Outside Vertex}
+
+For $p>\alpha$ let $f_{k}=$P(Bin$(k,\allowbreak p)\le \lfloor \alpha k\rfloor$), precisely the failure of the strict threshold. For all integers $k\ge 1$,
+
+\[
+f_k=\Theta_{p,\alpha}(k^{-1/2}\exp(-kD(\alpha\Vert p))).\tag{C}
+\]
+
+Uniform constants hold when $p$ varies in a compact neighborhood above $\alpha$. The binomial term at $\lfloor \alpha k\rfloor$ has this order by Stirling and bounded fractional-part correction in the exponential. Terms preceding it are bounded by a geometric series because the ratio at and below $\lfloor \alpha  k\rfloor$ is at most $\alpha (1-p)/[(1-\alpha )p]<1$. Increase constants for finitely many small $k$. For $p\le \alpha ,\allowbreak f_{k}$ is bounded below by a positive constant uniformly in $k$, by monotonicity in $p$ and the ordinary CLT at $p=\alpha$ for $k\to \infty$.
+
+For a fixed $k$-set $C$, its clique event, depending on internal edges, is independent of the external row events. Its probability of satisfying both is
+
+\[
+p^{\binom k2}(1-f_k)^{n-k}.\tag{D}
+\]
+
+\subsection{Negative Fixed-Density Side}
+
+If $p\le \alpha$, all clique sizes of order at most $\log  n$ give a conditional success probability $\exp (-\Omega (n))$, beating even the $n^{k}$ candidates. If $\alpha <p<p_{c}$, then $2D/L<1$. For every $k\le \lceil R+1\rceil , (C)$ implies $n f_{k}\ge n^{\delta }$ for a fixed $\delta >0$ and sufficiently large $n$, since $k\le 2 \log  n/L+O($loglog $n$). Conditional success probability is at most $\exp (-(n-k)f_{k})$, hence again the $n^{k}$ candidate sum tends to zero. Larger clique sizes are absent whp by $(A)$.
+
+\subsection{Positive Side Including Equality}
+
+Let $k=\lfloor R-2\rfloor$. If $p>p_{c}$ then $n f_{k}=o(1)$ by $(C)$; if $p=p_{c}$, substitute $D=\frac{L}{2}$ in $R$ to get $n f_{k}=\Theta (\sqrt{\log  n})$. Thus in either case $n f_{k}=o(\log  n)$.
+
+Let $X$ count actual $\alpha$-threshold dominating $k$-cliques. Its expectation is $M_{k}(1-f_{k})^{n-k}$. Two $k$-sets $S,\allowbreak T$ with overlap $j$ have probability $p^{2\binom{k}{2}-\binom{j}{2}}$ of both inducing cliques. Condition on both clique events. Edges from outside $S$ union $T$ to each candidate are uninspected; independent rows for different external vertices remain. For $j=0$, the two row tests at each exterior vertex use disjoint edges, giving joint success probability $\le (1-f_{k})^{2(n-2k)}$; we simply ignore the additional cross-dominating tests on $S,\allowbreak T$ themselves, which can only increase an upper bound. Dividing by the two separate dominating probabilities, the multiplicative factor is $\le (1-f_{k})^{-2k}=1+o(1)$.
+
+For $j\ge 1$, retain only the necessary domination tests into $S$ for vertices outside $S$ union T. The corresponding ratio is bounded by $(1-f_{k})^{-(n-j)} \le  \exp (O(n f_{k}))=n^{o(1)}$. This deliberately coarse bound suffices because the ordinary-clique overlap sum $(B)$ is $n^{(-1+o(1))}$. Consequently
+
+\[
+\frac{\mathbb E X^2}{(\mathbb E X)^2}\le\Pr(J=0)(1+o(1))+n^{o(1)}\sum_{j\ge1} B_j=1+o(1).
+\]
+
+By the second moment inequality P$(X>0)\ge (E X)^{2}/E X^{2}\to 1$. The lower boundary $p=p_{c}$ therefore belongs to the positive side, a point not contained in the old strict-positive theorem.
+
+\section{Leading Finite-Size Displacement}
+
+For fixed $\alpha$, let $p_{n}\to p_{c}(\alpha )$, and use $n$-dependent $L,\allowbreak D$,R. Put
+
+\[
+\Delta_n=1-\frac{2D}{L},\qquad H_n=\frac{\Delta_n\log n}{\log\log n}.
+\]
+
+For every fixed $\varepsilon >0$, existence holds whp if $H_{n}\le \frac{1}{2}-\varepsilon$ eventually and fails whp if $H_{n}\ge \frac{1}{2}+\varepsilon$ eventually. This locates the transition at leading scale loglog $n/\log  n$ below limiting $p_{c}$.
+
+For $k=\lfloor R-2\rfloor , (C)$ uniformly yields
+
+\[
+nf_k=\Theta\left(n^{\Delta_n}(\log n)^{1/2-\Delta_n}\right),\tag{E}
+\]
+
+where $\Theta$ constants are uniform near $p_{c} (k-R$ bounded). Hence $H_{n}\le \frac{1}{2}-\varepsilon$ gives $n f_{k}=o(\log  n)$, and the positive second moment argument applies unchanged.
+
+For the negative side, put $K=\lceil R+1\rceil$. Whp no clique of size $\ge K$ by $(A)$. For $k\le K-1$ write $s=K-1-k\ge 0$. By $(C)$ and $k\le O(\log  n)$,
+
+\[
+nf_k\ge c n^{\Delta_n}(\log n)^{1/2-\Delta_n}\exp(Ds)
+\]
+
+\[ \ge  (\log  n)^{1+\varepsilon /2} \exp (D s)                           (F) \]
+
+eventually when $H_{n}\ge \frac{1}{2}+\varepsilon$, reducing $\varepsilon$ slightly to absorb constants and the $\Delta _{n}$ correction $(\Delta _{n}\to 0)$. Its expected ordinary cliques obey
+
+\[
+\log M_k\le k\log n-\frac{Lk(k-1)}2\le O((s+\log\log n)\log n).
+\]
+
+The negative exponent from $(n-k)f_{k}$ is larger uniformly in $s\ge 0$: $\exp (D s)/(s+$loglog $n$) is bounded below by $c'/$loglog $n$ for $D$ bounded away from zero, and $(\log  n)^{\varepsilon /2}/$loglog $n\to \infty$. Thus the expected count of good cliques of all $k<K$ tends to zero. This proves the displacement statement. It does not assert a limiting law inside the narrower critical window. In terms of $p_{n}$, since the derivative of $2D/L$ at $p_{c}$ is positive, the displacement coefficient is equivalently $-1/[2(2D/L)'(p_{c})]$ times loglog $n/\log  n$.
+
+\section{Decision Complexity for the Fractional Threshold}
+
+Fix a rational $\alpha =a/d$ in lowest terms, $0<a<d$. The exact-size decision problem asks whether $G$ contains an $\alpha$-threshold dominating clique of size $K$, with $K$ its parameter. The unconstrained existence problem is NP-complete, even connected; exact-size and size-at-most-$K$ variants are $W[2]$-complete in parameter $K$.
+
+\subsection{Forcing Every Group: Integer Guard Argument}
+
+Reduce from Set Cover with budget $k\ge 1$, universe $U$, and nonempty family of subsets. Trivial empty or malformed instances can be decided separately. Pick $M=O_{\alpha }(k+1)$, large enough that
+
+\[
+aM\equiv-1\pmod d,\quad P=\lfloor\alpha M\rfloor\ge1,\quad M-P\ge k,\quad M-1>\alpha M.
+\]
+
+Such $M$ exists since $\gcd (a,\allowbreak d)=1$ and the congruence class recurs every $d$ integers. Put $b=$P$+1=\alpha M+1/d$. Form a complete multipartite core on $M$ nonempty groups, with no edges within each group:
+
+\entry{$k$ real choice groups, each containing one vertex for each set in the given family,}
+
+\entry{P singleton padding groups,}
+
+\entry{$M-k-$P singleton dummy groups.}
+
+Every two vertices of distinct core groups are adjacent. Add $M$ classes of forcing guards, each comprising two vertices (nonadjacent twins). All guards, including the further guards below, are mutually independent. The $j$-th forcing guard class is adjacent to exactly the vertices in the $b$ consecutive core groups $j,\allowbreak j+1,\allowbreak \ldots ,\allowbreak j+b-1$ (indices modulo $M$). Thus every core group appears in exactly $b$ forcing neighborhoods.
+
+Suppose an $\alpha$-threshold dominating clique $C$ chooses I core groups, one representative in each. It contains at most one guard. In every forcing guard class at least one twin is outside $C$; neither is adjacent to any guard vertex. The number of its neighbors in $C$ is just the number of chosen core groups lying in its cyclic interval. Summing over the $M$ guard classes, the mean is bI$/M$.
+
+If $I<M$, then
+
+\[
+\frac{bI}M=\alpha I+\frac{I}{dM}<\alpha I+\frac1d\le\lfloor\alpha I\rfloor+1.
+\]
+
+The last inequality holds because the fractional part of the rational $\alpha I$ is at most $(d-1)/d$, INCLUDING the case where $\alpha I$ is integral. The strict threshold requires each guard's integer neighbor count to be at least $\lfloor \alpha |C|\rfloor +1\ge \lfloor \alpha I\rfloor +1$. The mean inequality is a contradiction. This also handles $I=0$ (including empty candidate or one guard), as average zero lies below the required positive count. Thus every such clique must choose all $M$ core groups. Inclusion of a guard cannot weaken this forcing argument.
+
+\subsection{Set-Cover Guards and Correctness}
+
+For each element $u\in U$ add another pair of nonadjacent twin guards. Each is adjacent exactly to all P padding vertices and those real choice vertices in the $k$ real groups whose associated sets contain $u$. It has no dummy or other guard neighbor.
+
+If a threshold-dominating clique $C$ exists, the forcing argument makes it choose one vertex in each of the $M$ groups, including all padding and $k$ real set representatives. For each element $u$ there is an external twin, so it needs $>\alpha |C|\ge \alpha M$ neighbors. Its neighbor count is P plus the number of selected sets containing $u$. Since $P=\lfloor \alpha M\rfloor \le \alpha M$, at least one such set must cover $u$. The chosen $k$ sets, allowing repeats, cover $U$.
+
+Conversely if a cover of size at most $k$ exists, place its representatives in the $k$ real groups, repeating any family member to fill unused choices. Select also each singleton padding and dummy group. This is a clique of size exactly $M$, with no guards selected. Each forcing guard has $b>\alpha M$ neighbors. Each element guard has P+at least one $>\alpha M$ neighbors. Every unselected core vertex is in one real group and adjacent to its $M-1$ chosen counterparts in other groups, exceeding $\alpha$M. The clique is therefore $\alpha$-threshold dominating.
+
+The host is simple and connected: the nontrivial multipartite core is connected; every forcing guard has $b\ge 1$ adjacent group; every element guard has the $P\ge 1$ padding neighbors. The reduction is polynomial for fixed $\alpha$; its target parameter $M$ is $O_{\alpha }(k+1)$. It establishes NP-hardness of ordinary existence and $W[2]$-hardness of either size restriction using known $W[2]$-complete parameterized Set Cover. NP membership is immediate by inspecting the witness clique and rational inequalities.
+
+\subsection{W[2] Membership}
+
+For exact size $K$, reduce to weighted CNF satisfiability with weight K. Introduce variable $x_{i,\allowbreak v}$ for each selection position $1\le i\le K$ and graph vertex $v$, with a clause asserting at least one variable in each position. Total weight $K$ enforces exactly one in each. Forbid repeated vertices or nonadjacent chosen vertices in distinct positions by negative binary clauses. Let $r=\lfloor \alpha K\rfloor +1$. For each $v$ and each subset $J$ of positions with $|J|=r-1$, add the positive clause
+
+\[
+\left(\bigvee_i x_{i,v}\right)\lor\left(\bigvee_{\substack{i\notin J\\w\in N(v)}}x_{i,w}\right).
+\]
+
+If $v$ is chosen the clause is satisfied; otherwise all clauses for $v$ hold if and only if at least $r$ selected positions are occupied by neighbors of $v$: for fewer neighbors choose $J$ covering those positions, and for $\ge r$ no $J$ covers all. This exactly encodes the strict definition. The CNF size is at most $f(K) \operatorname{poly}(|G|)$, since there are $\le 2^{K}$ position subsets. Weighted CNF satisfiability is $W[2]$-complete.
+
+For at-most $K$, explicitly permit sizes $l=1,\allowbreak \ldots ,\allowbreak K$ with selector variable $y_{l}$ and one selector true. Use $K$ selection positions each choosing either one graph vertex or a dummy. Require total weight $K+1$ and each position and selector block nonempty, forcing one per group. Guard by $\neg y_{l}$ the conditions that positions $1,\allowbreak \ldots ,\allowbreak l$ use graph vertices and positions $l+1,\allowbreak \ldots ,\allowbreak K$ use dummy, and require exact-size-$l$ clique/neighbor clauses above on the first $l$ positions. This is an $f(K) \operatorname{poly}(n)$ weighted CNF reduction. It covers nonempty graph inputs; $K=0$ or empty graphs are trivial. This proves $W[2]$ membership for both variants and completes the complexity classification.
+
+\section{Further Endpoint for Gao's Fixed-Neighbor-Number Theorem 3}
+
+For comparison, suppose that each outside vertex is required to have more than a fixed number of neighbors in the clique. See also Gao~\cite{ref2} for the parameterized complexity of the fixed-number variant. Gao's Theorem 3 proves the two strict sides of $p_{0}=(3-\sqrt{5})/2$. If $\beta >0$ is fixed and demanded neighbor count is STRICTLY more than $\beta$, write $h=$floor $\beta$. Then at $p=p_{0}$ the answer is one for $h=0$ (ordinary dominating clique), and zero for $h\ge 1$.
+
+Put $D=-\log (1-p),\allowbreak L=-$log p. The failure tail is $\Theta (k^{h} \exp (-$kD)), with uniform constants near $p_{0}$, by the finite sum of the first $h+1$ binomial terms. At $p_{0},\allowbreak 2D=L$ and $k=R+O(1)$ implies $n f_{k}=\Theta ((\log  n)^{h+1})$. For $h\ge 1$, bound $(F)$ with $(\log  n)^{h+1}$ in place of $(\log  n)^{1+\varepsilon /2}$ applies, proving nonexistence by the same uniform estimate across all $k$.
+
+For ordinary $h=0$, let $q_{0}=1-p_{0}$, so $p_{0}=q_{0}^{2},\allowbreak D=\frac{L}{2}$ and $f_{k}=q_{0}^{k}$. Choose $k=\lfloor R-1\rfloor$, hence $s=R-k\in [1,\allowbreak 2$). Then
+
+\[
+nf_k=u(s)\log n,\qquad u(s)=c\exp(Ds),\qquad c=\frac{2q_0}{Le}.
+\]
+
+This is an exact identity with the displayed R. On all $s\in [1,\allowbreak 2],\allowbreak u(s)<s$ by a fixed positive margin: at $s=1,\allowbreak u(1)=2/($Le$)<1$; at $s=2,\allowbreak u(2)=2/($Le $q_{0})<2$. The inequalities follow, for example, from $L>0.96,\allowbreak q_{0}>0.61,\allowbreak e>2.7$ (elementary estimates). Convexity of $u(s)-s$ gives the strict uniform bound throughout. The ordinary clique expectancy is $n^{s+o(1)}$ by $(A)$.
+
+For two candidates with $j$ overlap, the conditional joint probability that an external vertex fails both tests is exactly $g=q_{0}^{2k-j}$. Ignore cross tests within the union as before. Dividing joint dominating probability by two marginal dominating probabilities yields
+
+\[
+\text{factor}\le\exp(ng+O(nf_k^2+kf_k)).
+\]
+
+This follows by expanding $\log (1-2f_{k}+g)$ and $\log (1-f_{k})$, uniformly $g\le f_{k}=O(\log  n/n)$. For \(j\le k-m\), where \(m=\lceil C\log\log n\rceil\) with $C D>2,\allowbreak ng=n f_{k} q_{0}^{k-j}=o(1)$. For $j>k-m$, the factor is at most $n^{u(s)+o(1)}$, whereas these high-overlap $B_{j}$ terms sum to at most $M_{k}^{-1}(1+o(1))=n^{-s+o(1)}$ by the high-overlap part of $(B)$. Their contribution tends to zero uniformly because $u(s)<s$. For $j\le k-m$ the ordinary overlap sum is $1+o(1)$, with the usual low-overlap and high-overlap estimates $(M_{k}\to \infty )$. This proves the second moment ratio $1+o(1)$, so an ordinary dominating clique exists at $p_{0}$ whp.
+
+Nehéz, Olejár and Demetrian (TAMC 2012) considered the probability that a given clique of logarithmic order is dominating. The second moment argument above concerns the existence of at least one dominating clique.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://cmps-people.ok.ubc.ca/yongg/research/papers/interval_routing_ygao.pdf}.
+\bibitem{ref2} \url{https://cmps-people.ok.ubc.ca/yongg/research/papers/w2sat08.pdf}.
+\end{thebibliography}
+\end{document}

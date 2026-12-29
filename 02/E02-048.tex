@@ -1,0 +1,291 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Bisection and Edge Expansion of Adjacent-Transposition Networks}{Bisection and Edge Expansion of Adjacent-Transposition Networks}
+\paperabstract{We prove that the edge expansion of the permutahedron on \(n!\) vertices is of order \(1/n\), answering a question of Collares, Doolittle and Erde. A common routing argument gives bisection widths of order \((n-1)!\) for the path and cycle transposition graphs.}{bisection width, edge expansion, Cayley graph}
+
+\section{Introduction}
+
+Let \(B_n=\operatorname{Cay}(S_n,\{(i,i+1):1\le i<n\})\) and \(C_n^\star=\operatorname{Cay}(S_n,\{(i,i+1):1\le i<n\}\cup\{(n,1)\})\), \(n\ge3\).
+
+Write \(N=n!\). The unnormalised edge expansion is \(h(G)=\min_{0<|S|\le |V(G)|/2} |\partial S|/|S|\). The bisection width \(b(G)=\min_{|S|=|V(G)|/2}|\partial S|\) (here \(N\) is even).
+
+We prove
+
+\[  \frac1{n\ln2}\le h(B_n)\le\frac2n,\qquad \frac{N}{2n\ln2}\le b(B_n)\le \frac{N}{n};  \]
+
+and
+
+\[  \frac2{n-1}\le h(C_n^\star)\le  \frac{4}{n}+\frac{2}{n(n-1)},\qquad \frac{N}{n-1}\le b(C_n^\star)\le \begin{cases}2N/n&n\ \text{even},\\ 2N/n+(n-2)!&n\ \text{odd}. \end{cases}  \]
+
+(The last \(h\) upper bound applies to odd orders too.) Thus both bisection widths are \(\Theta((n-1)!)\), and both edge expansions are \(\Theta(1/n)\).
+
+Theorem 4.1 of Stacho and Vrťo~\cite{ref1} relates bisection width and routing congestion. They obtained bounds for both graphs and recorded the remaining polynomial gaps in Section 6. Collares, Doolittle and Erde~\cite{ref2} asked for the correct polynomial order of the edge expansion of the permutahedron \(B_n\), denoted by \(\operatorname{Perm}(n-1)\) in their paper. We obtain the order \(1/n\) by estimating the load of each generator separately. The same proof gives \(h(T(H))\ge1/(2(n-1))\) for every connected transposition generator graph \(H\) of order \(n\).
+
+\section{A Precise Route-Translation Lemma}
+
+Let \(G\) be a finite group of order \(N\), with a generating set of
+
+nonidentity involutions \(\mathcal T\). For each \(\rho\in G\), choose a
+
+possibly random generator word of product \(\rho\). Let
+
+\(M_\tau\) be the mean number of occurrences of \(\tau\) in that word
+
+when \(\rho\) is uniform, expectation including internal randomisation.
+
+If \(M=\max_\tau M_\tau\), then for every \(S\subseteq G\),
+
+\[   |\partial S|\ge |S|(N-|S|)/(NM). \tag{1}  \]
+
+Indeed, for each ordered pair \(u,v\in G\), let \(\rho=u^{-1}v\)
+
+and translate the path from identity to \(\rho\) by left multiplication by
+
+\(u\). For each occurrence of a generator \(\tau\) at a prefix \(g\),
+
+the traversed undirected edge under translation is
+
+\(\{ug,ug\tau\}\). Uniformly ranging over all \(u\) gives each of the
+
+\(N/2\) distinct undirected \(\tau\)-edges exactly twice. Summing over
+
+\(\rho\) and taking expectations, the traversal load on any one
+
+\(\tau\)-edge is \(2NM_\tau\), including repetitions and both directions.
+
+The \(2|S|(N-|S|)\) ordered pairs on opposite sides must each traverse
+
+a boundary edge at least once. Hence their number is bounded by
+
+\(2NM|\partial S|\), proving (1). In particular
+
+\(h\ge1/(2M)\) and \(b\ge N/(4M)\).
+
+Words that sort \(\rho\) to the identity can be reversed (involutions)
+
+to give the required words; reversal does not change occurrence counts.
+
+\section{Path Generator: Exact Average Insertion-Route Loads}
+
+Regard a permutation as the list of its values in positions \(1,\ldots,n\).
+
+At stage \(i\) of left-selection sorting, move value \(i\) by successive
+
+adjacent swaps to position \(i\), then never use earlier positions.
+
+Under a uniformly random starting permutation the unfixed suffix at
+
+each stage is uniformly random: condition on the current position of
+
+its smallest element. Moving it to the front preserves the relative
+
+order of the other elements, and the list of those other elements is
+
+uniform. Induction applies.
+
+For generator \(\tau_j=(j,j+1)\), \(1\le j<n\), its use at stage $i$ occurs
+
+exactly once if \(i\le j\) and the current position of value $i$ exceeds $j$;
+
+otherwise it is unused. Thus the mean use is
+
+\[  m_j^L=\sum_{i=1}^j\frac{n-j}{n-i+1}=(n-j)(H_n-H_{n-j}), \qquad H_r=\sum_{a=1}^r1/a.  \]
+
+Right-selection sorting is the mirror operation, with
+
+\(m_j^R=j(H_n-H_j)\). Choose the two directions with probabilities
+
+1/2 independently of the uniform permutation. Using
+
+\(H_n-H_k\le\ln(n/k)\) (integrate the decreasing function \(1/x\))
+
+gives
+
+\[  \begin{aligned} M_j&=(m_j^L+m_j^R)/2\\ &\le\frac n2[-(1-j/n)\ln(1-j/n)-(j/n)\ln(j/n)]\\ &\le n\ln 2/2. \end{aligned}  \]
+
+The entropy bound follows by differentiation or concavity. Substitution
+
+in (1) proves both path lower bounds.
+
+For the upper bounds, take those permutations in which label 1
+
+occurs before label 2. This is a bisection: swapping the two labels
+
+globally exchanges the halves. Adjacent swaps can cross its boundary
+
+only when they interchange exactly these two labels. For each adjacent
+
+position pair, placing 1 followed by 2 determines the directed
+
+from-inside crossing, and the other labels can be ordered arbitrarily
+
+in \((n-2)!\) ways. Hence the cut size is
+
+\((n-1)(n-2)!=(n-1)!=N/n\).
+
+\section{Cycle Generator: Exact Average Load and Explicit Bisections}
+
+Delete one edge of the cycle on positions 1 through $n$, uniformly from
+
+its $n$ edges, and sort along the resulting path, fixing values according
+
+to that path's positional order. For every chosen path, the associative
+
+conjugation/relabeling sending its order to the usual numerical path
+
+preserves uniformity of the random starting permutation and the
+
+identity target. The expected total number of adjacent swaps is exactly
+
+\(n(n-1)/4\): each swap of selection sorting is of an inverted pair
+
+relative to this path's ordering, each initially inverted pair is
+
+corrected once, and a given unordered pair is initially inverted with
+
+probability 1/2. The joint uniform rotation symmetry across choices
+
+of deleted edges makes the mean use of each of the $n$ cycle
+
+generators exactly \((n-1)/4\). Apply (1).
+
+For even $n$, let label 1 occupy a fixed contiguous semicircle of $\frac{n}{2}$
+
+positions. Only swaps across the two boundaries of this arc involving
+
+label 1 cross the cut; each generator gives $(n-1)$! crossing edges.
+
+For odd $n=2q+1$, let positions be \(a_1,\dots,a_q,b,c_1,\dots,c_q\)
+
+in cyclic order. Include every permutation whose label 1 lies in the
+
+\(a\)-positions, and also half of the permutations whose label 1 is
+
+at \(b\): those in which label 2 precedes label 3 along the ordered
+
+remaining path obtained by deleting \(b\). This has exactly \(N/2\)
+
+elements (the half of a fiber follows by label exchange). Consider
+
+crossing edges. If label 1 changes position across one of the three
+
+interface links \(a_1c_q,a_qb,bc_1\), the counts are respectively
+
+\((n-1)!, (n-1)!/2, (n-1)!/2\), because the adjacent-label swap is a
+
+bijection between entire position fibers. All other label-1 swaps
+
+stay in an included or excluded whole fiber, so do not cross.
+
+If label 1 does not move, crossing is impossible except in fiber $b$.
+
+Its induced graph is a path-transposition network on $n-1$ positions
+
+(left after deleting $b$), so the label-2/3 order cut has
+
+\((n-2)!\) edges by the calculation for the path. Summing gives the odd-order upper bound.
+
+\section{Arbitrary Connected Transposition-Generator Graph}
+
+Choose any spanning tree of H. Fix a leaf in the current remaining
+
+tree and bring its target label to that leaf along the unique path
+
+of the tree, exchanging successive adjacent labels, then delete the
+
+fixed leaf. Repeat until one vertex remains (its label is forced).
+
+A given generator is used at most once in each of the $n-1$ rounds,
+
+whether or not the starting permutation is random. Thus every relative
+
+permutation has such a word with per-generator multiplicity $\le n-1$;
+
+(1) proves \(h(T(H))\ge1/[2(n-1)]\).
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sfu.ca/~lstacho/Ladislav_Stachos_site/Publications_files/bisec98.pdf}.
+\bibitem{ref2} \href{https://arxiv.org/pdf/2404.17260}{arXiv:2404.17260}.
+\end{thebibliography}
+\end{document}

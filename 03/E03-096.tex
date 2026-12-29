@@ -1,0 +1,137 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Minimum Sum Coloring of $P_4$-Sparse Graphs}{Minimum Sum Coloring of P 4-Sparse Graphs}
+\paperabstract{We prove that the decision problem for minimum sum coloring is NP-complete on \(P_4\)-sparse graphs. The proof encodes the independence number of a cubic graph using the two maximal color-class profiles of a headless thick spider.}{sum coloring, sparse graph}
+
+\section{Introduction}
+
+A graph is \(P_4\)-sparse if every set of five vertices induces at most one chordless path of order four. The cost of a proper coloring \(c:V(G)\to\{1,2,\ldots\}\) is \(\sum_{v\in V(G)}c(v)\). Bonomo and Valencia-Pabon~\cite{ref1} studied the minimum cost on \(P_4\)-sparse graphs and left the complexity of the problem open on p. 3. We prove the following result.
+
+\begin{theorem}
+Given a \(P_4\)-sparse graph \(G\) and an integer \(b\), it is NP-complete to decide whether \(G\) has a proper coloring of cost at most \(b\).
+\end{theorem}
+
+We reduce from Maximum Independent Set on simple cubic graphs. Our construction uses disjoint unions and joins of independent sets, complete multipartite graphs and copies of a headless thick spider on eight vertices. The spider has an independent set of four legs and a clique of four body vertices. Each leg is adjacent to every body vertex except its corresponding one.
+
+\section{Color-Class Sizes and the Construction}
+
+For graph motifs, order color class sizes nonincreasingly, since permuting color names to increasing integer cost cannot worsen. A motif $p$ dominates $q$ if for each prefix its sum $\ge q$ and totals equal; then its minimum sum cost is $\le q$. For disjoint union one may restrict both motifs to maximal ones and add componentwise with zeros appended; for join one may restrict each to maximal and sort concatenation (Bonomo–Valencia-Pabon Lemmas7,8). Headless thick spider of size 4 has exactly two maximal motifs $A=(4,\allowbreak 1,\allowbreak 1,\allowbreak 1,\allowbreak 1)$ and $B=(2,\allowbreak 2,\allowbreak 2,\allowbreak 2,\allowbreak 0)$ (Lemma 13). A complete multipartite graph with part sizes decreasing $q=(q1$,..,$q5$) has unique maximal motif $q$ (clique partition quotient; mixing impossible, splitting dominated).
+
+Let cubic source $H$ have $V=\{1,\allowbreak \cdots ,\allowbreak v\}$, edges indexed $e=1,\allowbreak \cdots ,\allowbreak m$. Define distinct low heights $L_{i}=i$, distinct edge heights $h_{e}=v+10+e$, and distinct high offsets $H_{i}=v+m+20+3(v-i)$, descending in $i$. For vertex $i$ incident to three edges $e1,\allowbreak e2,\allowbreak e3$ sorted by decreasing height, set $q_{i}=(H_{i},\allowbreak h_{e}1-2,\allowbreak h_{e}2-2,\allowbreak h_{e}3-2,\allowbreak L_{i})$. This is nonincreasing and strictly positive. Build $G_{i}$ the disjoint union of headless thick spider4 and complete 5-partite graph with part-size $q_{i}$. Every $G_{i}$ admits maximal motifs $(q_{i}+A)$ or $(q_{i}+B)$, and no other types are required. Take complete join of all $G_{i}$. All operations preserve $P_{4}$-sparse (known modular decomposition, or direct induced $P_{4}$ containment), and both motifs are realizable by explicit coloring of each component. Any optimal coloring can be taken to select A or $B$ at each spider, then sort all class sizes globally; potential dominated combinations cannot lower the minimum below the optimum because all are actual colorings.
+
+\section{The Cost of a Coloring}
+
+For a nonincreasing list \(p=(p_1,p_2,\ldots)\) of color-class sizes, put \(N_h(p)=|\{j:p_j\ge h\}|\). Summing first over heights instead of classes gives
+
+\[
+\sum_j jp_j=\sum_{h\ge1}\sum_{j=1}^{N_h(p)}j
+=\sum_{h\ge1}\frac{N_h(p)(N_h(p)+1)}2 .
+\]
+
+Let \(N_h^0\) be the count obtained when every spider uses \(B\).
+
+Switching $i$ to A changes histogram by $d_{i,\allowbreak h}$:
+
+$+1$ at low height $L_{i}+1$,
+
+$-1$ at each incident edge height $h_{e}$,
+
+$+1$ at $H_{i}+3,\allowbreak H_{i}+4$.
+
+All six shifts are disjoint except pairs of negative shifts sharing exactly the same source edge. Low heights below all edge heights, high heights above all edge heights; high windows disjoint due spacing3. Thus choosing binary $x_{i}$ to switch yields $N_{h}=N_{h}^{0}+\sum _{i} d_{i},\allowbreak h x_{i}$. Objective expands to constant $C$ plus
+
+$\sum _{i}$ Lcost$_{i} x_{i} + \sum _{ij\in E(H)} x_{i} x_{j}$,
+
+where Lcost$_{i}=\sum _{h} [N_{h}^{0} d_{i},\allowbreak h + (d_{i},\allowbreak h^{2}+d_{i},\allowbreak h)/2]$. Indeed dot product $d_{i}\cdot d_{j}$ equals 1 if and only if source vertices adjacent, otherwise 0. All Lcost$_{i}$ integers $O(v)$.
+
+We can adjust every linear coefficient to $-1$ without changing quadratic terms by adding independent-set parts (complete join to all $G_{i}$ and each other). A new part size $w$ adds 1 to $N_{h}^{0}$ for $h\le w$, shifting coefficient of $i$ by $\sum _{h\le w}d_{i},\allowbreak h$. At $w=L_{j}+1$, that shift is $+1$ for $i\le j,\allowbreak 0$ for others. At $w=H_{j}+2$, all negative heights included and all low heights included; high positives for $i>j$ already included since $H_{i}\le H_{j}-3$, but high positives for $i\le j$ not included. Thus shift $-2$ for $i\le j,\allowbreak 0$ for others. Arbitrarily achieve vector $\Delta _{i}=-1-$Lcost$_{i}$ by prefix coefficients $y_{j}=\Delta _{j}-\Delta _{j+1},\allowbreak \Delta _{v+1}=0$. If $y_{j}\ge 0$ add $y_{j}$ low parts; else add $\lceil -y_{j}/2\rceil$ high parts and $y_{j}+2\lceil -y_{j}/2\rceil$ low parts (0 or 1). This realizes exact prefix $\sum  y_{j}$ with nonnegative integer padding multiplicities. $O(v^{2})$ parts sizes $O(v),\allowbreak O(v^{3})$ vertices, polynomial. Compute resulting all-$B$ baseline cost $C'$ exactly.
+
+Then objective is $C'-\sum _{i} x_{i}+\sum _{ij\in E(H)}x_{i} x_{j} = C'-|S|+e_{H}(S)$. Removing an endpoint of any internal edge increases $-|S|$ by 1 but reduces $e_{H}(S)$ by degree $\ge 1$, so never increases objective. Repeating to independent $S'$ shows min objective $C'-\alpha (H)$, attained by maximum independent S. Hence $H$ has independent set size $\ge K$ if and only if constructed $P_{4}$-sparse $G$ has sum color cost $\le C'-$K. NP membership straightforward since $n$-color labels suffice any proper coloring sorted and can verify polynomially. Completes proof.
+
+No need rely on clique deletion correspondence. Independent Set is APX-complete even on cubic simple graphs: P. Alimonti and V. Petrank, \emph{Some APX-completeness results for cubic graphs}, TCS 237 (2000), 123–134, DOI10.1016/S0304-3975(98)00158-3; this implies NP-hardness of the decision form. No approximation complexity is claimed by our reduction, whose output includes large baseline padding.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://staff.dc.uba.ar/fbonomo/docs/papers/BV12.pdf}.
+\end{thebibliography}
+\end{document}

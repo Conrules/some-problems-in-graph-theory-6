@@ -1,0 +1,131 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Routing and Forwarding Indices of Blown-up Wheels}{Routing and Forwarding Indices of Blown-up Wheels}
+\paperabstract{For the graph obtained by replacing each vertex of the six-vertex wheel by a clique of order \(p\), we show that the edge forwarding index is four, while the arc forwarding index is two for even \(p\) and three for odd \(p\). This gives an infinite family of counterexamples to Question 7 of Beauquier et al.}{forwarding index, routing, wheel}
+
+\section{Introduction}
+
+A routing in a connected graph \(G\) assigns a simple path to every ordered pair of distinct vertices. The edge forwarding index \(\pi(G)\) is the minimum, over all routings, of the largest number of paths using one edge in either direction. The arc forwarding index \(a(G)\) is defined similarly in the symmetric digraph obtained by replacing every edge by its two orientations. The two requests for a pair of vertices need not follow the same path in reverse.
+
+Since the load of an edge is the sum of the loads on its two arcs, we have \(a(G)\ge\lceil\pi(G)/2\rceil\). Beauquier et al.~\cite{ref1,ref2} asked in Question 7 whether equality always holds.
+
+Let \(W_6\) be the wheel with rim \(\mathbb Z_5\) and hub \(h\). For \(p\ge1\), let \(G_p=W_6[K_p]\) be obtained by replacing each vertex by a clique of order \(p\) and joining two cliques completely if their original vertices are adjacent. We call the six cliques clusters.
+
+\begin{theorem}
+For every positive integer \(p\), we have \(\pi(G_p)=4\). Moreover, \(a(G_p)=2\) if \(p\) is even and \(a(G_p)=3\) if \(p\) is odd.
+\end{theorem}
+
+\section{Counting Paths Between Clusters}
+
+There are twenty ordered pairs of adjacent vertices and ten ordered pairs of nonadjacent vertices in the wheel. Each gives \(p^2\) requests between clusters. Projecting a path to the wheel shows that these requests require at least \(40p^2\) traversals between clusters. Since there are \(10p^2\) edges between clusters, we obtain \(\pi(G_p)\ge4\).
+
+For the upper bounds we use the following observation. Replace each vertex of a graph by a clique of order \(q\), with labels in \(\mathbb Z_q\). A prescribed two-edge route between two base vertices gives a route for each pair of endpoint labels \(x,y\) by taking the intermediate label \(x+y\). Each of the two directed base edges then uses each of its \(q^2\) lifted arcs exactly once. Indeed, either \((x,x+y)\) or \((x+y,y)\) determines \((x,y)\) uniquely. The same conclusion holds for a one-edge route by using the direct edge. We always route requests within one clique directly.
+
+On \(W_6\), route adjacent requests directly. For each unordered rim diagonal, route one direction along the two-edge rim path and the other through the hub. Every rim edge lies on two of the chosen rim paths and every spoke lies on two hub paths. Adding the two direct requests gives edge load four. Lifting with \(q=p\) proves \(\pi(G_p)=4\). Routing both directions of every diagonal through the hub gives arc load at most three, so \(a(G_p)\le3\).
+
+\section{The Parity of the Arc Forwarding Index}
+
+Suppose that the arc load is at most two. The \(20p^2\) arcs between clusters then have total capacity \(40p^2\). Equality in the preceding count forces saturation of every such arc. Every intercluster request follows a shortest path in the wheel after consecutive equal clusters are suppressed, and an intracluster request cannot use an intercluster arc.
+
+The five clockwise rim bundles have total capacity \(10p^2\). Requests between the corresponding adjacent clusters use \(5p^2\) units. Every remaining request uses either zero or two clockwise rim arcs, since a rim diagonal must follow the rim or pass through the hub. Thus \(5p^2\) is even. This proves \(a(G_p)=3\) for odd \(p\).
+
+It remains to construct a routing of arc load two for \(p=2\). Label each cluster by the bits \(0,1\). Use direct arcs for adjacent pairs. A nonadjacent request has endpoints \((i,x)\) and \((i+2\varepsilon,y)\) for \(\varepsilon\in\{1,-1\}\). Use the following intermediate vertex.
+
+\[
+\begin{cases}
+(i+\varepsilon,x),&x\ne y,\\
+(h,x),&x=y,\ \varepsilon=1,\\
+(h,1-x),&x=y,\ \varepsilon=-1.
+\end{cases}
+\]
+
+Fix a directed rim edge of the wheel. As the first edge of a two-edge route, it uses exactly the two arcs with equal bits. As the second edge, it uses exactly the two with unequal bits. For a directed spoke, the two values of \(\varepsilon\) similarly give the equal-bit and unequal-bit arcs, whether the spoke is directed towards the hub or away from it. Thus every arc between clusters is used once by a two-edge route and once directly.
+
+For \(p=2q\), split every cluster into two cliques of order \(q\). This realizes \(G_p\) as \(G_2[K_q]\). Lifting the preceding routing by the modular sum rule gives arc load at most two, and \(\pi(G_p)=4\) supplies the reverse inequality.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://citeseerx.ist.psu.edu/document?doi=3f465d71d429117dd3e47f1f77e7073bef2362f1&repid=rep1&type=pdf}.
+\bibitem{ref2} \url{https://www.researchgate.net/publication/2643361_Graph_Problems_Arising_from_Wavelength--Routing_in_All--Optical_Networks}.
+\end{thebibliography}
+\end{document}

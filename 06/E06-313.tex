@@ -1,0 +1,138 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Orders of Locally Disconnected Graphs with Pairwise Nonisomorphic Neighborhoods}{Orders of Locally Disconnected Graphs with Pairwise Nonisomorphic Neighborhoods}
+\paperabstract{We prove that a connected graph of order \(n\ge2\) in which the open neighborhoods induce pairwise nonisomorphic disconnected graphs exists if and only if \(n\ge10\). We combine an exhaustive enumeration at small orders with explicit witnesses and a probabilistic construction.}{local connectivity, open neighborhood}
+
+\section{Introduction}
+
+Sedláček~\cite{ref1} studied the class \(C_1\) of connected simple graphs of order at least two for which the graphs induced by the open neighborhoods are pairwise nonisomorphic. On page 385 he asked about the locally disconnected case. We determine all possible orders.
+
+\begin{theorem}
+There exists a graph \(G\in C_1\) of order \(n\) such that \(G[N(v)]\) is disconnected for every \(v\) if and only if \(n\ge10\).
+\end{theorem}
+
+We give a probabilistic construction for \(n\ge512\) and explicit witnesses for the orders from \(10\) to \(511\). For the converse we enumerate the smaller graphs. It suffices to consider graphs of minimum degree at least two, since \(G\) is connected and a neighborhood of order one is connected.
+
+\section{All Sufficiently Large Orders: Explicit Elementary Probability Proof}
+
+Let $n\ge 512$ and $m=\lfloor \frac{n}{2}\rfloor$. Partition vertices into blocks of $m$ and $n-m$. Inside each block take an independent random graph with independent Bernoulli(1/2) edges, except force one absent edge below if $n$ is odd. For even $n$, add a perfect matching across blocks and no other cross edges. For odd $n$, match all $m$ vertices in the smaller block injectively to $m$ of the larger, and connect the final unmatched larger vertex to one of the smaller vertices already matched. The cross graph is one 2-edge star and $m-1$ ordinary matching edges. Force the two larger-block leaves of the star to be nonadjacent within their block.
+
+Every crossing edge lies in no triangle: this is immediate for matching edges; in the only two-edge star the leaves are nonadjacent and no other crossing edge touches any star vertex. Consequently any vertex has a cross neighbor isolated in its full link. If the two internal block graphs are connected, each vertex also has an internal neighbor (both blocks have at least two vertices), hence every link is disconnected. The entire graph is connected via the matching.
+
+Let $j=\lfloor\log_2n\rfloor\ge 9,\allowbreak r=2j+10,\allowbreak t=2^{j-1}-5$. For any ordered distinct vertex pair $u,\allowbreak v$, expose all the internal random edges incident to $u$ or $v$. We find with high probability at least $r$ vertices in $N(u)\setminus N(v)$ which are in $u$'s own block, are not $u,\allowbreak v$, and avoid both endpoints of the forced missing edge if present. Call these eligible exclusive vertices.
+
+\entry{If $u,\allowbreak v$ lie in the same block, among at least $m-4$ eligible other vertices, the indicators of being adjacent to $u$ and not to $v$ are independent Bernoulli(1/4). (Removing the endpoints of the exceptional missing edge ensures neither required edge was forced.)}
+
+\entry{If they lie in different blocks, exclude $u$ and at most two fixed crossing neighbors of $v$ in the block of $u$, and the two exceptional endpoints if present. There are at least $m-5$ remaining vertices whose independent edges to $u$ give independent Bernoulli(1/2) indicators, and none belongs to $N(v)$.}
+
+Thus in both cases the exclusive count stochastically dominates Bin$(t,\allowbreak \frac{1}{4})$. The probability it is below $r$ is bounded by its lower tail.
+
+Conditional on the exposed rows and on at least $r$ such exclusive vertices, take the first $r$ in a fixed labeling, a set X. The edges within $X$ are still independent fair bits: $X$ avoids the exposed vertices and exceptional endpoints, and selection was determined using only exposed rows. The set $N(v)$ is fixed and disjoint from X. Reveal all edges within $N(v)$, which cannot reveal any edge within $X$ (the two vertex sets are disjoint). If $G[N(u)]$ is isomorphic to $G[N(v)]$, the restriction of an isomorphism to $X$ is an injection into $N(v)$ and preserves every one of the $\binom{r}{2}$ independent bits. For any given injection that probability is exactly $2^{-\binom{r}{2}}$. There are at most $n^{r}$ injections. Thus the conditional probability of collision is at most $n^{r} 2^{-\binom{r}{2}}$.
+
+Union bounding over fewer than $n^{2}$ pairs and using $n<2^{j+1}$, the probability of any collision is at most
+
+\[  2^{2j+2}\Pr(\operatorname{Bin}(t,1/4)<r)+2^{2j+2+r(j+1)-\binom r2}.  \]
+
+The second term equals $2^{-5j-33}\le 2^{-78}$. For $j=9,\allowbreak t=251,\allowbreak r=28$, the first term is exactly bounded by
+
+\[  2^{20}\,4^{-251}\sum_{k=0}^{27}\binom{251}{k}3^{251-k}<1/50;  \]
+
+the exact integer comparison is in tail.py. For $j\ge 10,\allowbreak r-1\le \frac{t}{16}$, since at $j10 29\le \frac{507}{16}$ and this continues under doubling-plus-five of $t$ and increment-two of $r$. The standard Chernoff lower-tail inequality for the binomial with mean $\frac{t}{4}$ gives probability $\le \exp (-9t/128)$. (For completeness the multiplicative Chernoff inequality $\exp (-\delta ^{2}\mu /2),\allowbreak 0\le \delta \le 1$, follows by applying Markov to $\exp (-$sX), bounding its expectation by exp$[\mu (\exp (-s)-1)]$, then taking $s=-\log (1-\delta )$ and using $(1-\delta )\log (1-\delta )+\delta \ge \delta ^{2}/2$.) Since log $2<0.7,\allowbreak 2^{2j+2}\exp (-9t/128)<\exp (-20)<\frac{1}{50}$ at $j=10$ and decreases as $j$ increases (the exponent gain is at most $1.4-9*2^{j-1}/128<0$).
+
+Finally a block of order $a\ge m\ge 256$ is disconnected with probability at most $4a2^{-\frac{a}{2}}$: before conditioning on the possible forced absent edge, a disconnected graph has a subset of size $1\le k\le \frac{a}{2}$ with no crossing edge, and union bound gives $\sum _{k} \binom{a}{k}2^{-k(a-k)} \le \sum _{k\ge 1}(a2^{-\frac{a}{2}})^{k}\le 2a2^{-\frac{a}{2}}$. Conditioning on one fixed edge being absent costs at most a factor 2. For two blocks, $a\in \{m,\allowbreak m+1\}$, the total probability is $\le 8(m+1)2^{-\frac{m}{2}}<\frac{1}{50}$ for $m\ge 256$ (decreasing function). All events of failure combined have probability less than one. The distribution therefore supplies a connected locally disconnected graph with pairwise nonisomorphic links at every $n\ge 512$.
+
+\section{Finite Positive Interval 10..511}
+
+File witnesses.txt contains exactly 502 rows. For $n=10,\allowbreak 11,\allowbreak 12,\allowbreak 14$ it records explicit adjacency masks; for the other orders it records a deterministic 64-bit sampled seed in the two-block family above. finite.py expands the seeds using the fully specified xorshift generator (no library RNG dependence), checks simple undirected adjacency and full connectivity, checks every neighborhood is disconnected, and checks that the sorted tuple of degrees in each \emph{induced neighborhood} differs from every other. A degree histogram is an isomorphism invariant, so this is a sufficient exact certificate for the required nonisomorphism. Verification does not rerun any search. The sampling and annealing code was used only to find candidates; it is unnecessary for verification.
+
+\section{Exact Minimum Order: Complete Small-Graph Enumeration}
+
+The independent $C++17$ program exhaust.cpp starts with the single one-vertex graph and inductively generates $n$-vertex graphs by adding a vertex adjacent to an arbitrary subset of one representative of each graph at $n-1$. Every isomorphism type appears, since deleting a vertex of any graph gives some earlier representative; no assumptions about connectivity or degrees of that earlier graph are needed. For the next stage it retains one graph code per canonical representation. The canonicalization is simple and exact: repeatedly refine the vertex partition by its current color and the counts of neighbors in every current color, sorting complete signatures to order the classes. This refinement never merges classes, and stabilization occurs when their number does not increase. It is invariant under vertex relabeling. Enumerate every order of vertices respecting these fixed class positions and minimize the full upper-triangle adjacency bit code. The only pruning skips alternative equal-twin vertices whose transposition is an automorphism (identical neighbors outside the two). Such a swap fixes all already selected vertices so cannot alter the attainable code. Thus identical canonical codes imply isomorphism and conversely. The code itself always represents the actual graph.
+
+For each $n\le 8$, the generated representative counts are exactly $2,\allowbreak 4,\allowbreak 11,\allowbreak 34,\allowbreak 156,\allowbreak 1044,\allowbreak 12346 (n=2$..8); these all fail the required conditions. At $n=9$ we do not need to canonicalize the grown graphs: the program checks all $12346*2^{8}=3,\allowbreak 160,\allowbreak 576$ augmentations directly. It first checks every neighborhood has at least two vertices and is disconnected by graph traversal. It then canonizes each \emph{induced neighborhood graph} and uses the pair (order,canonical code) to detect repeats. No $n=9$ augmentation meets the required property. This is a complete negative certificate for all connected graphs and actually for any finite graph of these orders with all neighborhoods of size $\ge 2$.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dml.cz/bitstream/handle/10338.dmlcz/118393/CasPestMat_114-1989-4_6.pdf#page=6}.
+\end{thebibliography}
+\end{document}

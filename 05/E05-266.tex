@@ -1,0 +1,142 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Leading Coefficients of the Reliability Polynomial of a Fibonacci Digraph}{Leading Coefficients of the Reliability Polynomial of a Fibonacci Digraph}
+\paperabstract{Using a three-state recurrence, we prove the four conjectures of Korenblit and Levit on the leading coefficients of the reliability polynomial of a Fibonacci digraph. After removing an alternating sign, every coefficient at a fixed distance from the leading term is eventually a polynomial in the order of the digraph. We determine its degree and leading coefficient.}{reliability polynomial, Fibonacci digraph}
+
+\section{Introduction}
+
+M. Korenblit and V. E. Levit give four coefficient conjectures in {On a Reliability Polynomial of Fibonacci and Some Other Graphs, Section 2}~\cite{ref1}. The arcs on vertices 1 through $n$ go forward one or two places. Each fails independently with probability p. Write \(q=1-p\) and let \(R_n\) be the probability of reaching $n$ from 1. At descending degrees beginning with \(2n-3\) the four coefficients are
+
+\[   (-1)^{n+1}(1,-2,-(2n-7),6n-21),  \]
+
+with the entries valid from orders 2,3,4,5 respectively.
+
+\section{Recurrence}
+
+After exposing arcs within the first $i$ vertices, record reachability of the last two as 11,10,01, with probabilities $A,\allowbreak B$,C. The omitted state 00 is absorbing. Initially the column is \((q,p,0)^T\). The two incoming arcs at the next vertex are independent of the record, so the new column is obtained by left multiplication by
+
+\[   T=\begin{pmatrix}1-p^2&0&q\\p^2&0&p\\0&q&0\end{pmatrix}.  \]
+
+Since \(R_i=A_i+C_i\), the characteristic polynomial gives
+
+\[   R_n=(1-p^2)R_{n-1}+pqR_{n-2}-pq^2R_{n-3}\qquad(n\ge5).  \]
+
+Each coefficient vector has length linear in $n$. Each multiplier in the recurrence has bounded degree, so one iteration uses \(O(n)\) integer operations, giving a quadratic algorithm for the entire polynomial. Coefficient bit lengths are linear because expansion over all survival sets has absolute coefficient sum at most \(3^{2n-3}\).
+
+\section{Reversal}
+
+Set \(F_n(t)=(-1)^{n+1}t^{2n-3}R_n(1/t)\). Direct multiplication gives
+
+\[   F_2=1-t,\quad F_3=1-2t+t^3,\quad F_4=1-2t-t^2+3t^3-t^5.  \]
+
+Reversing the recurrence gives
+
+\[   F_n=(1-t^2)F_{n-1}+(t^3-t^2)F_{n-2}+(t^3-2t^4+t^5)F_{n-3}.  \]
+
+The constant stays one and the linear coefficient stays at minus two from order three. For orders at least five the quadratic coefficient therefore decreases by two each step, and the cubic increases by \(2+2+1+1=6\). Inserting the initial values proves all four formulas.
+
+\section{Coefficients at Fixed Distance from the Leading Term}
+
+The same recurrence determines the leading asymptotics of every fixed coefficient of the reversed polynomial. Write \(a_j(n)=[t^j]F_n(t)\), with \(a_j=0\) for \(j<0\). For every fixed \(r\ge0\), the functions \(a_{2r}(n)\) and \(a_{2r+1}(n)\) eventually agree with polynomials in \(n\) of degree \(r\). Their leading coefficients are
+
+\[
+A_r=\frac{(-2)^r}{r!},\qquad B_r=-(r+2)\frac{(-2)^r}{r!},
+\]
+
+respectively. Indeed, comparing coefficients in the reversed recurrence gives
+
+\[
+\begin{aligned}
+a_j(n)-a_j(n-1)
+&=-a_{j-2}(n-1)-a_{j-2}(n-2)+a_{j-3}(n-2)+a_{j-3}(n-3)\\
+&\quad -2a_{j-4}(n-3)+a_{j-5}(n-3).
+\end{aligned}
+\]
+
+The initial values give \(A_0=1\) and \(B_0=-2\). For \(r\ge1\), induction on \(j\) shows that the right side is eventually a polynomial of degree at most \(r-1\) for \(j=2r,2r+1\). Summing the differences gives eventual polynomiality of degree at most \(r\). Comparing terms of degree \(r-1\) gives \(rA_r=-2A_{r-1}\) and \(rB_r=-2B_{r-1}+2A_{r-1}\). These recurrences give the formulas above, and both leading coefficients are nonzero.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.wseas.us/e-library/conferences/digest2003/papers/459-144.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,154 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Spanning Hypercubes and Grid Powers in Random Geometric Graphs}{Spanning Hypercubes and Grid Powers in Random Geometric Graphs}
+\paperabstract{We determine the order of the threshold radius for a spanning hypercube in the taxicab metric, allowing the dimension to grow. We also disprove a proposed lower threshold for spanning grid powers in the Euclidean metric. The distinction between a prescribed set of grid points and a worst subset of the grid is essential.}{spanning hypercube, random geometric graph, spanning grid}
+
+\section{Introduction}
+
+Espuny Díaz~\cite{ref1} asked for the order of the threshold for a spanning hypercube in Problem 3.3 and proposed a general threshold in terms of grid bandwidth in Conjecture 2.3. We answer the former question and give a counterexample to the latter. We begin with the relation between deterministic layouts and random embeddings.
+
+For a graph \(H\) and a set \(P\) of \(|V(H)|\) points in a normed space, let \(b(H,P)\) be the least possible maximum edge length of a bijection from \(V(H)\) onto \(P\). For two sets \(P,Q\) of the same size let \(d(P,Q)\) be the minimum, over bijections between them, of the largest displacement. We have
+
+\[ |b(H,P)-b(H,Q)|\le 2d(P,Q). \]
+
+Indeed, composing an optimal layout on \(P\) with an optimal matching to \(Q\) moves each endpoint of an edge by at most \(d(P,Q)\). Interchanging \(P,Q\) gives the other inequality. In both applications we choose a deterministic set \(P\) that can be matched closely to a random sample. A lower bound coming from a different set of grid points need not carry over to that sample.
+
+\section{Spanning Hypercubes}
+
+In the notation of {Espuny Díaz, \S 3, Problem 3.3}~\cite{ref1}, sample \(N=2^n\) uniform independent points in the $d$-dimensional unit cube. Let $R$ be the smallest radius in the taxicab metric for which the geometric graph contains a spanning copy of the $n$-cube. For every sequence \(1\le d=o(n/\log n)\), with high probability
+
+\[  (1/\sqrt3-o(1))\sqrt{d/n}\le R\le(\sqrt{2/\pi}+o(1))\sqrt{d/n}.  \]
+
+This resolves the order question. The exact leading constant is left open in general.
+
+\subsection{Energy Bound}
+
+For uniform $U$ on the binary cube,
+
+\[  \operatorname{Var}(f(U))\le\frac14\sum_i\mathbb E(f(U)-f(U\oplus e_i))^2.  \]
+
+Indeed the squared Walsh coefficient at each nonempty set contributes once on the left and with multiplicity the cardinality of the set on the right. Apply this to each coordinate of any bijection onto the sample. By concentration of the first two empirical moments and a union bound, each empirical variance is \(1/12+o(1)\) simultaneously, since \(d\le n\). The sum on the right is bounded by \(nR^2/4\) for an optimal bijection, using Euclidean norm at most taxicab norm. The variances do not depend on the chosen bijection.
+
+\subsection{Quantile Construction}
+
+Split the bits into $d$ blocks of lengths \(m_j\) differing by at most one. Set \(s_j=2^{m_j}\). Send each block to its Hales rank, starting at zero, plus one half, divided by \(s_j\). This gives a bijection with rectangular grid centers. Adjacent vertices differ on one axis only. By the classical {bandwidth formula}~\cite{ref2} the greatest possible displacement there is
+
+\[  2^{-m_j}\sum_{i=0}^{m_j-1}\binom{i}{\lfloor i/2\rfloor} =(1+o(1))\sqrt{2/(\pi m_j)}.  \]
+
+The estimate is uniform since \(m_*=\lfloor n/d\rfloor\) tends to infinity.
+
+Recursively sort each remaining group on coordinate $j$ and split into \(s_j\) equal consecutive groups. At the last level each cell contains one sample. Conditional on earlier sorts, the next coordinates in each group are independent uniforms. Its size is at least \(2^{m_*}\). By the Dvoretzky–Kiefer–Wolfowitz inequality, simultaneously for every group the empirical distribution differs from uniform by at most \(t=2\sqrt{n/2^{m_*}}\), except with probability at most \(2dN e^{-8n}\). Thus the discrepancy from the assigned center in each coordinate is at most \(t+2/s_j\). Since \(m_*/\log n\to\infty\), total displacement is \(o(\sqrt{d/n})\). The comparison in the introduction now gives the upper bound in the taxicab metric.
+
+\section{Grid Powers at Non-Perfect-Power Orders}
+
+Espuny Díaz, {High powers of grids in random geometric graphs and thresholds for wide spanning structures}~\cite{ref1}, version 1, Definition 2.1, uses the maximum over $N$-point subsets I of the integer box \([m]^d\), \(m=\lceil N^{1/d}\rceil\), of the minimum possible maximum edge length under bijections of $H$ onto I. Write \(b\) for this maximum, using Euclidean distances in this section. For a monotone property take the minimum $b$ over graphs having the property.
+
+The lower-threshold argument in Theorem 4.5 uses a layout on one subset although the maximum need only be attained on a worst subset. {An earlier review}~\cite{ref3} noted the issue and suggested examining a hole. We show that this gap invalidates the lower side of Theorem 2.2 and Conjecture 2.3 as stated for non-perfect powers. We work with fixed \(d\ge2\).
+
+\subsection{A Spanning Property}
+
+Let \(N=(m-1)^d+1\) and \(k=\lfloor m^{(d-1)/(2d)}\rfloor\). Join integer points of \([m-1]^d\) within distance $k$ and add one isolated vertex. Let the property require this graph $H$ as a spanning subgraph. Its bandwidth is that of $H$ by monotonicity. Outside this sequence of orders one may require the complete graph.
+
+For $N$ independent uniform points of the unit cube, leave the last point for the isolate. By the lattice matching results cited in Theorems 4.2–4.3 of the preprint the other points can with high probability be matched to regular grid centers with maximum displacement \(O((\log N)^{3/4}/m)\) in dimension two and \(O((\log N)^{1/d}/m)\) in higher dimensions. Both are \(o(k/m)\). The isolate can be assigned to the same point in both layouts. Since the grid centers have spacing \(1/(m-1)\), the comparison in the introduction bounds the maximum edge length by \(k/(m-1)+o(k/m)\). Thus for every fixed positive \(\delta\) the property holds with high probability at radius \((1+\delta)k/N^{1/d}\).
+
+\subsection{A Worst Subset}
+
+Delete all points of the target box within distance \(h=\lfloor m^{(d-1)/d}/10\rfloor\) of its center and enough additional points to leave N. This is possible since \((2h+2)^d<m^d-N\) eventually. Here \(h/k\to\infty\). Suppose along a subsequence a bijection has maximum edge length at most \((1+o(1))k\). Normalize the outermost coordinates of both boxes to zero and one and extend the vertex map of the nontrivial grid by multilinear interpolation on every small cube to a continuous map \(F_m\). All corners of a cell are joined, so the image of each cell lies within \(O(k/m)\) of a corner image. The cube center $c$ is therefore omitted.
+
+Subdivide the segment between integer grid vertices a and $b$ into \(\lceil\|a-b\|_2/(k-2\sqrt d)\rceil\) equal pieces for distinct endpoints and round each division point to the nearest grid point. Each step has length at most $k$. Summing image lengths and using the interpolation estimate gives uniformly
+
+\[  \|F_m(x)-F_m(y)\|\le(1+o(1))\|x-y\|+O(k/m).  \]
+
+This implies equicontinuity, handling each finite initial segment separately. A subsequence converges uniformly to a nonexpanding map F. It preserves Lebesgue measure. Indeed integrals of continuous test functions on the images are approximated by the averages at cell corners chosen consistently at the lower end. The boundary omitted is a vanishing fraction, and the vertex images omit only \(O(m^{d-1})\) points of the target grid. Hence both limits are uniform.
+
+The compact image is the whole cube. Two independent uniform points retain their expected distance, so the continuous nonnegative distance deficit vanishes identically. Thus $F$ is an isometry fixing the center, the unique point of least eccentricity. Put \(G_m=F^{-1}F_m\). For large $m$ the map \(x\mapsto x+c-G_m(x)\) takes the cube into itself since \(G_m\) is uniformly close to the identity. Brouwer's theorem gives a point with \(G_m(x)=c\), contradicting omission of $c$.
+
+Consequently \(b\ge(1+\epsilon)k\) eventually for some fixed positive \(\epsilon\). This exceeds every logarithmic scale required in the cited statements, yet the random embedding holds a fixed factor below the proposed radius by taking \(\delta<\epsilon\). This argument does not concern perfect-power orders.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/2610.37408v1}{arXiv:2610.37408v1}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S0166218X08005453}.
+\bibitem{ref3} \url{https://pith.science/paper/2610.37408}.
+\end{thebibliography}
+\end{document}

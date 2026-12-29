@@ -1,0 +1,156 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Spectral Rate of Short-Cycle Bias in the Random Two-Process}{The Spectral Rate of Short-Cycle Bias in the Random Two-Process}
+\paperabstract{Let \(m_\ell\) be the limiting mean number of \(\ell\)-cycles in the random graph process with maximum degree two. We prove that \(m_\ell>1/(2\ell)\) for every \(\ell\ge3\) and \(m_\ell-1/(2\ell)\sim\rho^\ell/(2\ell)\) as \(\ell\to\infty\). We identify \(\rho\) as the second eigenvalue of an integral operator and prove that \(0.436978<\rho<0.440\).}{random graph process, cycle count, spectral radius}
+
+\section{The Mean for a Fixed Cycle Length}
+
+In the random two-process we start with \(n\) isolated vertices. At each step add a uniformly chosen missing edge with both endpoint degrees below two, stopping when none remains. For fixed \(\ell\ge3\), write \(m_\ell\) for the limiting expected number of cycles of length \(\ell\) as \(n\to\infty\). {Ruciński and Wormald, Section 4, Problem 7}~\cite{ref1} ask how far this is from the uniform simple 2-regular mean \(1/(2\ell)\).
+
+\textbf{Theorem.} On \(L^2([1,\infty),dx)\) let \(K\) have kernel \(k(x,y)=e^{-|x-y|/2}/\sqrt{xy}\). Its eigenvalues are \(1=\lambda_1>\lambda_2>\cdots>0\). With \(\rho=\lambda_2\),
+
+\[   m_\ell-\frac1{2\ell}=\frac1{2\ell}\sum_{j\ge2}\lambda_j^\ell>0,\qquad  m_\ell-\frac1{2\ell}\sim\frac{\rho^\ell}{2\ell}  \quad(\ell\to\infty).  \]
+
+\section{From Ordered Integrals to a Trace}
+
+Theorem 4 of Ruciński and Wormald~\cite{ref1} expresses \(2\ell m_\ell\) as the sum over insertion orders \(\sigma\) of cycle edges of the integrals
+
+\[   \int_{1\le x_1\le\cdots\le x_\ell}  \exp\left(\sum_i(1-\sigma^*(i))x_i\right)\prod_i dx_i/x_i ,  \]
+
+where \(\sigma^*(i)\) counts vertices reaching degree two at step \(i\). Reindex variables as \(t_1,\ldots,t_\ell\) in cyclic edge order. Each vertex saturates at the later of its two edges, so \(\sum_i\sigma^*(i)x_i=\sum_i\max(t_i,t_{i+1})\) with cyclic indices. The exponent becomes \(-\sum_i|t_i-t_{i+1}|/2\). The ordered regions partition the product domain up to null sets. Hence
+
+\[   2\ell m_\ell=\int_{[1,\infty)^\ell}\prod_i k(t_i,t_{i+1})\,dt_1\cdots dt_\ell  =\operatorname{tr}(K^\ell).  \]
+
+Indeed, by putting \(s=y-x\) on the half \(y\ge x\),
+
+\[   \|K\|_{\rm HS}^2=2\int_0^\infty e^{-s}\frac{\ln(1+s)}s\,ds=2\tau<2 .  \]
+
+Thus the trace identity follows by the Hilbert–Schmidt inner product of \(K\) with \(K^{\ell-1}\) and Tonelli's theorem for the nonnegative iterated kernels.
+
+\section{The Spectrum}
+
+The symmetric Hilbert–Schmidt kernel defines a compact self-adjoint operator. Factoring the exponential by integration up to \(\min(x,y)\) gives \(\langle Kf,f\rangle=\|Af\|_2^2\), where
+
+\[   Af(z)=\int_{\max(1,z)}^\infty e^{-(x-z)/2}f(x)/\sqrt x\,dx,\qquad z\in\mathbb R.  \]
+
+The identity first holds for compact support and extends by boundedness, with pointwise convergence of the integrals by Cauchy–Schwarz. For \(z>1\) the locally absolutely continuous function \(Af\) has derivative \(Af/2-f(z)/\sqrt z\). Consequently \(Af=0\) implies \(f=0\), proving strict positivity and infinitely many positive eigenvalues.
+
+Splitting the kernel integral at \(x\) gives \(K\phi=\phi\) for \(\phi(x)=\sqrt x e^{-x/2}\). The squared eigenvalues sum to \(2\tau<2\), so no other eigenvalue reaches one. To prove simplicity, let \(Kf=\lambda f\) and \(g(x)=\sqrt x f(x)\). Then
+
+\[   \lambda g(x)=\int_1^\infty e^{-|x-y|/2}g(y)/y\,dy .  \]
+
+The right side is continuous by Cauchy–Schwarz. Differentiating the split integral twice gives
+
+\[   g''=(1/4-1/(\lambda x))g,\qquad g'(1+)=g(1)/2 .  \]
+
+For fixed \(\lambda\), uniqueness of the initial value problem leaves at most one dimension. The trace formula now proves the exact identity. The tail after \(\lambda_2^\ell\) is at most \(\lambda_3^{\ell-2}\sum_{j\ge3}\lambda_j^2=o(\rho^\ell)\).
+
+\section{Bounds for the Rate}
+
+Since \(\ln(1+s)/s\) decreases, \(\tau\le1-(1-\ln2)/e<9/10\), giving \(\rho^2\le2\tau-1<4/5\). For \(f=\phi(x)(x-5/2)\), direct integration gives \(f\perp\phi\), \(Kf=\phi(x)(x/2-3/2+1/(2x))\), \(\|f\|^2=7/(2e)\) and \(\langle Kf,f\rangle=3/(2e)\). Thus \(3/7\le\rho<9/10\).
+
+Here is a finite rational procedure for the sharper bounds \(0.436978<\rho<0.440\). For \(0\le i,j<18\), put \(M_s=s!\sum_{t=0}^s1/t!\),
+
+\[   A_{ij}=M_{i+j+1},\qquad B_{ij}=\frac{M_{i+j+1}-M_i}{j+1}+  \sum_{t=0}^j\frac{j!}{t!}M_{i+t}.  \]
+
+Integrating separately below and above \(x\) shows these are \(e\) times the Gram and operator matrices on \(\phi x^i\). For \(j=2,\ldots,18\), find the largest integer \(u\in[0,10^6]\) for which \(10^6B-uA\) has at least \(j\) positive squares under rational symmetric elimination. Put \(b_j=u/10^6\). The min–max principle gives \(\lambda_j>b_j\).
+
+Sorting three variables in the cyclic integral and integrating out the middle one gives
+
+\[   \operatorname{tr}(K^3)=3\int_0^\infty e^{-s}\ln^2(1+s)\,ds/s .  \]
+
+Indeed for maximum minus minimum \(s\), the remaining integral in the minimum is \(\int_1^\infty\ln(1+s/x)\,dx/(x(x+s))=\ln^2(1+s)/(2s)\). For reproducibility let \(h=10^{-4},\ m=200000,\ E_0=1,\ D_0=0\). Iterate
+
+\[   E_{i+1}=\lceil E_i(1-h+h^2/2)\rceil_*,\quad  D_{i+1}=\left\lceil D_i+\frac h2\left(\frac1{1+ih}+\frac1{1+(i+1)h}\right)\right\rceil_*  \]
+
+where the ceiling rounds upwards to a multiple of \(10^{-20}\). These bound \(e^{-ih}\) and \(\ln(1+ih)\) from above by Taylor's inequality and convex trapezoidal integration. An upper bound for the trace is
+
+\[   U=3\left(h^2/2+\sum_{i=1}^{m-1}\lceil E_iD_{i+1}^2/i\rceil_*+21E_m\right)  \]
+
+using \(\ln(1+s)\le s\) on the first interval and tail. The finite comparisons \(b_2\ge436978/10^6\) and \(U-1-\sum_{j=3}^{18}b_j^3<(440/1000)^3\) give the stated enclosure. The spectral asymptotic itself needs no numerical estimate.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1214/aoap/1034625259}{doi:10.1214/aoap/1034625259}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,163 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Logarithmic Clique Chromatic Number under Sparse Covers}{Logarithmic Clique Chromatic Number under Sparse Covers}
+\paperabstract{For each fixed cover ratio strictly between zero and one the maximum clique chromatic number grows logarithmically in the order.}{clique coloring, sparse cover}
+
+\section{Introduction}
+
+Let \(\mathcal C(G)\) be the hypergraph on \(V(G)\) whose edges are the maximal cliques of \(G\) of order at least two. The clique chromatic number \(\chi_C(G)\) is the least number of colors in a vertex coloring in which none of these hyperedges is monochromatic. For \(0<\delta<1\), we say that \(\mathcal C(G)\) is \(\delta\)-sparse-coverable if for each \(X\subseteq V(G)\) there is a set \(T\subseteq X\) with \(|T|\le\delta|X|\) meeting each hyperedge contained in \(X\). Thus only original hyperedges contained in \(X\) impose conditions.
+
+Bacsó, Ryjáček and Tuza~\cite{ref1,ref2} obtained bounds of orders \(\log n/\log\log n\) and \(\log n\) under a related transversal condition. In Problem 24 they asked how large the clique chromatic number can be under the condition above. We prove that for each fixed \(0<\delta<1\),
+
+\[ \max\{\chi_C(G): |V(G)|=n,\ \mathcal C(G)\text{ is }\delta\text{-sparse-coverable}\}
+=\Theta_\delta(\log n). \]
+
+For the upper bound, start with \(X=V(G)\). Choose \(T\) as in the definition and give all vertices in \(X\setminus T\) one new color. No hyperedge is monochromatic in that color because each hyperedge contained in \(X\) meets \(T\). Repeat on \(T\). After \(j\) rounds at most \(\delta^jn\) vertices remain, so \(1+\lfloor\log n/\log(1/\delta)\rfloor\) colors suffice. We turn to the lower bound.
+
+\section{A Hypergraph of Bounded Rank}
+
+Choose an integer \(a\ge2\) with \(1/a\le\delta\) and a prime \(r>a\). For a positive integer \(t\), put \(m=at\) and \(N=\binom mt\). Let \(\mathcal B\) have as its vertices the \(t\)-subsets of \([m]\). A family of at most \(r\) such sets is an edge if its union is \([m]\). Every edge has at least two vertices. For \(i\in[m]\), the family \(D_i=\{S:i\in S\}\) meets every edge. Moreover, each vertex belongs to exactly \(t\) of these families. Thus for every \(X\subseteq V(\mathcal B)\) the average of \(|X\cap D_i|\) is \(|X|/a\).
+
+We use Theorem 1.1 of Lange and Ziegler~\cite{ref3}, the corrected form of the generalized Kneser hypergraph bound of Ziegler~\cite{ref4}. For prime \(r\) the following special case suffices. Given a family \(\mathcal F\subseteq2^{[m]}\), consider the hypergraph on \(\mathcal F\) whose edges are the \(r\)-multisets in which each element of \([m]\) occurs in at most \(r-1\) members, counting multiplicities. Its chromatic number is at least
+
+\[
+\left\lceil\frac{(r-1)m-\max\sum_{j=1}^r|A_j|}{r-1}\right\rceil,
+\]
+
+where each \(A_j\subseteq[m]\) contains no member of \(\mathcal F\) and each ground element occurs in at most \(r-1\) of the \(A_j\). The multiplicity bound \(r-1\) is smaller than the largest prime factor of \(r\), as required.
+
+Take \(\mathcal F=\binom{[m]}{m-t}\). Passing to complements, an admissible multiset corresponds to \(r\) sets of size \(t\) whose union is \([m]\). Repetitions can be discarded, and any cover by at most \(r\) sets can be extended to an \(r\)-multiset by repetition. Thus the chromatic number in the preceding bound equals \(\chi(\mathcal B)\). Each \(A_j\) has size at most \(m-t-1\), whence
+
+\[
+\chi(\mathcal B)\ge\left\lceil\frac{(r-1)m-r(m-t-1)}{r-1}\right\rceil
+=\left\lceil\frac{(r-a)t+r}{r-1}\right\rceil.
+\]
+
+Set \(q=\lfloor(r-a)t/(2(r-1))\rfloor\). Then \(1\le q<\chi(\mathcal B)\) for large \(t\).
+
+\section{A Linear Hypergraph with No Berge Triangle}
+
+Replace each vertex \(u\) by a disjoint set \(U_u\) of \(L=N^{16r}\) vertices. For each edge \(e\) of \(\mathcal B\), choose \(M=N^{20r}\) edges independently, each by selecting one vertex uniformly and independently from each \(U_u\) with \(u\in e\). Different occurrences are counted separately. Write \(h=|E(\mathcal B)|\). Since each edge has at most \(r\) vertices, \(h=O_r(N^r)\).
+
+Fix \(e\) and sets \(A_u\subseteq U_u\) with \(|A_u|\ge L/q\) for \(u\in e\). A random edge chosen for \(e\) lies in \(\bigcup_{u\in e}A_u\) with probability at least \(q^{-r}\). By the Chernoff bound, the probability that some such choice contains fewer than \(M/(2q^r)\) occurrences is at most
+
+\[
+h2^{rL}\exp\bigl(-M/(8q^r)\bigr)=o(1),
+\]
+
+since \(q=O(\log N)\) and \(M/L=N^{4r}\).
+
+We next bound the number of pairs of occurrences sharing two or more vertices and the number of Berge triangles. For a fixed pair there are at most \(r^2\) choices of two common sets \(U_u\), and the two corresponding choices of vertices agree in both sets with probability \(L^{-2}\). A Berge triangle consists of three distinct occurrences with three distinct vertices, one in each pairwise intersection. These vertices belong to three distinct sets \(U_u\), since each pair of them occurs together in an edge. For each of at most \(r^6\) choices of positions the six independent selections must satisfy three equalities, of probability \(L^{-3}\). The expected numbers of the two kinds of configurations are therefore at most
+
+\[
+O_r((hM/L)^2)=O_r(N^{10r})\quad\text{and}\quad
+O_r((hM/L)^3)=O_r(N^{15r}),
+\]
+
+respectively. Their sum is \(o(M/q^r)\), so by Markov's inequality we may choose an outcome satisfying the preceding lower bound for all \(e\) and all \(A_u\), with fewer than \(M/(4q^r)\) such configurations.
+
+Delete one occurrence from each configuration. The remaining hypergraph \(\mathcal J\) is linear and has no Berge triangle. In particular, repeated edges have disappeared, since every edge has at least two vertices. Every choice of the sets \(A_u\) above still contains an edge corresponding to \(e\).
+
+Suppose that \(\mathcal J\) admits a proper \(q\)-coloring. Give each \(u\) a most frequent color on \(U_u\). As \(\chi(\mathcal B)>q\), some edge \(e\) of \(\mathcal B\) becomes monochromatic. In each \(U_u\) for \(u\in e\), at least \(L/q\) vertices have this color, so the preceding property gives a monochromatic edge of \(\mathcal J\), a contradiction.
+
+For each \(i\in[m]\), the union of \(U_u\) over \(u\in D_i\) meets every edge of \(\mathcal J\). Each vertex lies in \(t\) such unions. Hence for every subset \(X\), some union meets \(X\) in at most \(|X|/a\le\delta|X|\) vertices. Its intersection with \(X\) meets every edge contained in \(X\). Moreover the complements of the \(m\) unions are independent sets, and assigning each weight \(1/(m-t)\) gives a fractional coloring of total weight \(a/(a-1)\).
+
+\section{The Maximal Cliques}
+
+Join two vertices of \(\mathcal J\) in \(G\) if an edge of \(\mathcal J\) contains both. Every adjacent pair lies in exactly one hyperedge by linearity. For a triangle in \(G\), either two of these three hyperedges coincide, in which case all three coincide, or they give a Berge triangle. The second case is impossible. Consequently, if \(x,y\) belong to a clique of order at least two, every other vertex of the clique belongs to the unique hyperedge containing \(x,y\). Since each hyperedge itself induces a clique, we obtain \(\mathcal C(G)=\mathcal J\).
+
+The order of \(G\) is \(N^{16r+1}\). As \(2^t\le N\le2^{at}\), for a prescribed large \(n\) take \(t=\lfloor\log_2(n)/(a(16r+1))\rfloor\) and add isolated vertices to obtain order \(n\). These vertices introduce no hyperedges and hence preserve the cover condition and the clique chromatic number. We conclude that \(\chi_C(G)>q=\Omega_\delta(\log n)\), as desired.
+
+\section{Related Extremal Problems}
+
+Problem 24 asks about the hypergraphs of cliques. A related result of Bitonti, Illingworth, Noohi and Tan~\cite{ref5} gives uniform hypergraphs of minimum Hall ratio with arbitrarily large fractional chromatic number. The requirement here is to control the fractional chromatic number while obtaining the stated logarithmic bound for clique hypergraphs.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/pii/S0012365X16303685}.
+\bibitem{ref2} \url{https://home.zcu.cz/~ryjacek/publications/files/092.pdf#page=15}.
+\bibitem{ref3} \href{https://arxiv.org/pdf/math/0504607}{arXiv:math/0504607}.
+\bibitem{ref4} \href{https://arxiv.org/pdf/math/0103146}{arXiv:math/0103146}.
+\bibitem{ref5} \href{https://arxiv.org/html/2610.20562v1}{arXiv:2610.20562v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,140 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Distance-Degree Sequences of Line Graphs}{Distance-Degree Sequences of Line Graphs}
+\paperabstract{We answer a question of Huilgol and Sriram concerning distance-degree sequences. Two nonisomorphic connected graphs with cycles and equal distance-degree sequences may have line graphs with either equal or different sequences. The least orders are six and five, respectively, and both phenomena persist at every larger order.}{line graph, distance-degree sequence}
+
+\section{Introduction}
+
+Huilgol and Sriram~\cite{ref1,ref2} asked in Section 7 whether two nonisomorphic connected graphs other than trees having equal distance-degree sequences can have line graphs with equal distance-degree sequences. Recognition of distance-count matrices and operations on them were studied by Boldi, Prezioso, Furia and Stewart~\cite{ref3}. We construct such pairs and also determine when the line graph operation can fail to preserve equality.
+
+\begin{theorem}
+The least order of a pair with equal sequences both before and after taking line graphs is six. The least order of a pair with equal sequences and unequal line graph sequences is five. Both kinds of pairs exist at every order above their respective minima. The first kind can be chosen regular at order six and every order at least eight, and the second kind at every order at least seven.
+\end{theorem}
+
+For \(u\in V(G)\), let \(d_i(u)\) be the number of vertices at distance \(i\) from \(u\). Write \(\mathcal D(G)\) for the multiset of the sequences \((d_1(u),d_2(u),\ldots)\), omitting trailing zeros. We denote the line graph of \(G\) by \(L(G)\). If \(G\) has diameter at most two, then \(\mathcal D(G)\) is determined by the degrees, since \(d_2(u)=|V(G)|-1-d_1(u)\).
+
+\section{Joining a Clique}
+
+Two disjoint edges of \(G\) are at distance two in \(L(G)\) if and only if there is an edge joining their ends. Consequently, \(L(G)\) has diameter at most two if and only if \(G\) contains no induced \(2K_2\), or equivalently, its complement contains no induced \(C_4\).
+
+\begin{lemma}
+Let \(G,H\) be nonisomorphic connected graphs of diameter two with equal degree multisets and no universal vertices. For \(t\ge0\), put \(G_t=G\vee K_t\) and \(H_t=H\vee K_t\), where \(\vee\) denotes the join. Then \(G_t\) and \(H_t\) are nonisomorphic and \(\mathcal D(G_t)=\mathcal D(H_t)\). Moreover, the following hold.
+\end{lemma}
+
+\entry{If neither \(G\) nor \(H\) contains an induced \(2K_2\) and their line graphs have equal degree multisets, then \(\mathcal D(L(G_t))=\mathcal D(L(H_t))\).}
+
+\entry{If the degrees in \(L(G)\) and \(L(H)\) have different multisets, then \(\mathcal D(L(G_t))\ne\mathcal D(L(H_t))\).}
+
+\emph{Proof.} In both joins the new vertices are precisely the universal vertices. Thus an isomorphism of the joins would induce an isomorphism of \(G\) and \(H\). The equality of distance-degree sequences follows from the equality of degrees and the diameter bound.
+
+The vertex of \(L(G_t)\) corresponding to an edge \(uv\) has degree \(d_{G_t}(u)+d_{G_t}(v)-2\). For an old edge this is its degree in \(L(G)\) plus \(2t\). For an edge with a new end, the degree depends only on the degree of the other end and the order of the join. Thus the new edges contribute the same multiset to both line graphs. The degree multisets after taking the joins agree if and only if they agreed before taking the joins. This proves the second assertion. For the first, observe that a universal vertex cannot belong to an induced \(2K_2\). Hence the two line graphs still have diameter at most two, as desired.\hfill\(\square\)
+
+\section{Two Pairs of Graphs}
+
+Let \(G=K_{3,3}\) and let \(H\) be the triangular prism. Both graphs are cubic of diameter two, and precisely one contains a triangle. Their complements are \(2K_3\) and \(C_6\), neither of which contains an induced \(C_4\). Both line graphs are 4-regular of order nine. The first assertion of the lemma gives a pair with equal distance-degree sequences before and after taking line graphs at every order at least six.
+
+Now let \(G=K_{2,3}\) and \(H=\overline{P_5}\). Both have diameter two and degree multiset \((2,2,2,3,3)\), and again precisely one contains a triangle. Each edge of \(G\) joins vertices of different degrees. Among the six edges of \(H\), one joins the two vertices of degree three and one joins two vertices of degree two. The other four join vertices of different degrees. Thus \(L(G)\) is 3-regular whereas \(L(H)\) has degrees \(2,3,3,3,3,4\). By the second assertion of the lemma, this gives a pair with unequal line graph sequences at every order at least five.
+
+\section{Regular Graphs}
+
+For \(n\ge7\), consider the complements of \(C_n\) and \(C_4\cup C_{n-4}\). Both complements are \((n-3)\)-regular of diameter two, since \(2(n-3)>n-2\) guarantees a common neighbor for each nonadjacent pair. They are nonisomorphic since the original graphs have different numbers of components. Only the second original graph contains an induced \(C_4\). Hence only the second line graph has diameter greater than two, and their distance-degree sequences differ.
+
+For \(n\ge8\), replace \(C_4\cup C_{n-4}\) by \(C_3\cup C_{n-3}\). Neither original graph contains an induced \(C_4\), and the two line graphs of the complements are regular of the same order and degree. Their distance-degree sequences therefore agree.
+
+\section{Minimum Orders}
+
+The degree multiset distinguishes all connected graphs containing a cycle on at most four vertices. Indeed, the only possibilities are \(K_3\), \(C_4\), a triangle with a pendant edge, \(K_4\) minus an edge, and \(K_4\).
+
+Suppose \(G\) is connected on five vertices and contains a cycle. If it has five edges, it is unicyclic. A cycle of length five gives \(C_5\). A cycle of length four has one pendant edge. For a triangle we either attach a path of length two, or attach two leaves at the same vertex or at different vertices. The only repeated degree multiset is \((1,2,2,2,3)\), shared by the 4-cycle with a pendant edge and the triangle with a path of length two. The unique leaf has respectively one and two vertices at distance three, so the two sequences differ.
+
+If \(G\) has at least six edges, then \(\overline G\) has at most four edges. With at most three edges the degree multiset determines \(\overline G\). Indeed, for two edges it distinguishes adjacent and disjoint edges, and for three edges the only possibilities after removing isolates are \(K_3,K_{1,3},P_4\) and \(P_3\cup K_2\).
+
+With four edges a forest on five vertices is a tree, hence a path, a star, or the tree obtained by subdividing one edge of \(K_{1,3}\). A graph with a cycle and four edges is a $4$-cycle with an isolate, a triangle with a pendant edge and an isolate, or \(K_3\cup K_2\). The only repeated degree multiset in these two lists is \((1,1,2,2,2)\), shared by \(P_5\) and \(K_3\cup K_2\). Their complements are precisely the pair \(\overline{P_5}\) and \(K_{2,3}\) considered above. Its line graphs have different degree multisets. This proves both lower bounds.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.26637/MJM0702/0030}{doi:10.26637/MJM0702/0030}.
+\bibitem{ref2} \url{https://www.researchgate.net/publication/334570515_New_results_on_distance_degree_sequences_of_graphs}.
+\bibitem{ref3} \href{https://doi.org/10.1371/journal.pone.0352427}{doi:10.1371/journal.pone.0352427}.
+\end{thebibliography}
+\end{document}

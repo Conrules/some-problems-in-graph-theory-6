@@ -1,0 +1,112 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Upper Hull of Induced Vertex and Edge Counts in Regular Graphs}{The Upper Hull of Induced Vertex and Edge Counts in Regular Graphs}
+\paperabstract{We prove that the largest possible number of segments on the upper convex hull of the order and size pairs of subgraphs of a regular graph of order \(n\) is \(\Theta(\sqrt n)\). We obtain the upper bound from a laminar family of cuts and the lower bound from a chain of Cayley graphs.}{regular graph, induced subgraph, convex hull}
+
+\section{The Upper Envelope}
+
+In {A Problem for Convex Hulls of Regular Graphs}~\cite{ref1}, Ruciński asks for the largest roof complexity at order $n$. The roof consists of upper hull segments for the orders and edge counts of subgraphs containing an edge. For a $d$-regular host it suffices to take induced subgraphs. For every set of \(s\) vertices inducing \(e\) edges, summing its vertex degrees counts each internal edge twice and each boundary edge once. Thus the invertible affine map \((s,e)\mapsto(s,ds-2e)\) takes the upper hull to the lower hull of order versus boundary size $c$, from \((2,2d-2)\) to \((n,0)\).
+
+Its slopes are nonpositive and distinct. Among $m$ negative segments at least half have horizontal step at most \(4n/m\) and vertical drop at most \(8d/m\) by summing steps. Hence \(m^3\le64nd\) by distinct integer pairs. This suffices for \(d\le\sqrt n\).
+
+\section{A Laminar Bound}
+
+For \(d\ge21\) choose a set at each internal corner exposed by minimizing \(c(S)+\lambda|S|\) with distinct positive multipliers. Comparison with a single edge gives \(c(S)\le2d-2\). If $S,\allowbreak T$ meet in an edge, with larger multiplier for $S$, comparing with intersection and union by cut submodularity forces \(S\subset T\), since the improvement is at least the multiplier difference times \(|S\setminus T|\). Otherwise the intersection is independent and has size at most three by \(d|S\cap T|\le c(S)+c(T)\).
+
+The elementary bound \(c(A)\ge |A|(d+1-|A|)\) forces size at least \(d-1\) beyond the initial pair. For nested sets the difference has boundary at most \(4d-4\), hence size at most four or at least \(d-3\). Keep at least one fifth of the sizes greedily with separations at least five. Replace each kept set by the vertices of internal degree above \(d/2+2\), losing at most five by the cut bound. These cores preserve nesting, with differences at least \(d-8\), and incomparable cores are disjoint because a shared vertex would have internal degrees summing above \(d+4\) despite at most two shared neighbors. In the inclusion forest leaves and single-child nodes each have at least \(d-8\) private vertices. Branching nodes number at most the leaves, proving the complementary bound \(O(n/d)\).
+
+\section{A Chain Realizing the Order}
+
+For sufficiently large $n$ take \(d=2\lfloor\sqrt n/2\rfloor,\ k=\lfloor d/100\rfloor\). Form $k$ blocks of orders \(r_i=d+1+2i\) followed by a terminal block of order \(R=n-\sum r_i\ge0.97d^2\). Connect consecutive blocks by exactly \(b_i=2\lfloor3d/4\rfloor-16(i-1)\) edges, preserving regularity, with cross degree at most four and internal cuts at least $\frac{d}{5}$ times their smaller side.
+
+Here are details ensuring those requirements. On the small cyclic groups use differences plus and minus 1 through \(d/2\). In the last cyclic group use inverse generator pairs 1 and 2 and choose \(d/2-2\) more uniformly without replacement, excluding self-inverse elements. At a nontrivial character the eigenvalue is twice a cosine sum. The remaining population has mean of absolute value at most \(6/(R-6)\) by summing all characters, so exceeding \(d/2\) requires an upward deviation at least $\frac{d}{5}$ for the sample sum. Hoeffding's sampling bound gives probability at most \(\exp(-d/25)\). Union over $R$ frequencies gives a choice with spectral gap at least $\frac{d}{2}$, hence internal cut at least $\frac{d}{4}$ times the smaller side by applying the Laplacian to its indicator.
+
+At each interface remove \(b_i/2\) edges on each side in two nearly equal matchings and pair corresponding edges, replacing each pair by two crossing edges preserving degrees. Use distinct differences 1 to 4 for the four possible matchings of each small block and 1,2 at the terminal. Each difference gives at most four cycles, so matching capacity exceeds the required \(0.375d+1\). In the second pairing forbid opposing edges containing a previous partner of either endpoint. At most two partners are forbidden on either side and Hall's condition follows from minimum degree at least half the matching size. Degree loss at most four preserves the desired expansion by the spectral bound and, on a small block with smaller side $h$, by \(h(d-h+1-4)\).
+
+For \(0<\lambda\le20/d\) the first block costs below \(2d-2\). Round each block to its majority side. Changing $h$ vertices removes internal boundary at least \(dh/5\), increasing the remaining cost by at most \((4+\lambda)h\). Empty rounding cannot be optimal since sets of size at least ten then cost at least \(2d\), and smaller feasible sets cost at least \(2d-2\). Thus minima consist of whole blocks. Two transitions cost above \(2d\), and a suffix loses to its smaller complementary prefix. The prefixes followed by the full graph have successive slopes \(-16/r_i\) for \(2\le i\le k\), then \(-b_k/R\), strictly increasing. All prefixes are exposed in the indicated multiplier range. This gives the matching square-root lower bound.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://drops.dagstuhl.de/storage/15dagstuhl-seminar-reports/1994/DagSemRep.87/DagSemRep.87.pdf#page=20}.
+\end{thebibliography}
+\end{document}

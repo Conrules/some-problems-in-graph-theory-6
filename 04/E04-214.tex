@@ -1,0 +1,142 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Three Obstructions for Uniform Matchings in Linear Hypergraphs}{Three Obstructions for Uniform Matchings in Linear Hypergraphs}
+\paperabstract{We disprove three conjectures of Kahn on a uniform random matching in a linear hypergraph of bounded rank and large minimum degree. A common extension increases the minimum degree while preserving distances between old edges and approximating the old matching law in total variation.}{linear hypergraph, uniform matching}
+
+\section{Three Questions}
+
+In {A Normal Law for Matchings, Section 10}~\cite{ref1}, Jeff Kahn asks whether large minimum degree in linear hypergraphs of bounded rank forces several properties of a uniformly random matching. Linearity means that distinct edges meet at most once. We give negative answers to Conjectures 10.3, 10.5 and 10.9. The examples have fixed uniformity within each sequence. The constructions need not be regular, as required in Conjecture 10.4.
+
+\section{A Local Degree Extension}
+
+Fix a finite linear $k$-uniform hypergraph $H$ with \(k\ge3\), and choose a target minimum degree $d$. At each vertex $v$ introduce a private set of \(h=(k-1)d\) points labeled from 0 to $h$ minus one. Partition it into $d$ blocks of size \(k-1\), making each block with $v$ an edge. Introduce another \(k-1\) private classes of $L$ points each, for a prime \(L>\max(h,k)\), indexed by residues. For every label a and residue $b$ add the auxiliary edge consisting of point a and the points
+
+\[   (j,b+ja\bmod L),\qquad 0\le j\le k-2,  \]
+
+in the respective classes. The construction is local to $v$.
+
+Distinct slopes agree on at most one class and distinct intercepts of the same slope on none. All remaining intersections are visibly of size at most one. Old vertices gain degree $d$, new labels have degree $L$ plus one and each class point has degree $h$. Distances in the intersection graph between old edges do not decrease. Any detour through a new system can only connect old edges through their common vertex $v$, which already makes them adjacent.
+
+Put \(a_0=h|V(H)|\) and let P count the old and block edges together. The number of auxiliary matchings covering every label is \(L^{a_0}(1-O(1/L))\) with $H$ and $d$ fixed. Indeed, choose the intercepts independently. A pair of labels can collide in any given class with probability at most \(1/L\). A full auxiliary choice forbids every block edge and is compatible with every old matching. The total number of remaining matchings is at most \(2^{P+a_0}L^{a_0-1}\) by freely choosing subsets of old edges, block edges and used labels, then their intercepts.
+
+Since every old matching admits the same number of full auxiliary choices, its conditional law given that the auxiliary choice is full is uniform. The probability of a nonfull choice tends to zero by the two counts above. Hence the marginal distribution on old matchings approaches uniformity in total variation. The new size minus \(a_0\) approaches the old size in the same sense. Its absolute value is at most \(a_0+P\) independently of L. For a varying sequence we can therefore take $L$ sufficiently large at each index that total variation and the first two moment errors all tend to zero.
+
+\section{Log-Concavity}
+
+Realize a finite simple graph $G$ of maximum degree at most $k$ as the intersection graph of a linear $k$-uniform hypergraph. Make one hyperedge per vertex, give two hyperedges a shared point for each graph edge and fill the remaining places privately. Matchings correspond exactly to independent sets of $G$.
+
+For the join of a seven-clique and three isolated vertices, $k$ equal to nine suffices. The independence polynomial is \(1+10z+3z^2+z^3\). Its coefficients violate log-concavity since \(9<10\). For any $d$ the strict violation persists in the shifted probability masses after the local extension for sufficiently large L. This refutes Conjecture 10.9.
+
+\section{A Symmetric Graph with Two Phases}
+
+Take two shores $X,\allowbreak Y$ of $n$ vertices each. For 160 independent uniform permutations add both \(x_i y_{\pi(i)}\) and \(x_{\pi(i)}y_i\). Add the identity matching and both cyclic nearest-neighbor shifts. Collapse duplicate edges. The resulting connected graph $B$ has maximum degree at most 323 and admits interchange of the shores. For any two fixed sets of \(\lceil n/10\rceil\) vertices on opposite shores, one permutation misses their rectangle with probability at most \(\exp(-n/100)\). The union bound \(4^n\exp(-1.6n)=o(1)\) permits a choice hitting every rectangle. Fix such a choice.
+
+Replace each $X$ vertex by a clique of 511 points and each $Y$ vertex by an independent set of nine points, joining fibres completely across every edge of B. The resulting graph $G$ has maximum degree below 166000. For a uniformly chosen independent set of $G$, its occupied fibres $J$ form an independent set of $B$ with probability proportional to \(511^{|J|}\), because each occupied fibre has exactly 511 nonempty options. Given $J$ these choices are independent and uniform.
+
+Write \(A=|J\cap X|,\ C=|J\cap Y|\). Their joint law is symmetric, their minimum is less than \(n/10\), and
+
+\[   \Pr(A+C\le3n/4)\le(4/511^{1/4})^n=o(1)  \]
+
+by using all of $X$ in the denominator. Thus each shore has probability tending to one half of having more than \(0.65n\) occupied fibres with the other below \(0.1n\).
+
+\section{Failure of Normality}
+
+Let $W$ count actual selected vertices of G. In the $X$ phase \(W\le1.9n\). In the $Y$ phase each occupied $Y$ fibre contributes an independent size with mean \(9\cdot256/511>4.5\) and variance at most 81. Chebyshev gives \(W\ge2.5n\) except with conditional probability \(O(1/n)\). The two separated events and the bound \(0\le W\le10n\) imply \(\operatorname{Var}W=\Theta(n^2)\), for instance by taking the squared difference of two independent copies.
+
+Use the intersection construction with \(k=166000\) and the extension with \(d=n\). Choose $L$ so the variation and moment errors above are below \(n^{-4}\). The resulting matching sizes have diverging standard deviation. After standardization they lie in a single bounded interval with probability tending to one, since the shifted variables agree in law with $W$ up to vanishing error and the standard deviation has linear order. A normal limit is impossible. This refutes Conjecture 10.3.
+
+\section{Failure of Independence at Large Distance}
+
+The same examples satisfy
+
+\[   \operatorname{Cov}(A,C)\le n^2/10-(3n/8-o(n))^2\le -n^2/30  \]
+
+eventually. Expand the covariance as a sum over opposite-shore pairs. With radius \(\lfloor\log n/(3\log323)\rfloor\), there are only \(O(n^{4/3})\) nearby pairs by the degree bound. Each contributes at most one in absolute value. Hence some more distant pair has covariance of its occupancy indicators at most \(-1/40\). Selecting a specified point in each of these fibres multiplies this covariance by \(256/511^2\), by conditional independence. Projecting walks to $B$ shows that distances between the specified points in $G$ diverge.
+
+The corresponding hyperedges remain distant after extension, and their inclusion covariance changes by \(o(1)\) by total variation. Since it stays negative and bounded away from zero, the joint probability cannot be asymptotic to the product. This refutes Conjecture 10.5.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://sites.math.rutgers.edu/~jkahn/AN.pdf#page=50}.
+\end{thebibliography}
+\end{document}

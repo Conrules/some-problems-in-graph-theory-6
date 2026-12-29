@@ -1,0 +1,110 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Packing Minimum Cuts for Two-Terminal Reliability Bounds}{Packing Minimum Cuts for Two-Terminal Reliability Bounds}
+\paperabstract{We prove NP-completeness of two decision problems concerning terminal cuts, one on reliability bounds for edge-disjoint cuts and the other on cuts whose contraction decreases the terminal distance by one. Both reductions use the same graph of terminal distance two.}{minimum cut, network reliability, packing}
+
+\section{Introduction}
+
+{Raman}~\cite{ref1}, \S 4, asks for an optimal edge-disjoint packing of terminal cuts. With rational edge reliability $p$ supplied, minimize \(\prod_i(1-(1-p)^{c_i})\), where \(c_i\) are the cut sizes. {Nel and Strayer}~\cite{ref2}, pp. 20–21, seek a minimum-cost cut whose contraction reduces terminal distance by exactly one. We prove hardness in graphs of terminal distance two.
+
+\section{A Shared Reduction}
+
+Use NP-completeness of retraction to the reflexive four-cycle, see {Feder and Hell}~\cite{ref3}. Keep only the connected component of the prescribed induced cycle $s,\allowbreak a,\allowbreak t,\allowbreak b$ in $H$, dropping loops. Let \(m_0=|E(H)|,\ W=16m_0\). Add $W$ internally disjoint two-edge paths between $s$ and a and $W$ between $b$ and $t$, all internally new. The resulting simple graph has \(m=65m_0\) edges.
+
+If \(C\) is a terminal cut and \(X\) is the component of \(s\) in \(G-C\), then \(t\notin X\) and \(\partial X\subseteq C\). Thus in an edge-disjoint packing we may replace each cut by the corresponding boundary without increasing its size. Label each vertex by its two side indicators, with \(s\) labeled \(00\) and \(t\) labeled \(11\). The two boundary cuts are edge-disjoint precisely when at most one bit changes along any edge. Every cut meets the two-edge path \(sat\), so there are at most two pairwise edge-disjoint terminal cuts. Since \(a\) and \(b\) are adjacent to both terminals, each has label \(01\) or \(10\). Distinct values give a retraction after swapping coordinates if necessary, and every retraction extends by copying an endpoint at each new vertex.
+
+Each added path changes just the one coordinate separating its endpoints, exactly once. Distinct colors on $a,\allowbreak b$ put all new changes into the same cut, yielding sizes bounded by \(m_0,2W+m_0\) in some order. Otherwise each cut has size at least W. This lower bound extends to arbitrary cuts by shrinking.
+
+\section{Thresholds}
+
+Take \(p=1/(4m^2)\). Bonferroni and the union bound give \(pc/2\le1-(1-p)^c\le pc\) for every positive cut size. A retraction gives product at most \(33p^2m_0^2\), while without one two cuts give at least \(64p^2m_0^2\). A single cut costs at least $p$, above the threshold. For exactly two cuts at fixed half probability, the threshold \(1-2^{-m_0}\) separates the cases since \((1-2^{-W})^2\) exceeds it. This last conclusion requires two cuts.
+
+Contracting a cut leaves distance at most one. The terminals stay distinct precisely when a second disjoint cut exists, by lifting a boundary of the quotient or contracting inside the sides of the second boundary. Thus unit cost at most \(m_0\) with distance exactly one is equivalent to retraction. All decision versions belong to NP by connectivity, contraction and rational arithmetic with total cut size at most $m$.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/jcmcc/Volume%2009/vol-009-paper%208.pdf}.
+\bibitem{ref2} \url{https://combinatorialpress.com/article/jcmcc/Volume%2013/vol-13-paper%201.pdf}.
+\bibitem{ref3} \href{https://doi.org/10.1006/jctb.1997.1812}{doi:10.1006/jctb.1997.1812}.
+\end{thebibliography}
+\end{document}

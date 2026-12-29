@@ -1,0 +1,162 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Optimal Correlation Threshold for the Random Degree Process}{The Optimal Correlation Threshold for the Random Degree Process}
+\paperabstract{Harangi and Márton gave a correlation criterion for asymptotic singularity of the random \(d\)-process and the uniform regular graph. We prove that the least integer \(d\) for which their criterion holds is \(31\). The upper bounds for \(2\le d\le30\) apply to all square-integrable test functions.}{random degree process, correlation operator}
+
+\section{A Criterion for Separating Two Graph Laws}
+
+{Harangi and Márton, \emph{An excess of cycles in the random $d$-process}, Proposition 1.2 and \S 6}~\cite{ref1} give a sufficient condition for asymptotic singularity of the random maximum-degree process and the uniform regular graph model. Take \(Z\sim\operatorname{Gamma}(d+1,1)\) and \(U,V\) independent uniform variables on \([0,1]\), independent of \(Z\). Set \(X=ZU,\ Y=ZV\). The condition asks for a real square-integrable function of positive variance with
+
+\[   \operatorname{Corr}(h(X),h(Y))>1/\sqrt{d-1}.  \]
+
+We prove that this condition holds precisely for integers \(d\ge31\) among \(d\ge2\). The positive direction is Lemma 5.1 of Harangi and Márton. We establish the upper bounds for all smaller degrees by a positive operator inequality with finite rational certificates. The question of contiguity for smaller degrees remains distinct from the validity of this criterion.
+
+\section{A Positive Operator on Derivatives}
+
+Write
+
+\[   S_d(x)=\sum_{j=0}^{d-1}x^j/j!,\quad t_d(x)=x^{d-1}/(d-1)!,  \quad F_d(x)=e^{-x}S_d(x),\quad H_d(x)=t_d(x)/S_d(x).  \]
+
+The law \(\nu\) of \(X\) has density \(F_d(x)/d\), by integrating the density of \(Z\) divided by \(z\) from \(x\) upwards. Given \(X=x\), the mixing variable has the $\gamma$ law of shape \(d\) restricted to \([x,\infty)\). Thus with \(A_h(z)=z^{-1}\int_0^z h(s)\,ds\),
+
+\[   Ph(x)=\mathbb E[h(Y)\mid X=x]  =F_d(x)^{-1}\int_x^\infty e^{-z}t_d(z)A_h(z)\,dz.  \]
+
+By conditional independence given \(Z\), \(\langle f,Ph\rangle=\mathbb E[A_f(Z)A_h(Z)]\). Hence \(P\) is a positive semidefinite self-adjoint Markov contraction on \(L^2(\nu)\).
+
+For locally absolutely continuous \(h\) with derivative of at most polynomial growth, \(A_h'(z)=z^{-2}\int_0^z s h'(s)\,ds\). Differentiating and integrating by parts using \(-F_d'=e^{-x}t_d\) gives
+
+\[   (Ph)'(x)=H_d(x)(Ph(x)-A_h(x))  =\frac{H_d(x)}{F_d(x)}\int_x^\infty\frac{F_d(z)}{z^2}                  \int_0^z s h'(s)\,ds\,dz.  \]
+
+The boundary term vanishes by exponential decay. Define \(T_dg\) by the last expression with \(g\) replacing \(h'\). Its kernel is nonnegative, so \(|(Ph)'|\le T_d|h'|\).
+
+\section{From One Inequality to All Test Functions}
+
+Suppose \(g>0\) is bounded below on every compact interval, has at most polynomial growth, and \(T_dg\le qg\) almost everywhere for \(0<q<1\). For a smooth compactly supported function centred by subtracting its mean, \(|h'|\le Cg\). Induction yields \(|(P^mh)'|\le Cq^m g\). The iterates have polynomial growth by integration and finite value at zero by the exponential tail. Put \(G_0(x)=\int_0^x g(s)\,ds\). Then
+
+\[   |P^mh(x)-P^mh(y)|\le Cq^m |G_0(x)-G_0(y)|.  \]
+
+Averaging squared differences for two independent samples gives \(\|P^mh\|_2^2\le C^2q^{2m}\operatorname{Var}_\nu G_0\), since the iterates stay centred. For nonzero \(h\) the spectral theorem and Jensen's inequality yield
+
+\[   \left(\frac{\langle h,Ph\rangle}{\|h\|_2^2}\right)^{2m}  \le \frac{\langle h,P^{2m}h\rangle}{\|h\|_2^2}  =\frac{\|P^mh\|_2^2}{\|h\|_2^2}.  \]
+
+Taking roots and passing to the limit bounds the Rayleigh quotient by \(q\). Density and boundedness extend this to all centred \(L^2(\nu)\) functions, and the quotient is exactly the desired correlation.
+
+\section{Finite Verification on the Full Half-Line}
+
+Set \(R=200,\ k=18\). On a grid \(0=a_0<\cdots<a_N=R\), use positive constants \(g=v_i\) on \([a_i,a_{i+1})\) and \(g(x)=v_N(x/R)^k\) for \(x\ge R\). Let \(G(x)=\int_0^x s g(s)\,ds\) and \(G_i=G(a_i)\). The recursion is \(G_{i+1}=G_i+v_i(a_{i+1}^2-a_i^2)/2\). On each cell \(G(x)/x^2=v_i/2+(G_i-v_i a_i^2/2)/x^2\), so its maximum is bounded by \(A_i=\max(G_i/a_i^2,G_{i+1}/a_{i+1}^2)\), taking \(A_0=v_0/2\). With \(h_i=a_{i+1}-a_i\), the cell integral of \(F_d(z)G(z)/z^2\) is at most \(h_i F_d(a_i) A_i\).
+
+For \(z\ge x\ge R\), \(S_d'/S_d\le(d-1)/x\) at \(x\), giving \(F_d(z)/F_d(x)\le e^{-c(z-x)}\) with \(c=1-(d-1)/R>k/R\). Since
+
+\[   G(z)=G_N+\frac{v_N}{(k+2)R^k}(z^{k+2}-R^{k+2}),  \]
+
+we have \(G(z)/(z^2(x/R)^k)\le G_N/R^2+v_N(z/x)^k/(k+2)\). Use \((z/x)^k\le e^{k(z-x)/R}\) and \(H_d\le1\) to obtain
+
+\[   T_dg(x)/(x/R)^k\le B=\frac{G_N}{R^2 c}+\frac{v_N}{(k+2)(c-k/R)}.  \]
+
+The same integration at \(x=R\) without the hazard bounds the tail integral by \(F_d(R)B\). The tail check is \(B\le qv_N\).
+
+The function \(H_d\) increases because its reciprocal is a positive linear combination of nonpositive powers. Thus \(H_d/F_d\) is increasing. Bound this factor at the right cell endpoint and start the integral at the left endpoint. Scaling out the exponential gives the reverse recursion
+
+\[   J_N=S_d(R)B,\qquad J_i=h_i S_d(a_i)A_i+e^{-h_i}J_{i+1}.  \]
+
+The required finite inequalities are
+
+\[   e^{h_i}t_d(a_{i+1})J_i/S_d(a_{i+1})^2\le qv_i\quad(0\le i<N).  \]
+
+These inequalities cover the cell interiors by the preceding bounds.
+
+\section{The Rational Certificate}
+
+The supplementary material contains the dyadic vectors and the program used to verify the inequalities.
+
+For each degree the file begins with two little-endian unsigned 32-bit integers \(N+1,q_{\rm int}\), then \(N+1\) binary64 fields decoded as exact positive dyadic rationals. Here \(q=q_{\rm int}/10^7\). The grid uses steps \(20,s,10,100\) in units of \(1/2000\) on intervals separated by \(0,10,65,100,200\). The middle step \(s\) is 100 for degrees 2 through 24, 20 for 25 through 27, then 10, 4 and 1 respectively.
+
+The checker verifies \(q_{\rm int}^2(d-1)<10^{14}\) by integers. For the cell and tail inequalities it uses 40-digit decimal arithmetic with directed rounding, rounding upper numerators upwards, positive denominators downwards and the right sides downwards. The polynomial sums and last terms use successive multiplication by \(x/j\) with both directions enclosed. For each \(0<h\le1/20\), put \(L=\sum_{j=0}^{12}h^j/j!\). Then \(L\le e^h\le L+2h^{13}/13!\) by the geometric bound on subsequent ratios, and \(e^{-h}\le1/L\). Thus the verification uses rational enclosures throughout.
+
+Running the supplied checker with assertions enabled verifies 480,300 finite cells and 29 tail inequalities for \(2\le d\le30\). In particular the certificate at \(d=30\) has 120,000 cells and \(q=0.1856853<1/\sqrt{29}\). The full-space inequality therefore rules out the criterion at every smaller degree than 31. The construction of the candidate vectors plays no role once the inequalities have been checked.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} V. Harangi and K. M\'arton, \emph{An excess of cycles in the random d-process}. \href{https://arxiv.org/abs/2612.10804}{arXiv:2612.10804}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,165 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Topology Regions of Euclidean Minimum Spanning Trees}{Topology Regions of Euclidean Minimum Spanning Trees}
+\paperabstract{A single labeled tree can have arbitrarily many planar regions as one terminal moves. We distinguish bounded complementary components from noncontractible loops and describe the change in dimension three.}{Euclidean minimum spanning tree, proximity graph}
+
+\section{Introduction}
+
+Monma and Suri~\cite{ref1,ref2} asked in Section 8 whether the set of positions realizing a given labeled Euclidean minimum spanning tree is connected and whether it has holes. Dean~\cite{ref3} also asked about the regions obtained by moving several sites. We show that moving just one site in the plane can give at least \(n/2\) components for arbitrarily large even numbers \(n\) of fixed sites. Nevertheless each component of a planar region with a unique minimum spanning tree is simply connected, apart from the puncture arising if there is only one fixed site and coincidences are forbidden. In three dimensions a component can have a noncontractible loop. We also consider several moving sites.
+
+For fixed sites $p_{i}$ and a moving labeled $q$, write $Z_{T}$ for the region where the tree $T$ is an MST. Three usual conventions are: the weak zone ($T$ is one of the MSTs), the strict zone ($T$ is the unique MST), or the selected zone under a fixed ordering of edge labels to resolve ties. Under the last convention use lexicographic edge keys (length, fixed rank). Our disconnected examples have strict witnesses separated even within the weak zone, and the no-hole statement covers all three. We discuss allowing/excluding coincident input locations explicitly. Source nondegeneracy assumption (no ambient-dimension$+2$ fixed sites cospherical) is respected by the basic examples, and generic perturbations preserve the larger families.
+
+Recall the MST cycle criterion: a tree $T$ of a complete edge-weighted graph is an MST if and only if every non-tree edge has weight at least the maximum edge weight along its unique $T$-path. It is the unique MST if and only if all these comparisons are strict. The tie-selected version uses the same criterion with strict comparisons in the lexicographic edge order. Squared Euclidean distances can be used in all comparisons because squaring is strictly increasing on nonnegative lengths.
+
+\subsection{An Example with Two Sectors}
+
+Use fixed sites $s=(0,\allowbreak 0),\allowbreak a=(1,\allowbreak 0),\allowbreak b=(-\frac{4}{5},\allowbreak \frac{3}{5}),\allowbreak c=(\frac{7}{25},-\frac{24}{25})$. The three outer sites have norm1, and all pairwise distances between outer sites exceed 1. Thus the fixed sites' unique MST is the star at $s$. Let $T$ be this star plus $q$ as a leaf adjacent to $s$. By the cycle criterion its strict region is exactly
+
+\[ |q-j|>\max\{|q|,1\}\qquad\text{for every }j\in\{a,b,c\}. \]
+
+For $q=tw, |w|=1,\allowbreak t>0$, set $M(w)=\max _{j} w\cdot j$. Since $s$ lies in the interior of the triangle abc, $M$ has a strictly positive minimum on the unit circle. The inequalities above are equivalent to
+
+\[ 2M(w)<t<\frac1{2M(w)},\qquad\text{so }M(w)<\frac12. \]
+
+For the weak region replace strict inequalities by nonstrict; $q=0$ is also feasible if coincident labels are permitted and is isolated because nonzero feasible $q$ satisfy $t\ge 2 \min  M>0$. Thus $q=0$ cannot join different components even under a tie convention admitting it.
+
+The consecutive cyclic angular gaps $a\to b,\allowbreak b\to c,\allowbreak c\to a$ are in $(120^{\circ},\allowbreak 180^{\circ}), (120^{\circ},\allowbreak 180^{\circ})$, and $(60^{\circ},\allowbreak 120^{\circ})$, respectively: the first two consecutive dot products equal $-\frac{4}{5}$ and positive cross products equal 3/5; the last dot product 7/25 and positive cross product 24/25. Allowed directions are those at distance $>60^{\circ}$ from every outer-site direction ($\ge 60^{\circ}$ for weak). They form exactly two nonempty disjoint angular sectors, whose positive radial intervals above vary continuously with $w$. Each sector is connected and the two cannot meet. In particular strict witnesses $q=(\frac{3}{10},\allowbreak \frac{9}{10})$ and $q'=(-\frac{39}{50},-\frac{27}{50})$ lie in different sectors. The strict region has exactly two connected components; any fixed-label tie-selected zone or weak zone also has at least two. The four fixed sites are not cospherical in the plane: the three outer sites uniquely define their unit circumcircle but $s$ is its center, not on it.
+
+\subsection{A Linear Lower Bound with One Moving Site}
+
+For every integer $r\ge 2$ construct $n=2r$ fixed sites and a single topology with at least $r$ components. This is stronger than mere disconnection. Take $s=(0,\allowbreak 0)$ and $p=(2,\allowbreak 0)$. The left arc of the radius-2 circle about $p$ is $x=f(y)=2-\sqrt{4-y^{2}}$. Choose $m=2r-1$ increasing rational parameters $u_{i}$ between 1/30 and 1/20 inclusive (e.g. equally spaced). Define rational circle samples
+
+\[ y_i=\frac{4u_i}{1+u_i^2}\in(0.13,0.20),\qquad f_i=\frac{4u_i^2}{1+u_i^2}=f(y_i). \]
+
+Choose a sufficiently small rational $\varepsilon >0$, and set $g_{i}=f_{i}-\varepsilon$ at odd $i,\allowbreak g_{i}=f_{i}+\varepsilon$ at even $i$. Because $f$ is strictly convex and increasing on this interval and $f(0)=0$, its consecutive secant slopes strictly increase, are positive and less than .12, and their $y=0$ intercepts are negative (strict convexity gives $f(y_{i})/y_{i}$ less than the slope). All these finite strict inequalities persist for sufficiently small $\varepsilon$, chosen also so all $g_{i}>0$. Let $a_{i}$ be the slope and $b_{i}$ the intercept of the line joining $(y_{i},\allowbreak g_{i}),(y_{i+1},\allowbreak g_{i+1})$. Then
+
+\[ 0<a_1<\cdots<a_{m-1}<0.12,\qquad -0.024<b_i<0. \]
+
+The lower bound on intercept follows from $g_{i}>0$ and $y_i<0.20$. The function $g(y)=\max _{i}(a_{i} y+b_{i})$ equals the piecewise-linear convex interpolant on the sample interval and therefore $g(y_{i})=g_{i}$. Put one auxiliary fixed site for each line, namely
+
+\[ j_{i}=2 b_{i} (1,-a_{i})/(1+a_{i}^{2}). \]
+
+This is the reflection of $s$ across $x-a_{i} y=b_{i}$. Its $x$-coordinate is negative, norm $<$.048, and its Voronoi comparison with $s$ is exactly $x-a_{i} y\ge b_{i}$ (strict for strict nearer $s$). All auxiliary sites are distinct since their reflecting lines are distinct, and distinct from $s$,p. The fixed sites total $m+1=2r$. The Voronoi cell of $s$ among them is $x\ge g(y),\allowbreak x\le 1$; the latter comes from p.
+
+Let $T_{0}$ be any fixed-site MST, and denote the maximum edge length along its $s$–$j$ path by $M_{j}$. The cycle criterion gives $M_{j}\le |s-j|$ for every site. For $p$ specifically $M_{p}=2$: $p-s$ length 2 and all other edges incident to $p$ have length$>2$ because auxiliary $x<0$, so every MST includes $p-s$. Let $T=T_{0}$ plus $q$ as leaf at $s$. Then its strict unique zone (if $T_{0}$ unique) is given exactly by $q$ strictly nearer $s$ than each other fixed site $j$ and $|q-j|>M_{j}$. The weak zone uses the nonstrict comparisons.
+
+At each odd sample $i$ take $q_{i}=((g_{i}+f_{i})/2,\allowbreak y_{i})$. It lies strictly inside the Voronoi cell of $s$: the $x$-coordinate exceeds $g_{i}$ and is $<f_{i}<1$. It is strictly outside the radius-2 disk about $p$, since its $x$-coordinate is to the left of the circle's left arc. Also for every auxiliary site $j_{i}, |q_i-j_i|\ge0.13-0.048>0.048\ge M_{j_{i}}$. Thus the $q_{i}$ are strict witnesses in respect of all comparisons involving $q$. To ensure $T_{0}$ itself has strict comparisons, if needed perturb the auxiliary terminals by arbitrarily small rational generic amounts. There are finitely many fixed edge-length equality hypersurfaces, none identically holding in their free coordinates (only one fixed edge $s-p$), so avoid them and all cospherical degeneracies. Keeping $s,\allowbreak p$ fixed, the strict low-witness conditions, negative auxiliary $x$, and small norm bounds persist; hence $p-s$ remains the nearest edge at $p$ and all $q$ inequalities still hold. The unique fixed-site MST after perturbation is used for $T_{0}$. (An exact calculation also finds no fixed-site MST tie in the first twenty constructed cases, so perturbation is not needed there.)
+
+At each even sample $i$ the complete horizontal line $y=y_{i}$ is infeasible: every point in the weak Voronoi cell of $s$ has $x\ge g_{i}>f_{i}$ and $x\le 1$, placing it strictly inside the radius-2 disk about $p$, in violation of the MST criterion, whatever happens to other inequalities. This remains true under sufficiently small perturbations: at least one of the defining Voronoi halfplanes gives a strict lower bound on $x$ exceeding $f_{i}$, continuously in its reflected site. The upper bound from $p$ is unchanged. These $r-1$ horizontal barriers separate the $r$ odd witnesses into mutually distinct topological connected components (the continuous $y$-coordinate of a connected subset is an interval). Thus one planar labeled topology has at least $\frac{n}{2}$ components, even using only strict unique configurations. The unperturbed samples and each separation inequality are rational exact; they do not rely on a plotted shape or floating-point search.
+
+\section{No Bounded Complementary Component for One Mover; Every Planar Strict Component Simply Connected}
+
+Let A be the fixed sites, with at least two distinct sites. Suppose the topology $T$ has nonempty zone. Delete the moving vertex $q$ and its incident edges from $T$, forming components indexed by the neighbors $a_{i}$ of $q$ in $T$ (one component per such neighbor). Every non-tree edge between $q$ and a fixed site $j$ belongs to a unique component indexed by its neighbor $a_{i}$, and the $q$-to-$j T$-path consists of $q a_{i}$ plus a path of fixed edges. Its comparisons yield a halfspace $|q-j|\ge |q-a_{i}|$ and an exterior-of-ball condition $|q-j|\ge r_{j}$, where $r_{j}$ is the largest fixed-edge length along that path. All comparisons involving only fixed edges are constants, either already satisfied or zone empty. Comparisons from a fixed non-tree edge to a $q$-incident edge on its path yield \textbf{interior}-of-ball conditions centered at the latter edge's fixed endpoint. This is precisely the shape in Monma–Suri Lemma 5.2; here we identify an additional geometric feature crucial for holes.
+
+Let $K$ be the intersection of all these halfspaces and interior balls; $K$ is convex. Outside-ball constraints say to delete certain balls (open or closed, depending on tie/strict convention). Crucially every deleted ball is centered at a fixed site $j$ which is not a neighbor of $q$ in T. Its halfspace $|q-j|\ge |q-a_{i}|$ already excludes the center $j$ itself from $K$, as $a_{i}\ne j$. Thus every deleted ball has its center in the exterior of K. Each exterior point of a nonempty convex $K$ lies on a ray to infinity disjoint from $K$: pick $u\in K$ and extend the ray from $u$ through that exterior point. Convexity forbids re-entering $K$ (the exterior point would be a convex combination of $u$ and a later point of $K$). Every excluded point inside a deleted ball likewise has a path in that ball to its center, then such a ray to infinity. Hence every point of the complement of $Z_{T}$ can reach infinity while avoiding $Z_{T}$. This argument works in all dimensions and with arbitrary selections of strict/nonstrict versions of the individual comparisons. Under fixed label tie-breaking, each comparison is precisely strict or nonstrict by the relative fixed order of the compared edge labels; the aggregation and convexity are unchanged.
+
+If coordinates $q$ equal to fixed sites are forbidden, add those points to the complement. Any such point $j$ not already excluded can belong to a weak/tie zone only if $T$ contains the zero-length edge qj (otherwise its $T$-path has a positive edge that could be exchanged). Since there are $\ge 2$ fixed sites, one of $q,\allowbreak j$ has another incident tree edge to a distinct fixed site $u$. The other duplicate edge to $u$ is not in $T$ (it would create a triangle through qj). The required comparison between these two equal-length edges at $q=j$ becomes strict in the wrong direction upon moving slightly on one side of the radius-$|j-u|$ circle/sphere centered at $u$; its gradient at $j$ is nonzero, since $u\ne j$. Therefore a short segment from the newly excluded point leads immediately into the old complement, and then to infinity. This also covers the mixed boundary tie conventions. Exception: with just one fixed site and distinctness demanded, the only topology lives on punctured space; if coincident labels are allowed its zone is the entire space. An empty region is vacuously harmless.
+
+In the plane, for any simple closed curve contained in a component of $Z_{T}$, the Jordan interior cannot contain an excluded point, because that point has a path to infinity avoiding the curve (contradicting the Jordan separation theorem). Thus the whole filled-in curve lies in $Z_{T}$ and in the same connected component. In particular there is no bounded complementary component for the entire locus or any single component, and every component of the open strict unique-MST zone is simply connected, by the planar domain criterion (complement in the Riemann sphere connected / all Jordan interiors included). The Jordan-interior statement remains true for the weak or fixed-label-tie zones, even though they may not be open. This answers the hole-free question in the usual planar sense and the “bounded cavity” interpretation in every dimension. It does not falsely claim connectedness or higher-dimensional contractibility.
+
+\section{A Genuine 3D Tunnel, Even with Unique MST and a Separated Origin}
+
+The distinction between bounded cavities and higher-dimensional tunnels matters. Fix $s=(0,\allowbreak 0,\allowbreak 0),\allowbreak a=(1,\allowbreak 0,\allowbreak 0)$, and three sites
+
+\[ b_{j}=(-1/\sqrt{2}, \cos (2\pi \frac{j}{3})/\sqrt{2}, \sin (2\pi \frac{j}{3})/\sqrt{2}), j=0, 1, 2. \]
+
+All four outer sites have norm1; pairwise dot products among $b_{j}$ are 1/4 and each $a\cdot b_{j}=-1/\sqrt{2}$, all less than 1/2. Hence every nonstar fixed edge is longer than 1 and the fixed MST is uniquely the star. The origin lies strictly inside the tetrahedron (positive weights proportional to $(3/\sqrt{2},\allowbreak 1,\allowbreak 1,\allowbreak 1)$ sum to the origin; affinely independent vertices). Again obtain $T$ by adding a leaf $q$ at $s$ to the star. The same radial characterization of \S 2.1 holds with $M(w)=\max _{j} w\cdot j$ on the unit sphere. Its minimum is positive, so any admitted $q=0$ is isolated. Every nonzero point of the $x$-axis has $M(w)\ge 1/\sqrt{2}>\frac{1}{2}$ and is excluded even from the weak zone. Thus the component containing our following loop avoids the entire $x$-axis, even if $q=0$ is separately admitted.
+
+The unit latitude $w_{x}=\frac{1}{3}$, transverse radius $\sqrt{8}/3$ is wholly in the strict zone: dot with a is 1/3, and maximum possible dot with a $b_{j}$ is $\frac{2}{3}-\sqrt{2}/6<\frac{1}{2}$. At $t=1$ all strict radial inequalities hold. The projection onto the yz-plane, normalized to unit length, is a continuous map from this component to $S^{1}$ and sends the latitude loop to a loop winding once. If the original loop contracted inside the component, so would that winding-one loop in $S^{1}$, impossible. Thus the topology zone component need not be simply connected or contractible in $3D$ even at a unique MST. This is a tunnel, not a bounded complementary cavity, consistent with \S 3. The fixed five sites are not cospherical: the affinely independent outer four have unique circumsphere of radius1 and $s$ is its center. No tie-breaking assumption is needed for the loop.
+
+\section{K Moving Points: Exponential Many Components of One Labeled Topology}
+
+Translate $k$ disjoint copies of the \S 2.1 planar fixed configuration by $(100 i,\allowbreak 0),\allowbreak i=0,\allowbreak \cdots ,\allowbreak k-1$. Label one mover $q_{i}$ per cluster. For each of the $2^{k}$ choices, put $q_{i}$ at one of the strict witnesses from that section relative to its center $s_{i}$. In each copy all internal MST edges have length $\le 1$, and any intercluster edge has length $\ge 98.2$, so Kruskal's algorithm first builds the unique local tree. Between two consecutive clusters, the unique shortest edge joins the rightmost fixed site $a_{i}$ to the leftmost fixed site $b_{i+1}$. Indeed both candidate $q$ witnesses have $x$ strictly between those fixed extrema (minimum margin at least .02); any alternative intercluster pair has horizontal distance at least $98.2+$.02, whereas the proposed edge has horizontal distance 98.2 and vertical distance .6. Comparing squared lengths gives a strict gap, since $2\cdot98.2\cdot0.02>0.6^2$. All nonconsecutive cluster edges are longer than each proposed consecutive edge. On contracting the clusters these $k-1$ shortest edges form a path, hence all choices give the same unique global labeled MST.
+
+For any realization of that fixed global topology, each $q_{i}$ is still a leaf at its $s_{i}$ and the path from $q_{i}$ to each local outer fixed site is precisely $q_{i}$–$s_{i}$–$j_{i}$. Therefore the local non-tree edge comparisons impose the same two separated angular sectors of \S 2.1 on $q_{i}$, irrespective of the other movers or their positions. Its two allowed closed sectors are disjoint and separated by a positive angular gap, and a potentially coincident $q_{i}=s_{i}$ is isolated. No connected subset of the global locus can contain witness configurations of two different sector choices for any coordinate. Consequently the full locus of this one topology has at least $2^{k}$ connected components (with $4k$ fixed sites). This is a direct geometric strengthening of Dean's $k>1$ question rather than re-counting the prior distinct-topology results.
+
+For completeness an upper bound per topology for fixed $k$ is $O_{k}(n^{2k})$ on distinct point configurations. Euclidean MSTs have degree $\le 6$ in the plane because two incident edges at angle$<60^{\circ}$ would admit a shorter replacing edge; thus a feasible distinct-site topology has $\le 6k$ tree edges incident with movers. There are $O(kn+k^{2})$ non-tree edges involving movers. For each such edge compare to at most $6k$ variable tree edges on its $T$-path, and aggregate comparisons to fixed tree edges into one maximum fixed length threshold (and strict/null tie status). For each variable tree edge collect all fixed non-tree edges whose path includes it into one minimum fixed length threshold. Fixed versus fixed comparisons are constants. All these comparisons in squared lengths are polynomial inequalities of degree $\le 2$ in the $2k$ coordinates, with $O_{k}(n)$ distinct inequalities; distinctness itself also needs $O_{k}(n)$ such tests. The bound on connected components of realizable sign conditions in fixed dimension and degree due to Basu–Pollack–Roy ({arXiv:math/0603256}~\cite{ref4}) then gives $O_{k}(n^{2k})$ for any one topology zone. This is just a general upper bound, not asserted sharp as a function of $n$ for any $k$. At $k=1$ it gives $O(n^{2})$ while the planar construction gives $\Omega (n)$; the exact worst-case growth is not settled here.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1007/BF02293049}{doi:10.1007/BF02293049}.
+\bibitem{ref2} \url{https://link.springer.com/content/pdf/10.1007/BF02293049.pdf}.
+\bibitem{ref3} \url{https://www.academia.edu/107234310/Unsolved_problems_presented_at_the_Julius_Petersen_Graph_Theory_Conference}.
+\bibitem{ref4} \href{https://arxiv.org/abs/math/0603256}{arXiv:math/0603256}.
+\end{thebibliography}
+\end{document}

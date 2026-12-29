@@ -1,0 +1,170 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Two Inequalities for the Deficiency of a Random Matching}{Two Inequalities for the Deficiency of a Random Matching}
+\paperabstract{We prove an uncertainty inequality for ultra-log-concave laws and characterize equality. For the deficiency of a uniform random matching, we bound the fourth power of every edge inclusion probability by the difference between its mean and its variance. These inequalities settle two questions of Kahn.}{ultra-log-concavity, variance, matching polynomial, Poisson approximation}
+
+\section{Introduction}
+
+In \emph{A Normal Law for Matchings}, Kahn asked whether a certain uncertainty inequality holds for distributions with real-rooted generating polynomials~\cite{ref1} and whether the edge condition in his Poisson limit theorem is necessary~\cite{ref2}. The same quantity occurs in both questions. For a random variable \(X\) with finite second moment, put \(\Delta(X)=\mathbb E X-\operatorname{Var}(X)\). We first bound \(\Delta(X)\) in terms of the mean and a ratio of consecutive probabilities. We then show how to estimate it from the probability that a given edge lies in a random matching.
+
+\section{An Inequality for Ultra-Log-Concave Laws}
+
+Let \(X\) have positive probabilities \(p_k\) for \(0\le k\le\nu\), with \(\nu\ge1\), and zero probability elsewhere. Put \(\mu=\mathbb E X\), \(\psi(k)=(k+1)p_{k+1}/p_k\) and \(r_k=p_k/\binom{\nu}{k}\). We call the law ultra-log-concave of order \(\nu\) if \(r_k^2\ge r_{k-1}r_{k+1}\) for \(1\le k<\nu\).
+
+\begin{theorem}
+If the law of \(X\) is ultra-log-concave of order \(\nu\), then
+\[
+\frac{\mu^2}{\nu}\le\Delta(X)\le
+\sqrt{\operatorname{Var}(\psi(X))\operatorname{Var}(X)}.
+\]
+\end{theorem}
+
+Equality in the resulting product bound holds precisely for the binomial laws. By Newton's inequalities, a real-rooted probability generating polynomial implies ultra-log-concavity. This proves Conjecture 6.3 of Kahn~\cite{ref1} and answers the question following it.
+
+\textit{Proof.} Shifting the summation index gives \(\mathbb E\psi(X)=\mu\) and \(\mathbb E[X\psi(X)]=\mathbb E[X(X-1)]\). Hence
+
+\[
+\operatorname{Cov}(X,\psi(X))=\operatorname{Var}(X)-\mu=-\Delta(X).
+\]
+
+The second inequality follows from Cauchy--Schwarz. For the first, it suffices to show that \(\operatorname{Var}(X)\le\mu-\mu^2/\nu\).
+
+For \(\nu=1\) this is immediate. Otherwise conditional on \(X\), choose \(X\) positions uniformly in a vector of length \(\nu\) and mark their indicators \(B_i\). Write \(Y=X-B_1\), and let \(Q_b\) be its law conditional on \(B_1=b\). All masses are positive. The likelihood ratio
+
+\[   w(j)=\frac{Q_1(j)}{Q_0(j)}=\frac{\nu-\mu}{\mu}\frac{r_{j+1}}{r_j}  \]
+
+is nonincreasing. Since \(E_{Q_0}w=1\), the difference of the two conditional means is the covariance under \(Q_0\) of \(Y\) and \(w(Y)\). Twice this covariance is the mean of \((Y-Y')(w(Y)-w(Y'))\) for independent copies. It is nonpositive and vanishes only for constant $w$. Indeed, with \(p=\mu/\nu\), exchangeability gives
+
+\[
+(\nu-1)\operatorname{Cov}(B_1,B_2)
+=\operatorname{Cov}(B_1,Y)
+=p(1-p)(\mathbb E_{Q_1}Y-\mathbb E_{Q_0}Y)\le0.
+\]
+
+Every pair of different indicators has this same covariance. Summing variances gives the desired bound since \(EB_i=\mu/\nu\).
+
+Equality requires constant $w$, whence \(p_k\) is proportional to \(\binom{\nu}{k}c^k\) for a positive $c$. Conversely for these laws \(\psi(X)=c(\nu-X)\), and both inequalities are equalities.
+
+\section{The Deficiency of a Uniform Random Matching}
+
+Let \(M\) be chosen uniformly from all matchings of a finite simple graph \(G\) with an edge. Write \(\nu\) for the maximum size of a matching and \(D=\nu-|M|\) for the deficiency. Kahn~\cite{ref2} proved that along any sequence with \(\mathbb E D\to c\in(0,\infty)\), the condition \(\max_e\Pr(e\in M)\to0\) implies convergence of \(D\) in distribution to a Poisson random variable of mean \(c\). We prove the converse by the following finite inequality.
+
+\begin{theorem}
+For every edge \(e\) of \(G\), we have \(\Pr(e\in M)^4\le\Delta(D)\).
+\end{theorem}
+
+\textit{Proof.} Let \(m_j\) count the matchings of size \(j\), and put \(P_G(x)=\sum_j(-1)^jm_jx^{|V(G)|-2j}\). By the Heilmann--Lieb theorem its nonzero roots occur in real pairs \(\pm\lambda_j\), \(1\le j\le\nu\), with \(\lambda_j>0\). Since \(\sum_j m_jz^j=\prod_j(1+\lambda_j^2z)\), we have
+
+\[
+\mathbb E z^D=\prod_{j=1}^{\nu}(1-r_j+r_j z),\qquad r_j=\frac{1}{1+\lambda_j^2}.
+\]
+
+Thus \(D\) has an ultra-log-concave law and is distributed as a sum of independent Bernoulli variables of means \(r_j\). In particular, \(\Delta(D)=\sum_jr_j^2\). We bound each edge probability in terms of these same numbers.
+
+For an edge \(uv\), take the tree of simple paths starting at $u$, adjacent by extension or truncation of the last edge. Its root is $o$ and the child representing uv is $w$. Let A be its adjacency matrix. By {Godsil's path-tree identity}~\cite{ref3}, the oo entry of the resolvent at $z$ equals \(P_{G-u}(z)/P_G(z)\). At \(z=i\) this is \(-iZ_{G-u}/Z_G\), where $Z$ counts all matchings. After removing $o$, the branch rooted at $w$ gives the analogous entry \(-iZ_{G-u-v}/Z_{G-u}\). Block matrix inversion shows that the ow entry of \(R=(iI-A)^{-1}\) is the product of these diagonal entries, hence \(-\Pr(uv\in M)\).
+
+Let \(E_t\) be the spectral projections of A. Whenever \(E_te_o\ne0\), the root resolvent has a pole at $t$ with positive residue, so $t$ is a root of \(P_G\). The projection onto the kernel of \(A\) commutes with the sign matrix of the bipartition since this matrix conjugates A to its negative. Thus its ow entry vanishes. Consequently \(R_{ow}=\sum_{t\ne0}(i-t)^{-1}\langle E_t e_o,e_w\rangle\). By Cauchy--Schwarz and the orthogonality of the projections,
+
+\[   \Pr(uv\in M)^2\le \sum_{t\ne0}\frac{\|E_te_o\|^2}{1+t^2}\le\max_j r_j.  \]
+
+Squaring and using \((\max_j r_j)^2\le\sum_jr_j^2=\Delta(D)\) proves the theorem.
+
+\begin{corollary}
+Suppose that \(\mathbb E D\to c\in(0,\infty)\). Then \(D\) converges in distribution to \(\operatorname{Poisson}(c)\) if and only if \(\max_e\Pr(e\in M)\to0\).
+\end{corollary}
+
+\textit{Proof.} It remains to prove necessity. Since \(D\) is a nonnegative integer, convergence in distribution implies \(\Pr(D=0)=\Pr(D<1/2)\to e^{-c}\). Applying \(-\log(1-r)-r\ge r^2/2\) to the product for \(\Pr(D=0)\) gives
+
+\[
+\frac{\Delta(D)}2\le -\log\Pr(D=0)-\mathbb E D\longrightarrow 0.
+\]
+
+The theorem now gives the required condition.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://sites.math.rutgers.edu/~jkahn/AN.pdf#page=27}.
+\bibitem{ref2} \url{https://sites.math.rutgers.edu/~jkahn/AN.pdf#page=8}.
+\bibitem{ref3} \href{https://doi.org/10.1002/jgt.3190050310}{doi:10.1002/jgt.3190050310}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,156 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Point and Ray Representations of Bipartite Graphs on the Line}{Point and Ray Representations of Bipartite Graphs on the Line}
+\paperabstract{We characterize bipartite graphs admitting ray representations on both sides and those admitting point-ray representations in both orders. The two classes coincide on connected graphs. A matching of size two together with an isolated vertex is a smallest graph distinguishing the classes. This answers a question of Chaplick, Hell, Otachi, Saitoh and Uehara.}{bipartite graph, intersection representation}
+
+\section{Introduction}
+
+In Section 3.1 of their paper on the intersection dimension of bipartite graphs, Chaplick, Hell, Otachi, Saitoh and Uehara~\cite{ref1} asked whether every bipartite graph admitting both point-ray and ray-point representations on the real line has a ray-ray representation. We give a characterization of both classes and show that the answer is negative.
+
+Let \(B=(X,Y;E)\) be a graph with fixed bipartition \(X,Y\). Its bipartite complement \(B^*\) has as edges the pairs in \(X\times Y\) that do not belong to \(E\). Let \(\mathcal C\) denote the class of bipartite graphs with at most two nontrivial components, each a chain graph. Isolated vertices are allowed.
+
+\begin{theorem}
+The graph \(B\) admits a ray-ray representation if and only if \(B^*\in\mathcal C\). It admits both point-ray and ray-point representations if and only if \(B\in\mathcal C\) or \(B^*\in\mathcal C\).
+\end{theorem}
+
+The classes coincide for connected graphs. A smallest counterexample consists of two independent edges and one isolated vertex. The characterizations give recognition and construction algorithms taking linear time in the size of an adjacency matrix.
+
+A (P,$Q$;$R$)-bigraph assigns a subset of the real line of type P to every vertex in $X$ and of type $Q$ to every vertex in $Y$, with a cross edge exactly when the two subsets intersect. Same-shore intersections are irrelevant. In this notation an unspecified ray may point either left or right (their \S 3 p.5). Thus the classes in this result are NOT the two-dimensional SegRay or orthogonal ray classes; this is a distinct 1-dimensional original question.
+
+A chain graph is a bigraph with no induced $2K_{2}$, equivalently the neighborhoods of the vertices of either shore form a chain under inclusion. For a finite point–ray representation, order the point vertices by coordinate. Each ray sees a prefix or a suffix of that order, including empty and full sets. Conversely any such order gives a representation, assigning successive integer point coordinates and using half-integer ray endpoints. Coincident points cause no issue: vertices at the same coordinate have the same ray neighbors, and may be ordered in any order within the tie. In particular both one-sided point-ray classes are closed under bipartite complementation, by replacing each prefix or suffix with its complementary suffix or prefix in the same order.
+
+\subsection{The Ray-Ray Class}
+
+Two nonempty rays in the same direction always intersect. Consequently in any ray-ray representation of $B,$ a cross nonedge can occur only between opposite directions.
+
+Partition each shore by ray direction. In $B*$ every edge is either between rightward $X$-rays and leftward $Y$-rays, or between leftward $X$-rays and rightward $Y$-rays. These two cross blocks are vertex-disjoint. In each such block, opposite rays [$a,+$infinity) and ($-$infinity,$b]$ are disjoint exactly when $a>b$. Hence their disjointness neighborhoods are nested by endpoint order, so each block is a chain graph. A chain graph has at most one component containing an edge (two disjoint nontrivial components would supply an induced $2K_{2}$). Thus $B*$ belongs to $C$.
+
+Conversely suppose $B*$ has at most two nontrivial chain components. For the first component assign the $X$-ray direction rightward, $Y$-ray direction leftward. Because this component is chain, order its $Y$ vertices so the $B*$-neighborhoods of its $X$ vertices are prefixes (all simultaneously). If an $X$ vertex has $B*$-neighborhood size $d$, set its rightward start to $d+\frac{1}{2}$, and set the $j$-th $Y$ vertex's leftward end to $j$. Then the two rays are disjoint if and only if $j\le d$, as desired. For the second component interchange left/right directions and use reflected coordinates, realizing exactly its $B*$ edges as non-intersections. Between different components the opposite-shore rays have the same direction, so automatically intersect, as required for B. Any isolated $X$ vertex of $B*$ is universal across $Y$ in $B$: give it a rightward ray starting far to the left of every existing endpoint. Give each isolated $Y$ vertex of $B*$ a leftward ray ending far to the right of every existing endpoint (choose bounds outside all current endpoints and with left bound less than right bound). All edges involving these vertices are as desired. This also covers zero or one nontrivial component. This proves (1).
+
+\subsection{A Disconnected Graph in Both Point-Ray Classes}
+
+Suppose $B$ has both one-sided representations, and $B$ is disconnected. We prove $B$ belongs to $C$.
+
+If $B$ has at least two components with an edge, take any point-ray representation with $X$ as points. Every nonempty prefix contains the first point and every nonempty suffix contains the last point. Thus all nonempty rays of a given direction lie within a single connected component. With two nontrivial components, exactly one direction is used by the nonempty rays of each component, and no third nontrivial component is possible. Within either component all ray neighborhoods of that direction are nested, so it is chain.
+
+Otherwise $B$ has just one nontrivial component, or no edges. If no edges, it belongs to C. If one nontrivial component and $B$ disconnected, there is an isolated vertex. Use the representation that takes its shore as the points (both representations exist). No nonempty prefix can overlap a nonempty suffix: overlapping such sets would have union the entire point shore and hence contain this isolated point. Therefore no pair of opposite-direction nonempty rays shares a point. The single nontrivial connected component can have rays of only one direction (any path joining nonempty rays of different directions would contain successive rays sharing a point). Hence its neighborhoods are nested, so it is chain. This proves the statement for every disconnected $B$; by complement closure it applies also to $B*$ if disconnected.
+
+\subsection{Both B and B* Cannot Be Connected}
+
+Suppose, for contradiction, that $B$ and $B*$ are both connected and have both shores nonempty. If total order at most one then the theorem is trivial; for order at least two connectivity of both implies every vertex has at least one neighbor and at least one cross nonneighbor. In particular all ray neighbor sets are nonempty proper prefixes or suffixes, not both.
+
+Use $Y$ pointed in the order $y1,\allowbreak \cdots ,\allowbreak ym$, and $X$ as rays. Let P be the $X$ vertices with prefix neighborhoods and $S$ the $X$ vertices with suffix neighborhoods. Since $y1$ and ym are not isolated, both P and $S$ are nonempty. Also $N_{B}(y1)=$P and $N_{B}(ym)=S$.
+
+Now take the other representation, with $X$ as points. The two rays $y1$ and ym have nonempty disjoint neighborhoods P and $S$ that partition $X$, so the neighborhoods are necessarily opposite prefix/suffix. Reversing this new point order if needed, $X$ therefore appears as the block P followed by the block S. This elementary observation will be used for every column $y_{j}$.
+
+For each $x$ in P, $N_{B}(x)=\{y_{1},\allowbreak \cdots ,\allowbreak y_{r(x)}\}$; for each $x$ in $S,\allowbreak N_{B}(x)=\{y_{l(x)},\allowbreak \cdots ,\allowbreak y_{m}\}$. Let $a=\min _{P} r(x),\allowbreak b=\max _{P} r(x),\allowbreak c=\min _{S} l(x),\allowbreak d=\max _{S} l(x)$. Connectivity of $B$ requires some column to be adjacent to both a P vertex and an $S$ vertex; otherwise the nonempty neighborhoods of P and $S$ occur in disjoint sets and there is no path between them. Thus $c\le b$. In $B*$, the P-neighborhoods become suffixes starting at $r(x)+1$, and $S$-neighborhoods prefixes ending at $l(x)-1$. Its connectivity likewise requires $a+1\le d-1$.
+
+For fixed $j$, write $P_{j}=N_{B}(y_{j})\cap P$ and $S_{j}=N_{B}(y_{j})\cap S$. As $j$ increases, $P_{j}$ decreases by inclusion and $S_{j}$ increases by inclusion.
+
+\textbf{Case I: $a<b$ and $c<d$.} The integer intervals $[a+1,\allowbreak b]$ and $[c,\allowbreak d-1]$ are both nonempty. Their intersection is nonempty by the two connectivity inequalities. Pick $j$ in the intersection. Then $P_{j}$ is a nonempty proper subset of P (because $a<j\le b$); $S_{j}$ is a nonempty proper subset of $S$ (because $c\le j<d$). Such a neighborhood is neither a prefix nor a suffix in any order consisting of the block P followed by the block $S$: a prefix reaching $S$ must include all P, and a suffix reaching P must include all S. Contradiction.
+
+\textbf{Case II: $a=b=r$.} If $c=d$, the inequalities $c\le r$ and $r+1\le c-1$ are incompatible. Thus $c<d$. Take $j=c$ and $j'=r+1$. We have $j\le r<j'<d$. At $j$, all P vertices are adjacent, and $S_{j}$ is a nonempty proper subset of S. Its neighborhood in the point order P,$S$ must be a prefix (a suffix containing P would contain all $S$); hence the first point in $S$ belongs to $S_{j}$. At $j'$, no P vertex is adjacent, but $S_{j}'$ is still a nonempty proper subset of $S$, since $S_{j}\subseteq S_{j}$' and $j'<d$. This neighborhood must instead be a suffix (any nonempty prefix includes a P vertex). Being a proper suffix of $S$ it excludes the first point in S. This contradicts $S_{j}\subseteq S_{j}$'. Case $c=d$ with $a<b$ is the symmetric situation obtained by reversing the $Y$ point order and interchanging P,$S$.
+
+The contradiction covers all threshold cases. Hence at least one of $B,\allowbreak B*$ is disconnected. By \S 3, that graph belongs to $C$.
+
+\subsection{Converse, Minimum Negative Example and Algorithm}
+
+If $B$ belongs to $C$, represent each of its at most two chain components independently: place the point vertices of component 1 in an order making all its ray neighborhoods prefixes; place those of component 2 in an order making all its ray neighborhoods suffixes. Put these point blocks at the left and right of the global order, respectively, with isolated points between. Leftward rays in the first block and rightward rays in the second have precisely the prescribed edges, and isolated ray vertices can use rays starting beyond all points. Swapping the two shores gives the other representation. Alternatively if $B*$ belongs to $C$, apply complementation closure. Thus (2) holds.
+
+For strictness take $X=\{a,\allowbreak b,\allowbreak c\},\allowbreak Y=\{u,\allowbreak v\}$ and $E=\{$au,cv\}, so $b$ is isolated. This graph belongs to $C$ and both one-sided classes. Direct coordinates:
+
+\entry{$X$ points $a=0,\allowbreak b=1,\allowbreak c=2$; $Y$ rays $u=(-$infinity,$\frac{1}{2}],\allowbreak v=[\frac{3}{2},+$infinity).}
+
+\entry{$Y$ points $u=0,\allowbreak v=1$; $X$ rays $a=(-$infinity,$\frac{1}{2}],\allowbreak c=[\frac{1}{2},+$infinity$),\allowbreak b=[2,+$infinity).}
+
+But if a ray-ray representation existed, the isolated ray $b$ would need the opposite direction from both $u$ and $v$ (same-direction rays always intersect); thus $u$ and $v$ would have the same direction, making their cross neighborhoods nested, contradiction since $\{a\}$ and $\{c\}$ are incomparable. Equivalently $B*$ is $P_{5}$, connected non-chain (contains an induced $2K_{2}$).
+
+The five-vertex example is minimum: with total order $\le 4$, if either shore has order $\le 1$, both $B$ and $B*$ are chain graphs. The only remaining fixed bipartition size is $2+2$, and every bipartite graph on these shores is chain or exactly $2K_{2}$, so certainly its bipartite complement belongs to C. Thus no smaller counterexample. Also if $B$ is connected and belongs to both one-sided classes, (2) implies either $B*\in C$ or $B\in C$, the latter being a single chain component (or one vertex), whose bipartite complement is again chain; so $B*\in C$ either way.
+
+Algorithms: determine components of $B$ and $B*$ in adjacency-matrix time $O(|X||Y|+|X|+|Y|)$. In each nontrivial component test whether neighborhoods on one shore are nested. Sort by degree (integer bucket sort) and compare successive neighborhoods for inclusion by scanning the component's cross adjacency matrix. This costs $O(|X||Y|+|X|+|Y|)$ total on matrix input (including separate $B*$). Then the criteria above give the classes. The constructions in \S\S 2,5 can be applied directly. We make no claim here about the general two-dimensional Segment-Ray recognition question.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dspace.jaist.ac.jp/dspace/bitstream/10119/13763/1/20139.pdf}.
+\end{thebibliography}
+\end{document}

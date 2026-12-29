@@ -1,0 +1,392 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Stretch Factor of Randomly Embedded Graphs}{The Stretch Factor of Randomly Embedded Graphs}
+\paperabstract{We determine the limiting distribution of the stretch factor in two regimes proposed by Mehrabian and Wormald. When \(n(1-p)\) tends to a positive constant, the limit is governed by the absence of short detours. When \(p\to0\) and \(np\to\infty\), the scale is \(\sqrt{n/p}\log(1/p)\) for finite distances and for the largest component. Both arguments use a factorial moment estimate for pairs of nearby points.}{random embedding, stretch factor}
+
+\section{Introduction}
+
+Let \(X_1,\ldots,X_n\) be independent uniform points of the unit square \(Q\). Independently of their positions, join each pair with probability \(p=p_n\) and give the edge its Euclidean length. Write \(q=1-p\), and let \(d_G(u,v)\) denote weighted graph distance. The stretch factor \(S\) is the maximum of \(d_G(u,v)/|u-v|\) over distinct vertices. We put \(S=\infty\) on disconnected graphs and denote connectivity by \(C\).
+
+Mehrabian and Wormald~\cite{ref1} asked for the limiting distribution when \(nq\) tends to a positive constant and for the correct order in the sparse regime. We answer both questions. The first calculation uses the area available for a short detour around a missing edge. In the sparse regime we estimate the weighted distance between two nearby points by growing two branching processes. We use the same estimate for overlapping tuples of nearby pairs in both arguments.
+
+\section{Limit Laws at Positive Edge Density}
+
+We first state the results for \(p\) bounded away from zero. In these cases disconnection has probability tending to zero, so conditioning on \(C\) has no effect on the limiting distributions. We condition on \(C\) when taking expectations.
+
+\textbf{$(A)$} Suppose \(p\to1\), \(n^2q\to\infty\) and \(t=t_n>1\) satisfies \(t\sqrt{t^2-1}/(nq)\to c\in(0,\infty)\). Then \(\Pr(S\le t)\to\exp(-2/c)\). In particular, if \(nq\to\lambda\in(0,\infty)\), then for fixed \(t>1\),
+
+\[
+\Pr(S\le t)\longrightarrow\exp\left(-\frac{2\lambda}{t\sqrt{t^2-1}}\right).
+\]
+
+The limiting distribution function is zero on \(t\le1\). If \(nq\to0\) but \(n^2q\to\infty\), the limiting distribution function of \((S-1)/(nq)^2\) is \(\exp(-\sqrt{2/s})\) for \(s>0\).
+
+\textbf{$(B)$} If \(n^2q\to\lambda\in(0,\infty)\), the limiting distribution function of \(n^2(S-1)\) is zero for \(s<0\) and
+
+\[
+H(s)=\exp\left[-\frac{\lambda}{2}\mathbb E\exp\left(-\frac{\pi|U-V|^2\sqrt{2s}}4\right)\right]\qquad(s\ge0),
+\]
+
+where \(U,V\) are independent uniform points of \(Q\). There is an atom of mass \(\exp(-\lambda/2)\) at zero. If \(n^2q\to0\), the graph is complete with probability tending to one.
+
+\textbf{$(C)$} If \(p\to p_0\in(0,1]\) and \(nq\to\infty\), then \(\Pr(S/\sqrt{nq}\le s)\to\exp(-K(p_0)/s^2)\) for \(s>0\). To define \(K(p)\), add two distinct vertices at the origin to a planar Poisson point process of intensity one. Exclude the edge joining these two vertices and include every other edge independently with probability \(p\). If \(D_p\) is the weighted distance between the two vertices, then
+
+\[
+K(p)=\frac{\pi}{2}\mathbb E D_p^2,\qquad 2\le K(p)\le\frac{2}{p^2},\qquad K(1)=2.
+\]
+
+\textbf{$(D)$} For \(nq\to0\) and \(q>0\), we have \(\mathbb E[S-1\mid C]\sim\pi nq\). If \(nq\to\lambda\in(0,\infty)\), then
+
+\[
+\mathbb E[S\mid C]\longrightarrow 1+\int_1^\infty\left(1-\exp\left[-\frac{2\lambda}{t\sqrt{t^2-1}}\right]\right)\,dt.
+\]
+
+Under the assumptions of $(C)$, \(\mathbb E[S\mid C]/\sqrt{nq}\to\sqrt{\pi K(p_0)}\).
+
+\begin{lemma}
+Independently mark each unordered pair of points with probability \(\theta>0\), and put \(a=n\sqrt\theta\). Fix \(R>0\) and an integer \(\ell\ge1\). Among ordered \(\ell\)-tuples of distinct marked pairs of length at most \(R/a\), the expected number with a repeated endpoint is \(O_{\ell,R}(1/n)\), uniformly in \(\theta\le1\).
+\end{lemma}
+
+\textit{Proof.} Suppose the \(\ell\) pairs form a graph with \(v\) vertices and \(j\) components. There are \(O_\ell(n^v)\) choices of labels. For each component expose one vertex and then its other vertices in the order of a rooted spanning tree. Every new point must lie in a disk of area \(\pi R^2/a^2\) about its parent. The contribution is at most
+
+\[
+O_{\ell,R}(n^v\theta^\ell a^{-2(v-j)})=O_{\ell,R}(n^{2j-v}\theta^{\ell-v+j}).
+\]
+
+Here \(\ell\ge v-j\). A repeated endpoint places at least three vertices in one component, so \(v\ge2j+1\). Summing over the finitely many possible graphs proves the lemma.
+
+\section{Geometry and Uniform Quantitative Bounds}
+
+Write $r=|u-v|$ and $E_t(u,v)=\{w:|w-u|+|w-v|\le tr\}$. Write $a,b$ for the semiaxes $tr/2$ and $r \sqrt{t^{2}-1}/2$. Let A be its area intersected with $Q$ and $h=t \sqrt{t^{2}-1}$. The full ellipse area is $\pi hr^2/4$.
+
+Every internal vertex on a path of length at most $tr$ must belong to $E_{t}$, by the triangle inequality applied to the two subpaths. If the pair uv is missing, an empty ellipse (excluding $u,\allowbreak v$) forces $S>t$; any common adjacent point inside the ellipse gives a two-edge path of length at most $tr$. Thus for any pair, the indicator of a missing edge with an empty ellipse is at most the indicator of stretch $>t$, which is at most the indicator of a missing edge with no usable common neighbor in the ellipse. All comparisons hold almost surely; finite shortest paths exist if there is a path.
+
+Uniformly in $u,\allowbreak v\in Q$ and $t>1$ there is an absolute $c0>0$ with
+
+\[ A\ge c_0\min(hr^2,1).\qquad (1) \]
+
+For $t\ge 2$, the ellipse contains the midpoint disk of radius $b$, and $b^{2}$ is comparable to $h r^{2}$. A disk centered in $Q$ and of radius $\rho \le \frac{1}{2}$ has at least one quarter of its area in $Q$ (choose the inward directions separately for both coordinates). Larger disks contain a radius-1/2 disk. For $1<t<2,\allowbreak b\le r$ and a is comparable to $r$. Place disjoint disks of radius $\frac{b}{8}$ along the middle half of the segment uv, with centers separated by $\frac{b}{4}$. At least a constant times $\max (1,\allowbreak r/b)$ disks fit (include the midpoint if necessary). They lie inside the ellipse: relative longitudinal coordinate $\le \frac{r}{4}+\frac{b}{8}\le 3r/8\le 3a/4$, relative transverse coordinate $\le \frac{b}{8}$. Their centers belong to $Q$, their radii are $<\frac{1}{2}$, and their clipped total area is at least $c r b$, comparable to $h r^{2}$. This proves (1), including when the ellipse intersects the square boundary.
+
+Let $Y$ be the number of empty-ellipse missing pairs, $Z$ the number of missing pairs without a usable common neighbor, $B$ the actual number of bad pairs (stretch$>t$). Then $Y\le B\le Z$. Conditional on endpoints, the probabilities for $Y$ and $Z$ are $q(1-A)^{n-2}$ and $q(1-p^{2}A)^{n-2}$, respectively. Integration over endpoint displacement and (1), with $p$ bounded below, gives:
+
+\[ \mathbb E Z\le Cnq/h+Cn^2q\exp(-cn).\qquad (2) \]
+
+Indeed integrate $\exp (-c n h r^{2})$ over the planar displacement where $h r^{2}\le 1$, and $\exp (-cn)$ on the rest. Constants can depend on a positive lower bound on $p$ only.
+
+\section{Critical and Intermediate Regime: Proof of A}
+
+Put $a_{n}=n \sqrt{q}$, which tends to infinity. For an ordered displacement $z=a_{n}(v-u)$, bounded $|z|$, the full ellipse diameter is $O(t/a_{n})=o(1)$: this holds immediately for $t\le 2$, and $t^{2}=O(nq)$ otherwise. Except for initial endpoints in a boundary layer of vanishing area, the ellipse is wholly inside $Q$ and
+
+\[ n A\to(\pi/4)c|z|^2. \]
+
+The change of variables has Jacobian $a_{n}^{-2}$. In first moment calculations, a prefactor at most $n^{2}q/a_{n}^{2}=1$ appears. On the scale $|z|>R, (1)$ bounds the exponential integrands (for both $Y$ and $Z$) by $\exp (-c'|z|^{2})$ where $h r^{2}\le 1$; the remaining contribution is $O(a_{n}^{2} \exp (-c''n))$, hence negligible. On each bounded $z$-domain, dominated convergence shows $E(Z-Y)\to 0$ because $p\to 1$. The same tail estimates show that discarded pairs with $|z|>R$ have arbitrarily small expected count uniformly as $R\to\infty$.
+
+Fix \(R>0\), and let \(Y_R\) count the pairs in \(Y\) with scaled displacement at most \(R\). We evaluate the factorial moments of \(Y_R\). In the expansion of \((Y_R)_\ell\), the preceding lemma with \(\theta=q\) shows that the contribution of tuples sharing an endpoint tends to zero, even before we require the ellipses to be empty.
+
+For disjoint pairs, count $(n)_{2\ell}/2^{\ell}$ label tuples. Integrate their first endpoints $x_{i}$ and scaled differences $z_{i}$; the joint density Jacobian is $a_{n}^{-2\ell}$. For almost every fixed tuple of first endpoints (interior and pairwise distinct) and bounded $z_{i}$, their ellipses are eventually disjoint and contain none of the other designated endpoints. The remaining $n-2\ell$ points avoid their union with probability $(1-\sum  A_{i})^{n-2\ell}$, which converges to $\prod_i\exp(-\pi c|z_i|^2/4)$. By bounded dominated convergence and $(n)_{2\ell} q^{\ell} a_{n}^{-2\ell}\to 1$ the limit of the factorial moment is $\mu _{R}^{\ell}$, where
+
+\[ \mu_R=\frac12\int_{|z|\le R}\exp(-\pi c|z|^2/4)\,dz. \]
+
+Poisson convergence by factorial moments is standard (all moments converge to a moment-determinate Poisson law; factorial moments are polynomials in moments). Let $R\to\infty$ using the uniform tail and $E(Z-Y)\to 0$. The limiting mean is $2/c$ by polar integration. Finally $S\le t$ if and only if $B=0$. The inequalities $Y\le B\le Z$ and vanishing expected differences yield $\exp (-2/c)$. Substitution of $t$ fixed or $t=1+s(nq)^{2}$ or $t=s \sqrt{nq}$ yields the stated three special forms.
+
+\section{Finite Missing-Edge Regime: Proof of B}
+
+For $s>0$ take $t=1+s/n^{2}$. For almost every pair of endpoints the ellipse is eventually fully inside $Q$: its major axis tends to the segment length and its thickness tends to zero, and its supporting segment has positive distance from the boundary. Its area satisfies
+
+\[ nA\to \pi r^2\sqrt{2s}/4. \]
+
+Since $n^{2}q\to \lambda$ finite, $E(Z-Y)\to 0$ by dominated convergence, $p\to 1$ and the pointwise limit above. We use the same factorial moment argument for $Y$, now without truncating endpoint displacement. Terms with overlapping endpoints cost $O(n^v q^\ell)=o(1)$ if $v<2\ell$. For disjoint pairs, almost surely their supporting lines have distinct directions, and no endpoint belongs to another segment. Their ellipses are contained in tubes of width $O(1/n)$. The intersection of two such tubes has area $O(1/(n^2|\sin\theta|))$ for fixed nonzero angle $\theta$, by linear change of coordinates to the two normal directions. Therefore $n$ times the union area tends to the sum of the separate $n$-areas. Other designated endpoints are eventually outside the ellipses. Avoidance of the union converges to $\exp(-\sum_i\pi r_i^2\sqrt{2s}/4)$. Dominated convergence with label prefactor $(n)_{2\ell}q^{\ell}/2^{\ell}\to (\lambda /2)^{\ell}$ gives the Poisson mean in B. At $s=0,\allowbreak S=1$ if and only if graph is complete almost surely, since any path of length exactly the Euclidean separation with an intermediate vertex requires collinearity. Its probability is $p^{\binom{n}{2}}\to \exp (-\lambda /2)$; for $\lambda =0$, union bound gives completeness. As $s\to\infty$ $H(s)\to 1$ by DCT, since $|U-V|>0$ almost surely. This defines the stated legitimate limiting distribution.
+
+\section{Fixed Positive p: Proof of C}
+
+For $p\to p_0>0$ and $nq\to\infty$ put $t=s \sqrt{nq},\allowbreak a_{n}=n \sqrt{q}$, and count actual bad missing pairs $B_{R}$ with scaled separation $|z|\le R$. The same overlap graph bounds apply: ignore path conditions and keep missing edges and small separations, so only disjoint pairs survive.
+
+For one such pair, translate its first endpoint to zero and multiply all coordinates by $\sqrt{n}$. Its second endpoint is $z/\sqrt{nq}\to 0$, and the criterion is shortest path length $>s|z|$ in the scaled graph. Every vertex on a path of length $\le s|z|$ lies within the origin disk of radius $s|z|$, by the triangle inequality along the path from the first root. Consequently only a disk of radius $L=$sR$+1$ is needed to determine the event for all $|z|\le R$. For $\ell$ disjoint pairs, almost every tuple of first endpoints consists of distinct interior points, so their $L/\sqrt{n}$ disks are disjoint and interior for large $n$; other designated endpoints are outside each disk. Conditional on endpoints, the joint occupancies of these disks among the $n-2\ell$ remaining points are multinomial with probabilities $\pi L^2/n$. They converge jointly to independent $\operatorname{Poisson}(\pi L^2)$ variables (expand the multinomial mass formula for fixed counts, with total mass convergence); conditional on occupancies, the scaled points are independent uniform disk points. All internal edge marks for their separate disk graphs are independent, aside from the designated forbidden root edges, and $p\to p_0$. This yields independent limiting PPP disk graphs.
+
+For fixed counts and geometry, the path test is a finite minimum of continuous path lengths, or infinity when unreachable, with the edge marks fixed. As marks are generated by independent uniforms, they converge almost surely except on probability-zero events. Point positions and root displacements converge. A boundary equality $s|z|=D_{p}$ for the limit graph restricted to the fixed disk can be ignored under the $z$ integration, since at fixed $L$ its distribution does not involve $z$, and any one distance atom has zero radial Lebesgue measure. (Equivalently use Fubini over the limiting finite PPP graph.) Enlarging to the entire PPP makes no difference to a test at threshold $s|z|$; any path satisfying the threshold is within the disk. Shortest distances in the infinite graph attain their infimum: almost surely there is a common neighbor at a finite distance, and any candidate path at most that route length stays in a finite disk with finitely many vertices. Thus dominated convergence of the factorial moments gives
+
+\[ \mu_R=\frac12\int_{|z|\le R}\Pr(D_{p_0}>s|z|)\,dz. \]
+
+Uniform tails again follow from (1) applied to $Z$, with $h/(nq)\to s^{2}$ and $p$ bounded below. Letting $R\to\infty$ gives $\mu=\pi\mathbb E D_{p_0}^2/(2s^{2})$ by polar integration and the layer cake identity. For finite moments, the nearest PPP point radius $R_{\min }$ and nearest common neighbor radius $R_{common}$ satisfy $2R_{\min }\le D_{p}\le 2R_{common}$. In fact every intermediate vertex on an origin-to-origin path contributes a length lower bound of twice its radius. The common-neighbor point process independently thins intensity by $p^{2}$, so P($R_{common}>x)=\exp (-$pi $p^{2}x^{2}$). This gives $2\le K(p)\le 2/p^{2}$, including equality at $p=1$. The Poisson zero probability now proves $C$.
+
+\section{Expected Excess and Uniform Integrability: Proof of D}
+
+Suppose $nq\to0$ and $q>0$. For fixed $t>1$ use displacement $z=\sqrt{n}(v-u)$ in the first-moment computation for $(A)$, without the $n^{2}q\to\infty$ assumption. Dividing by nq, the prefactor converges to 1/2 and the area limit is $\pi h|z|^2/4$. It follows that $\mathbb E Y\sim 2nq/h,\allowbreak E(Z-Y)=o(nq)$, using (1) and $p\to 1$. Two distinct missing-pair events have total expected ordered count $O((nq)^{2})$ for Y. For disjoint pairs with endpoints fixed, emptiness forces the $n-4$ residual points to avoid both ellipses; the union area is at least max of their areas, each $\ge c(t) r_{i}^{2}$ since $r_i\le\sqrt2$. Integrate $\exp (-c n \max (r_{1}^{2},\allowbreak r_{2}^{2}))$ in the two displacements, bound it by prod $\exp (-c n r_{i}^{2}/2)$, and multiply by $O(n^{4} q^{2})$, giving $O(n^{2}q^{2})$. If a vertex is shared integrate the two independent displacements from that common endpoint instead, multiply $O(n^{3}q^{2})$, giving smaller $O(n q^{2})$. Other designated endpoints cannot increase the emptiness probability. Bonferroni and $Y\le B\le Z$ therefore imply P$(S>t)\sim 2$nq$/h$.
+
+The probability of disconnection is at most sum over $1\le a\le \frac{n}{2}$ of $\binom{n}{a} q^{a(n-a)}\le \sum _{a\ge 1}(n q^{\frac{n}{2}})^{a}=o(nq)$ in this regime. Hence the fixed-$t$ tail asymptotic also holds conditionally on C. For integration, (2) gives
+
+\[ \Pr(S>t,C)\le\frac{C_1nq}{t\sqrt{t^2-1}}+C_2 n^2q\exp(-cn). \]
+
+This is integrable after division by nq on $[1,\allowbreak n^{5}]$, apart from the negligible integrated second term $(\le C_{2} n^{6} \exp (-cn))$. More explicitly truncate off the vanishing additive term before applying dominated convergence and bound its total effect by that quantity. For $t>n^{5}$, every shortest path in a connected graph has length $\le\sqrt2 (n-1)$. Therefore $S>t$ requires a missing pair with separation $<\sqrt2 n/t$; union bound gives P$(S>t,\allowbreak C)\le C q n^{4}/t^{2}$. Its integral from $n^{5}$ to infinity divided by nq tends to zero. Conditioning just divides by P$(C)\to 1$. Thus
+
+\[ \frac{\mathbb E[S-1\mid C]}{nq}\to\int_1^\infty\frac{2\,dt}{t\sqrt{t^2-1}}=\pi. \]
+
+The integral is evaluated by $t=\sec\theta$.
+
+For the critical window nq$\to \lambda >0$, the same estimates prove uniform tail integrability without division by nq. The limiting expected excess is therefore the integral of the limiting tail. For regime $C$, change scale $t=s \sqrt{nq}$. For $s\ge 1$ and $n$ large, $h\ge t^{2}/2$, so (2) bounds the conditional tail by $C/s^{2}$ plus exponentially small remainder. Integrate up to $t=n^{5}$ and beyond as above, dividing lengths by $\sqrt{nq}$; both remainder integrals vanish. For $s<1$ use probability $\le 1$. The integrated Fréchet tail is $\sqrt{\pi K}$, e.g. integrate by parts after substitution $\sqrt{K}/s$. This proves all expectation assertions.
+
+\section{The Limit Law at Vanishing Edge Density}
+
+We now turn to the sparse question of Mehrabian and Wormald~\cite{ref1}. When \(p\to0\), their lower and upper scales are \(\sqrt n\) and \(\sqrt n/p\), up to slowly varying factors and with a density restriction on the upper bound. We determine the intermediate scale. Define
+
+\[
+S_{\rm fin}=\max_{\substack{u\ne v\\d_G(u,v)<\infty}}\frac{d_G(u,v)}{|u-v|},
+\qquad \ell=\log(1/p),\quad a=\ell\sqrt{\frac np},\quad \kappa=\frac1{\sqrt{2\pi}}.
+\]
+
+We take \(S_{\rm fin}=1\) if there is no such pair. Write \(S_{\rm giant}\) for the stretch of the largest component, breaking ties independently of the positions.
+
+\textbf{Theorem.} Suppose that \(p\to0\) and \(np\to\infty\). For every \(s>0\),
+
+\[
+\Pr(S_{\rm fin}/a\le s),\ \Pr(S_{\rm giant}/a\le s)\longrightarrow
+\exp\left(-\frac{1}{4s^2}\right).
+\]
+
+The limit holds for \(S\) when \(np-\log n\to\infty\), and conditionally on \(C\) when \(np\ge\log n-O(1)\). If \(np/\log n\to\infty\), then \(\mathbb E[S\mid C]/a\to\sqrt{\pi}/2\).
+
+The proof has two distinct components: $(i)$ sharp local weighted distance for a predetermined pair at separation $O(1/n)$, using two branching processes in a bounded rescaled core; $(ii)$ exponentially decaying uniform coarse bound on more distant bad pairs, using a hop-limited local exploration. These are proved below. Existing diameter theorems are used only to dispose of the macroscopically large-radius case.
+
+\section{Sharp Lower Bound for a Local Pair}
+
+Fix the positions $x,\allowbreak y$ of two designated vertices. Conditional on these, the other $n-2$ positions are iid uniform and all edges are independent. For any $L>0$, the expected number of simple $x$–$y$ paths of length at most $L$ is at most
+
+\[ p\sum_{j\ge0}\frac{(2\pi np L^2)^j}{(2j)!}=p\cosh(\sqrt{2\pi np}\,L).\qquad\mathrm{(S1)} \]
+
+Indeed a path with $j$ interior vertices has at most $n^{j}$ ordered choices and probability $p^{j+1}$ of distinct edge marks. Ignore the length of its final edge to $y$, and integrate the successive $j$ step displacements over the entire plane. The volume of allowed displacements with sum of lengths $\le L$ is exactly (2pi$)^{j} L^{2j}/(2j$)!, obtained from polar coordinates and the elementary simplex integral of prod $r_{i}$. The term $j=0$ includes the direct edge, even if too long. The sum over all $j$ is a valid upper bound since simple paths have $j\le n-2$. If a path exists there is a simple one of no greater length, due to positive edge weights almost surely.
+
+For any fixed $\varepsilon >0$ let $L=(\kappa -\varepsilon )\ell/\sqrt{np}$ (for $\varepsilon <\kappa$, otherwise the lower bound is vacuous). Then $(S_{1})$ is $O(p^{\sqrt{2\pi}\varepsilon })=o(1)$, uniformly in endpoints. Consequently the rescaled weighted distance (possibly infinity) is unlikely to be less than $(\kappa -\varepsilon )\ell$.
+
+\section{Matching Sharp Upper Bound for a Pair: Spatial Branching Construction}
+
+Fix $\varepsilon >0$ and any constant R. For $|x-y|\le R/n$ and $x,\allowbreak y$ sufficiently far from the boundary (specified below), we prove
+
+\[ \Pr\left(d_G(x,y)\sqrt{np}/\ell>\kappa+\varepsilon\mid x,y\right)\to0,\qquad\mathrm{(S2)} \]
+
+uniformly for the admitted endpoints. Along the way we construct a path, not just count possible paths.
+
+\subsection{Poissonization and Adaptive Exploration}
+
+Choose a small $\eta \in (0,\allowbreak \frac{1}{4})$, and set $\alpha =1-2\eta$. Couple the $n-2$ iid points to a PPP of intensity $(1-\eta )n$ in $Q$: choose independent $N\sim$Poisson$((1-\eta )n)$, and take the first $N$ of an infinite iid sequence of positions, with the first $n-2$ defining the original graph. With probability $1-\exp (-\Omega _{\eta }(n)),\allowbreak N\le n-2$, so the PPP is included. Give the pair indices independent Bernoulli$(p)$ marks consistently in the two graphs. It is enough to find a path in the PPP subgraph augmented with the two designated roots. Multiply all lengths by $\sqrt{np}$; the other points now form a PPP of intensity $(1-\eta )/p$ in the dilated square. The roots' separation is at most $R \sqrt{p/n}=o(1)$.
+
+Maintain an undiscovered point process, initially this PPP. When processing a vertex, select a search disk lying wholly in the dilated square, and reveal exactly its Bernoulli$(p)$ edges to all undiscovered points in that disk, through the Poisson marking operation. The discovered neighbors and the surviving undiscovered points are independent Poisson thinnings conditionally on the previous history. Remove \emph{all} discovered neighbors from the undiscovered process, even if some are not used by the construction. Crucially a discovered neighbor may later be processed, but no edge with both endpoints unprocessed is queried. In particular all cross-edges between two unprocessed retained frontiers, once discovered, remain independent Bernoulli$(p)$, conditional on exploration history.
+
+For clarity, the adaptive invariant is that conditional on history (including processed locations, disk choices, discovered neighbor positions and any extra independent retention coins), the undiscovered process is PPP with location-dependent intensity
+
+\[ \rho (z)=(1-\eta )/p \cdot  (1-p)^{m(z)}, \]
+
+This holds initially. Conditional on history the next disk and parent are fixed and edges from that parent to still-undiscovered points have not been queried earlier; the independent mark split of a PPP gives a neighbor process of intensity $p \rho (z)$ in the disk and surviving process of intensity $(1-p)\rho (z)$ there, independent of the neighbor process and unchanged off the disk. Conditional selection of a parent from already-discovered points does not affect this invariant. This proves the statement by induction. One may implement it without revealing the positions of non-neighbors: only the discovered process and thinning outcomes are recorded. The two designated roots are excluded from the PPP and are never queried as possible new neighbors.
+
+Cap the number of processed vertices at $\lfloor p^{-\gamma }\rfloor$ with some fixed $\gamma <1$, chosen below; if the cap would be exceeded, declare construction failure. Before the cap,
+
+\[ p\rho(z)\ge(1-\eta)(1-p)^{\lfloor p^{-\gamma}\rfloor}\ge\alpha \]
+
+for sufficiently small p. All extra discovered points are discarded forever. As long as the cap has not intervened, this couples any finite adaptive exploration in allowed disks to independent homogeneous Poisson offspring processes of rate $\alpha$. The coupling compares selected offspring only; unretained discoveries never have to be processed. Two explorations from $x$ and $y$ are run sequentially using the same shrinking undiscovered process, reserving their final generations without processing them.
+
+\subsection{A Bounded-Space Galton–Watson Block with Near-Optimal Growth}
+
+Put $\lambda _{\alpha }=\sqrt{2\pi\alpha}$. Choose a large fixed real $T$ and integer $k$ nearest $\lambda _{\alpha } \frac{T}{2}$ (positive). For a given starting vertex $w$ in a core disk of radius $B$ centered on its own root, build a $k$-generation tree by the rule: for each node at depth $i<k$ whose path from $w$ has length $l\le T$, search its disk of radius $T-l$, and keep the thinned PPP of intensity $\alpha$ as offspring. If the remaining budget is zero there are no offspring. Distinct nodes are actual distinct discovered vertices by the removal rule. For a node at depth $k$, no search is made. Retain a terminal node as a child of $w$ for the next block only if its displacement from $w$ lies in the inward 120-degree sector pointing toward the core center (at the center choose any fixed direction). A terminal displacement exactly zero has probability zero.
+
+Every retained block-child lies in the core disk if $B\ge 2T$. Let $a$ be the vector from the center to $w$, and let $b$ be the displacement from $w$ to the child. Then $|b|\le T$. If $|a|\le \frac{B}{2}$ then $|a+b|\le B$. Otherwise $|b|\le T\le \frac{B}{2}<|a|$ and the sector condition gives $a\cdot b\le -|a||b|/2$, whence $|a+b|^{2}\le |a|^{2}+|b|^{2}-|a||b|\le |a|^{2}\le B^{2}$. All searched disks in the block are contained in the concentric disk of radius $B+T$: a node is at distance at most $l$ from its block start $w$, and has search radius $T-l$. In the original coordinates the radius $(B+T)/\sqrt{np}$ tends to zero. Thus we can impose that both original roots lie that far inside the square. $B$ is a constant chosen later, not growing with $n$.
+
+The number $Z$ of retained children in an ideal block has the same distribution for every block start, by translation and rotation of the homogeneous offspring laws. Successive block offspring numbers are conditionally independent with this distribution until the cap. The mean is
+
+\[ \mu=\mathbb E Z=\frac13(2\pi\alpha)^k\frac{T^{2k}}{(2k)!}.\qquad\mathrm{(S3)} \]
+
+The expected number of unrestricted $k$-generation terminals is the iterated intensity integral over the $k$ successive step vectors with total length $\le T$; polar coordinates evaluate it as displayed before the factor 1/3. Its displacement measure is rotation invariant and has no atom at 0, so the 120-degree sector selects exactly one third of the expected count. Offspring count and number of internal processed parents have finite second moments (bounded by those of $k$ generations of a Poisson($\alpha\pi T^{2}$) Galton–Watson tree, which is finite depth). By Stirling's formula, with $k$ as chosen,
+
+\[ \frac{\log\mu}T\to\lambda_\alpha\quad\text{as }T\to\infty. \]
+
+Hence $\alpha$ near 1 and fixed sufficiently large $T$ give growth rate $g_0=(\log\mu)/T$ as close to $\sqrt{2\pi}$ from below as desired, and $\mu >1$.
+
+\subsection{Growth of Two Frontiers and Cap Control}
+
+Choose constants $\delta >0$ and $\gamma$ with $\frac{1}{2}+\delta <\gamma <1$, and choose $\eta$ small and $T$ large so that
+
+\[ (1+2\delta)/g_0<\kappa+\varepsilon/2. \]
+
+This is possible since $g_0$ can approach $1/\kappa$, and $\delta$ can approach zero. Define the number of block generations by
+
+\[ m=\left\lceil\left(\frac12+\delta\right)\frac{\ell}{\log\mu}\right\rceil. \]
+
+At each root, initialize many independent starting vertices by searching the disk of fixed radius $K$, with thinned PPP of intensity $\alpha$. Take $B\ge \max (K,\allowbreak 2T)$. Initial offspring count is Poisson($\alpha\pi K^{2}$), each with a path of length $\le K$ from its root, and each starting vertex lies in the core. Process $m$ block generations from these starting vertices, never processing those in the final block generation. (Only successful retained children are block parents; any extra/discarded vertices are never reused.) If all initial GW trees die out, this attempt can fail. Otherwise the final generation exceeds $p^{-(\frac{1}{2}+\delta /2)}$ with probability tending to one in the ideal process.
+
+Here are the details of the last claim. A supercritical GW process with fixed mean $\mu >1$ and finite offspring variance has the martingale $Z_{j}/\mu ^{j}$ converging in $L^{2}$ to $W$ with $E W=1$, by the conditional second-moment recurrence giving bounded variance sum. Its nonnegative limit satisfies the branching distributional recursion, so P$(W=0)$ is a fixed point of the offspring generating function. Since $E W=1$ this fixed point is less than one; convexity of the generating function and $\mu >1$ identify it as the extinction probability. Thus $W>0$ almost surely on survival. As $\mu ^{m}\ge p^{-(\frac{1}{2}+\delta )}$, the lower threshold follows. A finite random Poisson number of independent trees has probability $\exp (-\alpha\pi K^{2} \sigma$) of all dying, where $\sigma >0$ is the single-block GW survival probability. Therefore by choosing $K$ (after $T$) sufficiently large, the ideal failure probability becomes arbitrarily small. The root separation is $o(1)$, so both bounded disks are inside $Q$ under the stated interior restriction.
+
+In the ideal process the expected total processed count over both roots through $m$ block generations is $O(\sum _{i<m} \mu ^{i})=O(\mu ^{m})$, since each block start has a fixed finite expected internal processing cost, regardless of its location or generation. The constants may depend on fixed $K,\allowbreak T,\allowbreak \alpha$. Since $\mu ^{m}\le \mu  p^{-(\frac{1}{2}+\delta )}$, Markov gives probability $o(1)$ of exceeding $p^{-\gamma }$. The adaptive coupling of the adaptive exploration can be realized jointly with these ideal offspring trees until that cap; the two ideal forests' selected birth process laws are independent conditionally at each search, even when the second is run after completion of the first. It follows that with probability tending to at least $1-2\exp (-\alpha\pi K^{2} \sigma$), both actual unprocessed frontiers $F_{x},\allowbreak F_{y}$ have size $\ge p^{-(\frac{1}{2}+\delta /2)}$. They are disjoint, because no discovered point is returned to the unexplored process.
+
+Conditionally on this entire exploration the edges between $F_{x}$ and $F_{y}$ are independent Bernoulli$(p)$, so failure to join them has probability at most
+
+\[ \exp (-p |F_{x}||F_{y}|)\le \exp (-p^{-\delta }) \to 0. \]
+
+Any connecting edge has rescaled Euclidean length at most $2B+o(1)$, since both final frontiers lie in their fixed core disks. Every frontier vertex has a path from its root of rescaled length $\le K+m$T. Hence the joined path has rescaled length at most
+
+\[ 2K+2mT+2B+o(1) \]
+
+\[ \le\frac{1+2\delta}{g_0}\ell+O(1)<(\kappa+\varepsilon)\ell \]
+
+for sufficiently small p. For each $\varepsilon$ and desired failure bound choose $K$ arbitrarily large but fixed, then let $n\to\infty$; the cap and Poissonization errors vanish. The failure bound goes to zero by taking $K$ large. More precisely, for any fixed desired error $\zeta >0$ we get a fixed interior margin $B+T$ and a uniform limsup failure $\le \zeta$. This suffices for the pair-union argument in the argument for the minimum separation; no common margin independent of $\zeta$ is asserted. This proves $(S_{2})$ in the stated sense.
+
+\section{A Uniform Tail Bound for More Distant Pairs}
+
+We need control not merely of the finitely many closest pairs. First prove a crude auxiliary lemma, independently of the branching process construction.
+
+\begin{lemma}
+For $N\ge 2$ and $0<p\le \frac{1}{2},\allowbreak d=$Np, two designated vertices in $G(N,\allowbreak p)$ have a connecting path of at most $H=\lceil C(1+\log(1/p))\rceil$ edges with failure probability $\le C_{1} \exp (-c1 d)$, for absolute positive constants $C,\allowbreak C_{1},\allowbreak c1$.
+\end{lemma}
+
+\emph{Proof.} For $d$ below a large absolute threshold $D$ the asserted bound is trivial by increasing $C_{1}$. Otherwise divide the $N-2$ remaining vertices into two halves; each designated root explores only its own half, keeping cross-half edges unexposed. Each half has $\ge \frac{N}{3}$ vertices for sufficiently large $N$ (ensured by $d\ge D$). Start from frontier size $f=1$. If frontier $f$ reaches $\frac{N}{100}$ stop before processing it. At each successful earlier step its size has increased by at least factor 2; therefore before current frontier $f<\frac{N}{100}$ the total previously visited in that half is at most $2f$, leaving $\ge \frac{N}{4}$ unseen vertices. Conditional on history, the next frontier size is Bin$(M,\allowbreak 1-(1-p)^{f})$ with $M\ge \frac{N}{4}$, because only edges from the current frontier to unseen vertices are queried. Its mean is at least $(\frac{1}{8})\min (df,\allowbreak N)$. A standard Chernoff inequality bounds probability it is less than half that lower bound by $\exp (-c \min (df,\allowbreak N))$. On success either the new frontier is $\ge \frac{N}{100}$, or has size $\ge df/16$. With $d\ge D\ge 32$, growth at least doubling is assured before stopping. Sum of conditional failure bounds up to stop is at most $C \exp (-c' d)$: in the unsaturated steps $f\ge 2^{j}$, and a saturated step $\min (df,\allowbreak N)=N\ge d$ can occur at most once if successful (it stops). The number of successful steps before stop is at most $2+\log  N/\log (\frac{d}{16}) = O(1+\log (1/p))$ uniformly in $d\ge D$, because $\log  N=\log  d+\log (1/p)$ and $D$ can be chosen $\ge 256$. Now both last frontiers are at least $\frac{N}{100}$ and lie in separate halves. The unexposed cross-edges fail to connect them with probability $\le \exp (-p(\frac{N}{100})^{2})\le \exp (-c''d)$. Concatenating their BFS root-paths and one cross-edge proves the lemma with a sufficiently large absolute $C$.
+
+Return to random positions, fix endpoint separation $r>0$ and a threshold $t=s$ a for fixed $s>0$. Set $\rho =tr/(2H)$, using $H$ as in the lemma. For $n$ sufficiently large $\rho \ge r$ because $t/(2H)$ grows like $\sqrt{n/p}$. The disk centered at the first endpoint of radius $\rho$, clipped by $Q$, contains the second endpoint; its area A satisfies $A\ge c \min (\rho ^{2},\allowbreak 1)$, by choosing the inward quarter disk at radius $\le \frac{1}{2}$ and otherwise using radius 1/2. Conditional on $x,\allowbreak y$, the number $N$ of vertices in this clipped disk is $2+$Bin$(n-2,\allowbreak A)$, and their edge marks form $G(N,\allowbreak p)$. A path of at most $H$ hops inside this disk has Euclidean length $\le 2\rho H=tr$. By Chernoff and the lemma, for suitable absolute constants (uniform also for small npA, by increasing multiplicative constant)
+
+\[ \Pr(\text{no such path}\mid x,y)\le C_2\exp(-c_2 np\min(\rho^2,1)).\qquad\mathrm{(S4)} \]
+
+For npA sufficiently large, nA$\gg 1$ and $N\ge$ nA/2 except with probability $\exp (-c$ nA), giving $(S_{4})$; otherwise use bound 1. This bounds the event that the pair has finite stretch $>t$ too.
+
+Let $z=n(y-x)$. In the case $\rho \le 1$ we have
+
+\[ np\rho^2=\frac{t^2 np}{4 H^2 n^2}|z|^2\ge c_3s^2|z|^2, \]
+
+since $a=\ell\sqrt{n/p}$ and $H\le C'\ell$ for small p. Union bounding over all pairs with $|z|>R$ and $\rho \le 1$, changing variables contributes at most
+
+\[ C_4\int_{|z|>R}\exp(-c_4s^2|z|^2)\,dz,\qquad\mathrm{(S5)} \]
+
+which tends to zero as $R\to\infty$ for fixed $s$. For $\rho >1$ the same union bound gives $C n^{2} \exp (-c$ np), enough when np$/\log  n\to\infty$.
+
+To handle all $np\to\infty$, split deterministic $n$ into those with $np>n^{(\frac{1}{1000})}$ (the exponential error then vanishes) and the rest. On the latter indices, the maximum finite unweighted graph diameter is $O(\log  n)$ with probability tending to one, by O. Riordan and N. Wormald, \emph{The diameter of sparse random graphs}, Combin. Probab. Comput. 19 (2010), 835–926,~\cite{ref2}, Theorem 1.2 ($np\to\infty$, $np\le n^{(\frac{1}{1000})}$); its expression is $\log  n/\log (np)+2\log  n/\log (1/\lambda *)+O(1)$, which is $O(\log  n)$ with a uniform absolute constant since $np\to\infty$ and $\lambda *\to 0$. Here $\ell\ge (\frac{999}{1000})\log  n$. Increase the absolute constant in $H$ if needed, so the maximum finite diameter is at most $H$ whp. Then any finite-distance pair has some path of length $\le\sqrt2  H$; for $\rho >1$ we have $tr=2\rho  H>2H$, so no such pair is bad. This proves that for every fixed $s>0$ the probability of a finite bad pair with $n r>R$ has limsup tending to zero as $R\to\infty$, without any restriction beyond $np\to\infty$. The use of finite diameter is important in disconnected graphs.
+
+\section{Combining Sharp Short-Distance Law with Extreme Separation}
+
+Let $Z_{n}=\min _{i<j} n|X_{i}-X_{j}|$. For any $z\ge 0$,
+
+\[ \Pr(Z_n>z)\to\exp(-\pi z^2/2).\qquad\mathrm{(S6)} \]
+
+To see this, count pairs at distance at most \(z/n\). In every fixed factorial moment, the lemma on nearby pairs with \(\theta=1\) bounds the contribution of overlapping pairs by \(O(1/n)\). For one pair the probability is \((\pi z^2+o(1))/n^2\), since conditioning on its first point costs only a boundary strip of area \(O(1/n)\). The \((n)_{2j}/2^j\) ordered \(j\)-tuples of disjoint pairs thus contribute \((\pi z^2/2)^j+o(1)\). This proves convergence to a Poisson law of mean \(\pi z^2/2\), and hence $(S_{6})$.
+
+For each fixed $R$, with probability tending to one every pair with $n r\le R$ has
+
+\[ (\kappa-\varepsilon)\frac{\ell}{\sqrt{np}}\le d_G(x,y)\le(\kappa+\varepsilon)\frac{\ell}{\sqrt{np}}. \]
+
+The lower inequality follows from bound $(S_{1})$ by union over pairs conditional on endpoints, since expected number of close pairs is bounded by $\pi R^2/2$. For the upper inequality, given arbitrarily small $\zeta >0$ choose fixed $K,\allowbreak B,\allowbreak T$ and the corresponding margin from the branching process construction so the conditional failure limsup is at most $\zeta$ uniformly for interiors. The expected number of close pairs touching the boundary layer of width $(B+T)/\sqrt{np}$ is $O(R^{2}(B+T)/\sqrt{np})\to 0$. For the rest the expected bad close count has limsup $\le(\pi R^2/2)\zeta$, hence taking $\zeta \to 0$ proves the assertion. Notice this argument includes actual reachability; all these very close pairs belong to some common component individually, even if graph disconnected. Direct present edges of such pairs occur with probability $O(p R^{2})\to 0$, consistent with the lower bound.
+
+For every such close pair, its stretch divided by a equals its rescaled weighted distance divided by $\ell nr$, which is in $[(\kappa -\varepsilon )/(n r),(\kappa +\varepsilon )/(n r)]$. Thus for fixed $s>0,\allowbreak R>(\kappa +\varepsilon )/s$, the event $S_{fin}/a\le s$ is sandwiched (up to error tending to zero and the far-pair error $(S_{5})$) by $Z_{n}\ge (\kappa +\varepsilon )/s$ and $Z_{n}\ge (\kappa -\varepsilon )/s$ respectively. Apply $(S_{6})$, first $R\to\infty$ and then $\varepsilon \to 0$. The limiting CDF is
+
+\[ \exp(-\pi\kappa^2/(2s^2))=\exp(-1/(4s^2)). \]
+
+This proves the finite-distance stretch law.
+
+For $S_{giant}$, when $np\to\infty$ the largest component has $n-o_{P}(n)$ vertices (standard ER giant theorem, also following from monotonicity and the fixed-$c>1$ giant limit by taking $c\to\infty$). Its vertex set depends on edge marks, independently of positions. The expected fraction outside tends to zero (bounded convergence in probability). Conditional on edge marks, the expected count of close pairs $n r\le R$ with a vertex outside the largest component is at most $\pi R^2$ times this outside fraction. Thus with probability tending to one all close pairs lie in the giant. Far-pair bound $(S_{5})$ applies to its pairs as part of $S_{fin}$, proving the same law.
+
+If $np-\log n\to+\infty$ the graph is connected whp by the classical ER connectivity threshold, so the original $S$ has the same limit. If $np\ge \log  n-O(1)$, connectivity probability stays bounded away from zero, by its standard critical-window law and monotonicity. Here we need slightly more than that unconditional convergence in law does not itself transfer: $(S_{6})$ is an event purely in the positions, and $C$ purely in edge marks; their independence leaves $(S_{6})$ unchanged on conditioning. All error events in the sandwich and far-pair bound have unconditional probability arbitrarily small in the successive limits and still do after division by the positive lower bound for P$(C)$. Thus the conditional law is the same throughout that window.
+
+\section{Conditional Expectation Well Above Connectivity}
+
+Assume np$/\log  n\to\infty$. The bound $(S_{4})$ for $t=s$ a and $\rho \le 1$, integrated over all pairs as above, gives $C/s^{2}$. In case $\rho >1$ it gives $C n^{2} \exp (-c$ np), uniformly in $s\ge 1$ for large $n$. Therefore P($S>$sa,$C)\le C/s^{2}+C n^{2}\exp (-c$ np), where $C$ denotes connectivity event in the probability argument (constants denoted by the same traditional letter only in estimates). Integrate this on $1\le s\le n^{5}/a$, with the exponentially small integrated remainder vanishing because np$/\log  n\to\infty$. For sa$>n^{5},$ a finite shortest path has length at most $\sqrt2 n$, and a bad pair requires $r<\sqrt2n/(sa)$. Union bound is $O(n^{4}/(sa)^{2})$. Its integral in $s$ from $n^{5}/a$ to infinity is $O(1/(n a))=o(1)$. Also P$(C)\to 1$. This proves uniform integrability of $S/a$ conditional on C. Integrating the limiting Fréchet tail yields $\sqrt{\pi}/2$ (use integration by parts with variable $1/(2s)$). The sharp expectation claimed follows.
+
+\section{Comparison with the Constant at Fixed Density}
+
+The scale \(a\) exceeds \(\sqrt n\) by the factor \(\ell/\sqrt p\to\infty\), while \(a/(\sqrt n/p)=\ell\sqrt p\to0\). The extremal distances considered here differ from the long-distance and travelling salesman questions studied by Frieze and Pegden~\cite{ref3}. The constant \(K(p)\) from $(C)$ relates the two stretch laws.
+
+As $p\downarrow 0$,
+
+\[ K(p) \sim  \log ^{2}(1/p)/(4p). \]
+
+To see this, rescale the PPP by $\sqrt{p}$, giving intensity 1/p. The branching process construction applies directly, without Poissonization or boundary, with both designated roots at the origin (they are distinct and not part of the underlying PPP). The number-of-paths bound of the local lower bound is identical by the PPP factorial-intensity formula, with the positional factor $n^{j}$ replaced by $p^{-j}$ in scaled coordinates, canceling the interior-edge factor $p^{j}$, hence the upper bound on the number of short paths is $p\cosh(\sqrt{2\pi}\,L)$. This gives $\sqrt{p}D_{p}/\ell\to \kappa$ in probability. For $s\ge 1$, search a disk of radius $r=s\ell/(2H)$ in these scaled coordinates. The number of other vertices is $\operatorname{Poisson}(\pi r^2/p)$. The BFS lemma of the argument for more distant pairs, with the same proof if the direct root edge is absent (it is never queried in the two disjoint explorations), and Poisson lower-tail bound give
+
+\[ \Pr(\sqrt p D_p>s\ell)\le C\exp(-cs^2) \]
+
+for all sufficiently small $p$, since $H=O(\ell)$. This is a uniformly integrable square tail, so $p E D_{p}^{2}/\ell^{2}\to \kappa ^{2}=1/(2\pi)$, proving the asserted consistency. This is an additional consequence, not an independently counted original question.
+
+\section{Higher Dimensions}
+
+For a fixed Euclidean dimension $d\ge 2$ and iid uniform unit $d$-cube points, the sparse proof extends with normalization $a_{d}=\ell(n/p)^{1/d}$, sharp local constant $\kappa _{d}=(v_{d} d!)^{-1/d}$, where $v_{d}$ is the volume of the unit $d$-ball. For maximum finite or giant-component stretch the limiting CDF at $s>0$ is $\exp (-1/(2 d! s^{d}))$, under $p\to 0$,$np\to\infty$. The original connected problem is planar; this is only an extension.
+
+Here are the changes to the proof. The step-vector budget volume for $j$ increments is $(v_{d} d!)^{j} L^{dj}/(dj)$! by the radial volume element $d v_{d} r^{d-1}$dr and the simplex integral. Thus the path first moment after scaling by $(np)^{1/d}$ is bounded by $p \sum _{j\ge 0} ((v_{d} d!)^{1/d} L)^{dj}/(dj)!\le p \exp ((v_{d} d!)^{1/d}L)$. In the branching block with homogenous offspring intensity $\alpha$, the mean unrestricted terminal count is $(\alpha  v_{d} d!)^{k} T^{dk}/(dk)$!, maximized exponentially by $k$ nearest $(\alpha  v_{d} d!)^{1/d} T/d$. Retain terminal displacements having cosine $\ge \frac{1}{2}$ with the inward direction (a fixed positive spherical fraction, independent of parent); the same Euclidean squared-norm inequality yields core confinement and the log growth rate tends to $(\alpha  v_{d} d!)^{1/d}$. All cap and GW arguments use only this growth rate, so the local weighted-distance limit becomes $\kappa _{d}$. Use $(np)^{1/d}$ coordinate dilation and fixed-core physical margin tending to zero. For the coarse tail each clipped ball has at least $c_{d} \min (\rho ^{d},\allowbreak 1)$ volume, obtained from one inward orthant at radius $\le \frac{1}{2}$; set $\rho =t r/(2H),\allowbreak z=n^{2/d}(y-x)$, and $t=s a_{d}$. Then np $\rho ^{d}\ge c_{d}' s^{d} |z|^{d}$, and the pair-count Jacobian is $n^{-2}$. Integration gives a vanishing far-pair tail as $R\to\infty$; when $\rho >1$ use the same diameter argument with $H$ multiplied by a fixed dimension-dependent constant. Explicitly choose $H$ big enough for both local lemma and $\sqrt{d}$ times the global finite diameter, so the global Euclidean path length is at most $H<2\rho$ H. The minimum Euclidean separation has scaling $n^{2/d}$, with Poisson no-close-pair law $\exp (-v_{d} z^{d}/2)$ by identical overlap exponents. The final limit is $\exp (-v_{d} \kappa _{d}^{d}/(2s^{d}))=\exp (-1/(2d! s^{d}))$.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/1205.6252}{arXiv:1205.6252}.
+\bibitem{ref2} \href{https://arxiv.org/pdf/0808.4067}{arXiv:0808.4067}.
+\bibitem{ref3} \url{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.APPROX-RANDOM.2017.45}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,114 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Sublinear Shortest-Path Interval Routing at Bounded Treewidth}{Sublinear Shortest-Path Interval Routing at Bounded Treewidth}
+\paperabstract{A separator partition and a rank grid on boundary distances give a sublinear interval bound for each fixed treewidth. The construction produces strict linear shortest-path schemes.}{treewidth, interval routing}
+
+\section{Introduction}
+
+For connected graphs on $n$ vertices of fixed treewidth $k$ at least one, assign arbitrary positive edge lengths. We construct shortest-path routing with at most \(O_k(n^{D/(D+1)})\) ordinary linear intervals per directed edge, where \(D=\binom{2k+2}{2}\). The label of a source is never assigned to an outgoing edge there. This answers {Gavoille, Conjecture 3}~\cite{ref1}, independently of the stronger square-root question.
+
+\section{Small Pieces}
+
+Root a width-$k$ tree decomposition. Assign each vertex to one containing bag and count assignments as weights. Fix an integer $s$ from 1 to $n$. In postorder, mark a node when its residual subtree weight exceeds $s$, passing zero weight upwards in that case. The charged sets are disjoint, so there are at most \(n/s\) marks and each remaining tree component has weight at most $s$. Add as marks all branch vertices in the minimal subtree joining the marked nodes. The number of marks at most doubles. If none were marked, use a single piece and route pointwise.
+
+Each remaining tree component is adjacent to at most two marks, since three would force an unmarked branch. At most the number of marks have two neighbors, by contracting the paths between marks. Group components with only one neighbor separately for each such neighbor, ending a group when its weight reaches $s$. Group weights are at most \(2s\), and the number of groups, including two-neighbor components taken singly, is \(O(n/s)\).
+
+Let $S$ consist of the vertices of all marked bags, so \(|S|=O_k(n/s)\). Assign the other vertices to the groups of their assigned bags. Each resulting piece $U$ has size at most \(2s\). Its external neighbors belong to the union $B$ of its adjacent marked bags, of size at most \(2k+2\). Indeed all bags containing a vertex outside $S$ lie in a single unmarked component. A neighbor in $S$ occurs with that vertex in a bag, and its subtree of occurrences reaches a marked bag through an adjacent mark.
+
+\section{Ordering and Routing}
+
+In a piece of size $m$, use the $D$ or fewer coordinates \(d(b,t)-d(b',t)\) for unordered boundary pairs in a fixed order, using full graph distances. Pad with constant coordinates to D. There is one ordering in which every axis-parallel box occupies \(O_D(m^{1-1/D})\) intervals. To see this, rank the points per coordinate, breaking ties arbitrarily, and divide each ranking into \(h=\lceil m^{1/D}\rceil\) consecutive buckets of sizes at most \(\lceil m/h\rceil\). Order by the bucket tuple lexicographically. Each coordinate interval determines a consecutive set of ranks, including all ties at a chosen endpoint. Hence the full buckets of a box occupy at most \(h^{D-1}\) intervals by fixing the first $D$ minus one indices. At most two partial buckets per coordinate add at most \(2D\lceil m/h\rceil\) singletons.
+
+Concatenate these orders, followed by S. For a source $u$ outside $U$, select a boundary vertex $b$ minimizing \(d(u,b)+d(b,t)\) for each destination $t$ in U. This minimum equals the distance by first entrance into U. Use a fixed tie order placing $u$ last if present. Indeed, \(b\) is preferred to \(b^\prime\) when \(d(b,t)-d(b^\prime,t)\le d(u,b^\prime)-d(u,b)\), with strict inequality if the tie rule favours \(b^\prime\). Intersecting these coordinate conditions gives a box. If $b$ differs from $u$, route the region through a fixed shortest first hop to $b$. Distances decrease strictly, so the routes are shortest.
+
+If $u$ wins itself, every shortest first hop must enter U. Otherwise the route would enter through another tied boundary vertex, since positive lengths prevent return to $u$. Thus for any given arc uv only the piece containing $v$ can contribute this exceptional pointwise cost. A source outside $S$ needs pointwise choices only for its own piece. Destinations in $S$ cost at most \(|S|\) singletons. The total bound per arc is
+
+\[   O_k(s+n/s+(n/s)s^{1-1/D}).  \]
+
+The last term is \(ns^{-1/D}\). Balancing it with the first term gives \(s=\lceil n^{D/(D+1)}\rceil\), for which \(n/s\) is no larger in order. This proves the asserted bound.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dept-info.labri.fr/~gavoille/article/survey/node14.html}.
+\end{thebibliography}
+\end{document}

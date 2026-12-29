@@ -1,0 +1,150 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Strongly Polynomial Fragmented Coloring on Proper Interval Graphs}{Strongly Polynomial Fragmented Coloring on Proper Interval Graphs}
+\paperabstract{We give a strongly polynomial algorithm for splittable weighted fragmented coloring on proper interval graphs. It computes the optimum and a compact description of an optimal coloring in \(O(n^3\log n)\) arithmetic operations, where \(n\) is the number of original vertices.}{proper interval graph, fragmented coloring}
+
+\section{Introduction}
+
+For a proper interval graph with positive integer weights, replace each vertex of weight \(w\) by a clique of \(w\) true twins, joining two such cliques completely whenever the original vertices are adjacent. Given an integer \(\lambda\ge1\), the minimum-size fragmented coloring problem asks for the least positive integer \(C\) such that the expanded graph has a coloring with at most \(\lambda\) colors in which each monochromatic component has at most \(C\) vertices.
+
+Diwan, Pal and Ranade~\cite{ref1} obtained an \(O(n\log n\log W)\)-time algorithm by binary search, where \(W\) is the sum of the weights. In Question 2 of Section 8 they asked for a strongly polynomial algorithm. We use their Lemma 6, which allows the monochromatic components to be taken consecutively in a proper interval ordering.
+
+\begin{theorem}
+For a weighted proper interval graph on \(n\) vertices, the optimum and a compact optimal coloring can be computed in \(O(n^3\log n)\) arithmetic operations independently of \(W\) and \(\lambda\). The color of any specified expanded vertex can then be obtained in \(O(n)\) arithmetic operations.
+\end{theorem}
+
+\section{Compressed Decision Algorithm}
+
+Process connected components independently (take the maximum of their minimum capacities). Ignore empty components, and omit weight-zero vertices if permitted. For one nonempty connected component, take the proper interval order of its original $n$ vertices, as in the source's \S 2. Expansion by cliques preserves this order with each group contiguous; its $W$ expanded positions have consecutive vertices adjacent. Maximal cliques become intervals $[a_{i},\allowbreak b_{i}]$ of expanded positions, indexed from 1. Compute their endpoints from the prefix weights of the original intervals. There are at most $n$; write $M=\max _{i} (b_{i}-a_{i}+1)$. In particular $W\le nM$, since every original weight is at most $M$.
+
+By Lemma 6, feasibility is equivalent to cutting the order into intervals of size $\le C$ so that every maximal clique intersects at most $\lambda$ intervals. Indeed, monochromatic components of a consecutive coloring are intervals, and a clique meeting distinct components must see distinct colors. Conversely, assign the successive cut blocks cyclic colors $0,\allowbreak \cdots ,\allowbreak \lambda -1$. If same-colored distinct blocks have an edge, a maximal clique containing that edge contains all positions in between, hence meets at least $\lambda +1$ blocks, a contradiction. Thus the block lengths bound the monochromatic components.
+
+For \(0\le t<W\), let \(h(t)\) count the cuts after positions \(1,\ldots,t\). We need an integer solution of
+
+\[
+\begin{aligned}
+0&\le h(t+1)-h(t)\le 1 &&(0\le t<W-1),\\
+h(t+C)&\ge h(t)+1 &&(0\le t\le W-1-C),\\
+h(b_i-1)&\le h(a_i-1)+\lambda-1 &&\text{for each maximal clique.}
+\end{aligned}
+\]
+
+The second inequality forbids a run of \(C\) uncut gaps. Each clique spans at most \(\lambda\) blocks by the third inequality. We may normalize \(h(0)=0\). An arc \(u\to v\) of weight \(z\) represents \(h(v)\ge h(u)+z\). The first two inequalities give steps \(+1,-1,+C\) of weights \(0,-1,1\), respectively. The maximum weight of a walk using only these steps is
+
+\[
+D_C(u,v)=\begin{cases}\lfloor(v-u)/C\rfloor,&v\ge u,\\v-u,&v<u.\end{cases}
+\]
+
+To prove this, let the numbers of $+C,+1,-1$ steps be $A,\allowbreak B,\allowbreak D$ respectively. Then $v-u=$AC$+B-D$ and the walk weight is A-D. For $v-u\ge 0$ the latter is at most $\lfloor (v-u)/C\rfloor$ since $C\ge 1$; for $v-u<0$ it is $v-u-(C-1)A-B\le v-u$. In either case a monotone walk attains the bound. There are no positive base cycles.
+
+Let $S=\{0,\allowbreak W-1\}$ union $\{a_{i}-1,\allowbreak b_{i}-1$ for all $i\}$. It has at most $2n+2$ members. Build a complete directed graph on $S$ with weights $D_{C}(u,\allowbreak v)$, and add the clique arcs $b_{i}-1\to a_{i}-1$ of weight $1-\lambda$. The system is feasible if and only if this graph has no positive-weight directed cycle. Necessity follows by summing inequalities along the base walks. Sufficiency: if no positive cycle exists, longest walks from a new zero-weight super-source give integer endpoint potentials $H$, computed by maximum-weight Bellman–Ford. Define, at any expanded position $t$,
+
+\[ h(t)=\max_{u\in S}(H(u)+D_C(u,t)). \]
+
+The compressed inequalities imply that $h$ restricted to $S$ equals H. For every base arc $s\to t$ of weight $z$, the maximum-walk interpretation implies $D_{C}(u,\allowbreak t)\ge D_{C}(u,\allowbreak s)+z$, so $h(t)\ge h(s)+z$. Thus all original inequalities hold, including the clique arcs. Subtract $h(0)$ to normalize. The color of expanded position $j$ is $(h(j-1)-h(0))$ mod $\lambda$. This is a succinct $O(n)$-integer representation, and gives a valid coloring without writing out the expanded graph. Feasibility takes $O(n^{3})$ arithmetic operations.
+
+\section{Optimizing the Capacity}
+
+If $\lambda =1$, the answer on a connected expansion is $W$; if $\lambda \ge M$, the answer is 1 (proper interval graphs have proper coloring with $M$ colors, also by cyclic singleton blocks). Otherwise $M>\lambda \ge 2$. A clique of size $M$ needs at least $\lceil M/\lambda \rceil$ vertices of some color, all in one component. Conversely, uniform consecutive blocks of length $C$ meet any clique in at most $1+\lceil (M-1)/C\rceil$ blocks (count the multiples of $C$ among its $M-1$ internal gaps). Thus
+
+\[ L=\left\lceil\frac M\lambda\right\rceil\le C^*\le U=\left\lceil\frac{M-1}{\lambda-1}\right\rceil. \]
+
+Set $U0=\lfloor (M-1)/(\lambda -1)\rfloor$. If $L>U0,\allowbreak U$ is the only candidate. Otherwise consider integer $C$ from $L$ to $U0$, and separately U. The backward and clique arc weights are independent of $C$; each forward weight is $\lfloor d/C\rfloor$ for a difference $d$ between two members of $S,\allowbreak 0\le d<$W. For $C$ in $[L,\allowbreak U0]$,
+
+\[ d/L - d/U0 \]
+
+\[ \le  d[\lambda /M - (\lambda -1)/(M-1)] \]
+
+\[ = d(M-\lambda )/(M(M-1)) \]
+
+\[ \le  W/M \le  n. \]
+
+Consequently each floor weight takes at most $n+1$ distinct integer values. Explicitly enumerate integers $k=\lfloor d/U0\rfloor ,\allowbreak \cdots ,\allowbreak \lfloor d/L\rfloor$ and include the breakpoint $\lfloor d/(k+1)\rfloor +1$ if it lies in $[L,\allowbreak U0]$. It is the first positive $C$ for which $\lfloor d/C\rfloor \le k$; if several floors are skipped, duplicates are harmless. Add $L$ and U. These $O(n^{3})$ breakpoints cover the first integer capacity in each constant-weight region; hence the least feasible capacity occurs among them. Sort/deduplicate, and binary search with our monotone exact decision test. The bound $O(n^{3} \log  n)$ follows from sorting and $O(\log  n)$ Bellman–Ford tests; even exhaustive testing would be strongly polynomial.
+
+The arithmetic count is independent of the numerical weights and $\lambda$, and all integers manipulated have bit lengths $O(\log  W+\log (\lambda +1)+\log (n+1))$, since endpoint differences $\le W$, arc weights $\le \max (W,\allowbreak \lambda )$, and walk lengths $\le |S|$. Even division and comparisons therefore have polynomial bit cost. A binary $\lambda$ greater than $M$ is handled directly. Disconnected graphs use the same palette independently across components, so the maximum of independently determined component optima is exact. For an empty graph, adopt capacity 0 or 1 according to the convention; neither affects the result.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/pii/S0166218X15001948}.
+\end{thebibliography}
+\end{document}

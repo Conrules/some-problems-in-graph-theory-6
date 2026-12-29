@@ -1,0 +1,179 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Fixed Cycles at the End of the Random Degree Process}{Fixed Cycles at the End of the Random Degree Process}
+\paperabstract{For every fixed degree bound \(d\ge3\), we determine the limiting expected number of cycles of each fixed length in the terminal graph of the random \(d\)-process. We prove joint convergence to independent Poisson random variables by bounding the expected number of cycles formed after a fixed time.}{random degree process, Poisson convergence}
+
+\section{Introduction}
+
+Start with \(n\) isolated vertices and repeatedly add a uniform nonedge between vertices of degree less than the fixed integer \(d\ge2\), stopping when no legal pair remains. Denote the final graph by \(G_f\), and let \(C_k\) count unoriented simple cycles of fixed length \(k\ge3\). Embed this process using independent rate-\(1/n\) exponential offer clocks on pairs and denote its graph at time \(T\) by \(H_n(T)\).
+
+{Harangi and Márton, \emph{An excess of cycles in the random $d$-process}, Proposition 3.1 and \S 6}~\cite{ref1} give the fixed-time Poisson law with limiting mean \(\mu_k(T)\) and ask about termination. Their limiting integral is
+
+\[   m_k=\lim_{T\to\infty}\mu_k(T)  =\frac{(d-1)^k}{2k}\int\prod_{i=1}^k \kappa(x_i,x_{i+1})\prod_{i=1}^k\nu(dx_i),  \qquad x_{k+1}=x_1,  \]
+
+where \(F_j(x)=\Pr(\operatorname{Poisson}(x)<j)\), \(\nu(dx)=F_d(x)dx/d\) and \(\kappa(x,y)=d F_{d-1}(\max(x,y))/((d-1)F_d(x)F_d(y))\). We prove
+
+\[   \lim_{T\to\infty}\limsup_n\mathbb E[C_k(G_f)-C_k(H_n(T))]=0.  \]
+
+It follows that the final means tend to \(m_k\), and we show joint convergence at finitely many distinct lengths to independent Poisson variables with these means. The final law at \(d=2\) was already obtained by Ruciński and Wormald in \emph{Random graph processes with maximum degree 2} (1997). We impose no parity or regularity condition. This finite-dimensional result leaves the general contiguity question open.
+
+\section{Vertices with Two Available Slots}
+
+Put \(N=\lfloor dn/2\rfloor\), \(\eta=dn-2N\), and let \(G(r)\) denote the state after \(N-r\) additions. Let \(b_v=d-\deg v\), \(S=\{v:b_v>0\}\), \(s=|S|\) and \(H=|\{v:b_v\ge2\}|\). Then
+
+\[   (2r+\eta)/d\le s\le2r+\eta.  \]
+
+At termination \(S\) is a clique of at most \(d\) vertices, so every state with \(r\ge r_*-1\), \(r_*=16d^3\), is reached for sufficiently large \(n\). Write \(h(r)=\mathbb E H(r)^2/r^2\). We first show
+
+\[   \limsup_n\sum_{r=r_*}^{\lfloor\varepsilon n\rfloor}h(r)/r  =O_d(1/\log(1/\varepsilon)) \quad(\varepsilon\downarrow0).  \tag{1}  \]
+
+We invoke {Ruciński and Wormald, \emph{Sharper analysis of the random graph $d$-process via a balls-in-bins model}, Theorems 1.4 and 1.5}~\cite{ref2}. Write \(D_j\) for the degree counts and \(K=d+2\). For \((\log n)^K\le r\le\varepsilon n\) their parameters \(\beta_j=n e^{-\mu}\mu^j/j!\) satisfy \(\sum_{j<d}(d-j)\beta_j=2r+\eta\). For small fixed \(\varepsilon\) the highest power dominates within constant factors, giving \(\mu=\log(n/r)+(d-1)\log\mu+O_d(1)\), so \(\mu\asymp_d\log(n/r)\) and \(\beta_j\asymp_d r/\mu^{d-1-j}\). All these parameters diverge uniformly. Taking their deviation multiplier \(\beta_j^{1/4}\), the concentration estimate gives \(D_j\le2\beta_j\) for all \(j\le d-2\) except with probability \(O_d(((\log n)^{d-1}/r)^{1/2})\). The estimates are uniform since a failure of uniformity would give a violating sequence of admissible \(r\). Using the deterministic bound \(H\le2r+1\) off this event yields
+
+\[   h(r)\le C_d\left(\log^{-2}(n/r)+((\log n)^{d-1}/r)^{1/2}\right).  \]
+
+After division by \(r\), integration bounds the first sum by \(O_d(1/\log(1/\varepsilon))\) and the second by \(O_d((\log n)^{-3/2})\).
+
+For \(r_0=\lceil\sqrt{\log n}\rceil\le r<(\log n)^K\), the first two factorial moments of \(D_j\), \(j\le d-2\), are asymptotic to \(f_j\) and \(f_j^2\), with \(f_j=2(d-1)_{d-1-j}r/(\log n)^{d-1-j}\) and a falling factorial. The estimates again hold along every admissible sequence. By \(H^2\le(d-1)\sum_{j\le d-2}D_j^2\),
+
+\[   \mathbb E H^2\le C_d(r^2/\log^2 n+r/\log n).  \]
+
+The contribution to (1) is \(O_d(\log\log n/\log^2 n+1/(r_0\log n))\). At all smaller remaining deficits \(H(r)\le H(r_0)\), whose second moment is \(O_d(1/\sqrt{\log n})\). Summability of \(r^{-3}\) proves (1) and also \(\mathbb E H(r_*)^2\to0\).
+
+\section{Weighted Nearby Pairs}
+
+Give an unsaturated vertex weight \(a(v)=4^{b_v-1}\) and every other vertex weight zero. Let \(W_l\) be the sum of \(a(u)a(v)\) over unordered distinct unsaturated pairs at distance at most \(l\), and \(P_l\) their number. Set \(W_0=P_0=0\). Bounded degree gives
+
+\(P_l\le W_l\le C_{d,l}r\) for \(r\ge1\). For \(r\ge r_*\) the number \(M\) of legal pairs is between \(\binom{s}{2}-ds/2\ge s^2/4\) and \(\binom s2\). A fixed unsaturated vertex is selected with probability \(p_u\ge2/s-4d/s^2\), and two specified vertices together with probability \(p_{uv}\le4/s^2\).
+
+A selection multiplies the weight by at most one quarter. The expected fractional loss on each old close pair is therefore at least
+
+\[   \tfrac34(p_u+p_v)-\tfrac9{16}p_{uv}  \ge 3/s-(6d+9/4)/s^2  \ge 3/(2r+1)-(6d+9/4)d^2/(4r^2)  \ge 5/(4r).  \]
+
+The last step uses \(r\ge16d^3\). For an added edge \(uv\), every newly close pair must use this edge on a new shortest path. Each side is reached by an old path of length at most \(l-1\), with length zero possible only if the corresponding endpoint had at least two slots. Thus the number of new pairs is at most \(q_l(u)q_l(v)\), where
+
+\[   q_l(u)=\mathbf1_{\{b_u\ge2\}}+  |\{x\in S\setminus\{u\}:\operatorname{dist}(x,u)\le l-1\}|.  \]
+
+The sum of \(q_l\) over \(S\) is \(H+2P_{l-1}\). Averaging over legal pairs bounds the expected new weight by \(C_{d,l}(H+W_{l-1})^2/r^2\). Using \(W_{l-1}^2\le C_{d,l}rW_{l-1}\), we obtain for \(w_l(r)=\mathbb E W_l(G(r))\)
+
+\[   w_l(r-1)\le(1-5/(4r))w_l(r)+C_{d,l}(h(r)+w_{l-1}(r)/r).  \]
+
+\section{Summation Towards the Last Steps}
+
+Set \(U_l(r)=w_l(r)/r\). Dividing by \(r-1\) gives
+
+\[   U_l(r-1)\le(1-1/(4(r-1)))U_l(r)  +C_{d,l}(h(r)+U_{l-1}(r))/(r-1).  \tag{2}  \]
+
+For each fixed \(l\) we claim that the upper limits as \(n\to\infty\) of both \(U_l(m)\) and \(\sum_{r=r_*}^m U_l(r)/r\), with \(m=\lfloor\varepsilon n\rfloor\), are \(O_{d,l}(1/\log(1/\varepsilon))\). This is trivial for \(l=0\). For the next index iterate (2) from \(m_0=\lfloor\sqrt\varepsilon\,n\rfloor\) to \(m\). The product of contraction factors is at most \((m/m_0)^{1/4}\) by the harmonic sum, while dropping the factors on the incoming terms gives
+
+\[   U_l(m)\le C_{d,l}(m/m_0)^{1/4}  +2C_{d,l}\sum_{r=r_*}^{m_0}(h(r)+U_{l-1}(r))/r.  \]
+
+The first claim follows from (1) and induction. Summing the rearranged (2) telescopically gives
+
+\[   \tfrac14\sum_{r=r_*}^m U_l(r)/r  \le U_l(m)+2C_{d,l}\sum_{r=r_*}^m(h(r)+U_{l-1}(r))/r.  \]
+
+This proves the second claim. In particular \(\mathbb E W_l(G(r_*))\to0\), since the sum contains the nonnegative term \(w_l(r_*)/r_*^2\) at fixed \(r_*\).
+
+Take \(l=k-1\). At most \(d^l\) cycles of length \(k\) can arise in one step and their endpoints must form a close pair before insertion. Thus the expected increment is at most \(C_{d,k}w_l(r)/r^2\) for \(r>r_*\). Its sum from \(m\) down to \(r_*\) tends to zero in the iterated limit. With probability tending to one all unsaturated vertices at \(r_*\) have one slot each and their mutual distances exceed \(l\), by the two moment bounds. All subsequent edges then form a matching. A newly formed \(k\)-cycle would require a nonempty old path of length at most \(l\) between distinct such vertices, which is impossible. On the exceptional event the remaining increment is bounded by \(r_*d^l\). Hence
+
+\[   \lim_{\varepsilon\downarrow0}\limsup_n\mathbb E[C_k(G_f)-C_k(G(m))]=0.  \tag{3}  \]
+
+\section{Passage to Continuous Time}
+
+Every legal edge has yet to be offered, because its endpoints were always unsaturated. By memorylessness the effective insertion rate before reaching \(m\) is \(M/n\ge \varepsilon^2 n/(4d^2)\) for large \(n\). The time to reach \(m\) is dominated by a sum of \(N\) independent mean-one exponentials divided by this rate bound. At \(T_\varepsilon=4d^3/\varepsilon^2\), the chance of failure is at most \(2^N e^{-dn/2}\) by the exponential moment at \(1/2\). Since the total number of fixed-length cycles is \(O_{d,k}(n)\), the failure contributes \(o(1)\) in expectation. On success the remaining increment is bounded by that in (3) on the same trajectory. Monotonicity in time proves the stated late-time estimate. The fixed-time limit for the mean and then \(T\to\infty\) give the final mean.
+
+\section{Joint Law}
+
+For distinct fixed \(k_i\), write \(C_i(t)=C_{k_i}(H_n(t))\), and let \(j_{e,i}\) count cycles of that length created by a legal edge \(e\), with \(J_e=\sum_i j_{e,i}\). For fixed \(T\) and \(t\le T\), \(\mathbb E\sum_e\binom{J_e}{2}=O(1)\). Indeed, two distinct old paths with common endpoints have a connected union containing a cycle. Each of the finitely many possible union types has at least as many edges as vertices and expected \(O(1)\) copies in the graph of all offers by \(T\), which is \(G(n,1-e^{-T/n})\). Path multiplicities per type are bounded.
+
+For \(0<z_i<1\), put \(g_n(t)=\mathbb E\prod_i z_i^{C_i(t)}\). Bonferroni bounds the error of replacing \(\prod_i z_i^{j_{e,i}}-1\) by \(\sum_i j_{e,i}(z_i-1)\) by \(\binom{J_e}{2}\). With rate \(1/n\) per legal edge, the generator gives
+
+\[   g_n'(t)=\sum_i(z_i-1)\mathbb E\left[\prod_j z_j^{C_j(t)} R_{k_i,n}(t)\right]+O(1/n),  \quad R_{k_i,n}(t)=n^{-1}\sum_e j_{e,i}.  \]
+
+The fixed-time \(L^1\) convergence of these rates from Harangi and Márton, equation (13), and their uniform boundedness allow replacement by their deterministic limits, with error vanishing in \(L^1[0,T]\). Integration of the linear equation from \(g_n(0)=1\) gives the limit \(\exp(\sum_i(z_i-1)\mu_{k_i}(T))\). This identifies independent Poisson coordinates. Finally the chance of a change in any coordinate after \(T\) is bounded by the sum of its expected increments over these lengths. The late-time estimate and \(T\to\infty\) give the joint final law.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} V. Harangi and K. M\'arton, \emph{An excess of cycles in the random d-process}. \href{https://arxiv.org/abs/2612.10804}{arXiv:2612.10804}.
+\bibitem{ref2} \href{https://arxiv.org/abs/2311.04743}{arXiv:2311.04743}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,124 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Bicolorings of Recursively Tripled Steiner Quadruple-Block Designs}{Bicolorings of Recursively Tripled Steiner Quadruple-Block Designs}
+\paperabstract{For every recursively tripled design \(S(2,4,(3^h-1)/2)\) in the construction of Gionfriddo, we prove that every coloring in which each block has multiplicities three and one uses exactly \(h\) colors. The color classes have sizes \(1,3,\ldots,3^{h-1}\) and arise from a flag of subsystems.}{Steiner design, bicoloring}
+
+\section{Introduction}
+
+In Theorem 9 of his paper on Voloshin triple systems, Gionfriddo~\cite{ref1} described a recursive construction of Steiner systems with block size four. Starting from the unique \(S(2,4,4)\), he asked for the smallest and largest numbers of colors in a coloring of a resulting system in which each block has one point of one color and three of another. Gionfriddo, Milazzo, Rosa and Voloshin~\cite{ref2} used the same tripling construction for bicolorings in which the two colors on a block could also occur twice each. See also the survey~\cite{ref3}. Under the multiplicity condition \(3+1\), we prove that every coloring of a recursively constructed system determines a flag of subsystems. This answers the first question of Gionfriddo.
+
+Call such a coloring admissible, and call the minimum and maximum numbers of colors used in admissible colorings the lower and upper chromatic numbers, respectively. Write \(v_j=(3^j-1)/2\). A complete flag is a chain \(X_1\subset\cdots\subset X_h=V(D)\) with \(|X_j|=v_j\), where each pair of points of \(X_j\) lies in a block entirely contained in \(X_j\). In particular the singleton \(X_1\) satisfies the condition vacuously.
+
+\begin{theorem} For each \(h\ge2\), let \(D\) be an \(S(2,4,(3^h-1)/2)\) obtained by this construction, allowing arbitrary choices of the Kirkman triple systems and the bijections of parallel classes. Both chromatic numbers of \(D\) equal \(h\). Every admissible coloring has class sizes \(1,3,\ldots,3^{h-1}\) and its color classes are successive differences of a complete flag of embedded Steiner subsystems.\end{theorem}
+
+\section{The Tripling Construction}
+
+A Steiner system $S(2,\allowbreak 4,\allowbreak v)$ is a set $X$ of $v$ points with four-element blocks, every distinct pair belonging to exactly one block. A Kirkman triple system KTS$(2v+1)$ on a disjoint set $Y$ of size $2v+1$ is a Steiner triple system with a resolution into $v$ parallel classes, each one a partition of $Y$ into triples. Associate its parallel classes bijectively to the old points $z\in X$. The new system on $X\cup Y$ has all old blocks and every block $\{z\}\cup T$ for a triple $T$ in the parallel class corresponding to $z$. Every old-old, old-new and new-new point pair belongs to precisely one block by the design/resolution properties. The new order is $3v+1$. For the orders in this recursion we have \(v\equiv1\) or \(4\pmod {12}\). Thus \(2v+1\equiv3\pmod6\), and a resolution exists by the Kirkman triple system existence theorem.
+
+Consider any admissible $3+1$ bicoloring of the new system and restrict it to $X$; it is also admissible. For every color $i$ used on $X$, choose any old point $z$ of color $i$. In every triple $T$ of its corresponding parallel class, the number of vertices of color $i$ is exactly 0 or 2: either $z$ is the singleton color or it belongs to the majority triple. Summing over the partition of $Y$, the number of new vertices of color $i$ is even. Since $|Y|=2v+1$ is odd, not every color on $Y$ appears on X. At most one color on $Y$ is absent from $X$, because two points of distinct absent colors occur together in a unique triple $T$ of the KTS; adjoining the old point corresponding to that parallel class gives a block with at least three colors, a contradiction. Hence precisely one new color appears in Y. Conversely giving all $Y$ a single fresh color extends every old admissible coloring.
+
+Thus the feasible color-count set of \textbf{every} tripling (starting from any colorable $S(2,\allowbreak 4,\allowbreak v)$) is exactly the old feasible count set translated by one. The base block has precisely two colors. Iteration gives the theorem's count equality with order $v_{h}=(3^{h}-1)/2$. No assumption about the choice of parallel classes has been used.
+
+\section{The Sizes of the Color Classes}
+
+Induct on $h$. In the old system of order $v_{h}$, every coloring has $h$ class sizes $n_{i}=3^{i-1},\allowbreak i=1,\allowbreak \cdots ,\allowbreak h$, by inductive hypothesis. Let $N=|Y|=3^{h}$ and let $y>0$ be the size of the unique new color. Let $x_{i}$ be the number of points of old color $i$ on Y. For an unordered pair $u\in Y$ of the new color and $w\in Y$ of old color $i$, the old point corresponding to the unique KTS triple containing them must have color $i$, since otherwise the resulting block contains three colors. Its third new point must also have color $i$: the required pattern is three old-$i$ points and one new-color point. Each fixed $u$ of the new color meets at most two points of old color $i$ per one of the $n_{i}$ parallel classes associated to old color $i$. Therefore $x_{i}\le 2n_{i}$. Each fixed $w$ of old color $i$ in $Y$ meets at most one point of the new color per such class; hence $y\le n_{i}$ if $x_{i}>0$.
+
+If all \(x_i\) vanish, \(y=N\) and the new class has size \(N\). Otherwise let \(a\) be the smallest $n_{i}$ with $x_{i}>0$. Then $y\le a$, and $\sum  x_{i}\le 2\sum _{n_{i}\ge a} n_{i}=N-a$, since the $n_{i}$ are successive powers of 3. Consequently $y=N-\sum  x_{i}\ge a$. Both inequalities are equalities. Every old class of size below \(a\) remains unchanged. Every class of size at least \(a\) has exactly $2n_{i}$ new points and therefore grows from $n_{i}$ to $3n_{i}$. The new class has size \(a\). This gives precisely $1,\allowbreak 3,\allowbreak \cdots ,\allowbreak 3^{h}$. The base case (1,3) is immediate.
+
+\section{Flags of Subsystems}
+
+In any admissible coloring with these sizes, let the largest class have size $M=3^{h-1}$. Its complement has $(M-1)/2$ vertices. A pair within the largest class belongs to a block containing exactly three largest-class points and one complement point. Every such block accounts for three largest-class pairs and three crossing pairs. Thus these blocks consume exactly $\binom{M}{2}$ crossing pairs, which is the total number $M(M-1)/2$ of crossing pairs. It follows that no block has a crossing pair except when it consists of exactly three largest-class points and one complement point. Any pair in the complement therefore belongs to a block entirely in the complement. The complement is itself a Steiner subsystem, of the previous canonical order, with the remaining canonical colors. Repeat this reasoning until the singleton class is reached. This identifies each color partition with a nested chain of subsystems having exactly the orders in the statement.
+
+Conversely suppose a chain of embedded Steiner subsystems $S_{j}$ of these sizes is given, allowing a singleton as the degenerate smallest subsystem. Consider two consecutive orders $v$ and $3v+1$. Because pairs of old points are already covered inside the old subsystem, no other block has two old points. For each old point, the other blocks through it partition the $2v+1$ new points into triples; all such triples over all $v$ old points cover exactly $v(2v+1)$ pairs of new points (three pairs per triple), the total $\binom{2v+1}{2}$. They are pair-disjoint by the Steiner condition. Thus every new block has one old point and three new points. Coloring each successive difference with a separate color gives exactly the $3+1$ pattern on every block. The correspondence is exact. In particular, in \(\operatorname{PG}(h-1,3)\) with the projective lines as blocks, a subset closed under the line through each of its pairs is a projective subspace. Indeed, the union of its one-dimensional vector subspaces contains zero and is closed under linear combinations of any two vectors, by the line condition. Thus the admissible partitions are precisely the complete projective flags. A vector space of dimension \(j\) over \(\mathbb F_3\) has \((3^j-1)/2\) hyperplanes, since two nonzero linear forms define the same hyperplane exactly when they are scalar multiples. Choosing the subspaces in decreasing order of dimension gives
+\[
+ \prod_{j=2}^h\frac{3^j-1}{2}
+\]
+admissible colorings up to permutation of the colors. Each partition determines the flag uniquely because the class sizes are distinct.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.mdpi.com/2227-7390/14/1/42#sec6}.
+\bibitem{ref2} \url{https://www.academia.edu/19072053/Bicolouring_Steiner_systems_S_2_4_v_}.
+\bibitem{ref3} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS18/pdf#page=2}.
+\end{thebibliography}
+\end{document}

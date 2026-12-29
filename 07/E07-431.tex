@@ -1,0 +1,268 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Second-Order Terms for Triangular Submatrices of Random Matrices}{Second-Order Terms for Triangular Submatrices of Random Matrices}
+\paperabstract{We determine the second-order coefficients in four triangular submatrix models and the leading terms for rectangular arrays.}{random matrix, triangular submatrix}
+
+\section{Introduction}
+
+Izhakian, Janson and Rhodes~\cite{ref1,ref2,ref3} obtained the common leading constant \(2+\sqrt2\) for four triangular submatrix problems. In Problem 1.4 they asked for the second-order terms and the sizes of the differences among the four parameters. Janson~\cite{ref4} also asked for rectangular matrices in Problem 7. We determine the second-order terms up to bounded error for comparable logarithms of the dimensions and the first-order asymptotics for all shapes.
+
+An earlier proof~\cite{ref5} addresses first-order almost-sure convergence for square matrices and a range of varying probabilities. We include an independent argument for a subclass of those varying probabilities. The two-point concentration question in Problem 1.5 remains open.
+
+\section{The Four Parameters}
+
+Let the entries of an infinite array be independent with fixed probabilities \(p_0\in(0,1)\) of the symbol zero and \(p_1>0\) of the symbol one. Other symbols are allowed. Put \(a=\ln(1/p_0)\), and let \(X_{n,m}\) consist of the first \(n\) rows and \(m\) columns. A triangular submatrix has all entries above its diagonal equal to zero. A special triangular submatrix also has all diagonal entries equal to one. Write \(T,T^s\) for their maximum square orders when the selected rows and columns retain their natural order, and \(T^p,T^{ps}\) for the corresponding maxima when the selected rows and columns may be permuted independently. Thus \(T^s\le T\le T^p\) and \(T^s\le T^{ps}\le T^p\).
+
+\textbf{Theorem A.} Put \(L=\ln n\), \(M=\ln m\) and \(R=\sqrt{2LM}\). As \(n,m\to\infty\), uniformly for \(M/L\) in any compact subinterval of \((0,\infty)\), almost surely
+
+\[ T^*=\frac{L+M+R-\bigl(2\eta+(L+M)/R\bigr)\ln L}{a}+O(1). \]
+
+Here \(T^*\) denotes any of the four parameters. We take \(\eta=1\) for the two ordered problems and \(\eta=0\) for the two permuted problems. The bound on the error is deterministic and depends only on \(p_0,p_1\) and the chosen interval, while the starting scale may be random.
+
+For square matrices, write \(c=2+\sqrt2\). The leading term is \(c\ln n/a\) for all four parameters. The subtracted term is \(c\ln\ln n/a\) in the ordered case and \(\sqrt2\ln\ln n/a\) in the permuted case. Hence each of \(T_n^p-T_n\) and \(T_n^{ps}-T_n^s\) equals \(2\ln\ln n/a+O(1)\), whereas \(T_n-T_n^s\) and \(T_n^p-T_n^{ps}\) are bounded almost surely.
+
+\textbf{Theorem $B$.} As \(\max\{n,m\}\to\infty\), almost surely and simultaneously over all pairs of dimensions, each of the four parameters satisfies
+
+\[ T^*(X_{n,m})=(1+o(1))\min\left\{n,m,\frac{\ln n+\ln m+\sqrt{2\ln n\ln m}}{a}\right\}. \]
+
+This includes the case where the shorter side is bounded. For \(m=n^\gamma\) with fixed \(\gamma>0\), the coefficient of \(\log_{1/p_0} n\) is \(1+\gamma+\sqrt{2\gamma}\).
+
+\section{The Corner of a Triangular Matrix}
+
+Fix \(k\), and consider \(x\) rows and \(y\) columns of a triangular matrix of order \(k\). Among these positions, the number required to be zero is at most
+
+\[
+B=B_k(x,y)=xy-\frac{d(d+1)}2,\qquad d=\max\{0,x+y-k\}.
+\]
+
+Indeed, the \(i\)-th selected row has index at least \(i\), and the \(j\)-th selected column has index at most \(k-y+j\). Thus a required zero in position \((i,j)\) implies \(i<k-y+j\). The first \(x\) rows and the last \(y\) columns attain this bound, since precisely \(d(d+1)/2\) positions in this corner are on or below the diagonal. We shall use the inclusion of the sets of required positions, as well as their sizes.
+
+For real \(0\le x,y\le k\), put \(F_k(x,y)=xy-d^2/2\). At integral arguments \(0\le F_k-B_k\le k/2\). When \(x+y\ge k\),
+
+\[
+F_k(x,y)=\frac{k^2-(k-x)^2-(k-y)^2}{2}.
+\]
+
+Throughout the proof of Theorem A, \(M/L\) lies in a fixed compact subinterval of \((0,\infty)\) and \(k=\Theta(L)\). For \(x+y\ge k\), put
+
+\[
+s_\eta(x,y)=\eta(x+y)+(1-\eta)(2k-x-y),\qquad
+E_\eta(x,y)=aF_k(x,y)-xL-yM+s_\eta(x,y)\ln k.
+\]
+
+We shall see that the same expression controls the first moment of the number of corners and the second moment of the number of special triangular submatrices.
+
+For an ordered corner there are at most \(\binom nx\binom my\) choices, each having probability \(p_0^B\). For permuted corners we may first order the chosen rows and columns. The first \(k-y\) rows and the last \(k-x\) columns consist entirely of required zeros, so permuting either group leaves the requirements unchanged. Thus at most \((n)_x(m)_y/((k-y)!(k-x)!)\) patterns need be counted, where \((n)_x=n(n-1)\cdots(n-x+1)\). Since \(\ln(j!)=j\ln k+O(k)\) uniformly for \(0\le j\le k\), the probability that a triangular submatrix of order \(k\) exists is at most
+
+\[
+\exp\big(-E_\eta(x,y)+O(k)\big) \qquad(x+y\ge k). \tag{1}
+\]
+
+No condition on the diagonal is used in this bound.
+
+\section{Pairs of Special Triangular Submatrices}
+
+Let \(X\) count special triangular submatrices of order \(k\). In the ordered case a candidate consists of two \(k\)-sets in their natural orders. In the permuted case it consists of two sequences of \(k\) distinct indices. The probability of each candidate is \(P_*=p_0^{k(k-1)/2}p_1^k\). Hence \(\mathbb E X^2/(\mathbb E X)^2\) is the average joint probability of two independent uniform choices of candidates divided by \(P_*^2\).
+
+Fix the first candidate. The numbers \(x,y\) of common rows and common columns are independent. A union bound over the \(x\)-subsets of the first set of rows gives probability at most \(\binom kx(k/(n-k))^x\) for \(x\) common rows. Combining this with the corresponding column bound gives two upper bounds for the probability of the pair \((x,y)\). Writing \(h=x+y\), they are
+
+\[
+\exp(-xL-yM+h\ln k+O(k)),\qquad
+\exp(-xL-yM+2h\ln k+O(h)). \tag{2}
+\]
+
+These follow from \(\binom kx\le2^k\) and \(\binom kx\le k^x\), respectively. If \(xy=0\), the two events are independent. Otherwise, conflicting requirements give joint probability zero. In the absence of conflicts the normalized joint probability is \(p_0^{-Z}p_1^{-W}\), where \(Z,W\) count the common required zeros and ones. We have \(Z\le B\) and \(W\le\min(x,y)\), so this ratio is at most \(\exp(aB+O(h))\).
+
+For \(h\ge k\) we claim that the contribution of \((x,y)\) to the normalized second moment is at most
+
+\[
+\exp\big(E_\eta(x,y)+O(k)\big). \tag{3}
+\]
+
+For ordered matrices this follows from (2). We next establish the additional saving needed in the permuted case.
+
+\section{The Order of the Common Rows and Columns}
+
+Let \(D_0\) consist of the required zero positions of the \(x\) by \(y\) corner. Conditional on the underlying sets of common rows and columns and their positions, their relative orders in the second candidate are independent uniform permutations \(\pi,\sigma\). By the inclusion proved above, \(Z\le B-D\), where \(D=B-|D_0\cap(\pi,\sigma)D_0|\). Let \(r_i,c_j\) be the row and column sizes of \(D_0\). The symmetric difference of the two patterns has \(2D\) cells, so the total absolute change in the row sizes is at most \(2D\), and the same holds for columns. Therefore
+
+\[
+4D\ge\sum_i|r_i-r_{\pi(i)}|+\sum_j|c_j-c_{\sigma(j)}|.
+\]
+
+Put \(b=a/4\). Independence shows that \(\mathbb E e^{-aD}\) is at most the product of the permanents of the matrices with entries \(e^{-b|r_i-r_j|}\) and \(e^{-b|c_i-c_j|}\), divided by \(x!y!\). Indeed, expanding each permanent sums the corresponding product over all permutations.
+
+The row sizes consist of \(t=k-y\) copies of \(y\) and the \(d\) distinct values \(y-1,\ldots,y-d\). The permanent is bounded by the product of the row sums, since all entries are nonnegative. With \(C_b=\sum_{j\in\mathbb Z}e^{-b|j|}\), this product is at most
+
+\[
+(t+C_b)^t\prod_{j=1}^d(C_b+te^{-bj})
+\le(t+C_b)^t C_b^d\exp\left(\frac{t}{C_b}\sum_{j\ge1}e^{-bj}\right)
+\le t!\exp(O(k)).
+\]
+
+The first inequality uses \(1+u\le e^u\). For the last one, use \(t!\ge(t/e)^t\) if \(t\ge1\), with the empty product equal to one for \(t=0\). The column argument replaces \(t\) by \(k-x\). Thus
+
+\[
+\mathbb E e^{-aD}\le\frac{(k-y)!(k-x)!}{x!y!}\exp(O(k))
+=\exp(-2d\ln k+O(k)).
+\]
+
+Combining this with the first bound in (2) and \(p_1^{-W}\le\exp(O(k))\) proves (3), since \(h-2d=2k-h\). This also covers \(x=y=k\).
+
+\section{Maximizing the Exponent}
+
+Write \(H=\ln L\), \(k_0=(L+M+R)/a\), and suppose \(k=k_0+O(H)\). We can replace \(\ln k\) by \(H\) in \(E_\eta\) at a cost of \(O(k)\). Put
+
+\[
+U=L+(1-2\eta)H,\qquad V=M+(1-2\eta)H.
+\]
+
+On \(x+y\ge k\) the resulting expression is \(aF_k-xU-yV+2(1-\eta)kH\). Completing the squares gives its maximum at \(x=k-U/a,\ y=k-V/a\), with value
+
+\[
+Q_\eta(k)=\frac{ak^2}2-k(L+M-2\eta H)+\frac{U^2+V^2}{2a}.
+\]
+
+Indeed, at \(k=k_0\) and with \(H\) replaced by zero, the maximizing coordinates are \((M+R)/a,(L+R)/a\). Both coordinates, both deficits from \(k_0\), and \(x+y-k_0=R/a\) are bounded below by a positive multiple of \(k_0\). Perturbations of order \(H\) preserve these inequalities. Rounding the maximizing coordinates to integers costs only \(O(1)\).
+
+The larger root of \(Q_\eta(k)=0\) is
+
+\[
+\frac{L+M-2\eta H+\sqrt{(L+M-2\eta H)^2-U^2-V^2}}a
+=\frac{L+M+R-(2\eta+(L+M)/R)H}{a}+O(H^2/L).
+\]
+
+Indeed, the expression under the square root is \(R^2-2(L+M)H+O(H^2)\). At this root \(Q_\eta'\) equals \(R+O(H)=\Theta(L)\).
+
+We also need a strict bound for \(\varepsilon k\le x+y\le k\), for each fixed \(\varepsilon>0\). At \(k=k_0\), the maximum of \(aF_k-xL-yM\) on \(x+y\ge k\) is zero and is attained only at the interior point above. On \(x+y\le k\), \(F_k=xy\). When \(x,y>0\), scaling both towards \(x+y=k\) increases \(xy/(xL+yM)\), and the ratio is zero if either vanishes. Consequently \(aF_k-xL-yM<0\) throughout the indicated range. After dividing by \(k^2\) and using the compactness of the permitted values of \(M/L,x/k,y/k\), we obtain a uniform negative upper bound. By continuity this remains true for \(k=k_0+O(H)\). The same argument gives, for \(L=M\) and all \(k\),
+
+\[
+F_k(x,y)\le\frac{k(x+y)}{2+\sqrt2}, \tag{4}
+\]
+
+by taking \(a=(2+\sqrt2)L/k\) in the bound at \(k_0\).
+
+\section{Proof of Theorem A}
+
+Let \(C_\eta\) be the displayed center in Theorem A. Choose a sufficiently large fixed \(D\). For \(k=\lceil C_\eta+D\rceil\), use the rounded maximizing coordinates in (1). Since \(H^2/L=o(1)\) and the derivative at the root is bounded below by a positive multiple of \(L\), the gain in \(Q_\eta\) exceeds all \(O(k)\) errors by at least \(cL\) for some \(c>0\). Thus the probability of a triangular submatrix of order at least \(k\) is at most \(n^{-c}\), since every larger one contains one of order \(k\).
+
+For \(k=\lfloor C_\eta-D\rfloor\), count special triangular submatrices. The terms with \(xy=0\) contribute at most one to the normalized second moment. For \(x,y\ge1\) and \(h=x+y\le\varepsilon k\), choose \(\varepsilon>0\) small enough that \(aB\le ah^2/4\le h\min(L,M)/4\). The second bound in (2) and the bound on the joint probability now give a contribution at most \(\exp(-h\min(L,M)/2)\) for each such pair, since \(\ln k=o(L)\). For \(\varepsilon k<h<k\) the negative term of order \(k^2\) just proved dominates the remaining \(O(k\ln k)\) terms. For \(h\ge k\), (3) gives at most \(\exp(Q_\eta(k)+O(k))\le e^{-c'L}\) for a suitable \(c'>0\), by the same derivative estimate. Summing over the at most \((k+1)^2\) choices of \(x,y\) gives
+
+\[
+\frac{\mathbb E X^2}{(\mathbb E X)^2}\le1+n^{-c''}
+\]
+
+for some \(c''>0\). Chebyshev's inequality gives \(\Pr(X=0)\le n^{-c''}\). The upper bound for unrestricted diagonals and the lower bound for prescribed diagonals therefore hold simultaneously with polynomially small failure probability.
+
+Take \(n=2^i,m=2^j\), allowing \(j/i\) to vary in a slightly larger compact interval. For each \(i\) there are \(O(i)\) choices of \(j\), so these failure probabilities are summable. By the Borel--Cantelli lemma all estimates hold eventually almost surely on this grid. Enclose arbitrary \(n,m\) between adjacent powers of two in each coordinate. The four parameters are monotone in both dimensions, and the centers have bounded first derivatives in \(L,M\) on the enlarged range. Changing either logarithm by at most \(\ln2\) therefore changes the centers by only \(O(1)\). This proves Theorem A.
+
+\section{Proof of Theorem B}
+
+It remains to consider very unequal dimensions. First suppose \(n\) is the larger dimension. Fix \(0<\varepsilon<1/2\) and let \(K=\lfloor(1-\varepsilon)L/a\rfloor\). Divide the first \(n\) rows into \(K\) successive blocks of size \(\lfloor n/K\rfloor\), discarding any remaining rows. In block \(i\), seek a row with a one in column \(i\) and zeros in columns \(i+1,\ldots,K\). Each row succeeds independently with probability \(p_1p_0^{K-i}\ge p_1n^{-1+\varepsilon}\). Thus the probability of failure in any block is at most \(K\exp(-c n^\varepsilon/K)\) for some \(c>0\), summable over \(n\). Selecting one successful row per block gives an ordered special triangle of order \(K\). Its first \(m\) rows and columns suffice when \(m<K\), giving the lower bound \(\min(m,K)\) simultaneously for every \(m\).
+
+For the upper bound take \(k=\lceil(1+\varepsilon)L/a\rceil\), \(x=\lfloor\varepsilon k/(4(1+\varepsilon))\rfloor\) and \(y=k-x\). Even a permuted triangular matrix of order \(k\) contains an all-zero rectangle in its first \(x\) rows and last \(y\) columns. The expected number of these rectangles is at most \(\exp(x(L-ay)+yM)\). Since \(ay\ge(1+\varepsilon/2)L\) for large \(n\), \(x=\Theta_\varepsilon(L)\) and \(y=O(L)\), this is at most \(\exp(-c_\varepsilon L^2)\) for \(m=\lceil n^\delta\rceil\) and sufficiently small \(\delta>0\). By monotonicity the bound also controls all smaller \(m\). The probabilities are again summable.
+
+For \(M\le\delta L\), we have \(L/a\le k_0\le(1+\delta+\sqrt{2\delta})L/a\). The two bounds therefore give the desired approximation to \(\min(m,k_0)\) by choosing \(\varepsilon,\delta\) sufficiently small. When \(L\le\delta M\), use blocks of columns, requiring zeros in the earlier rows and a one on the diagonal. The rectangle count is symmetric. The intermediate range follows from Theorem A, since there both dimensions exceed \(k_0\) eventually. Intersecting these probability-one events over a sequence \(\varepsilon\to0\) proves the simultaneous assertion, including bounded shorter dimensions.
+
+\section{Varying Probabilities}
+
+For comparison with the earlier result~\cite{ref5}, let \(p_0,p_1\) depend on \(n\) in a square array, and put \(a_n=\ln(1/p_0)>0\). Suppose \(a_n=o(\ln n)\), \(|\ln a_n|=o(\ln n)\) and \(\ln(1/p_1)=o(\ln n)\). Then for each of the four parameters,
+
+\[
+\frac{T_n^*}{\ln(n)/a_n}\ \xrightarrow{\mathbb P}\ 2+\sqrt2.
+\]
+
+Indeed, for either choice of sign the integer obtained by rounding \(k=(1\pm\varepsilon)(2+\sqrt2)L/a_n\) tends to infinity and satisfies \(\ln k=o(L)\). For the lower bound round down. By (4), \(a_n B\le(1-\varepsilon)L(x+y)\). In the ordered special count the second bound of (2) remains valid, since \(k=n^{o(1)}\), and common prescribed ones cost at most \(\min(x,y)\ln(1/p_1)\) in the exponent. Thus for \(x,y\ge1\) the contribution is at most \(\exp(-\varepsilon L(x+y)/2)\). The sum tends to zero, which proves the lower bound by Chebyshev's inequality. For the upper bound round up and take \(x,y\) nearest to \(k(1-1/(2+\sqrt2))\). At these proportions (4) is an equality before rounding. The gain of order \(kL\) in \(a_nB-(x+y)L\) dominates the rounding and diagonal errors of order \(a_n k+L=O(L)\). Counting at most \(n^{x+y}\) permuted corners therefore proves the upper bound.
+
+\section{A Remaining Question}
+
+The bounded windows above do not determine whether each parameter is concentrated on two consecutive integers. It would also be interesting to determine the limiting behavior of the differences caused by the diagonal condition.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/abs/1109.5503}{arXiv:1109.5503}.
+\bibitem{ref2} \href{https://arxiv.org/pdf/1109.5503}{arXiv:1109.5503}.
+\bibitem{ref3} \url{https://www2.math.uu.se/~svantejs/papers/sj261.pdf}.
+\bibitem{ref4} \url{https://www2.math.uu.se/~svantejs/papers/sjowr2013.pdf#page=2}.
+\bibitem{ref5} \texttt{kolinhuang0427}, \emph{open-math-results}, proof for the Izhakian--Janson--Rhodes problem, \texttt{ijr-2015-random-triangular-rank/PROOF.md}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,213 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Oscillation of Prism Perfection in Random Graphs}{Oscillation of Prism Perfection in Random Graphs}
+\paperabstract{At every fixed edge probability there are subsequences on which prism perfection holds with high probability and others on which it fails with high probability. On the latter the typical gap is one.}{prism, perfect graph, random graph}
+
+\section{Introduction}
+
+Let \(\gamma(G)\) and \(\gamma_t(G)\) denote the domination number and the total domination number, using closed and open neighborhoods, respectively. We say that \(G\) is prism perfect if \(\gamma_t(G\square K_2)=2\gamma(G)\). In Conjecture 17, Azarija, Henning and Klavžar~\cite{ref1} conjectured that almost all graphs are prism perfect. Goddard and Henning~\cite{ref2} obtained the sharp universal lower bound \(4\gamma(G)/3\) for \(\gamma_t(G\square K_2)\). We show that the probability of equality in the upper bound oscillates.
+
+\begin{theorem}
+For each fixed \(0<p<1\), there is a sequence of orders along which \(G(n,p)\) is prism perfect with probability tending to one. Along another sequence \(2\gamma(G)-\gamma_t(G\square K_2)=1\) with probability tending to one. At \(p=1/2\) the same assertions hold for uniform unlabeled graphs, with or without conditioning on connectivity.
+\end{theorem}
+
+For the more precise statement, let \(q=1-p\), \(t=q^k\), \(\lambda=nt\) and \(\mu=\binom nk(1-t)^{n-k}\). Suppose \(k\to\infty\) and \(n=\Theta(k^2/t)\). If \(\mu\to c\in(0,\infty)\), the probability of prism perfection tends to \(1-e^{-c}\). If \(\mu\to0\) and \(\mu\lambda\to\infty\), the gap is one with high probability. If \(\mu=k(1+o(1))\), the probability tends to one. We construct all three kinds of sequences below.
+
+\section{Deterministic Prism Conditions and Tuned Order Sequences}
+
+A total dominating set of the prism is represented by two sets $S,\allowbreak T\subseteq V$, one in each copy (they may intersect). Its condition is precisely
+
+\[ V=N_{G}(S) \cup  T = N_{G}(T) \cup  S \]
+
+with open neighborhoods. In particular every vertex outside $S\cup T$ has a neighbor in each of $S$,T. If ordinary $D$ dominates $G, (D,\allowbreak D)$ totally dominates the prism, since vertices in $D$ have their vertical counterpart. Conversely, if $S$ has open-neighbor coverage of all except $x\notin S,\allowbreak T$ is a total dominating set of $G$ containing $x$, the pair $(S,\allowbreak T)$ is valid.
+
+Fix $k$. For integer $n\ge k$ define $\mu (n)$ as above. Write $L=\ln (1/q)>0$. At $n=\lfloor C k^{2}/t\rfloor$, uniformly over a fixed range $C>0$,
+
+\[ \ln\binom nk=k\ln n-\ln k!+o(1)=Lk^2+O(k\ln k), \]
+
+\[ (n-k)\ln(1-t)=-Ck^2+o(1). \]
+
+At $C=\frac{L}{2},\allowbreak \mu$ grows exponentially in $k^{2}$, and at $C=2L$ it decays exponentially. In that integer range,
+
+\[ \mu (n+1)/\mu (n)=((n+1)/(n+1-k))(1-t)=1-t(1-O(1/k)), \]
+
+less than one and tending to one. For any target $\mu *=1/k,\allowbreak c,\allowbreak k$, respectively, take first $n$ in this range with $\mu (n)\le \mu *$. Then $\mu (n)/\mu *\to 1$; the chosen orders tend to infinity and can be taken strictly increasing, since the estimates sharpen to $n\sim$Lk$^{2}/t$ and successive ratio$\to 1/q>1$. Indeed for all these choices ln $\mu =O(\ln  k)$, giving
+
+\[ \lambda=\ln\binom nk-\ln\mu+o(1)\sim k\ln n\sim Lk^2. \]
+
+In the remainder assume $n=\Theta (k^{2}/t),\allowbreak \lambda \sim k \ln  n$, and $\mu$ between $k^{-2}$ and $2k$; all our sequences satisfy these.
+
+\section{Pair Bounds and a Shared Elementary Overlap Estimate}
+
+For two $k$-subsets $S,\allowbreak S$' of overlap $i$, put $r=t^{2} q^{-i}$. For a vertex outside their union, the probabilities of no neighbor to $S$ and no neighbor to $S'$ each equal $t$, with joint $r$; both have at least one neighbor with probability $u=1-2t+r$. Different exterior vertices have independent pairs of outcomes. Let $m=n-2k+i$. Thus
+
+\[ u^{m}\le \exp (-2\lambda +nr+o(1)). \]
+
+All $o(1)$ here and below in this pair estimate are uniform over $0\le i\le k$: use $m=n+O(k),\allowbreak kt=o(1),\allowbreak nt^{2}=o(1)$.
+
+To count $k$-sets with exactly one exterior vertex uncovered, consider the relaxed pair condition that there are at most one miss for each set among the $m$ exterior vertices. Its exact probability is
+
+\[ u^{m} [1+2m(t-r)/u +m(m-1)(t-r)^{2}/u^{2} +mr/u]. \]
+
+It is at most $(1+o(1)) \lambda ^{2} \exp (-2\lambda +nr)$, since $u\to 1,\allowbreak mr\le \lambda$ and $\lambda \to \infty$. This relaxation ignores all requirements inside the union, so is a valid pair upper bound even if one actual missing vertex lies in the union.
+
+Uniformly random $k$-sets have overlap $i$ with probability
+
+\[ w_{i}=\binom{k}{i}\binom{n-k}{k-i}/\binom{n}{k}. \]
+
+For $i\le \frac{k}{2},\allowbreak nr\le \lambda  q^{\frac{k}{2}}=o(1)$. For $\frac{k}{2}<i<k$ let $h=k-i$, so
+
+\[ w_{i} \exp (nr)\le  (kn)^{h} \exp (-\lambda (1-q^{h})+o(1))/\mu. \]
+
+The sum of these terms is $\exp (-\Omega _{p}(k \ln  n))$. To see this uniformly, choose a fixed $H$ with $q^{H}\le \frac{1}{4}$. If $1\le h<H$, then $h \ln (kn)=O_{p}(\ln  n)$ while $(1-q^{h})\lambda \ge p \lambda$. For $H\le h<\frac{k}{2},\allowbreak h \ln (kn)\le (\frac{1}{2}+o(1))\lambda$ and $(1-q^{h})\lambda \ge 3\lambda /4$. The factor $1/\mu$ is polynomial in $k$. Thus high \emph{distinct} overlaps have negligible total weight. Diagonal $i=k$ will always be treated separately. These arguments work for any fixed $q\in (0,\allowbreak 1)$.
+
+\section{Near-Total Sets and Extension into the Opposite Prism Layer}
+
+Let $X$ count $k$-sets $S$ with exactly one uncovered vertex $x$ outside $S$ and no isolated vertex in $G[S]$. For a fixed $S$ the external and internal requirements are independent, so
+
+\[ \mathbb E X=\binom nk(n-k)t(1-t)^{n-k-1}\Pr(G(k,p)\text{ has no isolated vertex}) \]
+
+\[ = (1+o(1)) \mu  \lambda. \]
+
+The last factor is $\ge 1-k q^{k-1}=1-o(1)$. Suppose $\mu \lambda \to \infty $ (including all three tuned regimes). The diagonal contribution to the normalized second moment is $1/E X=o(1)$. The non-diagonal pair bound of \S 3 divided by the square of the marginal is at most $(1+o(1)) \exp (nr)$; after weighting by $w_{i}$ our overlap estimate shows $E[X^{2}]/E[X]^{2}\le 1+o(1)$. Thus $X=(1+o_{P}(1)) E X$ and whp $X>0$.
+
+For a fixed $S$, condition on it being counted and on its unique miss $x$. Edges within the complement $F=G[V\setminus S]$ are entirely independent of this event. We show that in $F$, whp there exists a total dominating $(k+1)$-set $T$ containing this prescribed $x$. Let $n'=n-k$. Candidate sets $T=\{x\}\cup U$ of $k$ free choices $U\subseteq V(F)\setminus \{x\}$. Their expected total-domination count is
+
+\[ \mathbb E Y=\binom{n'-1}k(1-qt)^{n'-k-1}\Pr(G(k+1,p)\text{ has no isolated vertex}) \]
+
+\[ =(1+o(1))\binom{n}{k}\exp (-q\lambda ) \]
+
+\[ =(1+o(1)) \mu  \exp (p \lambda )\to \infty. \]
+
+For a pair of $U$'s overlap $i$, the $T$'s overlap $i+1$. Their exterior pair failure margin is $t'=qt$, joint $r'=(qt)^{2} q^{-i-1}=q r$. Hence the pair-normalized contribution is at most $(1+o(1)) \exp (q n r)$; same argument as \S 3, using $n'-1$ instead of $n$ for free choices, works because $\binom{n'-1}{k}/\binom{n}{k}\to 1$. In particular the high distinct overlaps are bounded by the previous $\exp (nr)$ sum times $1+o(1)$; small overlaps give $1+o(1)$. The diagonal tends to zero. Thus Pr$(Y>0)\to 1$, uniformly in $S$ and $x$.
+
+Choose $T$ deterministically from $F$ whenever possible. For each $s\in S$, all rows of incident edges from each $y$ outside $S$ except $x$ are independent conditional on being nonempty, whereas the row from $x$ is all-zero. Because $T$ is determined by $F$, for the $k$ selected $y\in T\setminus \{x\}$, their edge rows to $S$ retain this independent conditional distribution. For each $s$,
+
+\[ \Pr(s\text{ has no neighbour in }T\mid S,x\text{ counted},F,T)= \]
+
+\[ [(q-q^{k})/(1-q^{k})]^{k} \le  q^{k}=t. \]
+
+Indeed $q-q^{k}$ is the probability that sy is absent and at least one other edge to $S$ exists. Union over $s\in S$ gives $kt=o(1)$. Thus conditional on any fixed counted $S$ and $x$, with probability $1-o(1)$ some valid $T$ exists that totally dominates all $G$, including S. Let $X_{bad}$ count near-$S$ for which no such $T$ is found; by the uniform estimate $E X_{bad}=o(E X)$. Markov and concentration of $X$ imply with probability tending to one $X_{bad}<$X. This avoids conditioning on a randomly chosen successful $S$ in a way that would bias its complement. The deterministic condition in \S 2 yields $\gamma_t(G\square K_2)\le 2k+1$ and $\gamma (G)\le k+1$.
+
+\section{Exact Lower Endpoints and Equivalence with Existence of a k-Dominating Set}
+
+If a total prism set has size $\le 2k$, and either layer has size $\le k-1$, extend this layer's set to a $(k-1)$-set U. Since the union of the original layers has at most $2k$ vertices, at most $2k$ exterior vertices can be un-neighbored by U. Whp no such $U$ exists. For any fixed $(k-1)$-set, outside misses have binomial distribution with mean $(n-k+1)t/q\sim \lambda /q$. Its probability of at most $2k$ misses is at most
+
+\[ \exp(-\lambda/q+O_p(k\ln\lambda)). \]
+
+For example by summing the binomial terms with at most $2k$ and using $\binom{n}{j}(t/q)^{j}\le (\lambda /q)^{j}$, while removing $\le O(k)$ terms from the exponent contributes $o(1)$. The first moment over $\binom{n}{k-1}\le \binom{n}{k}$ gives $\exp (-(1/q-1)\lambda +O_{p}(k$ ln $\lambda )+O(\ln  k))=o(1$). In particular $\gamma (G)\ge k$ whp and $\gamma_t(G\square K_2)\ge 2k$ whp.
+
+If $\gamma (G)=k$, the deterministic pair $(D,\allowbreak D)$ attains $2k$, and perfection holds. Suppose no $k$-dominating set exists and a prism set of size $\le 2k$ exists. Both layers must have size exactly $k$; write them $S$,T. They must be distinct, since $S=T$ would imply $S$ ordinary dominates. Also some vertex of $T\setminus S$ must lack a neighbor to $S$: otherwise, combined with necessary exterior domination, $S$ itself dominates G. For distinct $S,\allowbreak T$ with overlap $i$, the necessary exterior pair coverage and the last missing-vertex event are independent (different edge sets), and the latter has probability at most kt. Hence the expected number of these ordered pairs is bounded by
+
+\[ (1+o(1))\mu^2kt\sum_{i<k}w_i\exp(nr)=O(\mu^2kt)=o(1), \]
+
+using \S 3 and $\mu \le 2k$. Thus whp no such pair exists. Together with \S 4 the exact relation is:
+
+\entry{if some dominating $k$-set exists, $\gamma =k,\allowbreak \gamma_t(G\square K_2)=2k$;}
+
+\entry{otherwise $\gamma =k+1,\allowbreak \gamma_t(G\square K_2)=2k+1$.}
+
+This holds with probability tending to one whenever $\mu \lambda \to \infty$ in our range.
+
+For $\mu \to 0$ (our $\mu \sim 1/k$ sequence), Markov shows no ordinary $k$-set dominates, so $2\gamma(G)-\gamma_t(G\square K_2)=1$ whp. For $\mu \sim k$, expected ordinary dominating $k$-sets tends to infinity; pair upper bound \S 3 now without miss factors gives normalized second moment $\le 1+o(1)$ after diagonal $1/\mu$. Thus perfection holds whp on that sequence.
+
+\section{\texorpdfstring{Finite critical $\mu \to c$: Poisson limiting law}{Finite critical mu to c: Poisson limiting law}}
+
+Let $Z$ count ordinary dominating $k$-sets. For each fixed integer $\ell \ge 1$, show $\mathbb E[(Z)_\ell]\to c^\ell$. Count ordered tuples of $\ell$ distinct $k$-sets. Make an auxiliary graph on tuple members, joined when $|S_{i}\cap S_{j}|>k-C \ln  k$, with fixed $C$ sufficiently large that $\lambda  q^{C \ln  k}=o(1)$; let $h$ be number of components.
+
+If every member is singleton, each overlap-failure pair has probability $\le t q^{C \ln  k}$; the union bound and first inclusion-exclusion correction for failure of at least one set at an exterior vertex give probability $\ell t+O_{\ell} (t q^{C \ln  k})$. Across $n-O_{\ell} (k)$ independent exterior vertices, the probability all are dominated by every set equals $\exp (-\ell \lambda +o(1))$. Conditions inside the union involve only the independent edges within the union; probability of any failure is $\le \ell ^{2}k t=o(1)$ by a union bound over selected sets and vertices outside them but in the union. Hence the joint probability is $(1+o(1)) \exp (-\ell \lambda )$, uniformly on these tuples. The number of tuples is $(1+o(1))\binom nk^\ell$ because independent random $k$-sets intersect with probability $O(k^{2}/n)$, and equality is negligible.
+
+If any component is nontrivial, select one representative per component, plus a distinct member in a nontrivial component. For each external vertex their failure union has probability at least $(h+p)t-O_{\ell} (t q^{C \ln  k})$: the two sets in the repeated component are distinct, so their common failure probability is at most qt, and all cross-component failure intersections are bounded by $t q^{C \ln  k}$. Thus joint success $\le \exp (-(h+p)\lambda +o(1))$. Bound the number of tuple configurations by a finite choice of component structures and spanning trees, arbitrary representative sets (at most $\binom{n}{k}^{h}$), and each other member changes at most $C \ln  k$ elements from its tree parent. The latter costs at most $\sum _{a\le C \ln  k}(kn)^{a}=\exp (O((\ln  k)\ln  n))$ choices per member. The total is at most $\binom{n}{k}^{h} \exp (O_{\ell} ((\ln  k)\ln  n))=\binom{n}{k}^{h} \exp(o(\lambda))$. Thus the whole contribution is $O(\mu ^{h}) \exp (-p\lambda +o(\lambda ))=o(1)$.
+
+It follows from factorial moments for all fixed $\ell$ that $Z$ converges in distribution to Poisson($c$) (equivalently use Bonferroni bounds on Pr$(Z=0)$ and then $\ell \to \infty$). Therefore Pr$(Z>0)\to 1-\exp (-c)$; \S 5 proves the same limit for perfection.
+
+\section{Labeled/Unlabeled, Connectivity, and Limits}
+
+At $p=\frac{1}{2},\allowbreak G(n,\allowbreak p)$ is uniform on labeled graphs. It is connected whp, since the union bound for a nonempty component of size $s\le \frac{n}{2}$ is at most $\Sigma  \binom{n}{s}2^{-s(n-s)}=o(1)$. The uniform unlabeled model has the same asymptotic proportions for every isomorphism-invariant property: by Burnside, the correction from nonidentity permutations is $o(2^{\binom{n}{2}})$ before division by $n$!. One direct estimate: a permutation moving $r\ge 2$ points fixes at most $\binom{n-r}{2}+\frac{r}{2}$ unordered pairs, so moves at least $r(n-2)/2$ pairs. Its nontrivial pair orbits reduce the number of free edge choices by at least $r(n-2)/4$. Thus nonidentity contribution relative to all labeled graphs is $\le \sum _{r\ge 2}n^{r} 2^{-r(n-2)/4}=o(1)$. Burnside restricted to the property gives the same $o(1)$ upper bound on its nonidentity part. This proves transfer, including conditioning on connectedness. The two tuned sequences prove zero liminf and unit limsup; hence the conjecture is false.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://users.fmf.uni-lj.si/klavzar/preprints/Electronic_JC_Azarija_Henning_Klavzar_2017.pdf}.
+\bibitem{ref2} \url{https://people.computing.clemson.edu/~goddard/papers/domTotPrism.pdf}.
+\end{thebibliography}
+\end{document}

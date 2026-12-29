@@ -1,0 +1,194 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Short Disjoint Paths in Random Networks}{Short Disjoint Paths in Random Networks}
+\paperabstract{We estimate second moments for short path counts and obtain a Poisson window for all pairs at fixed length. The method also treats multiple disjoint connections.}{disjoint paths, network reliability}
+
+\section{Introduction}
+
+Flajolet, Hatzis, Nikoletseas and Spirakis~\cite{ref1} defined a pair of vertices to be robust if two edge-disjoint paths of length at most \(\ell\) join them. They also computed the mean number of unordered pairs of such paths of length exactly \(\ell\). On page 533 they asked for the second moment and for an extension to \(k\) paths.
+
+We give a finite formula for every moment at arbitrary admissible lengths and orders. For each fixed \(\ell\ge2\) and \(k\ge1\) we also determine the limiting threshold distributions both for one pair and for all pairs simultaneously. The same thresholds hold under internal vertex-disjointness. The all-pairs case \(k=1\) recovers the classical diameter result.
+
+\section{Exact Moments}
+
+Fix distinct vertices \(s,t\) of \(G(n,p)\). Let \(X_k(n,p,\ell)\) count unordered collections of \(k\) edge-disjoint simple paths of length exactly \(\ell\) joining \(s\) and \(t\).
+
+Denote $(a)_{b}=a(a-1)\cdot \cdot \cdot (a-b+1)$, zero if $b>a$. For moment exponent $h\ge 1$, make kh ordered rows (labeled $i,\allowbreak j$ with $i=1$..$h$ and $j=1$..$k$), each with $\ell -1$ ordered interior slots. The name $s$ precedes and $t$ follows the slots of every row. Enumerate set partitions $\pi$ of the total kh$(\ell -1)$ slots. Reject $\pi$ if some block contains two slots of a single row. Give each block its own abstract vertex, distinct from $s,\allowbreak t$. In each row join consecutive abstract entries, treating edges as unordered pairs. Reject $\pi$ if two different rows with the same $i$ share an edge. Otherwise write $b(\pi )$ for block count and $e(\pi )$ for total cardinality of the union of row-edge sets (across all groups). Then the exact polynomial is
+
+\[ E[X_{k}^{h}] = (k!)^{-h} \sum _{accepted \pi } (n-2)_{b(\pi )} p^{e(\pi )}. \]
+
+In particular the requested second moment uses four rows in two groups of two and factor 1/4. Equivalently each coefficient in the falling-factorial basis is the integer count of accepted partitions with specified $b,\allowbreak e$ divided by $(k!)^{h}$. This is an explicit finite algorithm not enumerating graphs or $n$-vertex labeled embeddings; its size depends only on $\ell ,\allowbreak k,\allowbreak h$ (Bell number of the slot count). Restricted growth strings enumerate all partitions exactly once and make this formula directly executable. The same formula for lengths at most $\ell$ sums over all $(\ell _{ij})$ in $\{1,\allowbreak \cdots ,\allowbreak \ell \}^{kh}$ with that many row slots; it counts the second moment of the analogous short-path parameter. An internally vertex-disjoint variant rejects blocks shared by rows of any one group. For edge-disjoint rows orientation $s\to t$ is unique; dividing by $k$! per group removes row order, even when different groups coincide, as they are separate factors of the power. Each actual tuple gives exactly one partition, and labeling its abstract interiors injectively gives exactly $(n-2)_{b}$ tuples with this pattern. Independent Bernoulli edges give $p^{e}$. This proves the formula, with no approximation.
+
+For $\ell =2$ the formula reduces to the known $Y\sim$Bin$(n-2,\allowbreak p^{2}),\allowbreak X_{k}=\binom{Y}{k}$, hence e.g.
+
+\[ E[X_{k}^{2}] = \sum _{j=0}^{k} (n-2)_{2k-j} p^{2(2k-j)} / (j!(k-j)!^{2}). \]
+
+\section{Main Probability Conclusions}
+
+Fix integers $\ell \ge 2,\allowbreak k\ge 1$. Let $\lambda =n^{\ell -1}p^\ell$. A pair is $k$-robust when it has $k$ edge-disjoint (or, in the stronger version, internally vertex-disjoint) simple paths of length $\le \ell$. Then:
+
+1. If $\lambda \to c\in [0,\allowbreak \infty ),$ a fixed pair's probability of $k$-robustness tends to $(1-e^{-c}\sum _{j=0}^{k-1} c^{j}/j!)$. In fact the maximum number of disjoint short paths converges in distribution to Poi$(c)$, for both notions of disjointness.
+
+2. For the exact-length count $X_{2}$ at fixed pair, when $\lambda \to c$, the first moment tends to $c^{2}/2$ and second moment to $(c^{4}/4+c^{3}+c^{2}/2)$. More generally $X_{k}$ and its fixed moments converge to \(\binom{\operatorname{Poi}(c)}{k}\) and its moments.
+
+3. At the all-pairs threshold
+
+\[ \lambda=2\ln n+(k-1)\ln\ln n+z+o(1),\qquad z\text{ fixed}, \]
+
+the count of pairs failing $k$-robustness converges to Poi$((2^{k-2} e^{-z}/(k-1)!))$ for both notions of disjointness. Thus
+
+\[ \Pr(\text{all unordered pairs are }k\text{-robust})\to\exp(-2^{k-2}e^{-z}/(k-1)!). \]
+
+The same threshold and probability hold if paths must have length exactly $\ell$. For $\lambda -2\ln  n-(k-1)\log\log n\to \pm \infty$ the probability tends respectively to 1 or 0 by monotonicity and comparison at all fixed $z$. In particular the extra leading constant factor 2 used in the original upper estimate is removed, and the additive logarithmic shift is given explicitly for every fixed $k$.
+
+\section{Elementary Path Counting and Janson Estimates}
+
+Work first whenever $\lambda$ is bounded away from zero and $\lambda =O(\ln  n)$, so $p=\Theta (n^{-1+1/\ell }\lambda ^{1/\ell })$, np$\to \infty$ and $(\ln  n)^{A}/(np)=o(1)$ for every fixed A. For any fixed pair the total expected number of its $\ell$-paths is $(n-2)_{\ell -1}p^\ell =\lambda +o(1)$. If any fixed finite collection of endpoints or vertices is forbidden as interior points, the difference of means is $O(\lambda /n)=o(1)$; likewise if any bounded number of edges is forbidden (a prescribed edge in an $\ell$-path fixes at least one interior slot).
+
+Let $F$ be a forced edge collection of bounded size, and count other $\ell$-paths between marked endpoints $u,\allowbreak v$ with exactly $j\in \{1,\allowbreak \cdots ,\allowbreak \ell -1\}$ of their edges in F. There are at most $O(n^{\ell -1-j})$ candidates: choose and assign the $j$ forced edges to path positions and orientations (bounded number); if these edges form $a$ maximal consecutive runs, they fix $j+a$ vertex positions. At most one endpoint position is fixed per run unless the run is the entire path, excluded for $j<\ell$. Thus at least $j$ interior positions are fixed. Conditional on all $F$ edges present, the expected number of such paths is $O(\lambda /(np)^{j})$. Summing $j$ gives $O(\lambda /(np))$. Paths entirely inside $F$ number $O(1)$. If no entirely forced alternative exists, the expected number of remaining paths sharing $F$ edges is $o(1)$. These estimates are uniform in the finite endpoint collection and F. For paths of shorter length $d<\ell$, the analogous means are $O(n^{d-1}p^{d})=O(\lambda /(np)^{\ell -d})$, and partial-$F$ conditional sums have the same factor $O((np)^{-j})$ for $j<d$; entirely forced alternatives need separate treatment below.
+
+For Janson's inequality consider all $\ell$-path events for a fixed number $m$ of \emph{distinct unordered endpoint pairs}, using the natural orientation e.g. smaller$\to$ larger. Different events have different edge sets (a simple path's edges determine its endpoints and its orientation up to reversal). Two distinct events sharing edges overlap in $j<\ell$ of them. Condition on the first whole path; the prior bound with $F$ its edges gives $O(\lambda /(np))$ for the sum of conditional probabilities of all overlapping second events, even if endpoints share a marked vertex. Total dependency sum is therefore $O(\lambda ^{2}/(np))=o(1)$. For the family of paths avoiding any given bounded forced edge set (or forbidden interior vertex set), the mean is $m\lambda +o(1)$ and dependency sum remains $\le o(1)$. On conditioning the bounded $F$ edges present, avoiding-$F$ paths retain their original independent-edge law. Janson upper bounds the chance that all these paths are absent by $\exp (-m\lambda +o(1))$. The corresponding lower bound follows from Harris/FKG for decreasing absence events, taking their product, as sum of squared event probabilities is $o(1)$.
+
+\section{Fixed Endpoint Pairs, Factorial Moment and Local Lower-Tail Lemma}
+
+For $\lambda \to c\in (0,\allowbreak \infty )$, let $Z$ count $\ell$-paths for one fixed pair. For every fixed $h$, its falling factorial moment $E[(Z)_{h}]\to c^{h}$. Tuples with fresh mutually disjoint interiors yield this main term (all edges then disjoint). For the first row in a tuple to reuse an interior point of an earlier path, the total conditional weight of choices with no forced edge is $O(\lambda /n)$; with a nonempty proper forced-edge subset it is $O(\lambda /(np))$; an entirely forced distinct row is impossible when the earlier rows have disjoint interiors, because their only common points are the two endpoints. The prior rows have total weight $O(1)$; later rows conditional sums are bounded $O(1+\lambda )$ by \S 3 (including entirely forced). Thus every tuple with any interior overlap has total weight $o(1)$. Factorial moments give the Poisson law and ordinary moment convergence. Also the expected number of shorter paths is $o(1)$, and chance of any overlapping $\ell$-path pair is $o(1)$. Hence the maximum short disjoint path count equals $Z$ whp, strong vertex variant included. The same tuple argument applies to the difference between $X_{k}^{h}$ and $\binom{Z}{k}^{h}$: any discrepancy requires at least a pair of distinct rows overlapping in some group, and the total weight of tuples with a distinct-row interior overlap is $o(1)$, grouping identical rows across different groups first. This proves convergence of all fixed moments. In particular $\binom{Z}{2}^{2}=((Z)_{4}+4(Z)_{3}+2(Z)_{2})/4$. If $c=0$, comparison by monotonicity with arbitrary positive $c$ gives the zero limit for probabilities and nonnegative fixed moments.
+
+Now suppose $\lambda =2\ln  n+(k-1)\log\log n+O(1)$, and fix any $m$ distinct unordered endpoint pairs (which may share endpoints). For fixed nonnegative counts $a_{1},\allowbreak \cdots ,\allowbreak a_{m}$, let $J=\Sigma  a_{i}$. Uniformly over the endpoint choices,
+
+\[ \Pr(Z_1=a_1,\ldots,Z_m=a_m) \]
+
+\[ =(1+o(1))e^{-m\lambda}\lambda^J\Big/\prod_i a_i!. \]
+
+Upper bound: choose the respective collections of $a_{i}$ paths, and demand no other path avoiding their forced edges F. Janson supplies $\exp (-m\lambda +o(1))$; the selected paths themselves are not in that family. The total weight of all choices is at most $(1+o(1))\lambda ^{J} /\Pi  a_{i}$!, because in sequential row selection \S 3 bounds each conditional weight by $\lambda +O(1)+o(1)$ (entirely forced rows included; forbidding repeated paths only reduces the sum); $\lambda \to \infty$. For $J=0$ the bound follows directly. Divide by factorials as selected paths are distinct for each pair.
+
+Lower bound: choose all $J$ paths with disjoint interiors avoiding every marked endpoint, and within each pair ignore ordering. Total weight is $(1+o(1))\lambda ^{J} /\Pi  a_{i}$!, uniformly. Their forced union $F$ consists of length-$\ell$ chains between marked endpoints, each with disjoint interior. Thus any simple length-$\ell$ path among the marked endpoint pairs entirely in $F$ must be one chosen chain (successive full chains require at least $2\ell$ edges). Every unchosen path sharing $F$ edges uses at least one unforced edge; \S 3 shows their total conditional expectation is $o(1)$. The others' expectation is $m\lambda +o(1)$. All individual conditional probabilities of these unchosen paths are $\le p$, so their sum of squares is $O(p \lambda )=o(1)$. Harris/FKG on remaining independent Bernoulli edges bounds the probability they are all absent below by the product $\exp (-m\lambda -o(1))$. Thus selected collections with exactly the desired realized path counts provide the matching lower bound. They do not double-count any graph because its complete collections of paths for these pairs are prescribed, and row order was removed.
+
+Summing over finitely many $a_{i}\le k-1$ gives uniformly
+
+\[ \Pr(Z_i\le k-1\text{ for }1\le i\le m)=(1+o(1))[e^{-\lambda}\lambda^{k-1}/(k-1)!]^m. \]
+
+For $k=1$ select $a=0$; for $k>1$ the largest count dominates since $\lambda \to \infty$.
+
+\section{All-Pairs Poisson and Exact Robustness Equivalence in the Window}
+
+Let $W$ count all unordered pairs with $Z\le k-1$. The previous joint lemma gives, for every fixed $m$,
+
+\[ E[(W)_{m}] \sim  [\binom{n}{2}e^{-\lambda } \lambda ^{k-1}/(k-1)!]^{m} \]
+
+\[ \to  [2^{k-2} e^{-z}/(k-1)!]^{m}. \]
+
+Consequently $W$ converges to the asserted Poisson variable. It remains to prove that allowing short paths, or requiring disjointness, changes no pair's status with probability $1-o(1)$.
+
+First, if $Z\le k-1$ but a shorter path exists, choose all $Z=j\le k-1$ length-$\ell$ paths and a shorter path Q. Select $Q$ first, with total expected weight $O(\lambda /(np))$; append the other $j$ rows, each of conditional total weight $O(\lambda +1)$. Demand no length-$\ell$ path avoiding their combined $F$ edges; Janson gives $e^{-\lambda +o(1)}$. Union bound over $j$ and shorter lengths therefore bounds probability per pair by $O(e^{-\lambda }\lambda ^{k-1} \lambda /(np))=o(n^{-2})$. This is conservative even if $Q$ alone does not enable a $k$-packing. Thus the short-path issue disappears over all pairs.
+
+Second, suppose $Z\ge k$ yet there are no $k$ internally vertex-disjoint $\ell$-paths (stronger than failure of edge-disjointness). Take a maximal family of $j\le k-1$ internally vertex-disjoint $\ell$-paths, $j\ge 1$, not necessarily a maximum one. Since $Z\ge k$ there is an additional distinct $\ell$-path $Q$, which must meet the interior of an existing path. The total weight of choosing the $j$ initial rows is $O(\lambda ^{j})$; their interiors are disjoint and do not contain the endpoints. Conditional $Q$ with no forced edge shares at least one existing interior vertex, giving $O(\lambda /n)$; with some but not all forced edges it gives $O(\lambda /(np))$; it cannot be entirely forced unless identical to an existing path. Thus the total packed-rows-plus-$Q$ weight is $O(\lambda ^{j+1}/(np))$. Demand no length-$\ell$ path avoiding all their interior vertices (in fact maximality forbids any fresh-interior path; also forbid their edges to ensure conditional law unaffected). This family has mean $\lambda +o(1)$ and Janson gives $e^{-\lambda +o(1)}$. Sum $j=1,\allowbreak \cdots ,\allowbreak k-1$ to get probability $o(n^{-2})$. For $k=1$ such a failure is impossible. Thus whp no pair with $Z\ge k$ fails even strong vertex-disjointness, while whp no pair with $Z\le k-1$ is helped by any shorter path. The exact-length and short, edge and vertex variants all have $W$ as their failure count in the window. This proves all probability conclusions and the all-pairs sharp threshold. Monotonicity comparison also gives fixed-pair probability$\to 1$ whenever $\lambda \to \infty$, via arbitrarily large fixed $c$.
+
+\section{Further Remarks}
+
+The explicit exact moment formula answers the original finite-enumeration question for all $n,\allowbreak p,\allowbreak \ell$ but does not assert a polynomial algorithm in $\ell$ or a fixed-dimensional generating function. The all-pairs asymptotic is complete for every fixed $\ell \ge 2$ and $k$; uniform length growing with $n$ is not claimed. The case $\ell =1$ is degenerate: at most one simple path exists, and for $k=1$ all-pairs means the entire complete graph. These distinctions preserve the original definition. Existing diameter threshold $(k=1)$ is a classical predecessor; the higher robustness limit and moment formula are independent.
+
+\section{Full Fixed-Length Second-Moment Asymptotic Across All Densities}
+
+For fixed $\ell \ge 2$ and any sequence $0<p=p(n)\le 1$, let $\lambda =n^{\ell -1}p^\ell$. The requested $X_{2}$ satisfies the uniform-in-density asymptotic
+
+\[ E[X_{2}^{2}]=(1+o(1))(\lambda ^{4}/4+\lambda ^{3}+\lambda ^{2}/2), \]
+
+\[ E[X_{2}]=(1+o(1))\lambda ^{2}/2. \]
+
+The first moment follows by the exact count of two simple edge-disjoint rows: the dominant number has disjoint interiors, and the number with shared interior is $O(n^{-1})$ relative to it, each using $2\ell$ edges. Bounded positive $\lambda$ subsequences were proved in \S 4. If $\lambda \to \infty$, then np$\to \infty$; for any bounded forced edge set, total conditional path weight is $\le \lambda (1+o(1))+O(1)$ (proper overlaps cost $O(\lambda /(np))$, fully forced paths $O(1)$). Sequentially choose four rows: total weight $\le (1+o(1))\lambda ^{4}$, while four interior-disjoint rows achieve $(1+o(1))\lambda ^{4}$. Restricting to within-group edge-disjoint rows and dividing by four proves the $\lambda ^{4}/4$ asymptotic.
+
+If $\lambda \to 0$, then for any bounded $F$, total conditional weight of paths not entirely inside $F$ (including no forced edges) is at most
+
+\[ O(\sum _{j=0}^{\ell -1} n^{\ell -1-j}p^{\ell -j}) \]
+
+\[ =O\left(n^{-1}\sum_{d=1}^{\ell}(np)^d\right) \]
+
+\[ =O(\lambda +1/n)=o(1). \]
+
+This applies even when np stays bounded or tends to zero. Choose an unordered first edge-disjoint pair. Their interiors disjoint except for an $O(1/n)$ fraction of the total expected pair count. Given their disjoint interiors and forced union $F$, only those two paths lie entirely in $F$, so the same unordered pair is the only wholly forced contribution to $X_{2}$. Any different unordered second pair needs at least one row not wholly forced. Select that row first; its total conditional weight is $O(\lambda +1/n)$; then the next row's total conditional weight given the augmented bounded $F$ is $O(1+\lambda +1/n)=O(1)$, including fully forced paths. Hence the conditional contribution of other pairs is $o(1)$. Given an exceptional first pair with intersecting interiors, all second pair contributions have total conditional weight $O(1)$ by two such sequential bounds. Summing first-pair weights gives $E[X_{2}^{2}]=(1+o(1))E[X_{2}]\sim \lambda ^{2}/2$. All subsequences are covered by 0, finite-positive, infinity limits of $\lambda$. The identically zero $p=0$ case is exact. This supplements the exact finite formula with an evaluated simple asymptotic for every density when length is fixed.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://algo.inria.fr/flajolet/Publications/FlHaNiSp02.pdf}.
+\end{thebibliography}
+\end{document}

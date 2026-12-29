@@ -1,0 +1,214 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Positive Proportion of Tournaments Have a Local Minimum of the Bias Polynomial}{A Positive Proportion of Tournaments Have a Local Minimum of the Bias Polynomial}
+\paperabstract{We prove that among the unlabeled tournaments of order \(h\), the proportion whose bias polynomial has a strict local minimum at zero tends to \(1/2\). For every \(h\ge3\) the proportion is at least \(1/66\). This proves Conjecture 2.7 of Yuster.}{bias polynomial, tournament}
+
+\section{Introduction}
+
+Let \(T_h\) be the set of isomorphism classes of tournaments of order \(h\), and let \(B_h\) consist of those whose bias polynomial has a strict local minimum at zero. Yuster~\cite{ref1} asked in Conjecture 2.7 whether \(|B_h|\ge c|T_h|\) for some absolute constant \(c>0\) and all \(h\ge3\).
+
+\begin{theorem}
+We have \(\lim_{h\to\infty}|B_h|/|T_h|=1/2\), and \(|B_h|\ge|T_h|/66\) for \(h\ge3\).
+\end{theorem}
+
+Both assertions follow from the same two estimates. We study the quadratic coefficient of the normalized bias polynomial for a uniformly random labeled tournament. We then use Burnside’s lemma to pass from labeled to unlabeled tournaments. The estimate on the mean number of automorphisms holds for every order.
+
+\section{The Quadratic Coefficient}
+
+Let \(H\) be a tournament on \(h\) labeled vertices. For \(v\ne u\) put \(a_{vu}=1\) if \(v\to u\), and \(a_{vu}=-1\) otherwise. Write \(s_v=\sum_{u\ne v}a_{vu}=d^+(v)-d^-(v)\). Expanding the squares gives
+
+\[
+Q(H)=\sum_v\sum_{\{u,w\}\subseteq V(H)\setminus\{v\}}a_{vu}a_{vw}
+=\frac12\left(\sum_v s_v^2-h(h-1)\right).
+\]
+
+Let \(\pi\) be a uniformly random ordering of the vertices, and let \(z_e\) be \(1\) or \(-1\) according as the arc \(e\) points forwards or backwards. Yuster's bias polynomial \(B(H,x)\) is the probability that a random tournament with independent forward-arc probability \(1/2+x\) is isomorphic to \(H\). Hence
+
+\[
+\frac{B(H,x)}{B(H,0)}=\mathbb E_\pi\prod_{e\in E(H)}(1+2xz_e).
+\]
+
+Indeed, each distinct labeled copy occurs \(|\operatorname{Aut}(H)|\) times in the sum over permutations, and this factor cancels upon normalization. Reversing the order changes the sign of every \(z_e\), so the polynomial is even.
+
+Disjoint edges contribute nothing to the quadratic coefficient, since their signs are independent with mean zero. For edges \(e,f\) joining \(v\) to \(u,w\), respectively, we have
+
+\[
+z_ez_f=a_{vu}a_{vw}\operatorname{sgn}\big((\pi(u)-\pi(v))(\pi(w)-\pi(v))\big).
+\]
+
+The sign is positive if \(v\) comes first or last among the three vertices, and negative otherwise. Its expectation is \(1/3\). Consequently,
+
+\[
+[x^2]\frac{B(H,x)}{B(H,0)}
+=4\sum_{e<f}\mathbb E_\pi(z_ez_f)=\frac43Q(H).
+\]
+
+In particular, \(Q(H)>0\) implies \(H\in B_h\), and \(Q(H)<0\) implies \(H\notin B_h\).
+
+\section{The Sign of the Quadratic Coefficient}
+
+Choose \(H\) uniformly among the labeled tournaments of order \(h\). Fix a reference orientation of \(K_h\), and let \(\varepsilon_e\) be \(1\) if the orientation of \(e\) agrees with the reference orientation and \(-1\) otherwise. The variables \(\varepsilon_e\) are independent and uniform on \(\{-1,1\}\). Put \(m=\binom h2\). Let \(D\) be the \(h\times m\) incidence matrix of the reference orientation, with entries \(1\) at the tail and \(-1\) at the head of each arc. The score vector is \(D\varepsilon\). Thus, with \(A=D^{\mathsf T}D-2I_m\),
+
+\[
+Q=\frac12\varepsilon^{\mathsf T}A\varepsilon
+=\sum_{e<f} A_{ef}\varepsilon_e\varepsilon_f.
+\]
+
+Here \(A\) has zero diagonal, and \(|A_{ef}|=1\) precisely when \(e,f\) meet. Two different monomials have product of mean zero, since some variable occurs exactly once. Hence \(\mathbb E Q=0\) and
+
+\[
+\sigma^2=\operatorname{Var}(Q)=h\binom{h-1}2=m(h-2).
+\]
+
+We show that \(Q/\sigma\) converges in distribution to a standard normal random variable. Replace the signs one at a time by independent standard normal variables. At any stage, write \(\xi\) for the current vector. Conditioned on all coordinates except the next one, say \(\xi_i\), the normalized form is \(U+V\xi_i/\sigma\), where \(V=\sum_{j\ne i}A_{ij}\xi_j\). The sum has exactly \(d=2(h-2)\) nonzero terms. Their means are zero, their variances are one and their fourth moments are at most three. Expanding gives \(\mathbb E V^4\le3d+6\binom d2=3d^2\). Hence \(\mathbb E|V|^3\le(\mathbb E V^4)^{3/4}=O(h^{3/2})\).
+
+For fixed \(t\in\mathbb R\), expand \(\exp(\mathrm{i}t(U+V\xi_i/\sigma))\) to second order in \(\xi_i\). Since the two laws have the same first and second moments, the conditional expectations of the terms up to degree two agree. The remainder has modulus at most \(|tV\xi_i/\sigma|^3/6\). Both laws have bounded third absolute moments, so the change in the characteristic function is \(O_t(h^{3/2}/\sigma^3)\) for each replacement. As \(m=O(h^2)\) and \(\sigma^2=\Theta(h^3)\), the total change is \(O_t(1/h)\).
+
+Let \(Z_1,\ldots,Z_m\) be independent standard normal variables. Since \(DD^{\mathsf T}=hI_h-J_h\), where \(J_h\) is the all-ones matrix, the eigenvalues of \(D^{\mathsf T}D\) are \(h\) and \(0\) with multiplicities \(h-1\) and \(m-h+1\), respectively. By orthogonal invariance and \(\operatorname{tr} A=0\), the Gaussian quadratic form before normalization has the same distribution as
+
+\[
+\frac{h-2}{2}\sum_{i=1}^{h-1}(Z_i^2-1)-\sum_{i=h}^m(Z_i^2-1).
+\]
+
+The second sum has variance \(2(m-h+1)=o(\sigma^2)\). The variance of the first term is \((h-2)^2(h-1)/2\), whose ratio to \(\sigma^2\) is \((h-2)/h\to1\). The central limit theorem applied to \(Z_i^2-1\) proves the assertion for the Gaussian form. The comparison of characteristic functions proves it for \(Q/\sigma\) as well. Therefore both \(\Pr(Q>0)\) and \(\Pr(Q<0)\) tend to \(1/2\), so the proportion of labeled tournaments belonging to \(B_h\) tends to \(1/2\).
+
+\section{A Uniform Bound for Labeled Tournaments}
+
+The monomials in \(Q\) correspond to the edges of the line graph \(L(K_h)\), which has \(m\) vertices, degree \(d=2(h-2)\) and \(M=md/2=\sigma^2\) edges. In the expansion of \(Q^4\), a product can have nonzero expectation only if every sign occurs an even number of times. If an edge is repeated, the four edges must therefore consist of one edge taken four times or two edges taken twice each. Otherwise they form a simple graph with four edges and all degrees even, necessarily a \(4\)-cycle. Writing \(c_4\) for the number of \(4\)-cycles in \(L(K_h)\), we obtain
+
+\[
+\mathbb E Q^4\le M+6\binom M2+24c_4\le3M^2+3md^3\le11M^2.
+\]
+
+Indeed, each \(4\)-cycle gives eight oriented walks of length three, so \(8c_4\le md^3\). The last inequality follows from \(3md^3/M^2=48(h-2)/(h(h-1))\le8\) for integral \(h\ge3\).
+
+By Hölder's inequality,
+
+\[
+M=\mathbb E Q^2\le(\mathbb E|Q|)^{2/3}(\mathbb E Q^4)^{1/3},
+\qquad \mathbb E|Q|\ge\sqrt{M/11}.
+\]
+
+Put \(Q_+=\max\{Q,0\}\). Since \(\mathbb E Q=0\), the Cauchy--Schwarz inequality gives
+
+\[
+\frac12\sqrt{M/11}\le\frac12\mathbb E|Q|=\mathbb E Q_+
+\le\sqrt{\mathbb E Q^2\,\Pr(Q>0)}.
+\]
+
+Thus \(\Pr(Q>0)\ge1/44\) for every \(h\ge3\).
+
+\section{Passing to Unlabeled Tournaments}
+
+For a permutation \(\pi\) of the \(h\) vertices, let \(p_h(\pi)\) be the probability that it preserves a uniformly random tournament. Put \(a_h=\sum_\pi p_h(\pi)\), with \(a_0=1\). We prove that \(a_h\le3/2\) for all \(h\) and \(a_h\to1\).
+
+A permutation containing an even cycle has probability zero, since a power interchanges two opposite vertices on the cycle and reverses their arc. We may thus restrict attention to permutations whose cycles are all odd. A nonidentity permutation fixing vertex \(1\) must have a cycle of length at least three on the other vertices. The orientations between \(1\) and the vertices of that cycle must all agree relative to \(1\), an event of probability at most \(1/4\) independent of the induced tournament off \(1\). These permutations contribute at most \((a_{h-1}-1)/4\).
+
+Suppose the cycle containing \(1\) has odd length \(j\ge3\). There are \((h-1)!/(h-j)!\) choices for this cycle. Its action on its own pairs has \((j-1)/2\) orbits, one for each cyclic distance. Hence the probability of preserving the internal arcs is \(2^{-(j-1)^2/2}\). The \(j(h-j)\) pairs between the cycle and its complement have at most \(h-j\) orbits, since each orbit has length at least \(j\). Their orientations are therefore preserved with probability at most \(2^{-(j-1)(h-j)}\). These two events and preservation of the tournament on the complement involve disjoint sets of arcs. Consequently
+
+\[
+a_h-1\le\frac{a_{h-1}-1}{4}
++\sum_{\substack{3\le j\le h\\j\ {\rm odd}}}
+\frac{(h-1)!}{(h-j)!}\,2^{-(j-1)^2/2-(j-1)(h-j)}a_{h-j}.
+\]
+
+Let \(s_h\) be the sum on the right with each \(a_{h-j}\) replaced by one. Separating the term \(j=3\) and replacing \(j\) by \(j-2\) in the remaining terms gives
+
+\[
+s_h=\frac{(h-1)(h-2)}{4^{h-2}}(1+s_{h-2})\quad(h\ge3),\qquad s_0=s_1=s_2=0.
+\]
+
+Thus \(s_3=1/2,\ s_4=3/8,\ s_5=9/32\). Since \(a_0=a_1=a_2=1\), the preceding bound gives \(a_h\le3/2\) for \(h\le5\). For \(h\ge6\), the coefficient in the recurrence for \(s_h\) decreases from \(5/64\). Induction gives \(s_h\le1/4\) for \(h\ge6\), and \(s_h\to0\). Inductively, \(a_h-1\le1/8+(3/2)s_h\le1/2\). Taking the upper limit now gives \(\limsup(a_h-1)\le\frac14\limsup(a_h-1)\), whence \(a_h\to1\).
+
+By Burnside's lemma, \(|T_h|=2^m a_h/h!\). Applying the same lemma to tournaments in \(B_h\), the identity contributes \(2^m\Pr(H\in B_h)/h!\), and the other permutations together contribute between zero and \(2^m(a_h-1)/h!\). This proves \(|B_h|/|T_h|\to1/2\). For each \(h\ge3\), keeping only the identity gives
+
+\[
+\frac{|B_h|}{|T_h|}\ge\frac{\Pr(Q>0)}{a_h}
+\ge\frac{1}{44}\cdot\frac{2}{3}=\frac1{66}.
+\]
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://math.haifa.ac.il/raphy/papers/dominant-tour.pdf}.
+\end{thebibliography}
+\end{document}

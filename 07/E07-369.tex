@@ -1,0 +1,106 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Vertex Deletion in Upper-Embeddable Graphs}{Vertex Deletion in Upper-Embeddable Graphs}
+\paperabstract{Every upper-embeddable graph of maximum degree at most three admits a vertex deletion preserving upper embeddability. Planar cacti of maximum degree four show that this bound is sharp.}{upper embeddability, vertex deletion}
+
+\section{Introduction}
+
+Huang and Guo~\cite{ref1} conjectured that every connected upper-embeddable graph \(G\) of order at least two has a vertex \(v\) such that \(G-v\) is connected and upper embeddable. We show that their conjecture holds for subcubic graphs and fails for planar cacti of maximum degree four, even if the girth is arbitrarily large.
+
+For a connected graph with cycle rank \(\beta=m-n+1\), upper embeddability means that the maximum orientable genus is \(\lfloor\beta/2\rfloor\). By Xuong's theorem, quoted there as Theorem A, this holds precisely when some spanning tree leaves at most one component with an odd number of edges in the cotree, the subgraph of unused edges.
+
+\section{Counterexamples}
+
+Take a central cycle of length \(q\ge3\). At each of its vertices attach by a bridge a separate pair of cycles meeting in just one vertex $z$. The remote bridge endpoint is a vertex of the pair distinct from $z$. This planar cactus has maximum degree four. Delete one edge of the central cycle and one edge at $z$ from each of the two cycles of every pair. The remaining graph is a spanning tree and the deleted edges form a single edge and $q$ two-edge paths. Thus the graph is upper embeddable.
+
+The only non-cut vertices are the degree-two vertices on the attached pairs of cycles. Deleting any of them leaves the central cycle and a damaged attachment of cycle rank one. Every spanning tree contains all bridges and restricts to a spanning tree on each side after all bridges are removed. Each of these two rank-one regions therefore contributes an isolated cotree edge, ruling out upper embeddability. With all cycles of length $q$ the order is \(2q^2\). Lengthening one attached cycle gives every larger order at the same girth.
+
+\section{Sharpness in Maximum Degree}
+
+If \(\beta\le1\), delete a leaf of a spanning tree. The remaining tree spans the smaller graph, whose cycle rank is still at most one. Thus Xuong’s criterion applies. Otherwise let the maximum degree be at most three and choose a tree witnessing Xuong's criterion. Each vertex uses at least one tree edge. The cotree therefore consists of paths, cycles and isolated vertices. Pair consecutive edges within each path or cycle, leaving at most one edge unpaired overall. Since \(\beta\ge2\) and at most one edge is unpaired, there is at least one pair. Its common endpoint has exactly one tree edge. Deleting that vertex leaves a spanning tree and removes precisely the chosen pair from the cotree. Each surviving pair remains in one component, so the criterion still holds.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1360/012011-986}{doi:10.1360/012011-986}.
+\end{thebibliography}
+\end{document}

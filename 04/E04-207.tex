@@ -1,0 +1,184 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Monochromatic-Degree Threshold for Properly Colored Cycles}{The Monochromatic-Degree Threshold for Properly Colored Cycles}
+\paperabstract{A multinomial enumeration gives the exact threshold in the undirected problem. We also determine its leading asymptotic constant for each fixed number of colors.}{properly colored cycle, monochromatic degree}
+
+\section{Introduction}
+
+In a simple graph with \(c\ge2\) edge colors, let \(d_i(v)\) count the edges of color \(i\) incident with \(v\). A cycle is properly colored if consecutive edges have distinct colors. Let \(d(n,c)\) be the least integer \(d\) such that \(d_i(v)\ge d\) for every \(v,i\) forces a properly colored cycle in every graph of order \(n\). Gutin~\cite{ref1} asked for the coefficient \(s(c)\) in \(d(n,c)\sim s(c)\log_2 n\). We prove a stronger statement with a different lower bound for each color.
+
+\textbf{Theorem.} For a nonnegative integer vector \(a=(a_1,\ldots,a_c)\), put
+
+\[
+N(a)=\sum_{0\le k_i\le a_i}\frac{(k_1+\cdots+k_c)!}{k_1!\cdots k_c!}.
+\]
+
+A nonempty graph of order \(n\) with \(d_i(v)\ge a_i\) for every \(v,i\) and no properly colored cycle exists if and only if \(n\ge N(a)\).
+
+Writing \(N_c(d)=N(d,\ldots,d)\), we obtain \(d(n,c)=\min\{d\ge1:N_c(d)>n\}\) and \(N_2(d)=\binom{2d+2}{d+1}-1\). For fixed \(c\ge2\),
+
+\[
+N_c(d)\sim\left(\frac c{c-1}\right)^c\sqrt c\,(2\pi d)^{-(c-1)/2}c^{cd}.
+\]
+
+Consequently \(d(n,c)=\frac1c\log_c n+\frac{c-1}{2c}\log_c\log_c n+O_c(1)\), and hence \(s(c)=1/(c\log_2 c)\).
+
+The other related source is G. Gutin, B. Sudakov and A. Yeo, \emph{Note on alternating directed cycles}, Discrete Mathematics 191 (1998), 101–107, DOI 10.1016/S0012-365X(98)00097-1,~\cite{ref2}. Their final remark asks for better bounds on $f(n),\allowbreak g(n)$, the minimum monochromatic semidegree (both in- and out-degrees, in each of two arc colors) guaranteeing a directed alternating simple cycle in strongly connected or unrestricted digraphs, respectively. The undirected result here gives
+
+$f(n),\allowbreak g(n) \ge  (\frac{1}{2}) \log _{2} n +(\frac{1}{4}) \log _{2} \log _{2} n + O(1)$.
+
+\section{Exact Lower Bound}
+
+We use the following published theorem by A. Yeo, \emph{A Note on Alternating Cycles in Edge-Colored Graphs}, J. Combin. Theory $B 69 (1997),\allowbreak 222$–225, DOI 10.1006/jctb.1997.1728,~\cite{ref3}. In an edge-colored graph with no properly colored simple cycle, some vertex $z$ has the property that each component of $G-z$ is joined to $z$ by edges of at most one color. This generalizes the two-color theorem of Grossman–Häggkvist. The exact statement is also Theorem 16.3.2 of Bang-Jensen and Gutin's 2009 \emph{Digraphs}. All uses of the theorem here are on simple undirected graphs.
+
+The number \(N(a)\) counts words over \(c\) symbols in which symbol \(i\) occurs at most \(a_i\) times. Deleting the first symbol of any nonempty word gives \(N(a)=1+\sum_{i:a_i>0}N(a-e_i)\), with \(N(0,\ldots,0)=1\).
+
+We prove the lower bound by induction on the sum of $a_{i}$. If sum zero, any nonempty graph has at least one vertex. Otherwise choose any component $G'$ of an example $G$ (degree constraints are preserved within a component), then use Yeo's vertex $z$ in $G'$. For each color $i$ with $a_{i}>0,\allowbreak z$ has at least one neighbor of color $i$, and hence there is a component $C_{i}$ of $G'-z$ meeting $z$ in color $i$. Components $C_{i}$ for distinct $i$ are different by Yeo's property. Within $C_{i}$, only color-$i$ degrees can decrease on deleting $z$, and each decreases by at most one because the graph is simple. There are no edges to other components of $G'-z$. Thus $C_{i}$ satisfies the vector lower bounds $a-e_{i}$ and has no PC cycle. The induction hypothesis gives
+
+$|G|\ge |G'|\ge 1+\sum _{i:a_{i}>0}|C_{i}|\ge 1+\sum _{i:a_{i}>0}N(a-e_{i})=N(a)$.
+
+This proves the lower bound simultaneously for all nonnegative vectors. No high-degree density argument or large-order approximation is needed.
+
+\section{Construction and Padding (Credited to Gutin's 2007 Recursion)}
+
+Take one vertex for every word over $\{1,\allowbreak \cdots ,\allowbreak c\}$ satisfying the occurrence bounds $a_{i}$, including the empty word. Two distinct words are adjacent if and only if one is a strict prefix of the other; color the edge by the next letter of the longer word after the shorter prefix. This is precisely the recursive construction in Gutin 2007 Theorem 2.1, expressed as a prefix tree; the construction is old, while the matching lower bound and exact/asymptotic evaluation are the present results.
+
+For a vertex $w$ containing $b_{i}$ copies of letter $i$, each occurrence of $i$ defines one shorter prefix neighbor connected in color $i$, giving $b_{i}$ such neighbors. Also the $a_{i}-b_{i}$ words $w i,\allowbreak w i i,\allowbreak \cdots$ are distinct longer neighbors in color $i$. Thus $d_{i}(w)\ge a_{i}$. A word using all $a_{i}$ copies of every letter has exactly these ancestor neighbors and so equality simultaneously.
+
+The graph contains no PC simple cycle. In a cycle choose a shortest word $w$ present. If that shortest word is not the empty one, the cycle cannot leave the subtree of $w$ without using an even shorter prefix, by the edge definition. Within the subtree, after removal of $w$, there are no edges between subtrees determined by distinct next letters. The rest of the cycle after deleting $w$ lies in one such subtree, so both incident cycle edges at $w$ have the same color. A similar argument applies to the empty word ($or$, equivalently, one can prove the absence of a PC cycle directly by recurrence on a). Contradiction. Thus the graph attains $N(a)$.
+
+To pad from $N(a)$ to any $n\ge N(a)$, replace one maximal word (having used all $a_{i}$ copies) by as many independent identical copies as needed, with all its ancestor edges copied. This preserves the degree lower bounds, and the same subtree proof forbids PC cycles. For $a=(0,\allowbreak \cdots ,\allowbreak 0)$, simply use the edgeless graph of order $n$. For positive sum, the graph is connected, since the empty word is a universal vertex. This proves the integer threshold formula, including small $n$ and zero thresholds.
+
+For two colors the recurrence for $N(x,\allowbreak y)$ is solved by
+
+$N(x,\allowbreak y)=\binom{x+y+2}{x+1}-1$,
+
+using Pascal's identity and $N(0,\allowbreak y)=y+1$. In particular the diagonal is the stated central binomial coefficient minus one.
+
+\section{Asymptotic Evaluation for Every Fixed c}
+
+Let $M_{d}=(cd)!/(d!^{c})$. Rewrite the sum by deficits $\ell _{i}=d-k_{i}$ and $L=\Sigma \ell _{i}$. For fixed deficits the ratio of the corresponding multinomial to $M_{d}$ equals
+
+$(d)_{\ell _{1}}\cdots (d)_{\ell _{c}}/(cd)_{L} \to  c^{-L}$
+
+as $d\to \infty$, with falling factorial notation.
+
+We justify summing the limiting ratios. For a fixed total $k$ and $c$ parts, the maximum multinomial coefficient is achieved at counts differing by at most one (transfer one unit from a larger to a smaller count otherwise increases it). Stirling's bounds thus imply
+
+$\max _{\Sigma k_{i}=k}$ multinomial($k$;$k_{i}) \le  C_{c} c^{k}/(k+1)^{((c-1)/2)}$
+
+for a constant $C_{c}$ depending only on $c$, including $k=0$. On the other hand
+
+$M_{d} \sim  \sqrt{c} (2\pi d)^{(-(c-1)/2)}c^{cd}$.
+
+For a given $L$ there are at most $\binom{L+c-1}{c-1}$ deficit vectors, so the combined ratio at $L$ is at most
+
+$C'_{c} \binom{L+c-1}{c-1} c^{-L} [d/(cd-L+1)]^{((c-1)/2)}$.
+
+For $L\le cd/2$ the bracket is bounded uniformly, giving a summable bound over $L$; for $L>$cd/2 the sum of this expression is at most a fixed polynomial in $d$ times $c^{-cd/2}$, tending to zero. Thus dominated convergence (or a finite-tail argument) gives
+
+$N_{c}(d)/M_{d} \to  \sum _{\ell _{1},\allowbreak \cdots ,\allowbreak \ell _{c}\ge 0} c^{(-\Sigma \ell _{i})}=(1-1/c)^{-c}$.
+
+Combining with Stirling proves the asymptotic. Taking $\log _{c}$:
+
+$\log _{c} N_{c}(d)=cd-(c-1)/2 \log _{c} d+O_{c}(1)$.
+
+The exact threshold integer lies between consecutive $d$-values of this increasing sequence, so inversion gives
+
+$d(n,\allowbreak c)=(\log _{c} n)/c + (c-1)/(2c) \log _{c}(\log _{c} n)+O_{c}(1)$.
+
+This proves the full undirected $s(c)$ claim.
+
+\section{Lower Bounds for Digraphs}
+
+Replace every undirected edge xy by two opposed arcs xy,yx of its one color. This gives a simple digraph (no loops or parallel arcs, opposite arcs allowed), and each monochromatic in- and out-degree equals the undirected degree. A directed PC cycle of length two is impossible because those two arcs have the same color; any longer directed PC simple cycle would induce an undirected PC simple cycle, impossible. The positive-threshold padded construction is strongly connected because its underlying graph is connected and all edges are bidirectional. Therefore both 1998 functions $f,\allowbreak g$ and the 2007 directed out-degree threshold are bounded below by $d(n,\allowbreak c)$ for the appropriate colors (two for $f,\allowbreak g$).
+
+Gutin~\cite{ref1} already used this replacement in Corollary 2.3. The exact count of the order of the recursive construction gives the additional positive \(\log\log n\) term in the lower bound. This argument requires opposite arcs to be allowed.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.cs.rhul.ac.uk/~gutin/paperstsp/nopccycles1.pdf#page=5}.
+\bibitem{ref2} \url{https://www.cs.rhul.ac.uk/home/gutin/paperstsp/altdi3.pdf#page=5}.
+\bibitem{ref3} \url{https://www.sciencedirect.com/science/article/pii/S0095895697917287}.
+\end{thebibliography}
+\end{document}

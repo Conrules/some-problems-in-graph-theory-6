@@ -1,0 +1,125 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Diameter Does Not Control the Cost of a Comparison Flow}{Diameter Does Not Control the Cost of a Comparison Flow}
+\paperabstract{We construct regular graphs of diameter two for which the simple random walk has bounded relaxation time but the minimum comparison congestion has logarithmic order. This answers the second part of Problem 4.49 of Aldous and Fill.}{Markov chain, comparison flow, diameter}
+
+\section{The Diameter Question}
+
+{Aldous and Fill, Open Problem $4.49(ii)$}~\cite{ref1}, attribute to Sinclair the question whether diameter can replace the logarithm of the state count in a comparison-flow bound. For a reversible walk let \(c_{ij}=\pi_i P_{ij}\) be undirected edge capacities. For each source \(a\), route a unit flow \(f^a\) to the stationary measure. Write
+
+\[  \Psi=\inf_f\max_e\frac{\sum_a\pi_a|f^a_e|}{c_e}.  \]
+
+The relaxation time \(\tau_2\) is the inverse spectral gap. We construct simple regular graphs of diameter two with bounded relaxation time and \(\Psi=\Theta(\log n)\). The upper bound follows from the known inequality (4.49) cited there.
+
+For any auxiliary nonnegative lengths \(l\) with positive capacity-weighted sum,
+
+\[  \Psi\ge\frac{\sum_{x,y}\pi_x\pi_y d_l(x,y)}{\sum_e c_e l_e}.  \]
+
+Indeed, remove cycles in each flow and decompose the remainder into source-to-target paths. Every unit sent costs at least the shortest distance, whereas congestion times total weighted capacity bounds the combined cost from above.
+
+\section{Two Types of Edge}
+
+Take simple \(d\)-regular expanders \(H\) of growing order \(m\), fixed \(d\ge3\), and random walk gap at least \(\gamma>0\), available for instance by {Friedman's theorem}~\cite{ref2}. Replace each vertex by a clique of size \(r=m^2\) and each edge by a complete bipartite graph between the corresponding fibres. Call these base edges. Between each pair of distinct nonadjacent fibres add just the matching of equal coordinates. The two disjoint edge sets have degrees
+
+\[  d_0=(d+1)r-1,\qquad d_s=m-1-d.  \]
+
+Write \(D=d_0+d_s\), \(n=mr\). A matching edge followed by a step within a clique suffices between nonadjacent fibres. The graph has nonadjacent vertices for large \(m\), giving diameter exactly two.
+
+The base adjacency matrix is \(A_H\otimes J_r+I_m\otimes(J_r-I_r)\). On fibre-constant functions a walk eigenvalue \(\lambda\) of \(H\) gives base transition eigenvalue \(1-rd(1-\lambda)/d_0\). The remaining eigenvalues are \(-1/d_0\). The full transition is a convex combination of the base and matching transitions, both self-adjoint for the uniform measure. The matching Dirichlet form is nonnegative, so the gap is at least
+
+\[  (d_0/D)\min\{rd\gamma/d_0,1\}=\Omega(1).  \]
+
+\section{Congestion}
+
+Use length one on base edges and \(m\) on added edges, solely in the flow lower bound. Between distinct fibres the resulting distance equals the distance in \(H\). A base shortest path lifts with arbitrary end coordinates, and a matching step costs more than any such route. A ball of radius \(\lfloor\log_{d-1}(m)/2\rfloor\) in \(H\) has \(O_d(\sqrt m)\) vertices by counting nonbacktracking walks. The mean distance is therefore \(\Omega(\log m)\). Every undirected edge has capacity \(1/(nD)\), so
+
+\[  \sum_e c_e l_e=(d_0+md_s)/(2D)=O(1).  \]
+
+It follows that \(\Psi=\Omega(\log m)=\Omega(\log n)\). The walk itself always chooses a neighbor uniformly. Its small diameter is measured in the unweighted graph.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} D. Aldous and J. Fill, \emph{Reversible Markov Chains and Random Walks on Graphs}, Chapter 4, Section 7. \url{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch4.S7.html}.
+\bibitem{ref2} \href{https://arxiv.org/abs/cs/0405020}{arXiv:cs/0405020}.
+\end{thebibliography}
+\end{document}

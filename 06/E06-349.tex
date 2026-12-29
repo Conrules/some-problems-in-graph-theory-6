@@ -1,0 +1,252 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Spanning-Tree Moments in Noncrossing Graphs}{Spanning-Tree Moments in Noncrossing Graphs}
+\paperabstract{A generating-function decomposition gives the expected spanning-tree count and every fixed positive integer moment for a uniform noncrossing graph. Edge counts can be prescribed.}{noncrossing graph, spanning tree}
+
+\section{Introduction}
+
+In Section 8 of his FPSAC paper, Noy~\cite{ref1} asked for the average number of spanning trees in a noncrossing graph on \(n\) vertices. For background on noncrossing configurations see~\cite{ref2,ref3}. The question counts every spanning tree of each graph, in contrast to finding a single plane spanning tree~\cite{ref4}.
+
+Let \(G\) range over simple straight-line graphs on \(n\) cyclically labeled points in strictly convex position, with no interior intersection of edges having distinct endpoints. We keep the labels fixed. Write \(\tau(G)\) for the number of spanning trees, setting \(\tau(G)=0\) for a disconnected graph and \(\tau(K_1)=1\). Put \(T_n(y)=\sum_G\tau(G)y^{|E(G)|}\).
+
+\begin{theorem}
+Let \(u=u(z,y)\) be the formal series with \(u(0,y)=0\) satisfying
+\[
+u=\frac{zy(1-u)}{(1-(1+y)u)(1-2(1+y)u+(1+y)u^2)}.
+\]
+\end{theorem}
+
+Then
+
+\[
+\sum_{n\ge1}T_n(y)z^{n-1}=\frac1{1-u}. \tag{1}
+\]
+
+In particular, \(T_1(y)=1\), and Lagrange inversion gives, for \(n\ge2\),
+
+\[
+T_n(y)=\frac{y^{n-1}}{n-1}[v^{n-2}]
+\frac{(1-v)^{n-3}}{(1-(1+y)v)^{n-1}(1-2(1+y)v+(1+y)v^2)^{n-1}}. \tag{2}
+\]
+
+Thus the exact expected spanning-tree count under uniform noncrossing graphs of given $n$ is $T_{n}(1)/G_{n}$, where $G_{n}$ is the known total number of such graphs. Conditioning on connectivity gives $T_{n}(1)/C_{n},\allowbreak C_{n}$ the known connected count. The coefficient $[y^{e}] T_{n}(y)$ divided by the corresponding uniform graph count gives the edge-conditioned average. Formula (2) also gives any independent-edge biased graph distribution conditioned on noncrossing (set $y=p/(1-p)$ and divide by the corresponding all-graph generating polynomial). Section 4 gives exact analogous formulas for all fixed positive integer moments $\tau (G)^{r}$.
+
+Sharp average asymptotics, with $m=n-1$:
+
+\[ E \tau (G) \sim  0.3628338936 \cdot  (1.5070606179)^{m}, \]
+
+\[ \mathbb E[\tau(G)\mid G\text{ connected}]\sim 0.4716525779\cdot(1.6904417479)^m.\qquad(3) \]
+
+The exact constants are specified in \S 5; decimal values are illustrative.
+
+The first values $T_{n}(1),\allowbreak n=1,\allowbreak \cdots ,\allowbreak 14$:
+
+1,1,6,56,630,7848,104230,1446480,20727054,304329360,4554821766,
+
+69233181960,1065836464550,16584601327224.
+
+\section{Polygon Dissections with Distinguished Spanning Trees}
+
+A connected noncrossing graph decomposes into its blocks, taking each bridge as a two-vertex block. A nontrivial 2-connected noncrossing graph on convex points must contain the boundary cycle of its own vertices: the exterior facial boundary of a $2$-connected plane graph is a simple cycle; all vertices lie on it since any hull vertex is incident to the outside, and this cycle follows cyclic order. Thus blocks of size $\ge 3$ are exactly polygon dissections (all polygon sides, plus a noncrossing set of diagonals). The two-vertex bridge is the degenerate dissection. This is a standard structural fact, independent of counting.
+
+For these rooted dissections, choose the polygon side between the first and last cyclic vertices as two-terminal root edge. Denote $A(w,\allowbreak y)$ the total generating series weighted by the number of spanning trees, $B(w,\allowbreak y)$ weighted by the number of spanning forests with exactly two components each containing one root endpoint. A dissection of $N$ vertices and $e$ edges has monomial $w^{N-1}y^{e}$. The edge-only degenerate dissection has a unique tree and a unique such forest (empty), contributing wy to both.
+
+For a dissection with $\ge 3$ vertices, the face incident to the inner side of the root edge has $k+1$ sides, $k\ge 2$. Its other $k$ consecutive sides carry a sequence of smaller rooted dissections, each possibly just its root edge. The smaller networks are joined in series at shared vertices; their underlying edges are disjoint. In the original network the series chain is in parallel with its root edge. The sum of the child exponents $(N_{i}-1)$ is the parent exponent $N-1$; the parent graph has the sum of child edge counts plus one. This is the ordinary polygon dissection decomposition (as in Flajolet–Noy 1999 \S 3.1), now with tree/forest weights.
+
+A spanning tree of a series chain is exactly a spanning tree in every child. A separating two-component forest of the series chain consists of one separating two-component forest in a unique child and trees in all other children. To justify these statements, a child communicates with other children only through its two endpoint vertices, so any component internal to the child missing both endpoints would also be a disconnected component of the entire object; it is unusable. Thus each child restricted forest has either one component (tree) or exactly two containing its terminals. Each separating child creates one additional distinct component in the series chain, and these components cannot reconnect anywhere else in the chain. In a tree of the original parallel network, if its root edge is excluded the series chain is a tree; if included the series chain is a separating two-forest. A separating forest of the original network excludes the root edge and is a separating forest of the chain. Consequently
+
+\[ A=wy+y \sum _{k\ge 2}(A^{k}+k B A^{k-1}), \]
+
+\[ B=wy+y \sum _{k\ge 2} k B A^{k-1}.                                 \tag{4} \]
+
+Summing: $A-B=y A^{2}/(1-A)$, and $B=wy+$yB$[(1-A)^{-2}-1]$. Write $u=$A. Elimination yields
+
+\[ B=u(1-(1+y)u)/(1-u), \]
+
+\[ w=u(1-(1+y)u)(1-2(1+y)u+(1+y)u^{2})/(y(1-u)^{3}).                 \tag{5} \]
+
+These equations can be read without dividing by $y$ by clearing denominators; the formal series at $y=0$ is zero. The solution is unique by the proper recursion in (4).
+
+\section{Rooted Connected Block Decomposition and Exact Mean}
+
+For any connected noncrossing graph, $\tau (G)$ equals the product of the independent spanning-tree counts of its blocks. Indeed a spanning tree must restrict to a tree in each block: edges outside one block attach to it through single vertices, cannot make a new path between its distinct vertices, and the block-cut tree ensures that the union of a choice of one tree per block is connected and acyclic.
+
+We now show the rooted block identity in full. For a graph on cyclically labeled points, take the first vertex $o$ as root; the remaining labels are linearly ordered along the circle after $o$. All blocks incident to $o$ form a succession of disjoint groups of non-root anchor vertices in this linear order. Each such block on $k+1$ anchors can be independently decorated at each of its $k$ non-root anchors with a rooted connected graph before the anchor and one after it, each supported on a possibly empty contiguous run of additional vertices. The root itself has no decoration because all its incident blocks are included in this succession.
+
+Here is a rigorous geometric explanation. Let $U$ be the union of the root-incident blocks, including all their vertices and edges. By the block-cut tree, every component of the graph after removing edges of $U$ meets $U$ in exactly one vertex, and aside from that vertex contains no anchor. No such component attaches at $o$ with extra vertices: an extra block incident to $o$ would have been part of U. A root block $B$ consists of either a bridge from $o$ or a polygon with vertices $o,\allowbreak b_{1},\allowbreak \cdots ,\allowbreak b_{k}$ in circular order. For a polygon, no vertex of another root block can lie in a gap strictly between $b_{i}$ and $b_{i+1}$: the edge $b_{i} b_{i+1}$ is a barrier, and any vertex in that gap seeking connection to $o$ without using the two endpoints would have to cross that edge. Other root blocks share only $o$, so their vertices are excluded from those gaps. Consequently distinct root block ranges $[b_{1},\allowbreak b_{k}]$ are disjoint (the argument also covers a singleton bridge anchor; if ranges overlapped, one contains a vertex of the other in its interior gap, since no nonroot anchor is shared). They are uniquely ordered.
+
+Between consecutive distinct anchors $a,\allowbreak b$ of $U$ in the full circular order, consider the intervening open gap. If $a,\allowbreak b$ belong to the same root block, their polygon edge ab is a chord barrier. A vertex in this gap can reach the backbone only through a or $b$ under the single-attachment property. If $a,\allowbreak b$ belong to different blocks, the two edges oa and ob exist because they are respectively the last and first polygon sides or the bridges. They separate the gap wedge from the rest of the drawing, so a component there can attach only at $a,\allowbreak b$ or $o$. An attachment at $o$ is excluded, since all blocks incident to the root are already included. For the gaps adjacent to $o$ the same barrier description holds, and only the nonroot neighboring anchor may host an attachment. In each gap, the vertices attached to the left anchor must precede those attached to the right anchor. Otherwise disjoint paths connecting the four cyclically interlaced endpoints (left anchor, right-root component vertex, left-root component vertex, right anchor) would intersect. This last fact follows directly by Jordan separation in a disk (an embedded arc joining the first and third endpoints separates the second and fourth boundary endpoints); if a path touches additional boundary points, perturb it slightly into the disk except at its two ends, without meeting the disjoint other path. Distinct attached sets at two anchors are disjoint by the block-cut tree.
+
+This gives the two contiguous decorations at each nonroot anchor. Attachments from both sides of the same anchor cannot use an edge crossing between those sides without crossing an adjacent polygon or root edge; a bridge block is covered as well because its root edge separates its two sides. Thus each decoration together with the anchor is connected: a path from one of its vertices to the anchor is trapped in its gap except for gap endpoints, and the other endpoint cannot belong to that attachment. Conversely any sequence of such decorated blocks gives a unique connected noncrossing graph. Place anchors and attached vertices in their displayed order; decorations lie entirely in individual gaps and do not cross backbone edges or each other. Their only intersection with other subgraphs is at the stipulated anchor. This confirms both directions and uniqueness.
+
+Let $H(z,\allowbreak y)=\sum _{n\ge 1} T_{n}(y) z^{n-1}$, with only connected graphs contributing because disconnected graphs have zero $\tau$. Each nonroot anchor contributes $z$ for itself and $H^{2}$ for its two independent decorations (the root of each decoration is counted once by the anchor, since $H$ tracks vertices minus one). Thus a root block on $k+1$ vertices contributes its term from A evaluated at $w=$zH$^{2}$. A sequence of any number of root blocks has total GF
+
+\[ H = 1/(1-A(z H^{2}, y)).                                          \tag{6} \]
+
+The empty sequence gives the single root. Setting $u=A($zH$^{2},\allowbreak y$) means $H=1/(1-u)$ and $w=z/(1-u)^{2}$. Substitution in (5) gives equation (1). Ordinary Lagrange inversion applied to $H=(1-u)^{-1},\allowbreak u=z \varphi _{y}(u)$, gives formula (2).
+
+For denominators, let $D_{n}(y)$ count rooted dissections by edges, and $D(w,\allowbreak y)=\sum _{n\ge 2} D_{n}(y) w^{n-1}$. The unweighted-by-trees form of the root face decomposition is
+
+\[ D=wy+y D^{2}/(1-D). \]
+
+The total noncrossing graph count on $n\ge 3$, marked by edge number, is
+
+\[ G_{n}(y)=(1+y)^{n} y^{-n} D_{n}(y). \]
+
+This is a polynomial: all $n$ boundary edges are in each dissection, so $y^{-n}$ removes their weights, and factor $(1+y)^{n}$ allows them independently. For $n=1,\allowbreak 2$ use $G_{1}=1$ and $G_{2}=1+y$. Similarly $C_{n}(y)$ counts connected noncrossing graphs and its GF $H_{0}(z,\allowbreak y)=\sum _{n\ge 1} C_{n}(y) z^{n-1}$ satisfies $H_{0}=1/(1-D(z H_{0}^{2},\allowbreak y))$, by the same block decomposition ignoring tree weights. These known denominator series agree with Flajolet–Noy 1999 and may be used directly for the exact averages. In particular the edge-conditioned expectations are obtained by ordinary coefficient ratios whenever the denominator is nonzero.
+
+\section{All Fixed Integer Moments and Edge-Count Refinement}
+
+Fix $r\ge 1$. For each dissection define $A_{b}(w,\allowbreak y),\allowbreak 0\le b\le r$, counting $r$ labeled distinguished spanning objects of the same underlying dissection: the first $b$ are separating two-forests (each with two components containing the two root endpoints separately), and the remaining $r-b$ are spanning trees. Specify the identities of these $b$ objects; counts depend only on their number. The weight per graph is $\tau ^{r-b} F^{b}$, not raised graph edge-count monomial; each underlying graph contributes its edges once. Define an auxiliary exponential polynomial P$(x)=\sum _{b=0}^{r} A_{b} x^{b}/b$!.
+
+The degenerate edge contributes wy for every $b$. For a root face with $k+1$ sides and $k$ child networks, choose a subset of $s$ of the $r-b$ designated trees that use the new root edge. Each of those $s$ indices, and each of the $b$ forest indices, needs a series chain with exactly one separating child; the other tree indices must be trees in all children. Thus map the $b+s$ labeled indices independently to one of the $k$ children. If child $j$ is assigned $t_{j}$ indices, its contribution is $A_{t_{j}}$. The multinomial weighted sum over all assignments is $(b+s)![x^{b+s}]$ P$(x)^{k}$. This proves the exact recurrence
+
+\[
+ A_b=wy+y\sum_{s=0}^{r-b}\binom{r-b}{s}(b+s)!\,[x^{b+s}]\,\frac{P(x)^2}{1-P(x)}.\tag{7}
+\]
+Every coefficient of $w^{m},\allowbreak m\ge 2$, depends only on strictly smaller positive $w$-degrees, since the child series start at degree one and $k\ge 2$. Hence there is a unique solution of (7), which is effectively computed in polynomially many arithmetic operations for fixed $r$. One explicit method is to tabulate sequences of $k$ children and $t$ designated forest indices:
+
+\[
+ S_{1,t,m}=[w^m]A_t,\quad
+ S_{k,t,m}=\sum_{b=0}^t\binom tb\sum_{j=1}^{m-k+1}([w^j]A_b)\,S_{k-1,t-b,m-j}\quad(k\ge2).
+\]
+Update by increasing $m$ and then use (7) to set $[w^{m}]A_{b}$. Edge-count $y$ is handled as a polynomial of degree at most $2m-1$ (outerplanarity), maintaining polynomial cost also for exact integers, whose bit lengths at fixed $r$ are polynomial: there are at most $2^{O(m^{2})}$ graphs and at most $(m+1)^{m-1}$ spanning trees per graph. The simple recurrence also works for $r=0$ as the unweighted dissection denominator.
+
+As $\tau (G)^{r}$ still multiplies over blocks, let $H_{r}= \sum _{n\ge 1} z^{n-1} \sum _{G connected} \tau (G)^{r} y^{|E(G)|}$. Then
+
+\[ H_{r}=1/(1-A_{0}(z H_{r}^{2}, y)).                                      \tag{8} \]
+
+This computes all fixed integer moments unconditionally, conditionally on connectivity, or on edge count by dividing by the relevant denominator. In particular both variance and arbitrary finite integer moments are now exactly determined. No claim of a simple common closed form for the distribution of $\tau$ is made.
+
+\section{Sharp Asymptotic Means, Exact Constants}
+
+It is convenient to reuse a single coefficient lemma. Suppose $u=z \varphi (u),\allowbreak \varphi$ has nonnegative coefficients with positive constant and linear term, analytic at a positive critical point $t$ strictly inside its radius, and $t \varphi '(t)/\varphi (t)=1$. Suppose $\psi =f$' has nonnegative coefficients and is analytic at $t$ with $\psi (t)>0$. Put $\rho =t/\varphi (t)$ and
+
+\[ \sigma^2=t(\log\varphi)'(t)+t^2(\log\varphi)''(t)>0. \]
+
+Then for $m\to\infty$,
+
+\[ [z^m]f(u(z))\sim\frac{t\psi(t)}{\sqrt{2\pi\sigma^2}}\rho^{-m}m^{-3/2}.\qquad(9) \]
+
+Indeed Lagrange inversion gives $(1/m)[v^{m-1}] \psi (v)\varphi (v)^{m}$. Tilt the coefficients of $\varphi$ by $t^{k}/\varphi (t)$ to define an integer-valued law $X$, and of $\psi$ by $t^{k}/\psi (t)$ to define an independent Y. The probability generating functions are $\varphi (ts)/\varphi (t),\allowbreak \psi (ts)/\psi (t)$; the first has mean 1, variance $\sigma ^{2}$, span one, and finite exponential moments. Thus the requested coefficient equals $(1/m)t \psi (t)\rho ^{-m}$ P$(X_{1}+\cdots +X_{m}+Y=m-1)$. The lattice local central limit theorem gives probability asymptotic $1/\sqrt{2\pi m\sigma^2}$. For completeness, the standard uniform local limit bound follows by Fourier inversion: on any compact subarc away from zero, the characteristic function modulus is uniformly $<1$ (span one); near zero its centered form is $1-\sigma ^{2} \theta ^{2}/2+O(|\theta |^{3})$, leading by the $\theta  \sqrt{m}$ change of variable to Gaussian integration, with uniformly bounded $\sqrt{m}$ point masses. For fixed $Y=k$ this proves the asymptotic, and the uniform bound plus summation over $Y$ proves it for the convolution. This proves (9) without assumptions about complex algebraic branches.
+
+At $y=1$, the three series (actual numerator $W$, connected denominator $C$ and dissection denominator $D$) have the form above with
+
+\[ \varphi _{W}(v)=(1-v)/[(1-2v)(1-4v+2v^{2})], \psi _{W}=(1-v)^{-2}; \]
+
+\[ \varphi _{C}(v)=1/[(1-v)(1-2v)], \psi _{C}=(1-v)^{-2}; \]
+
+\[ \varphi _{D}(v)=(1-v)/(1-2v), \psi _{D}=1. \]
+
+All have nonnegative coefficients, positive linear terms, and their logarithmic tilted mean increases strictly from zero to infinity as $v$ increases to the first positive pole (derivative equals tilted variance$/v$). In $\varphi _{W}$, factor the quadratic as $(1-(2+\sqrt2)v)(1-(2-\sqrt2)v)$, and $(1-v)/(1-2v)$ is coefficientwise positive. All hypotheses of (9) hold with the unique critical $t$ in the interval up to the first pole. Here
+
+\[ t_W\text{ is the unique root in }\left(0,\frac1{2+\sqrt2}\right)\text{ of} \]
+
+\[ 1-12t+36t^{2}-36t^{3}+12t^{4}=0, \]
+
+\[ t_C=\frac{3-\sqrt3}6,\qquad t_D=1-\frac1{\sqrt2}. \]
+
+The associated $\rho _{W}= t_{W}(1-2t_{W})(1-4t_{W}+2t_{W}^{2})/(1-t_{W})$,
+
+$\rho_C=\sqrt3/18$ and $\rho_D=3-2\sqrt2$. Write $C_{W},\allowbreak C_{C},\allowbreak C_{D}$ for the coefficient prefactors in (9), evaluated with their respective $\psi$ and variance. Then, with $m=n-1$,
+
+\[ T_{n}(1)/G_{n}(1) \sim  (C_{W}/(2 C_{D})) [\rho _{D}/(2 \rho _{W})]^{m}, \]
+
+\[ T_{n}(1)/C_{n}(1) \sim  (C_{W}/C_{C}) [\rho _{C}/\rho _{W}]^{m}. \]
+
+The factor 2 outside the first exponential comes from $2^{n}=2^{m+1}$. Numerically
+
+\[ t_{W}=0.123942830246826, \rho _{W}=0.0569230173025281, C_{W}=0.0504178974750712, \]
+
+\[ C_{C}=0.106896261860194, C_{D}=0.0694779324230437. \]
+
+This yields (3) and in particular the sharp expected-growth base of both models.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://fpsac-archive.github.io/FPSAC95/ARTICLES/47.NOY.pdf}.
+\bibitem{ref2} \url{https://web.mat.upc.edu/marc.noy/uploads/2013/05/NC-trees.pdf}.
+\bibitem{ref3} \url{https://igor-kortchemski.perso.math.cnrs.fr/lecon/Analytic%20combinatorics%20of%20non-crossing%20configurations.pdf}.
+\bibitem{ref4} \url{https://www.cs.cmu.edu/~15451-s21/lectures/lec08-dp1.pdf}.
+\end{thebibliography}
+\end{document}

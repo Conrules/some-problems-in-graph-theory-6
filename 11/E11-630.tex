@@ -1,0 +1,126 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Three Optimization Problems on Directed Path Graphs}{Three Optimization Problems on Directed Path Graphs}
+\paperabstract{On directed path graphs, we give polynomial-time algorithms for minimum weight domination, minimum weight connected domination and the vertex-cost Steiner tree problem. We also distinguish the complexity of the edge-cost version on in–out rooted directed path graphs.}{directed path graph, Steiner tree, domination}
+
+\section{Introduction}
+
+In {\emph{Parameterized algorithms for Steiner tree and (connected) dominating set on path graphs}}~\cite{ref1}, Figueiredo, Lopes, de Melo and Silva ask Questions 5 and 6 in Section 8. We use their definitions from Section 2. A directed path graph (DV graph) represents vertices by nonempty directed paths \(P_v\) in an arbitrarily oriented tree \(T\), with adjacency given by a common tree vertex. Singleton paths are allowed. The in–out rooted directed path graphs (IO-RDV) form the subclass in Question 6. Weights are nonnegative rationals. A representation can be constructed in polynomial time by the recognition results cited in Section 2.2 of the same paper.
+
+\textbf{Theorem.} On connected DV graphs, minimum vertex-weight dominating set, minimum vertex-weight connected dominating set and minimum vertex-cost Steiner tree are polynomial-time solvable. This includes all three unweighted problems of Question 5. In Question 6 the domination problems remain polynomial, whereas the edge-weight Steiner decision problem is NP-complete even on complete graphs.
+
+\section{A Covering Problem on Oriented Trees}
+
+To cover a prescribed set \(R\) of tree edges by a minimum-cost subset of \(M\) candidate directed paths, give each tree arc capacity \(M\), zero cost and lower bound one on \(R\), zero elsewhere. For each nonsingleton path from \(s\) to \(t\), add a separate arc from \(t\) to \(s\) of unit capacity, lower bound zero and cost the path weight. Each selected path and its return arc carry one unit around a cycle. Conversely, in any integral circulation the flow through a tree edge equals the number of selected return arcs whose paths use that edge. Indeed, summing conservation on one side of the fundamental cut proves the assertion since all such return arcs cross opposite to the tree arc. Thus minimum-cost circulation gives exactly the optimum, or reports infeasibility. Integrality and polynomial running time follow from the standard circulation theorem. Singletons cover no edges and can be ignored.
+
+\section{Connected Domination and Steiner Trees}
+
+Write \(B_x=\{v:x\in P_v\}\). Contract an edge \(xy\) whenever \(B_x\subseteq B_y\) or conversely. Containment prevents new intersections, and paths stay directed with all surviving orientations unchanged. Repeat until every pair of adjacent bags is incomparable. If a single node remains, the graph is complete and one minimum-weight vertex suffices for connected domination. Otherwise each leaf \(x\) with neighbor \(y\) has a singleton path from \(B_x\setminus B_y\).
+
+A family of tree paths has connected intersection graph exactly when its union as a subgraph is connected. Indeed distinct intersection components have vertex-disjoint unions. A connected dominating family meets all singleton leaf paths, so its connected union includes every tree edge. Conversely covering all edges gives a connected union meeting every path. Taking \(R=E(T)\) solves connected domination. The contraction and connectivity observations are related to Proposition 1 and Lemma 1 of the cited paper.
+
+For a nonempty terminal set \(X\), let \(W\) be the smallest subtree containing the terminal paths. Set
+
+\[  R=E(W)\setminus\bigcup_{x\in X}E(P_x).  \]
+
+Any connected solution must span \(W\) in its path union, so the added nonterminals cover \(R\). Conversely discard from a cover any path meeting no required edge. Each remaining path meets \(W\), and together with the terminals they cover \(W\) and have connected union. If \(W\) is a singleton or \(R\) is empty, the terminals alone suffice. Taking a spanning tree in the resulting intersection graph proves the vertex-cost assertion.
+
+\section{Ordinary Domination}
+
+By {Brouwer, Duchet and Schrijver, Theorem 2}~\cite{ref2}, a closed-neighborhood matrix is balanced precisely for chordal graphs without induced odd suns in their sense. A DV graph is chordal by the subtree intersection theorem. For a sun of odd order parameter \(p\), write \(b_i\) for its stable vertices, each adjacent among the centers just to \(a_i,a_{i+1}\), with cyclic indices. No assumption that the centers form a clique is needed. Contract the pairwise disjoint paths of the \(b_i\) to distinct marked nodes \(t_i\). Each central path now gives a consistently directed segment between \(t_{i-1}\) and \(t_i\) with no other marked node inside it.
+
+On marked nodes join two whenever such a segment exists in either direction. This graph is bipartite. Contract each component of unmarked nodes to one node and subdivide every direct marked-to-marked edge with an unmarked node, preserving direction. The resulting tree alternates between marked and unmarked nodes. Each allowed pair meets a common unmarked node with one incident arc entering and the other leaving. Root at a marked node. At each unmarked node color the marked neighbors by arc direction, reversing both colors if necessary to match the already colored parent. The tree structure prevents conflicts. This contradicts the odd cycle of marked nodes.
+
+Hence \(N=A+I\) is balanced. By the balanced matrix covering theorem ({Cornuéjols, Corollary 6.16}~\cite{ref3}), the vertices of \(\{x\ge0:Nx\ge\mathbf1\}\) are integral. Polynomial-time linear programming yields an optimal vertex for the nonnegative objective. Truncating entries at one preserves feasibility and gives an optimal dominating set.
+
+\section{Edge Costs}
+
+Take an instance of ordinary Steiner tree on a connected \(n\)-vertex graph \(H\), with terminals \(X\ne\varnothing\) and a budget \(0\le b\le n-|X|\) of extra vertices. On the complete graph give edges of \(H\) cost one and other edges cost \(n+1\). The threshold \(|X|+b-1\) excludes all added edges. Since a tree has one fewer edge than vertices, the two decisions agree. Complete graphs admit identical singleton paths and belong to IO-RDV. A tree certifies feasibility in polynomial time. This last part uses the classical complete-graph reduction.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1002/net.22220}{doi:10.1002/net.22220}.
+\bibitem{ref2} \url{https://ir.cwi.nl/pub/1862/1862D.pdf}.
+\bibitem{ref3} \url{https://www.sfu.ca/~mdevos/notes/pack-cover/Cornuejols.pdf}.
+\end{thebibliography}
+\end{document}

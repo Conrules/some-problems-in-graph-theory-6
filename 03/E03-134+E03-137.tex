@@ -1,0 +1,167 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Toughness of Infinite Graphs and Cylindrical Grids}{Toughness of Infinite Graphs and Cylindrical Grids}
+\paperabstract{We prove that every nonnegative real number is the toughness of a connected locally finite infinite graph, and that the maximum for infinite connected \(r\)-regular graphs is \(r/2\) for \(r\ge3\). We also determine the toughness of the Cartesian product of an odd cycle of length at least five with a finite path, a ray or a double ray. These results answer three questions of Ferland.}{infinite graph, toughness, cylindrical grid}
+
+\section{Introduction}
+
+For a connected locally finite graph \(G\) let \(c(G-S)\) denote the number of components remaining after deletion of \(S\). We write
+
+\[
+\tau(G)=\inf\left\{\frac{|S|}{c(G-S)}:S\subseteq V(G),\ |S|<\infty,\ c(G-S)\ge2\right\}.
+\]
+
+For infinite graphs the infimum need not be attained, as Example 3.3 of Ferland~\cite{ref1} illustrates. We prove the following results, answering Questions 5.3 and 6.1 and Conjecture 3.6 of Ferland.
+
+\textbf{Theorem 1.} Every nonnegative real number occurs as the toughness of an infinite connected locally finite graph. For each \(r\ge3\), the maximum toughness of an infinite connected \(r\)-regular graph is \(r/2\).
+
+\textbf{Theorem 2.} Let \(n=2k+1\ge5\). If \(P\) is a ray or a double ray, then \(\tau(C_n\square P)=n/(n-1)\). For a path \(P_m\) of order \(m\ge1\),
+
+\[
+\tau(C_n\square P_m)=\frac{2\lfloor mn/2\rfloor}{m(n-1)}.
+\]
+
+\begin{lemma}
+Suppose that after a finite deletion \(S\) the remaining vertices are partitioned into nonempty connected sets. Form a graph \(H\) on the sets, joining two when an edge survives between them. Then \(c(G-S)=c(H)\). In particular, if all but finitely many sets are joined along consecutive segments of a path, we may first contract each such segment. If \(H\) is finite and \(F\) is any forest in \(H\), then \(c(G-S)\le |V(H)|-|E(F)|\).
+\end{lemma}
+
+\textit{Proof.} A path in \(G-S\) gives a walk between its endpoint sets. Conversely, an edge of \(H\) can be lifted to an edge of \(G-S\), and consecutive lifted edges can be joined inside their common set. Contracting each edge of a forest reduces the number of vertices by one without changing the number of components. \(\square\)
+
+\section{Proof of Theorem 1}
+
+Deleting the neighbors of one vertex in an infinite connected locally finite graph isolates it and leaves another vertex. Hence toughness is finite. Fix \(t\ge0\). Attach \(i+1\) private leaves to the \(i\)th vertex of a ray to obtain a tree \(T\). Replace each \(v\) by a clique of size \(\max\{1,\lceil t d_T(v)\rceil\}\) and join cliques completely whenever their original vertices are adjacent. The resulting graph \(G\) is locally finite.
+
+For a finite cut \(S\), let \(D\) consist of the vertices whose cliques are entirely deleted. Applying the lemma to the surviving cliques gives
+
+\[
+c(G-S)=c(T-D)=1+\sum_{v\in D}(d_T(v)-1)-|E(T[D])|
+\le\sum_{v\in D}d_T(v).
+\]
+
+Indeed, deletion of a vertex in a forest increases the component count by its current degree minus one. Each edge within \(D\) is therefore subtracted once, and \(D\ne\varnothing\) since \(S\) is a cut. Thus \(|S|\ge t c(G-S)\). Deleting the clique of the \(i\)th ray vertex alone gives a ratio between \(t\) and \(t+1/d_T(v_i)\), which tends to \(t\).
+
+In an \(r\)-regular graph the neighborhood cut gives \(\tau(G)\le r/2\). The only infinite connected 2-regular graph is the double ray, with toughness \(1/2\), since deleting \(s\) vertices leaves at most \(s+1\) components. Suppose \(r\ge3\). Let \(B\) be the Cartesian product of \(K_m\), where \(m=r-2\), with the brick wall on the integer lattice. Retain all horizontal unit edges and exactly the vertical edges whose lower endpoints have even coordinate sum. The wall is cubic. The complement of each rectangle is connected by horizontal paths and zigzags in adjacent columns, so removing any finite set leaves exactly one infinite component. Taking the product with a finite clique preserves this property and gives degree \(r\).
+
+A nonempty finite vertex set in the wall has at least three edges leaving it. Each occupied row contributes two horizontal edges, and a set confined to one row also has a vertical edge leaving it. Now take a finite nonempty set in \(B\), and choose a clique fibre containing \(j\ge1\) of its vertices. These vertices lie in \(j\) distinct wall layers, and the edges leaving the set number at least
+
+\[
+3j+j(m-j)\ge m+2=r,
+\]
+
+by concavity and the values at \(j=1,m\). Since deleting finitely many edges cannot separate two infinite components, \(B\) is \(r\)-edge-connected.
+
+Subdivide every edge of \(B\) once and take the line graph \(G\) of the subdivision. This graph is \(r\)-regular and claw-free. Deleting fewer than \(r\) vertices of \(G\) damages fewer than \(r\) original edges of \(B\). Hence all original vertices remain connected by intact subdivided edges. Every remaining half-edge meets an original vertex, so \(G\) remains connected. For any finite cut \(S\), each component outside \(S\) must therefore have at least \(r\) neighbors in \(S\). Each deleted vertex meets at most two components, since neighbors in three components would induce a claw with that vertex. Consequently \(rc(G-S)\le2|S|\), as required.
+
+\section{Cuts in Two Consecutive Rows}
+
+Write \(\rho=(n-1)/n\). The rows of the cylinder are the copies of \(C_n\) in their path order. A row with \(b\) deletions, \(0<b<n\), has at most \(\min\{b,n-b\}\) surviving runs, since each run requires both a surviving vertex and a preceding deletion. An intact row has one run and an empty row has none.
+
+Pair consecutive rows into blocks. If a block contains \(s\ge2\) deletions and has \(c\) remaining components, we claim that \(c\le\rho s\). For \(s<n\), an intact row makes the block connected. Otherwise there are at most \(s\) runs, and the two rows contain more than \(n\) survivors in total, so at least one vertical edge joins two runs. The lemma gives \(c\le s-1\le\rho s\). For \(s\ge n\), representatives of distinct components form an independent set, with at most \(k\) vertices in each row, so \(c\le2k\le\rho s\).
+
+A block with at most one deletion is connected. Consecutive such blocks form a connected stretch, since two adjacent rows with at most one deletion each share a surviving column. Contract each stretch as in the lemma. A stretch joined to a neighboring block with at least two deletions need not be counted separately. For a stretch having no surviving edge to such a block, we refine the preceding bound.
+
+Suppose a side of a block faces a row with at least \(n-1\) survivors and there is no surviving edge across this boundary. The facing row of the block has at least \(n-1\) deletions. If the other row has \(b\) deletions, then \(c\le1+\max\{1,\min\{b,n-b\}\}\). For \(b=0\) we have \(\rho(n-1)\ge3\). For \(1\le b\le k\) the difference \(\rho(n-1+b)-(1+b)\) decreases with \(b\) and is at least one at \(b=k\). For \(b\ge k+1\) the bound on \(c\) does not increase. Thus \(c+1\le\rho s\). If both sides are detached, \(c\le2\) and \(\rho s\ge2\rho(n-1)\ge4\), so \(c+2\le\rho s\).
+
+\section{Proof of Theorem 2}
+
+For even \(m\) and for either infinite path we can pair all rows. Only finitely many blocks have at least two deletions. If there is no such block, the graph remains connected. Otherwise each stretch either joins a component in a neighboring block or can be counted using a detached side of one adjacent block. Summing the preceding bounds gives \(c(G-S)\le\rho|S|\).
+
+Alternately delete the columns \(0,2,\ldots,2k-2\) and their complement in successive rows. Each row has \(k\) surviving runs and no vertical edge survives. For even \(m\) this gives equality. Apply the same construction on a finite even segment of an infinite path. The intact tails merge at most \(2(k-1)\) of these components, so letting the length increase gives equality in the infimum.
+
+Suppose \(m\ge3\) is odd. For a cut \(S\) put \(c=c(G-S)\). It remains to treat \(D=nc-(n-1)|S|>0\), since otherwise the ratio is at least \(1/\rho\). Leave any odd-indexed row unpaired, pairing the rows on both sides, and write \(a\) for its number of deletions and \(h\) for its number of runs. If the row is intact, combining it with the adjacent stretches gives one connected set to which the detached-side argument still applies. If \(a\ge n-1\), then \(\rho a\ge3\) suffices for at most one run and at most two neighboring stretches. Either case contradicts \(D>0\).
+
+Otherwise every stretch next to this row has an edge to it, since at least two vertices of the row survive. If \(b\) counts the deletions in all stretches, the preceding component bounds give
+
+\[
+D\le nh-(n-1)a-(n-1)b.
+\]
+
+Every merger of two separately counted components decreases the right side by a further \(n\). As \(h\le\min\{a,n-a\}\), positivity forces \(1\le a=h\le k\), \(b=0\), and no such merger. If \(h=1\), then \(a=1\), and the row together with any adjacent stretches forms a connected set missing at most one vertex on each boundary row. The detached-side argument again gives \(D\le0\). If \(h\ge2\), an adjacent intact stretch would merge its runs. Hence neither a stretch nor a surviving vertical edge to a neighboring block can occur at this row.
+
+Applying this to every odd row eliminates all vertical edges. Every even row has at most \(k\) survivors since the adjacent odd row has at most \(k\) deletions. Thus an even row contributes at most \(nk-(n-1)(k+1)=-k\) to \(D\), and an odd row contributes at most \(k\). There is just one more odd row than even rows. Losing a further survivor or run in an even row would reduce the total by at least \(n-1>k\), which is impossible. Every even row thus has \(k\) survivors in distinct runs and every neighboring odd row must have \(k\) deletions. Consequently \(c=mk\) and \(|S|=(mn-1)/2\). The alternating construction starting with the smaller deletion set attains these values. For \(m=1\) the cycle has toughness one, completing the proof.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/ars/Volume%20097-A/volume-97-A-paper-25.pdf}.
+\end{thebibliography}
+\end{document}

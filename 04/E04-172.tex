@@ -1,0 +1,139 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Equality Threshold for the Strong Chromatic Index of a Random Graph}{The Equality Threshold for the Strong Chromatic Index of a Random Graph}
+\paperabstract{We prove that the threshold for the strong chromatic index of \(G(n,p)\) to exceed the local degree bound has order \(\sqrt{\log n}/n\). This answers a question of Frieze, Krivelevich and Sudakov on the order of the threshold.}{strong chromatic index, random graph}
+
+\section{Introduction}
+
+For a graph \(G\), write \(K=\max_{uv\in E}(d(u)+d(v)-1)\), with \(K=0\) when \(G\) has no edges. A strong edge coloring partitions the edges into induced matchings, so it needs at least \(K\) colors. Indeed, all edges incident with the ends of any edge \(uv\) must have distinct colors. For \(G(n,p)\) set \(\mu=np,\ L=\log n/\log\log n\). {Frieze, Krivelevich and Sudakov, Section 4}~\cite{ref1} ask for an estimate of the threshold where equality fails.
+
+\textbf{Theorem.} For some absolute constant \(c>0\), equality holds with high probability if \(\mu\le c\sqrt{\log n}\). Strict inequality holds with high probability if \(\mu\ge20\sqrt{\log n}\). The assertion makes no assumption of monotonicity.
+
+\section{The High-Degree Forest}
+
+By Theorem 1 of the cited paper we need only handle \(\sqrt L/100\le\mu\le c\sqrt{\log n}\) on the positive side. Put \(\beta=\lceil100\mu\rceil\), call vertices of degree at least \(\beta\) high, and let $Z$ comprise all vertices within distance two of a high vertex. Set \(h=\lceil\log n/\mu\rceil\).
+
+With high probability every set of \(w\le10h+30\) vertices spans at most $w$ edges. The union bound for \(w+1\) edges is at most
+
+\[   n^{-1}\sum_{w\le10h+30}(Cw^2\mu)^{w+1}=n^{-1+o(1)}.  \]
+
+In particular every radius-three ball is at most unicyclic. Two extra edges over a breadth-first tree, together with the root paths to their endpoints, would violate this estimate on at most thirteen vertices.
+
+Link high vertices at distance at most five. A connected set of $h$ of them would have a connected witness of order \(h\le w\le5h\) by realizing tree links as paths. On the event above, at least \(50h\mu\) edges leave its marked $h$ vertices for the outside. For each fixed witness this outside requirement has probability at most \(\exp(-100h\mu)\) by Chernoff, independently of the prescribed internal tree. There are at most \(\binom nw w^{w-2}2^w\) choices of set, tree and marks. Multiplying by \(p^{w-1}\) and summing yields at most \(n\sum_{w=h}^{5h}(C\mu)^w e^{-100h\mu}=o(1)\).
+
+Each component of the graph induced on $Z$ therefore has \(1\le j<h\) high vertices. They can be joined inside it on at most $5j$ vertices, since each link of length at most five lies inside Z. If the component has a cycle, take a tree on the connecting set, extend by shortest paths of length at most two and add one extra edge. Retaining only the initial tree and the two paths needed for the extra edge gives a unicyclic witness on at most \(5j+4\) vertices. The same outside requirement applies with $j$ replacing $h$, since internal degree contribution is at most \(2(5j+4)\). Counting a tree and one extra edge now gives probability at most
+
+\[   \sum_{j\ge1}(5j+4)(C\mu)^{5j+4}\exp(-100j\mu)=o(1).  \]
+
+Thus \(F=G[Z]\) is a forest.
+
+\section{Coordinated Palettes}
+
+Root its trees. Color the root edges with the first available distinct colors from a common order of $K$ colors. At each subsequent vertex use for its child edges the first colors outside its parent's full incident palette. The degree-sum bound ensures enough colors. Adjacent palettes share only the joining color. This is a strong precoloring in $G$ since $F$ is induced.
+
+Every remaining edge and all neighbors of its endpoints have degree below \(\beta\) at the relevant vertices. For either endpoint $z$, the union of the palettes on its neighbors has size at most \(3\beta\). If $z$ belongs to $Z$, the child-edge colors of its children are nested initial segments of the same ordered complement. Their parent edges use the palette at $z$ and there is at most one further parent palette. If $z$ lies outside $Z$ then any neighbor inside $Z$ is at distance exactly two from the high vertices. Its parent also has degree below \(\beta\). Thus all child edges of these neighbors use the first \(2\beta\) colors, with at most one extra parent color per neighbor. Hence each remaining edge loses at most \(6\beta\) colors.
+
+\section{The Residual Lists}
+
+Use the conflict graph on remaining edges, counting conflicts in the original graph. Its maximum degree is at most \(4\beta^2\). For an edge uv put \(A=\{u,v\}\cup N(u)\cup N(v)\), and let $S$ be all edges meeting A. Their endpoints $W$ lie in a radius-three ball. Thus \(G[W]\) is at most unicyclic. Let \(a_x\) count edges of $S$ incident with $x$. On A it is below \(\beta\), and outside A it is at most two since A is connected. The number of conflicting pairs in $S$ is at most
+
+\[   \sum_{x\in W}\binom{a_x}2+\sum_{xy\in E(G[W])}a_xa_y=O(\beta^3).  \]
+
+Indeed A spans \(O(\beta)\) edges and $W$ spans \(O(\beta^2)\). Every conflict neighborhood is covered by this estimate. {Vu's locally sparse list-coloring theorem}~\cite{ref2} now gives list chromatic number \(O(\beta^2/\log\beta)\), taking degree bound \(4\beta^2\) and sparsity parameter of order \(\beta\).
+
+Across a balanced bipartition the cross-degrees on one side are independent. For \(k=\lfloor L\rfloor\) the probability of cross-degree $k$ is at least \((\mu/(3k))^k e^{-2\mu}\ge n^{-0.6}\) eventually. Hence \(K\ge k\) with high probability. Since \(\beta=o(L)\) and \(\beta^2/\log\beta=O(c^2L)\), choosing $c$ small makes the remaining lists of size at least \(K-6\beta\) sufficient.
+
+\section{Failure of Equality at Larger Densities}
+
+For \(\mu\ge20\sqrt{\log n}\), put \(k=\lceil3n\log\mu/\mu\rceil\). The expected number of induced $k$-matchings is at most
+
+\[   \frac{n^{2k}}{2^kk!}p^k(1-p)^{2k(k-1)}  \le \exp\{k[\log(en\mu/(2k))-2\mu(k-1)/n]\}=o(1).  \]
+
+With high probability there are at least \(n\mu/3\) edges, so at least \(\mu^2/(12\log\mu)\) colors are needed. By the binomial bound \(n(e\mu/b)^b\) on a degree at least $b$, the maximum degree is below the ceiling of \(12L\) up to \(\mu=(\log n)^{3/4}\), below the ceiling of \(10\log n\) from there through \(\log n\), and below the ceiling of \(10\mu\) afterwards, with high probability. The color lower bound exceeds twice each corresponding degree bound, already exceeding \(400L/9\) in the first range. This proves strict inequality.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://people.math.ethz.ch/~sudakovb/strongchrom.pdf#page=9}.
+\bibitem{ref2} \url{https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/general-upper-bound-on-the-list-chromatic-number-of-locally-sparse-graphs/11920B8ED8EF49247E25D72BC1FE295E}.
+\end{thebibliography}
+\end{document}

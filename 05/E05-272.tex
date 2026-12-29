@@ -1,0 +1,111 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Highly Connected Planar Graphs that Are Flexible in the Plane}{Highly Connected Planar Graphs that Are Flexible in the Plane}
+\paperabstract{Replacing vertices by small rigid blocks produces infinitely many four-connected four-regular planar graphs that fail generic rigidity in the plane.}{planar graph, rigidity}
+
+\section{Introduction}
+
+Brigitte Servatius asks whether all four-connected planar graphs are generically rigid in the Euclidean plane, {Bled Problem 438}~\cite{ref1}, printed p. 651. By Laman's theorem rigidity requires a spanning subgraph of size \(2n-3\) having at most \(2s-3\) edges on every set of \(s\ge2\) vertices. We use a block replacement related to those in {Jackson, Servatius and Servatius}~\cite{ref2}. The essential feature here is simultaneous planarity and four-connectivity.
+
+\section{Construction}
+
+For \(t\ge4\), double every edge of a plane cycle of length $t$. Replace each vertex in a small disc by a quadrilateral wheel, using its four rim vertices as distinct ports for the four incident edges in cyclic order. Connect the ports along the old edges. The resulting graph is simple because the external edges have disjoint endpoints. It is planar by construction and four-regular, with \(5t\) vertices.
+
+Delete at most three vertices. If each wheel loses at most two then every wheel stays connected. Each deleted vertex destroys at most one external edge. Every nontrivial cut of the doubled cycle has size at least four, so contraction of the surviving wheels shows that the whole graph stays connected. Otherwise three vertices are deleted from one wheel. The remaining wheels form a connected chain. In the damaged wheel every residual component contains a port, since a surviving center is adjacent to every surviving port and at least one port survives. All these ports lead to the intact chain. Thus connectivity is four.
+
+\section{Rigidity Count}
+
+The same argument gives a general obstruction. Suppose that the vertices of a graph are partitioned into \(t\) sets of orders \(n_i\ge2\) and that \(b\) edges join different sets. A Laman-sparse spanning subgraph has at most
+
+\[
+b+\sum_{i=1}^t(2n_i-3)=2|V(G)|-3t+b
+\]
+
+edges. Thus generic rigidity requires \(b\ge3(t-1)\). For the wheels in our construction, \(b=2t<3(t-1)\) since \(t\ge4\). This excludes generic rigidity and answers the question of Servatius negatively. Taking \(t=4\) gives a graph on twenty vertices.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.disc.2006.07.013}{doi:10.1016/j.disc.2006.07.013}.
+\bibitem{ref2} \url{https://users.wpi.edu/~bservat/rigidfam05.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,174 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Negative Correlations of Directed Paths in Sparse Random Orientations}{Negative Correlations of Directed Paths in Sparse Random Orientations}
+\paperabstract{A sparse fixed-size random graph can have negatively correlated reachability events on four distinct terminals. We determine the subcritical leading covariance and identify its change of sign.}{random orientation, negative correlation}
+
+\section{Introduction}
+
+Orient the edges of a simple random graph by independent fair coins. For distinct \(s,a,t,b\), let \(A\) and \(B\) denote the existence of directed paths from \(s\) to \(a\) and from \(t\) to \(b\), respectively. M. Leander and S. Linusson, \emph{Correlation of paths between distinct vertices in a randomly oriented graph}, {Mathematica Scandinavica 116 (2015), Sections 3–4}~\cite{ref1}, conjectured positive correlation in the independent-edge and fixed-size models. We disprove Conjecture 2 for the fixed-size model. When \(m=1\), each event has probability \(1/(2\binom n2)\), and their intersection is empty since the four terminals are distinct. We show that the negative sign persists for a range of linear edge counts.
+
+\begin{theorem}
+Fix \(0<\lambda<1\). With \(C=\operatorname{Cov}(\mathbf1_A,\mathbf1_B)\),
+\[   \begin{aligned}  n^3 C&\longrightarrow \frac{\lambda^3(2-\lambda)^2}{(1-\lambda)^5}  &&\text{in }G(n,p),\quad np/2\to\lambda,\\  n^3 C&\longrightarrow\frac{\lambda f(\lambda)}{(1-\lambda)^5}  &&\text{in }G(n,m),\quad m/n\to\lambda,  \end{aligned}  \]
+where \(f(x)=x-2(1-x)^2+(1-x)^4\). The latter limit is negative up to the unique root in \((0,1/2)\), and positive above it in the stated range. At the root the leading term vanishes, so it does not determine the sign of the covariance.
+\end{theorem}
+
+To compare the two models one must also account for the variation in the number of edges. If \(M\) is the binomial number of edges and \(a_m=\Pr(A\mid M=m)=\Pr(B\mid M=m)\), the law of total covariance gives \(C_p=\mathbb E C_M+\operatorname{Var}(a_M)\). The extra term has positive sign. This compares with the weighted average across sizes.
+
+\section{A Global Count}
+
+Write \(I_{uv}\) for the indicator of reachability for distinct vertices and put
+
+\[   R=\sum_{u\ne v}I_{uv},\quad  J_v=\sum_{u\ne v}(I_{uv}+I_{vu}),\quad  M_2=\sum_{u\ne v}I_{uv}I_{vu}.  \]
+
+The number of ordered choices of two reachable pairs with four distinct endpoints is \(D_4=R^2-\sum_v J_v^2+R+M_2\), since pairs sharing both endpoints were subtracted twice. By relabeling, \(\Pr(A)=\mathbb E R/(n)_2\) and \(\Pr(A\cap B)=\mathbb E D_4/(n)_4\), with falling factorials. If \(\mathbb E R/n\to r\), \(\operatorname{Var}R/n\to\sigma^2\), \(\mathbb E J_v^2\to s_2\), and \(\mathbb E M_2/n\to0\), expansion of the denominators gives
+
+\[   \lim n^3C=\sigma^2+4r^2-s_2+r .  \]
+
+\section{Local Sizes}
+
+Let \(O(v),I(v)\) be the reachable and reverse-reachable sets including \(v\). Both have uniform exponential tails. In the independent model, explore only from discovered vertices to undiscovered ones. Each tested unordered pair is fresh, with success probability \(p/2\). The offspring counts are dominated by independent \({\rm Bin}(n-1,p/2)\) variables of mean bounded away from one on the lower side. Size at least \(k\) requires at least \(k-1\) children among the first \(k-1\) such variables, giving a Chernoff bound \(Ce^{-ck}\). Reverse all arcs for the other set. For fixed size, use a uniform edge order and fair orientations, coupling the first \(m\) edges to an independent graph of edge probability \(2\lambda'/(n-1)\) with \(\lambda<\lambda'<1\). The latter has fewer than \(m\) edges with probability exponentially small in \(n\). The same bounds hold for \(m-1\) and upon conditioning up to two prescribed unordered pairs to be absent, since that conditioning event has probability at least \(1/2\).
+
+At fixed depth the unoriented neighborhood converges to a Poisson tree of mean \(2\lambda\), independently oriented. Indeed, stop the exploration at \(K\) discoveries. In the fixed-size model at most \(O(Kn)\) pairs and \(O(K^2)\) present edges have been exposed. For \(N=\binom n2\), the next hypergeometric offspring count has fixed factorial moments
+
+\[   \frac{(n-O(K))_j(m-O(K^2))_j}{(N-O(Kn))_j}\longrightarrow(2\lambda)^j .  \]
+
+An extra edge among the discovered vertices has probability \(O_K(1/n)\) in total. These uniform conditional limits yield the stopped tree law, and the independent model uses the binomial limit. Let \(K\) increase, since the limiting fixed-depth neighborhood is finite almost surely.
+
+Independent Poisson splitting at the root and independence of branches give independent outgoing and incoming Poisson trees of mean \(\lambda\). The exponential tails permit removal of the depth bound and passage to every fixed moment. Their total sizes each have mean \(1/(1-\lambda)\) and variance \(\lambda/(1-\lambda)^3\) by the branching recursion. The two sets meet only at their root in the limit. Thus
+
+\[   r=\frac{\lambda}{1-\lambda},\qquad  s_2=4r^2+\frac{2\lambda}{(1-\lambda)^3},\qquad  \mathbb E M_2/n\to0.  \]
+
+\section{Variance of Short Path Counts}
+
+Let \(P_k\) count simple directed paths of length \(k\) and \(P^{(K)}=\sum_{k=1}^K P_k\). A prescribed simple path has probability \(a_k=(p/2)^k\) or \(a_k=2^{-k}(m)_k/(N)_k\), respectively, each asymptotic to \((\lambda/n)^k\). For fixed \(k,l\), consider ordered pairs of paths.
+
+With no common unordered edge the covariance is zero in the independent model. In the fixed-size model
+
+\[   \frac{a_{k+l}}{a_k a_l}=1-\frac{kl}{m}+O(n^{-2})  \]
+
+by expanding the fixed products of falling factorials. The \((n)_{k+l+2}\) vertex-disjoint pairs contribute \(-kl\lambda^{k+l-1}\) to the limit of \(\operatorname{Cov}(P_k,P_l)/n\). Pairs with a vertex in common but no common edge contribute \(o(1)\) after division.
+
+With \(j\ge1\) shared edges, a tree union forces the intersection to be one segment. For compatible directions there are precisely
+
+\[   (k-j+1)(l-j+1)(n)_{k+l-j+1}  \]
+
+such pairs, by choosing the segment positions and all distinct labels. Their joint probability is \(a_{k+l-j}\). The product-of-marginals contribution before division by \(n\) is \(O(n^{1-j})\) for all patterns sharing \(j\) edges, including conflicting directions, which have zero joint probability. For cyclic unions with \(e\) edges there are at most \(e\) vertices, giving only \(O(1)\) total joint contribution. There are finitely many patterns at fixed lengths.
+
+It follows that \(\lim_n\operatorname{Var}(P^{(K)})/n\) is
+
+\[   \sum_{k,l=1}^K\sum_{j=1}^{\min(k,l)}  (k-j+1)(l-j+1)\lambda^{k+l-j}  -\mathbf1_{\text{fixed size}}\sum_{k,l=1}^Kkl\lambda^{k+l-1}.  \]
+
+Taking \(K\to\infty\), the first sum becomes \(\lambda/(1-\lambda)^5\) by writing \(k=j+a,l=j+b\), and the subtracted sum becomes \(\lambda/(1-\lambda)^4\).
+
+\section{Transfer to Reachability}
+
+Let \(R_K\) count pairs at directed distance between one and \(K\). The excess \(P^{(K)}-R_K\) is bounded by the number of ordered pairs of different short simple paths with the same endpoints. Each such pattern contains an undirected cycle. In its second moment every connected component of the union still contains a cycle. Each pattern has \(e\ge v\) edges and vertices, giving \(O(n^v n^{-e})=O(1)\). Hence the excess has bounded second moment for fixed \(K\), and \(R_K\) has the same limiting normalized variance.
+
+We next show \(\operatorname{Var}(W_K)\le Cn e^{-cK}\) for \(W_K=R-R_K\), with constants independent of \(K\). Add \(u\to v\) to a graph \(H_0\) missing the pair, producing \(H\). Any changed indicator has endpoints \(x\in I_{H_0}(u)\), \(y\in O_{H_0}(v)\), because a new shortest route uses the added arc. One of the two graphs has a finite distance exceeding \(K\) for this pair, so \(|O_H(x)|>K\). Also \(O_H(x)\subseteq O_{H_0}(x)\cup O_{H_0}(v)\). Set \(U=|I_{H_0}(u)|\), \(V=|O_{H_0}(v)|\). The absolute change is bounded by \(UV\) and vanishes unless \(V>K/2\) or some \(x\in I_{H_0}(u)\) has \(|O_{H_0}(x)|>K/2\). In an unconditioned exchangeable graph the expected number of such \(x\) equals
+
+\[   \mathbb E[|O(u)|\mathbf1_{\{|O(u)|>K/2\}}]  \]
+
+by summing over \(u\). This is exponentially small in \(K\). The bound persists up to a factor two under the missing-pair conditions of Section 3. Cauchy–Schwarz and the bounded eighth moments of \(U,V\) give
+
+\[   \mathbb E|\Delta W_K|^2\le Ce^{-cK}.  \]
+
+In the independent model resampling a pair affects its state with probability at most \(2p=O(1/n)\), independently of the remainder. Split a reversal into removal and addition. Efron–Stein over the \(N\) pairs gives the desired variance bound.
+
+In the fixed-size model first condition on the edge set \(S\). Efron–Stein for the \(m\) orientations gives \(\mathbb E\operatorname{Var}(W_K\mid S)\le Cm e^{-cK}\), since deleting a uniform present edge leaves \(m-1\) uniform edges excluding that pair. For \(h(S)=\mathbb E(W_K\mid S)\), use the exchange bound
+
+\[   \operatorname{Var}h(S)\le\frac m2\,  \mathbb E[h(S)-h(S-e+f)]^2,  \]
+
+where \(e,f\) are uniform inside and outside \(S\). To prove it expose the \(m\) edges successively. At each Doob martingale step the conditional variance is half the mean squared difference between branch means for two independent candidate edges. Couple the completions by transposing those candidates. Either the resulting sets agree or exactly one edge is exchanged. Conditional on an actual exchange, the unconditional triple of set, removed edge and added edge is uniform by permutation symmetry. Jensen's inequality and summation prove the bound. Couple common orientations identically. Given \(e,f\), the common \(m-1\) edges exclude those two pairs, so the addition bound applied twice gives \(\operatorname{Var}h(S)\le Cm e^{-cK}\). This proves the assertion by total variance.
+
+The triangle inequality for centered variables now bounds the difference of the normalized standard deviations of \(R\) and \(R_K\) by \(Ce^{-cK/2}\). The iterated limits in Section 4 give the actual values \(\sigma_p^2=\lambda/(1-\lambda)^5\) and \(\sigma_m^2=\lambda^2/(1-\lambda)^5\).
+
+\section{Sign}
+
+Substitution into Section 2 gives \(\sigma^2-2\lambda/(1-\lambda)^3+\lambda/(1-\lambda)\), yielding the two formulas. Since \(f(0)=-1\), \(f(1/2)=1/16\) and \(f'(x)=1+4x(x-1)(x-2)>0\) on \((0,1)\), every fixed \(\lambda\) below the root yields strictly negative correlations for \(m=\lfloor\lambda n\rfloor\) and all sufficiently large \(n\).
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/1303.3961}{arXiv:1303.3961}.
+\end{thebibliography}
+\end{document}

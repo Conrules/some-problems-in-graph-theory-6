@@ -1,0 +1,158 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Babai and Upper Chromatic Numbers of Iterated Mycielski Graphs}{Babai and Upper Chromatic Numbers of Iterated Mycielski Graphs}
+\paperabstract{Let \(M_1=K_2\) and let \(M_k\) be the Mycielskian of \(M_{k-1}\). We prove that for every \(k\ge2\) the Babai number of \(M_k\), its upper chromatic number and the chromatic number of its complement are all \(3\cdot 2^{k-2}\). This answers a question of Johnson and Krumpelman. We also consider triangle-free graphs of diameter two.}{Babai number, upper chromatic number, Mycielski graph}
+
+\section{Introduction}
+
+Let \(G\) be a connected graph equipped with the shortest-path metric. For each positive distance \(t\), let \(G_t\) be the graph on \(V(G)\) in which two vertices are adjacent if their distance in \(G\) is \(t\). The first Babai number of \(G\) is \(B_1(G)=\max_{t>0}\chi(G_t)\). The upper chromatic number \(\widehat\chi(G)\) is the least positive integer \(h\) such that for every choice of \(h\) positive distances \(t_1,\ldots,t_h\), there is a partition of \(V(G)\) into sets \(V_1,\ldots,V_h\) with \(V_i\) independent in \(G_{t_i}\). Repeated distances and empty classes are allowed. Taking all distances equal gives \(B_1(G)\le\widehat\chi(G)\).
+
+Let \(M_1=K_2\) and let \(M_k\) be the Mycielskian of \(M_{k-1}\). In Section 3.2, Johnson and Krumpelman~\cite{ref1,ref2} asked whether \(B_1(M_k)=\widehat\chi(M_k)=\chi(\overline{M_k})\) for all \(k\ge2\). We prove a partition theorem for triangle-free graphs which gives an affirmative answer to their question.
+
+Write \(\theta(G)=\chi(\overline G)\) for the minimum number of cliques in a partition of \(V(G)\). If \(G\) is triangle-free, every clique has order at most two. The two-vertex cliques in any partition form a matching, and every matching can be extended to a clique partition by adding singletons. Consequently,
+\[
+ \theta(G)=|V(G)|-\nu(G),
+\]
+where \(\nu(G)\) is the maximum size of a matching in \(G\).
+
+\begin{theorem}
+Let \(G\) be a triangle-free nonbipartite graph and put \(m=\theta(G)\). For every integer \(0\le a\le m\), the vertices of \(G\) can be partitioned into at most \(a\) independent sets and at most \(m-a\) cliques.
+\end{theorem}
+
+For a graph of diameter two we have \(G_1=G\) and \(G_2=\overline G\). A class avoiding distance one is an independent set, and a class avoiding distance two is a clique. More generally, a clique avoids each positive distance other than one. Taking \(a\) to be the number of occurrences of one in the list of distances shows that \(\widehat\chi(G)\le\theta(G)\) for every connected graph in the theorem. If \(G\) has diameter two, then \(B_1(G)\ge\chi(\overline G)=\theta(G)\), giving equality throughout.
+
+\begin{corollary}
+For each \(k\ge2\), \(B_1(M_k)=\widehat\chi(M_k)=\chi(\overline{M_k})=3\cdot2^{k-2}\).
+\end{corollary}
+
+\begin{proof}
+The Mycielskian \(M(G)\) consists of the original vertices \(x_v\), their shadows \(y_v\) and a vertex \(z\). Keep all original edges, join \(y_v\) to \(x_u\) for every \(u\in N_G(v)\), and join \(z\) to all shadows. The shadows are independent. A triangle avoiding \(z\) would give a triangle in \(G\), and no triangle contains \(z\). For each edge \(uv\) the vertices \(x_u,x_v,y_u,z,y_v\) induce a 5-cycle in this order. Thus \(M_k\) is triangle-free and nonbipartite.
+
+The graph \(M_2\) is a 5-cycle. If \(G\) has diameter two, then any two shadows have common neighbor \(z\), and every original vertex is at distance two from \(z\). An original vertex and a shadow are adjacent or have a common original neighbor, including when they correspond to the same vertex. Hence each \(M_k\) with \(k\ge2\) has diameter two.
+
+Put \(n_k=|V(M_k)|\). Since \(n_1=2\) and \(n_k=2n_{k-1}+1\), we have \(n_k=3\cdot2^{k-1}-1\). Starting from the edge of \(K_2\), replace each edge \(uv\) of the old matching by \(x_uy_v\) and \(x_vy_u\). If the old matching misses a vertex \(w\), add \(zy_w\) and leave \(x_w\) unmatched. Otherwise only \(z\) is unmatched. This gives a matching of size \(\lfloor n_k/2\rfloor\), so \(\theta(M_k)=\lceil n_k/2\rceil=3\cdot2^{k-2}\). The result now follows from the theorem.
+\end{proof}
+
+\section{Deleting an Independent Pair}
+
+\begin{lemma}
+Every triangle-free nonbipartite graph \(F\) has two nonadjacent vertices \(u,v\) such that \(\theta(F-\{u,v\})\le\theta(F)-1\).
+\end{lemma}
+
+\begin{proof}
+By the matching formula it suffices to delete two nonadjacent vertices while decreasing the matching number by at most one. Let \(M\) be a maximum matching of \(F\). If a vertex \(u\) is unmatched, choose any nonneighbor \(v\ne u\). Such a vertex exists since the neighbors of \(u\) form an independent set and \(F\) is nonbipartite. Deleting \(u,v\) destroys at most one edge of \(M\).
+
+Suppose that \(M\) is perfect. Between the ends of two distinct edges of \(M\) there are at most two further edges, and if there are two they are disjoint, since \(F\) is triangle-free. Suppose that \(ij,hk\in M\) and that \(jh\) is the only edge between the two pairs. Then \(i,k\) are nonadjacent. After deleting them replace \(ij,hk\) by \(jh\).
+
+We may therefore assume that each two matched pairs have either zero or two edges between them. Let \(Q\) be the graph on these pairs, where two pairs are adjacent when there are two edges between them. Suppose \(A,B,C\) induce a path in \(Q\) in this order. The four vertices of \(A\cup B\) induce a 4-cycle. Replacing the two edges of \(M\) on this cycle by the other two gives a perfect matching. Each new pair contains one vertex of \(A\) and one of \(B\), and consequently has exactly one edge to \(C\). The preceding argument applies to this new matching.
+
+Otherwise every component of \(Q\) is complete, since a shortest path between two nonadjacent vertices would contain an induced path on three vertices. Fix a matched pair \(xy\) in a component of \(Q\). Every vertex of each other pair in the component is adjacent to exactly one of \(x,y\). Thus \(N_F(x)\) and \(N_F(y)\) partition all vertices corresponding to this component, including \(x,y\). Both sets are independent. As distinct components of \(Q\) have no edges between their corresponding vertices, this gives a bipartition of \(F\), a contradiction.
+\end{proof}
+
+\section{Proof of the Theorem}
+
+Put \(k=\chi(G)\ge3\) and \(n=|V(G)|\). We first show that any triangle-free \(k\)-chromatic graph with \(k\ge2\) has at least \(k(k+1)/2-1\) vertices. This is clear for \(k=2\). For \(k\ge3\), take a vertex \(v\) of degree at least \(k-1\), which exists by the greedy coloring bound. If \(G-N[v]\) were \((k-2)\)-colorable, we could give \(v\) one of these colors and use one new color on the independent set \(N(v)\). Thus \(G-N[v]\) has chromatic number at least \(k-1\). Applying induction to a \((k-1)\)-chromatic induced subgraph of it and adding the at least \(k\) vertices of \(N[v]\) gives the bound.
+
+Suppose \(0\le a\le k-2\). Apply the lemma successively \(a\) times. After deleting \(j<a\) independent pairs the remaining graph is nonbipartite, since otherwise we could color \(G\) with at most \(j+2\le k-1\) colors. Each deletion decreases the clique partition number by at least one. The deleted pairs and a minimum clique partition of the remaining graph give the desired partition.
+
+For \(a=k-1\), take a proper \(k\)-coloring and use its \(k-1\) largest classes as independent sets. It suffices to cover the smallest class by at most \(m-k+1\) singletons. If \(n>2k\), then
+\[
+ \left\lceil\frac n2\right\rceil-\left\lfloor\frac nk\right\rfloor
+ \ge\frac{n(k-2)}{2k}>k-2.
+\]
+Since the left side is an integer and \(m\ge\lceil n/2\rceil\), this gives \(\lfloor n/k\rfloor\le m-k+1\). The order bound gives \(n>2k\) for all \(k\ge4\). For \(k=3\) only \(n=5,6\) remain. The inequality holds for \(n=5\). For \(n=6\) the graph contains an induced 5-cycle, since it is nonbipartite and triangle-free. The sixth vertex has at most two neighbors on the cycle. Delete one such neighbor if there is one, and otherwise any cycle vertex. The remaining graph consists of a path and a vertex with at most one neighbor on the path. Its bipartition, together with the deleted vertex as a singleton clique, suffices since \(m\ge3\).
+
+Finally, for \(a\ge k\) a proper \(k\)-coloring suffices. This proves the theorem. \hfill\(\square\)
+
+\section{The Bipartite Case}
+
+For completeness we recall the bipartite case of Johnson and Krumpelman~\cite{ref1,ref2}. A connected bipartite graph of diameter two is complete bipartite, since nonadjacent vertices in opposite parts have distance at least three. For \(K_{p,q}\) with \(1\le p\le q\) and \(q\ge2\), we have \(B_1=\theta=q\). When \(p<q\), a partition with one independent set and \(q-1\) cliques is obtained by taking the larger part and using singletons for the other part. With no independent class we use a minimum clique partition, and with two or more we use the bipartition. Hence \(\widehat\chi=q\).
+
+For \(p=q\), one independent class leaves an entire part uncovered, requiring at least \(q\) cliques. With \(q+1\) classes the same constructions work. Consequently the balanced complete bipartite graphs are exactly the connected triangle-free graphs of diameter two for which \(B_1\ne\widehat\chi\), and the gap is one.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.5556/j.tkjm.52.2021.3430}{doi:10.5556/j.tkjm.52.2021.3430}.
+\bibitem{ref2} \url{https://journals.math.tku.edu.tw/index.php/TKJM/article/download/3430/1235/9398}.
+\end{thebibliography}
+\end{document}

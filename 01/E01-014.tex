@@ -1,0 +1,134 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Multisource Invasion on Conditioned Finite-Variance Trees}{Multisource Invasion on Conditioned Finite-Variance Trees}
+\paperabstract{Consider multisource invasion on a critical Bienaymé tree with finite positive offspring variance conditioned on its order. For a diverging number of uniform sources we prove that the largest component has vanishing relative order in \(L^2\). For a fixed number of sources we determine the joint limiting distribution of the relative component orders by its mixed moments.}{random tree, invasion process}
+
+\section{Conditioned Trees and the Two Regimes}
+
+In Section 4, Addario-Berry and Barrett~\cite{ref1} discuss multisource invasion on conditioned Bienaymé trees. Let the offspring distribution have mean one and finite positive variance \(\sigma^2\), and condition the tree on \(n\) vertices along admissible orders. Sample \(k\) sources uniformly without replacement. Independently, assign independent uniform weights on \([0,1]\) to the edges. Process the edges in increasing order of weight. Accept an edge unless each of the two components joined by the edge already contains a source. This is the equivalent Kruskal formulation in their Section 2.1. Write \(P_{n,i}\) for the final fraction of vertices in the component of source \(i\).
+
+\begin{theorem} If \(k\to\infty\) then \(\mathbb E\sum_i P_{n,i}^2\to0\), so the largest fraction vanishes in \(L^2\). For fixed \(k\ge2\) the fractions converge jointly in law to a universal vector \(P\) with positive coordinates summing to one. Each coordinate has one in its support, and the largest coordinate is nonconstant. For \(k=1\) the vector is identically \((1)\).\end{theorem}
+
+We use Aldous, \emph{The Continuum Random Tree III}, Theorem 23 with its periodicity remark and Lemma 21 and Corollary 22. Distances between a fixed number of uniform points, scaled by \(\sigma/\sqrt n\), converge with their reduced tree to those of the Brownian continuum random tree. Its mass measure has full support and no atoms. For \(h\ge2\) sampled leaves the unrooted labeled binary shape is uniform by rerooting invariance. Given this shape the \(2h-3\) segment lengths have density proportional to \(L e^{-L^2/2}\) for their sum \(L=L_h\). Thus lengths are exchangeable and \(L_h^2/2\) has the gamma distribution with shape \(h-1\) and rate one, by integration on the simplex.
+
+\section{Diverging Source Count}
+
+At each threshold an ordinary component of the edges already examined either contains no source and stays intact, or splits into pieces each containing one source. This follows inductively since rejection occurs only between two occupied pieces. For distinct vertices \(x,y\) choose nearest sources \(a,b\) independently of weights. If the maximum edge in the union of the three paths \([x,y],[x,a],[y,b]\) lies outside the last two paths, the ordinary components at its ends already contain sources when it is examined. Its rejection separates \(x,y\) permanently. Uniformity of its position gives
+
+\[   \Pr(x\leftrightarrow y\mid T_n,S)\le  \min\{1,(d(x,a)+d(y,b))/d(x,y)\},  \]
+
+where \(S\) is the source set. Indeed, each edge of the union is equally likely to have maximum weight. The union contains at least \(d(x,y)\) edges, of which at most \(d(x,a)+d(y,b)\) lie on one of the last two paths.
+
+For independent uniform \(x,y\), equality of the points has probability \(1/n\) and their scaled distance has a strictly positive limit in law. The scaled distance to the nearest source tends to zero in probability. Indeed, the distance to the nearest of the first \(m\) sources is an upper bound once \(k\ge m\). In the continuum limit, conditional on the tree and the test point, the probability that these \(m\) sources all miss a ball of mass \(b\) around the point is \((1-b)^m\). Full support gives \(b>0\) for every positive radius. Letting \(m\) tend to infinity proves the assertion. The bounded right side thus tends to zero in mean. The probability that the two points stay together equals \(\mathbb E\sum_i P_{n,i}^2\), which bounds the second moment of the maximum.
+
+\section{Mixed Moments for Fixed Source Count}
+
+Given nonnegative integers \(a_i\) with \(r=\sum a_i>0\), take \(r\) independent uniform test vertices, designating \(a_i\) for source \(i\). We claim that
+
+\[   \mathbb E\prod_i P_i^{a_i}  =\Pr(\text{all test leaves reach their designated sources})  \]
+
+in the following finite experiment. Draw a uniform unrooted binary tree on the \(k+r\) labeled leaves, order its edges uniformly at random and apply the same constrained Kruskal rule.
+
+Indeed, the sampled labels are distinct with probability tending to one. Remove branches outside their spanning tree, since they cannot supply a source. Suppress each unmarked degree-two chain and give its segment the maximum chain weight. Before this maximum is processed, each connected fragment touches at most one end, so earlier chain edges cannot be rejected. Only the maximum decides whether the two ends connect. Conditional on lengths \(m_j\) of the discrete chains the maxima \(W_j\) are independent, with
+
+\[   \Pr((1-W_j)\sqrt n/\sigma>t\mid m_j)=(1-t\sigma/\sqrt n)^{m_j}.  \]
+
+Hence in the limit, given the segment lengths \(l_j\), the gaps are independent exponentials of rates \(l_j\). Averaging over lengths given the shape makes the gaps exchangeable and ties have probability zero. Their reverse rank order is uniform. The indicated event on the discrete tree has probability \(\mathbb E\prod_iP_{n,i}^{a_i}\), proving moment convergence. Compactness of the simplex and polynomial approximation determine a unique weak limit.
+
+\section{Positivity and Nondegeneracy}
+
+Let \(\tau_n\) be the first ordinary connection threshold between any two sources. Then \(\sqrt n(1-\tau_n)=O_{\Pr}(1)\). Indeed, given \(\varepsilon>0\), choose \(\delta>0\) so small that the probability of a source pair at distance below \(\delta\sqrt n\) is at most \(\varepsilon\) for all sufficiently large \(n\). This is possible since the finitely many scaled distances have positive limits almost surely in the continuum model. On the complementary event, conditionally on the tree and sources, each path maximum is below \(1-A/\sqrt n\) with probability at most \((1-A/\sqrt n)^{\delta\sqrt n}\le e^{-A\delta}\). A union bound over the \(\binom k2\) pairs proves tightness. No edge is rejected before \(\tau_n\). Among \(r\) independent tests take the nearest to source \(i\). Its scaled distance tends to zero when first \(n\) and then \(r\) tend to infinity. For distance at most \(\eta\sqrt n\) the probability of a path edge above \(1-A/\sqrt n\) is at most \(A\eta\). Choosing \(A\) large, then \(\eta\) small and \(r\) large shows that the probability of no test reaching \(i\) vanishes in the successive limits. This gives \(\Pr(P_i=0)=\lim_r\mathbb E(1-P_i)^r=0\).
+
+At ordinary threshold \(1-a\sigma/\sqrt n\) for fixed \(a>0\), let \(Q_n\) be the fraction in the component of a uniform independent anchor. For \(r\) further tests all connecting paths must be retained, so
+
+\[   \mathbb E Q_n^r=\mathbb E(1-a\sigma/\sqrt n)^{N_r}\to \mathbb E e^{-aL_{r+1}},  \]
+
+where \(N_r\) counts their spanning edges with the anchor. Compact moment determinacy gives a limit \(Q(a)\). Since \(L_{r+1}\) diverges in probability the limit has no atom at one, while its mean \(\mathbb E e^{-aL_2}\) tends to one as \(a\downarrow0\). For any \(\varepsilon>0\) some \(a>0\) therefore gives positive mass in \((1-\varepsilon,1)\).
+
+Conditional on \(Q_n=q\), the probability that exactly source \(i\) belongs to the anchor component is \(q(n-nq)_{k-1}/(n-1)_{k-1}\), using falling factorials. This converges uniformly to \(q(1-q)^{k-1}\). Integrating against a continuous cutoff supported in the preceding interval gives a positive lower limit for the joint event. Then the entire ordinary component belongs to source \(i\) forever. By weak convergence on the closed interval \([1-\varepsilon,1]\), the limiting coordinate has positive probability there. All coordinates are positive and sum to one, so the maximum is strictly below one almost surely yet approaches it in support. This proves the stated nondegeneracy.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1214/23-aop1641}{doi:10.1214/23-aop1641}.
+\end{thebibliography}
+\end{document}

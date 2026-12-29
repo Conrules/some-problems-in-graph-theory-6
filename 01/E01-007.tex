@@ -1,0 +1,255 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Three Transition Windows for Identifying Sets of Vertices}{Three Transition Windows for Identifying Sets of Vertices}
+\paperabstract{For each fixed \(\ell\ge2\) we determine the three transition windows for the existence of an \(\ell\)-identifying code in \(G(n,p)\). The two sparse windows occur at \(n^2p=O(1)\) and \(np=\log n+(\ell-1)\log\log n+O(1)\). The dense window occurs at \(n(1-p)^\ell=\ell\log n+O(1)\). We give the limiting probabilities in all three windows.}{identifying set, random graph, transition window}
+
+\section{Introduction}
+
+Frieze, Martin, Moncel, Ruszinkó and Smyth~\cite{ref1,ref2,ref3} asked in Section 4 for the existence threshold for identifying codes in random graphs near the sparse and dense endpoints. Fix an integer \(\ell\ge2\), let \(G=G(n,p)\) and put \(q=1-p\). A set \(C\subseteq V(G)\) is an \(\ell\)-identifying code if the sets \(I(X,C)=C\cap\bigcup_{v\in X}N[v]\) are distinct for all \(X\subseteq V(G)\) of size at most \(\ell\), including the empty set. Distinct shadows remain distinct when vertices are added to \(C\). Thus a code exists if and only if \(V(G)\) is a code.
+
+Write \(P_n\) for the probability that a code exists, and put
+
+\[
+x_n=np-\log n-(\ell-1)\log\log n,\qquad y_n=nq^\ell-\ell\log n.
+\]
+
+\begin{theorem}
+The following limits hold.
+\end{theorem}
+
+\entry{If \(n^2p\to z\in[0,\infty)\), then \(P_n\to e^{-z/2}\).}
+
+\entry{If \(n^2p\to\infty\) and \(x_n\to-\infty\), then \(P_n\to0\).}
+
+\entry{If \(x_n\to x\in\mathbb R\), then \(P_n\to\exp(-e^{-x}/(\ell-1)!)\).}
+
+\entry{If \(x_n,y_n\to+\infty\), then \(P_n\to1\).}
+
+\entry{If \(y_n\to y\in\mathbb R\), then \(P_n\to e^{-\mu}(1+\mu)\), where \(\mu=e^{-y}/\ell!\).}
+
+\entry{If \(y_n\to-\infty\), then \(P_n\to0\).}
+
+These exhaust limiting regimes along subsequences, including $p=0$ or $p=1$ and sequences without a limit. More precisely, any subsequence admits a further subsequence in one of the listed cases by compactness of the extended real line for $n^{2}p,\allowbreak x_{n},\allowbreak y_{n}$ and the fact that finite transition parameters force $p$ close to their specific endpoint. No assertion of global convergence is made for an oscillating parameter sequence with different subsequential limits.
+
+\section{Deterministic Reductions and the Sparse Structure}
+
+If $G$ has a vertex $v$ with $1\le d(v)\le$ \ensuremath{\ell}$-1$, the distinct sets $N(v)$ and $N[v]$ have size $\le$ \ensuremath{\ell} and identical closed-neighborhood unions: $v$ belongs to $N[w]$ for any neighbor $w$, and each neighbor belongs to its own closed neighborhood, so $N[v]\subseteq$ Union$_{w\in N(v)} N[w]$. Thus the full vertex set is not an \ensuremath{\ell}-ID code, and no code exists. A degree-zero vertex does not give this obstruction.
+
+For the converse in sparse random graphs use the following deterministic criterion. Assume
+
+\entry{every two distinct vertices have at most two common open neighbors;}
+
+\entry{writing $L=\{v$: $d(v)\le 3$\ensuremath{\ell}\}, no vertex of $L$ belongs to a triangle or a four-cycle;}
+
+\entry{no two distinct vertices of $L$ are at graph distance at most two.}
+
+Under these assumptions, $G$ admits an \ensuremath{\ell}-ID code \textbf{if and only if} it has no vertex of degree $1,\allowbreak \ldots$,\ensuremath{\ell}$-1$.
+
+\emph{Proof.} Suppose two distinct $X,\allowbreak Y$ of size $\le$ \ensuremath{\ell} have equal closed-neighborhood unions. For any $v\in Y\setminus X$, the containment $N_{G}[v]\subseteq$ Union$_{x\in X}N_{G}[x]$ holds. Since $x\ne v$, the set $N(v)\cap N[x]$ has size $\le 3$ (two common neighbors and possibly $x$ itself). Therefore $d(v)\le 3$\ensuremath{\ell}, so $v\in L$. The same reasoning applies to every vertex of the symmetric difference, interchanging $X$ and Y. Choose any unique $v$ on a nonempty difference side, naming sides so $v\in Y\setminus X$. Every $x\in X\setminus Y$ is a different member of $L$, hence is at distance at least three from $v$, and $N(v)\cap N[x]=$empty. Thus only vertices of $X\cap Y$ cover $N(v)$. There are at most \ensuremath{\ell}$-1$ of these because $Y\setminus X$ is nonempty. For each such $x$, the absence of triangles and four-cycles through $v$ implies $|N(v)\cap N[x]|\le 1$: if $x$ is adjacent to $v$, an additional common neighbor creates a triangle; if $x$ is not adjacent to $v$, two common neighbors create a four-cycle. Hence $d(v)\le$ \ensuremath{\ell}$-1$. Also $d(v)>0$: an isolated $v\in Y\setminus X$ belongs to its own closed neighborhood and cannot belong to any $N[x],\allowbreak x\ne v$. This establishes the claimed obstruction and proves the converse.
+
+\section{Sparse Random-Graph Estimates}
+
+Let $p=O(\log  n/n)$ with $np\ge \log  n-O($log $\log  n$); in particular this includes the finite sparse window and all its upper tail through any fixed $C \log  n/n$. We show the three deterministic assumptions hold with probability tending to one, uniformly in this range (the constants in the $O$ terms can depend on \ensuremath{\ell} and $C$).
+
+Two vertices with at least three common neighbors yield five distinct vertices and six specified edges. The expected number of such patterns is $O(n^{5} p^{6})=O(\log ^{6} n/n)=o(1)$.
+
+For each fixed positive integer $D=3$\ensuremath{\ell} and every bounded integer $b$, the probability of Bin$(n-b,\allowbreak p)\le D$ is $O(n^{-1}(\log  n)^{K})$ for a fixed $K$ in this range: sum the $D+1$ binomial terms, use $(1-p)^{n-b-D}\le \exp (-np+O(p)),\allowbreak np=O(\log  n)$, and $\exp (-np)\le n^{-1} (\log  n)^{O(1)}$.
+
+To bound short cycles through low-degree vertices, choose a rooted cycle of length $r=3$ or 4 and require its $r$ edges, with at most $n^{r}$ choices. Condition on these edges. The root's edges to vertices outside the cycle are still independent Bernoulli$(p)$, so root low degree has conditional probability $O(n^{-1}$polylog$(n)$). The expected count is $O(n^{r} p^{r} n^{-1}$polylog$(n))=o(1$).
+
+To bound short paths between low vertices, take a simple path of length $r=1$ or 2, with at most $n^{r+1}$ ordered choices. Given its specified edges, the two endpoint edge sets to vertices outside the path are disjoint, hence independent; each endpoint degree $\le D$ has probability bounded by the same $O(n^{-1}$polylog$(n)$). The expected count is $O(n^{r+1}p^{r} n^{-2}$polylog$(n))=o(1$).
+
+These establish all three assumptions simultaneously. By \S 1 it follows that in this entire sparse region, existence of an \ensuremath{\ell}-ID code differs by an event of probability $o(1)$ from absence of degree $1,\allowbreak \ldots$,\ensuremath{\ell}$-1$.
+
+\subsection{Finite Sparse Window, and Upper Tail}
+
+Set $k=$\ensuremath{\ell}$-1\ge 1$ and suppose $np=\log  n+k$ log $\log  n+x+o(1),\allowbreak x$ fixed. For $j\le k$, binomial probabilities give
+
+\[
+n\Pr(d(v)=j)=(1+o(1))ne^{-np}\frac{(np)^j}{j!},
+\]
+
+so degrees $j<k$ vanish in probability and the expected number $Y_{k}$ of degree-$k$ vertices tends to $\theta =\exp (-x)/k$!.
+
+For completeness the factorial moments converge to those of Poisson$(\theta )$. Given any fixed $r$ distinct vertices, condition on their internal edges. If none exist, their external degrees are independent Bin$(n-r,\allowbreak p)$; the probability all equal $k$ is $(1+o(1))(\theta /n)^{r}$. The probability of at least one internal edge is $O_{r}(p)$, and conditionally the external degrees must be $\le k$ for all $r,$ a probability $O_{r}(n^{-r})$, independently across the $r$ vertices. Thus that contribution is negligible. Multiplying by the $(n)_{r}$ ordered $r$-tuples proves $E[(Y_{k})_{r}]\to \theta ^{r}$. Standard factorial-moment convergence to Poisson gives Pr$(Y_{k}=0)\to \exp (-\theta )$. Together with \S 1–2 this proves regime 3.
+
+If $x_{n}\to +\infty$ and $p\le C \log  n/n$, the expected number of vertices with degree $\le k$ tends to zero, from the same binomial estimate with $np\ge \log  n+k$ loglog $n+x_{n}$ and $np=O(\log  n)$. So the deterministic criterion proves existence with high probability in this upper sparse tail.
+
+\subsection{Below the Sparse Window, but Above the Ultrasparse Window}
+
+Suppose $n^{2}p\to \infty$ and $x_{n}\to -\infty$. Then $p=O(\log  n/n)$.
+
+If $np\le 0.4 \log  n$, the expected isolated-edge count $Z$ equals $\binom{n}{2} p (1-p)^{2(n-2)}$ and tends to infinity: if np$<1$ this is comparable to $n^{2}p$, and if $1\le np\le 0.4 \log  n$ it is at least a constant times $n^{0.2}$. Distinct pairs sharing an endpoint have nonpositive covariance; disjoint pairs' joint probability divided by the product of their probabilities is $(1-p)^{-4}=1+O(p)$. Hence Var $Z/(E Z)^{2}\le 1/E Z+O(p)\to 0$. An isolated edge entails a degree-one vertex and prevents an \ensuremath{\ell}-ID code.
+
+If $np\ge 0.4 \log  n$, use degree $k=$\ensuremath{\ell}$-1$ counts. The expected number tends to infinity by the formula of \S 2.1, since $np=\Theta (\log  n)$ and $x_{n}\to -\infty$. For distinct vertices $u,\allowbreak v$, let $a=$Pr(Bin$(n-2,\allowbreak p)=k),\allowbreak b=$Pr(Bin$(n-2,\allowbreak p)=k-1$). Given the edge uv, their other incident-edge sets are independent. Thus the covariance of indicators $[d(u)=k],[d(v)=k]$ is exactly $p(1-p)(a-b)^{2}$. In this range $b/a=k(1-p)/((n-1-k)p)=O(1/\log  n)$, and the marginal $(1-p)a+$pb is comparable to a. Relative covariance is $O(p)$, so the normalized variance again tends to zero. There is a degree-$k$ vertex with high probability, obstructing existence. The same uniform estimates handle sequences alternating between the two subranges. This proves regime 2.
+
+\subsection{Ultrasparse Window}
+
+If $n^{2}p\to z$ finite, the expected number of wedges (two incident edges) is $O(n^{3} p^{2})=o(1)$, so the graph is a matching with isolated vertices with high probability. A nonempty matching contains an isolated edge and cannot admit an \ensuremath{\ell}-ID code. The empty graph admits one (all $V$). The empty probability is $(1-p)^{\binom{n}{2}}\to \exp (-\frac{z}{2})$, including $z=0$. This proves regime 1.
+
+\section{Central Range Away from the Endpoints}
+
+It suffices to distinguish maximal pairs $X\subset Y$ with $|X|=$\ensuremath{\ell}$-1,|Y|=$\ensuremath{\ell}, or distinct pairs of \ensuremath{\ell}-sets. Indeed if a conflict exists one can enlarge both sets with common vertices while both are smaller than \ensuremath{\ell}; then either pad the smaller within the larger to size \ensuremath{\ell}$-1$ if nested, or to size \ensuremath{\ell} if incomparable by adding elements of the other set (distinctness preserved). Closed-neighborhood union equality is preserved. For the full code $V$, the empty set cannot collide with any nonempty set.
+
+For a vertex outside $X\cup Y$, its adjacency bits to tuple vertices are independent. With $\alpha =1-p$, the distinguish probability for a nested pair is $p \alpha ^{\ensuremath{\ell}-1}$; for two \ensuremath{\ell}-sets with $r\ge 1$ differing members each it is $2 \alpha ^{\ell}(1-\alpha ^{r})\ge 2p \alpha ^{\ell}$. When $p\le \frac{1}{2}$ this minimum is at least $p 2^{1-\ensuremath{\ell}}$. Hence for $p\in [C \log  n/n,\allowbreak \frac{1}{2}]$ with any fixed $C>$\ensuremath{\ell}$\cdot 2^{\ell}$, a direct union bound over at most $O_{\ensuremath{\ell}}(n^{2\ensuremath{\ell}})$ pairs, using at least $n-2$\ensuremath{\ell} independent external vertices, proves no conflicts with probability tending to one. This joins the upper sparse tail of \S 2 to the middle.
+
+For $p\ge \frac{1}{2}$ but $q=1-p$ bounded away from zero the same argument (each distinguish probability bounded below by a positive constant) gives existence with high probability. The remaining dense regime $p\to 1$ is handled next.
+
+\section{Dense Transition: Complement Common Neighborhoods}
+
+Write $H=$bar $G$, whose edge probability is $q=1-$p. For nonempty $X$,
+
+\[
+V\setminus I_G(X,V)=\bigcap_{x\in X}N_H(x)=:J(X).
+\]
+
+This uses the \textbf{open} neighborhoods of $H$ on the right because $N_{G}[x]$ includes $x$. In particular $J(X)$ contains no vertex of X. Thus full-code existence is precisely the distinctness of all these common neighborhoods, with $J($empty$)=V$ automatically distinct.
+
+For $\ensuremath{\ell}\ge 2$ and $q\to 0$ let $L=nq^{\ell}$. For a maximal nested pair $|X|=$\ensuremath{\ell}$-1,\allowbreak Y=X\cup \{v\}$, each external vertex distinguishes with probability $q^{\ensuremath{\ell}-1}(1-q)$. Therefore nested conflicts have expected count at most $O(n^{\ell}$ $\exp (-(n-$\ensuremath{\ell}$)q^{\ensuremath{\ell}-1}(1-q))$).
+
+For two distinct \ensuremath{\ell}-sets $X,\allowbreak Y$ with $r$ exclusive members each, $s=|X\cup Y|=$\ensuremath{\ell}$+r$, an external vertex is in precisely one of $J(X),\allowbreak J(Y)$ with probability $2q^{\ell}(1-q^{r})$. Hence the probability of external equality is
+
+\[
+(1-2q^\ell(1-q^r))^{n-s}.
+\]
+
+If the common intersection is both equal and nonempty, there must be a witness vertex $z$ adjacent in $H$ to every vertex of $X\cup Y$. Necessarily $z$ lies outside the union (self-loops absent). After choosing $z$, all other external vertices have independent edge sets to $X\cup Y$ and must fail to distinguish. Thus this stricter event has probability at most
+
+\[
+nq^s(1-2q^\ell(1-q^r))^{n-s-1}.
+\]
+
+\subsection{Finite Dense Window: All Conflicts Arise from Two Empty Intersections}
+
+Suppose $L=$\ensuremath{\ell} $\log  n+y+o(1)$ with $y$ fixed. Then $q=\Theta ((\log  n/n)^{1/\ensuremath{\ell}})\to 0$. We have $nq^{\ensuremath{\ell}+1}=$Lq$=o(1)$ and $n q^{2\ensuremath{\ell}}=o(1)$. Nested conflicts vanish, since $n q^{\ensuremath{\ell}-1}(1-q)=(1-o(1))L/q\gg \log  n$. Uniformly for $r=1,\allowbreak \ldots$,\ensuremath{\ell}, the above external equality factor with exponent $n-s-1$ equals
+
+\[
+\exp(-2L+o(1))=O_y(n^{-2\ell}).
+\]
+
+There are $O_{\ensuremath{\ell}}(n^{\ensuremath{\ell}+r})$ pairs of union size \ensuremath{\ell}$+r$. Hence the expected count of equal nonempty common neighborhoods is at most a fixed multiple of
+
+\[
+\sum_{r=1}^{\ell}n^{\ell+r}\cdot nq^{\ell+r}\cdot n^{-2\ell}=\sum_{r=1}^\ell n^{r-\ell}Lq^r=o(1).
+\]
+
+By maximal-pair reduction, the only possible conflicts with probability $1-o(1)$ are therefore two distinct \ensuremath{\ell}-sets $X,\allowbreak Y$ both with empty J. Conversely any two such empty intersections immediately obstruct existence.
+
+Let $Z$ count \ensuremath{\ell}-sets with empty J. For a given \ensuremath{\ell}-set,
+
+\[
+\Pr(J(X)=\varnothing)=(1-q^\ell)^{n-\ell},
+\]
+
+because vertices of $X$ cannot be common neighbors. Thus $E Z\to \mu =\exp (-y)/$\ensuremath{\ell}!.
+
+We again prove Poisson convergence by factorial moments. Fix any $r$ distinct \ensuremath{\ell}-sets $X_{1},\allowbreak \ldots ,\allowbreak X_{r}$ and let $U$ be their union, of bounded size at most $r$ \ensuremath{\ell}. An external vertex is a common neighbor of an individual $X_{i}$ with probability $q^{\ell}$, and for any pair of distinct sets the joint probability is $q^{|X_{i}\cup X_{j}|}\le q^{\ensuremath{\ell}+1}$. Bonferroni therefore gives probability $1-r q^{\ell}+O_{r}(q^{\ensuremath{\ell}+1})$ that this vertex is not a common neighbor of any of the sets. Independence across external vertices implies joint external avoidance probability
+
+\[
+(1-rq^\ell+O_r(q^{\ell+1}))^{n-|U|}=\exp(-rL+o(1))=n^{-r\ell}\exp(-ry)(1+o(1)).
+\]
+
+Uniformity holds even if the sets overlap. Vertices inside $U$ could also be common neighbors of some $X_{i}$ not containing them, but the union bound gives probability $O_{r,\allowbreak \ensuremath{\ell}}(q^{\ell})=o(1$) of any such witness, independently of edges from $U$ to its outside. Thus the same asymptotic is valid for all $J(X_{i})$ empty. There are \((\binom{n}{\ell})_r\) ordered choices of distinct sets, asymptotic to \(n^{r\ell}/(\ell!)^r\). It follows $E[(Z)_{r}]\to \mu ^{r}$ and $Z$ tends to Poisson$(\mu )$.
+
+Existence of a full \ensuremath{\ell}-ID code differs by probability $o(1)$ from $Z\le 1$ by the preceding exclusion of all other conflicts. Therefore the limiting probability is $\exp (-\mu )(1+\mu )$, proving regime 5.
+
+\subsection{Below Dense Edge Density (q Above its Critical Scale)}
+
+Suppose $y_{n}=L-$\ensuremath{\ell} $\log  n\to +\infty$ and $q\to 0$. Nested conflicts vanish as before. If $L\ge$ (\ensuremath{\ell}$+1)\log  n$, the total same-size conflict union bound is at most $O(n^{2\ensuremath{\ell}} \exp (-2(1-o(1))L))=o(1)$, since $g_{r}\ge 2q^{\ell}(1-q)$ and $q=o(1)$. If \ensuremath{\ell} $\log  n+\omega (1)\le L<($\ensuremath{\ell}$+1)\log  n$ then $nq^{\ensuremath{\ell}+1}=o(1),\allowbreak n q^{2\ensuremath{\ell}}=o(1)$ uniformly, so the external equality factor is $\exp (-2L+o(1))$, giving $n^{2\ensuremath{\ell}} \exp (-2L+o(1))\to 0$. This proves dense-side existence and completes regime 4 with \S\S 2–3.
+
+\subsection{Above Dense Edge Density (q Below its Critical Scale)}
+
+Suppose $y_{n}\to -\infty$. Then $q\to 0,\allowbreak L\le$ \ensuremath{\ell} $\log  n$ for large $n$ and $E Z=(1+o(1)) n^{\ell}$ $\exp (-L)/$\ensuremath{\ell}!$\to \infty$. Here $n q^{\ensuremath{\ell}+1}=o(1)$ and $n q^{2\ensuremath{\ell}}=o(1)$ still hold, even when $L$ stays bounded. The $r=2$ calculation of \S 4.1 gives, uniformly over all distinct \ensuremath{\ell}-sets, joint empty probability $(1+o(1)) \exp (-2L)$, including $q=0$ by direct interpretation. Therefore $E[(Z)_{2}]/(E Z)^{2}\to 1$, Var $Z/(E Z)^{2}\to 0$, and $Z\ge 2$ with probability tending to one. This obstructs any code, proving regime 6.
+
+\section{A Qualification Concerning Proposition 9}
+
+The version of Proposition 9 attributed to the 2007 article in the source notes gives the upper boundary $p\le 1-((\log  n+\varepsilon$ log $\log  n)/n)^{1/\ensuremath{\ell}}$. The formula in this form fails for every $\ensuremath{\ell}\ge 2$: choose a constant $c$ strictly between 1 and \ensuremath{\ell} and $q=(c \log  n/n)^{1/\ensuremath{\ell}}$; it satisfies the displayed condition for all large $n$, and the lower-bound requirement on $p$ too, yet $y_{n}=(c-$\ensuremath{\ell}$)\log  n\to -\infty$. By \S 4.3 no \ensuremath{\ell}-ID code exists with high probability. The corrected scale has the \ensuremath{\ell} factor in the leading term, and the critical window here specifies the exact limiting law. This may be an arithmetic or typographical oversight; we make no assertion about the authors' intention. Their own displayed pair-count exponent contains $n^{2\ensuremath{\ell}} \exp (-2pnq^{\ell}$), consistent with the \ensuremath{\ell} factor. The sparse side of their threshold has also been sharpened to the exact min-positive-degree window.
+
+The counterexample concerns the displayed formula. The precise typesetting in the version of record should be checked before attributing the discrepancy to the published text.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.disc.2006.07.041}{doi:10.1016/j.disc.2006.07.041}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S0012365X06006406}.
+\bibitem{ref3} \url{https://www.math.cmu.edu/~af1p/Texfiles/VIcode.pdf}.
+\end{thebibliography}
+\end{document}

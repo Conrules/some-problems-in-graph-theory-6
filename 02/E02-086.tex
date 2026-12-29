@@ -1,0 +1,143 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Forcing Ordinary Chromatic Number in Random Graphs}{Forcing Ordinary Chromatic Number in Random Graphs}
+\paperabstract{Let \(p\) and \(q=1-p\) both be \(n^{-o(1)}\). With high probability every subgraph of \(G(n,p)\) having the same chromatic number retains at least a proportion \(1/(1+\sqrt q)-o(1)\) of the edges. In particular the lower bound is \(2-\sqrt2-o(1)\) for \(p=1/2\).}{random graph, chromatic number}
+
+\section{Edge Forcing}
+
+Following {McDiarmid, pp. 130–131}~\cite{ref1}, define \(f_\chi^E(G)\) as the fewest edges of a subgraph \(H\subseteq G\) with \(\chi(H)=\chi(G)\), for ordinary vertex coloring. Equivalently, one may minimize over spanning subgraphs, since adjoining isolated vertices to a nonempty graph does not change its chromatic number.
+
+\begin{theorem}
+Suppose \(G\sim G(n,p)\) with \(p,q=1-p\) both \(n^{-o(1)}\). With high probability
+\[   f_\chi^E(G)/|E(G)|\ge 1/(1+\sqrt q)-o(1).  \]
+\end{theorem}
+
+In particular the fraction is at least \(2-\sqrt2-o(1)\) for \(p=1/2\).
+
+Put \(b=1/q\), \(L=\log_b n\). Then \(L\to\infty\) and \(L=n^{o(1)}\). We establish properties of the ambient graph simultaneously for all relevant vertex subsets, allowing \(H\) to be chosen after observing \(G\).
+
+\section{Uniform Estimates for Independent Sets}
+
+Write \(X_{k,W}\) for the number of independent \(k\)-sets in \(G[W]\), of mean \(\mu=\binom wk q^{\binom k2}\) for \(w=|W|\). For fixed \(1/2<\beta<1\) and \(0<\gamma<2\beta\), take \(k=\lfloor\gamma L\rfloor\). With high probability \(X_{k,W}\ge\mu/2\) for every \(w\ge n^\beta\). The same holds for \(w\ge c n\) and fixed \(c>0,\ \gamma<2\).
+
+Indeed, two distinct indicators share edge variables only on overlaps of at least two. Denoting their ordered dependent joint sum by \(\Delta\), the intersection distribution yields
+
+\[   (\mu+\Delta)/\mu^2\le\sum_{i=2}^k(2k^2/w)^i b^{i(i-1)/2}.  \]
+
+The log summand is convex. The first term is \(w^{-2}n^{o(1)}\) and the last at most \(\exp(-(\beta-\gamma/2-o(1))k\ln n)\), taking \(\beta=1\) for linear size. Thus Janson's lower-tail inequality gives failure at most \(\exp(-n^{2\beta-o(1)})\), sufficient for the union over all subsets. Also the first moment for \(k=\lceil(2+\eta)L\rceil\), fixed \(\eta>0\), gives \(\chi(G)\ge(1/2-o(1))n/L\) with high probability.
+
+For \(\alpha=1/10,\ k=\lfloor\alpha L\rfloor\), we also need \(X_{k,U}\le(1+o(1))\binom uk q^{\binom k2}\) uniformly over \(u=|U|\ge c n\). Put \(M=\lceil n^{3/5}\rceil,\ \zeta=n^{-1/50}\). For any \(X,Y\) of size at least \(M\), count ordered complement edges from \(X\) to \(Y\). Each independent edge has weight at most two, with squared weights summing to at most \(2|X||Y|\). Hoeffding's inequality bounds the probability of exceeding \(q(1+\zeta)|X||Y|\) by \(\exp(-q^2\zeta^2|X||Y|)\), summable even over \(4^n\) pairs. Thus every \(W\) of size at least \(M\) has fewer than \(M\) vertices with complement degree into \(W\) above \(q(1+\zeta)|W|\).
+
+Count ordered independent tuples by successive choices. Maintain a superset \(W\) of the actual available vertices of size \(\lfloor u a^g\rfloor\), where \(a=q(1+2\zeta)<1\) eventually and \(g\) counts choices of degree at most the displayed threshold. Start with \(W=U\). After each such choice the true candidates lie in its complement neighborhood in \(W\), so enlarge them deterministically to the new prescribed size. For an exceptional choice keep \(W\) unchanged. The superset always has size at least \(\lfloor u q^k\rfloor\gg M\).
+
+For a given pattern with \(j\) exceptions compare the branching product with \(u^k a^{\binom k2}\). Each ordinary factor increases by at most \(a^{-j}\) relative to this product and each exceptional one has ratio at most \(M/(ua^k)\). Thus the ratio is at most \(((M/u)a^{-2k})^j\le(Cn^{-1/5})^j\). Summing patterns gives at most \((1+Cn^{-1/5})^k=1+o(1)\). Dividing by \(k!\), using \(k^2/u=o(1)\) and \(\zeta k^2=o(1)\), proves the upper estimate.
+
+\section{Enlarging Color Classes}
+
+Fix \(0<\varepsilon<1/4\), write \(t=1/(1+\sqrt q)\), and suppose \(|E(H)|\le pn^2(t-\varepsilon)/2\). Restore any missing vertices as isolated. Until \(\rho n\) vertices have been removed, where \(\rho=\varepsilon/16\), the remaining \(U\) has average degree in \(H[U]\) at most \(pu(t-\varepsilon/2)\). Thus at least \(\varepsilon u/4\) vertices have degree at most \(pu(t-\varepsilon/4)\). Their nonneighbors \(W_v\) in \(U\setminus\{v\}\) satisfy
+
+\[   |W_v|/u\ge\sqrt q+p\varepsilon/4-1/u,\qquad  \binom{|W_v|}{k}/\binom uk\ge(\sqrt q+p\varepsilon/8)^k ,  \]
+
+since \(k/u=o(p)\). These sets are uniformly linear in size. Count pairs of such \(v\) and independent \(G\)-sets \(S\subseteq W_v\) of size \(k=\lfloor\alpha L\rfloor\). The uniform lower estimate in each \(W_v\) and the upper estimate in \(U\) give some \(S\) with at least \(c_\varepsilon u(\sqrt q+p\varepsilon/8)^k\) common \(H\)-nonneighbors outside \(S\).
+
+For \(\theta=\varepsilon/32\) and \(x=-\ln q\),
+
+\[   q^{1/2-\theta}-\sqrt q\le\theta x e^{-x/4}\le4\theta(1-q),  \]
+
+using \(1-e^{-x}\ge x/(1+x)\) and \((1+x)e^{-x/4}\le4\). Hence there are at least \(n^\beta\) common nonneighbors for \(\beta=1-\alpha/2+\alpha\theta/2\). Among them take a \(G\)-independent set of size \(\lfloor(2-\alpha+\alpha\theta/2)L\rfloor\), possible since its coefficient is below \(2\beta\). Its union with \(S\) is \(H\)-independent and contains \(\lfloor(2+\alpha\theta/4)L\rfloor\) vertices for one color.
+
+\section{Completing the Coloring}
+
+Repeat until at least \(\rho n\) vertices have been colored. Choose \(\delta>0\) small enough that
+
+\[   \rho/(2+\alpha\theta/4)+(1-\rho)/(2-\delta)<1/2.  \]
+
+Then choose \(\beta'<1\) with \(2\beta'>2-\delta\). Greedily remove \(G\)-independent classes of size \(\lfloor(2-\delta)L\rfloor\) while at least \(n^{\beta'}\) points remain, and color the rest individually. The color count is at most the displayed left side times \(n/L\), plus \(o(n/L)\). This is less than \(\chi(G)\), uniformly excluding all proposed \(H\). Since \(|E(G)|\sim pn^2/2\) in probability, the theorem follows by arbitrariness of \(\varepsilon\).
+
+The same last greedy step alone colors every induced subgraph on at most \((1-\varepsilon)n\) vertices below \(\chi(G)\) by taking \(\delta<2\varepsilon\). Consequently the minimum vertex count of a chromatic-number-preserving subgraph is also asymptotic to \(n\).
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/0166-218X(83)90022-7}{doi:10.1016/0166-218X(83)90022-7}.
+\end{thebibliography}
+\end{document}

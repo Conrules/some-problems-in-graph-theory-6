@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Unrestricted Minimum Pairs with Equal Distance-Degree Sequences}{Unrestricted Minimum Pairs with Equal Distance-Degree Sequences}
+\paperabstract{We classify the smallest pairs of nonisomorphic trees and of nonisomorphic unicyclic graphs having equal distance-degree sequences. There are two pairs of trees at order eighteen and four pairs of unicyclic graphs at order fourteen. In each class exactly one of the pairs has maximum degree five.}{distance-degree sequence, graph reconstruction}
+
+\section{The Unrestricted Problem}
+
+Gargano and Quintas asked for the minimum orders of connected nonisomorphic pairs with equal distance-degree sequences for prescribed cycle rank. We use {Huilgol, Problem 5}~\cite{ref1} for the formulation. At each vertex record the number of vertices at each successive distance. Retain the multiset of rows, including multiplicities. Neither degree nor diameter is prescribed. Examples of trees of order eighteen and unicyclic graphs of order fourteen were already known. The {earlier literature}~\cite{ref2} also records minimality for trees. We give the full collision counts with no degree restriction.
+
+\section{Finite Proof}
+
+Generate rooted tree types by increasing order. The unique code of a rooted tree is the nondecreasing list of codes of the rooted trees below the root. Generate all multisets whose sizes sum to one less than the required order. Induction shows that this is exhaustive without repetitions.
+
+For a free tree of order $n$ either the centroid is unique, in which case every branch has order strictly below half the total, or there is a central edge separating equal halves. In the latter case take an unordered pair of rooted types of order \(n/2\). Thus the two cases are disjoint and exhaustive. For a unicyclic graph take a sequence of at least three rooted trees and join their roots cyclically. Retain only the lexicographically least sequence over rotations and reversals. The unique cycle must be preserved by every isomorphism, so this again gives each type once. For trees of order at most eighteen the centroid branches have order at most nine. In a unicyclic graph of order at most fourteen the cycle has at least three vertices, so a rooted tree attached at a cycle vertex, including the root, has order at most \(14-2=12\).
+
+Compute all distance rows by breadth-first search and sort them lexicographically. With each new graph add the previous multiplicity of its complete sorted tuple to the number of pairs, then increment that multiplicity. The maximum degree is recoverable from the first nontrivial layer. This gives the following final counts. Every earlier pair count is zero.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright\arraybackslash}p{0.1284\linewidth}>{\raggedright\arraybackslash}p{0.0939\linewidth}>{\raggedright\arraybackslash}p{0.0939\linewidth}>{\raggedright\arraybackslash}p{0.2819\linewidth}>{\raggedright\arraybackslash}p{0.2819\linewidth}}\toprule
+Class & Order & Types & Pairs of maximum degree 4 & Pairs of maximum degree 5\\\midrule\endhead
+Trees & 17 & 48629 & 0 & 0\\
+Trees & 18 & 123867 & 1 & 1\\
+Unicyclic & 13 & 13999 & 0 & 0\\
+Unicyclic & 14 & 39260 & 3 & 1\\
+\bottomrule\end{longtable}}
+
+There are no other pairs at these orders. The supplementary material includes the enumeration, explicit edge lists and a second count obtained by adjoining leaves and identifying isomorphic graphs at each order. Removing a leaf preserves the class until one reaches a singleton or a cycle, proving coverage by that alternative generation.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1155/2014/358792}{doi:10.1155/2014/358792}.
+\bibitem{ref2} \url{https://match.pmf.kg.ac.rs/electronic_versions/Match70/n1/match70n1_239-258.pdf}.
+\end{thebibliography}
+\end{document}

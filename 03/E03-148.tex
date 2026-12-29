@@ -1,0 +1,131 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Equal Dual Multisets without Two-Isomorphism}{Equal Dual Multisets without Two-Isomorphism}
+\paperabstract{For every \(n\ge15\) we construct two graphs of order \(n\) with identical multisets of dual graphs over their minimum orientable strong embeddings. The two graphs have different numbers of cycles of length six and hence are not 2-isomorphic. This disproves Conjecture 1 of Hod, Huang, Kempton and Yau.}{graph duality, two-isomorphism}
+
+\section{The Pair}
+
+Conjecture 1 of Hod, Huang, Kempton and Yau, {Strong Embeddings and 2-Isomorphism}~\cite{ref1}, proposes in particular that a dual-preserving bijection of all minimum orientable strong embeddings implies cycle equivalence. We disprove this implication.
+
+On vertices 0 through 13 take the cubic graph $B$ with edges
+
+\listingline{0-2 0-5 0-12 1-2 1-4 1-6 2-10}
+
+\listingline{3-8 3-10 3-11 4-7 4-8 5-6 5-9}
+
+\listingline{6-7 7-13 8-13 9-11 9-12 10-13 11-12}
+
+Write \(e=\{2,10\}\) and \(f=\{3,11\}\). Subdivide respectively $e$ and $f$ with $t$ new vertices for any positive $t$. Both graphs are 2-connected. To check this, delete each of the \(1+14+\binom{14}{2}=106\) sets of at most two vertices of \(B\). Breadth-first search reaches every surviving vertex in each case, so \(B\) is 3-connected. Subdividing an edge of a $2$-connected graph preserves 2-connectivity. Extending an injective map on vertices in increasing order to every unused vertex agreeing in adjacency and nonadjacency with earlier images gives one complete map. Hence $B$ and both subdivisions have trivial automorphism groups, by suppressing the unique path through degree-two vertices.
+
+Neither edge belongs to a cycle of length below six. Extending simple paths from the specified directed edge until the first return by step six gives the following tails after the first two vertices for \(e\).
+\[
+ (3,8,4,1),\quad(3,11,12,0),\quad(13,7,4,1),\quad(13,7,6,1),\quad(13,8,4,1).
+\]
+For \(f\) the only tail is \((12,0,2,10)\). Subdivision therefore removes five versus one six-cycles and adds none. A circuit-preserving edge bijection is impossible.
+
+\section{All Minimum Embeddings}
+
+Encode cyclic neighbor orders by either ascending order or its reverse, using bit $v$ to reverse the order at $v$. Set bit zero to zero to quotient by simultaneous reversal. For each of 8192 choices partition directed edges into cycles under
+
+\[  (u,v)\longmapsto(v,{\rm successor}_{v}(u)).  \]
+
+Retain the choice precisely if each orbit has distinct first coordinates. Indeed these are the boundary walks obtained by gluing edge bands to oriented vertex discs and capping each boundary, and simplicity is exactly the strong condition. Conversely every orientable embedding gives these local rotations.
+
+The census gives one choice with five faces and eleven with seven, with no other survivors. Euler's formula \(2-2g=F-7\) gives minimum genus one. Here is the entire seven-face check. Number the orbits from zero in order of least directed edge. For each mask the two incident face numbers for $e$ agree as an unordered pair with those for $f$.
+
+\[
+ \begin{array}{c|cccccc}
+ \text{Mask}&2310&2372&2454&3342&3404&3486\\
+ \text{Face pair}&\{0,4\}&\{0,3\}&\{0,4\}&\{0,4\}&\{0,3\}&\{0,3\}\\ \hline
+ \text{Mask}&10390&11278&11340&11422&11484&\\
+ \text{Face pair}&\{0,4\}&\{0,4\}&\{0,3\}&\{0,4\}&\{0,3\}&
+ \end{array}
+\]
+
+A subdivision vertex has unique cyclic order. Each old directed traversal becomes traversal of the entire path, preserving simplicity in both directions and preserving the number of faces and genus. The common rotation now pairs all minimum embeddings. In either dual it adds exactly $t$ parallel edges between the displayed faces. Including mirror rotations separately merely doubles the pairing. This proves the counterexample at every order at least fifteen.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.4310/ICCM.2016.v4.n2.a3}{doi:10.4310/ICCM.2016.v4.n2.a3}.
+\end{thebibliography}
+\end{document}

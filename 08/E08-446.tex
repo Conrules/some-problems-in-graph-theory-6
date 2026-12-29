@@ -1,0 +1,108 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Minimum Bipartite Four-Leaf Roots of Triangle-Free Graphs}{Minimum Bipartite Four-Leaf Roots of Triangle-Free Graphs}
+\paperabstract{A matching-cut formula gives the minimum root order for triangle-free inputs and establishes NP-completeness of the decision problem.}{leaf root, triangle-free graph}
+
+\section{Introduction}
+
+A bipartite four-leaf root of a graph \(G\) is a bipartite graph \(H\) whose leaves are in bijection with \(V(G)\), with two vertices adjacent in \(G\) if and only if the corresponding leaves are at distance at most four in \(H\). Brandstädt and Le~\cite{ref1} asked for the complexity of deciding whether such a root exists with at most \(\ell\) vertices. We prove NP-completeness even for triangle-free inputs.
+
+Let \(\mu(G)\) be the maximum number of crossing edges in a cut whose crossing edges form a matching, allowing the empty cut. For a connected triangle-free graph \(G\) of order \(n\ge3\) and size \(m\), we show that the minimum order of a bipartite four-leaf root is \(2n+m-\mu(G)\).
+
+Write \(x_v\) for the leaf representing \(v\) and \(s_v\) for its support. The leaves must be in one component, so none of the supports is a leaf. Two leaves sharing a support would be adjacent twins, and connectivity would force a triangle through a third vertex. Thus the supports are distinct. Color the vertices of \(G\) by the bipartition colors of their supports. Two leaves have distance \(2+d_H(s_u,s_v)\). Hence adjacency across colors corresponds to a support edge, and adjacency within a color corresponds to a common support neighbor. No support can have two support neighbors, for these would give a triangle. The cut is a matching \(M\). A common neighbor witnessing an edge within a color can be neither a leaf nor a support, the latter again by triangle-freeness. A witness cannot serve two edges since the supports adjacent to it induce a clique in the leaf power. This requires at least \(m-|M|\) additional vertices.
+
+Conversely take a maximum such cut, attach one leaf to each support, join the supports of crossing edges directly and subdivide each remaining edge once with its own new vertex. This graph is bipartite and the only leaves are the intended ones. A support cannot be the middle of a two-edge path between supports since the crossing edges are a matching. The only remaining common neighbors are the designated subdivision vertices, so the distance test gives exactly \(G\). This attains the lower bound.
+
+\section{Complexity}
+
+Even for arbitrary inputs there is a polynomial-size root. For the nonisolated part use one support per vertex, a private leaf and one subdivision per edge. For each isolated vertex use a separate four-cycle with one pendant leaf. This uses at most \(5n+m\) vertices. Thus whenever the answer is yes, a root of size at most \(\min(\ell,5n+m)\) suffices. Its bipartition, leaf bijection and distances can be verified in polynomial time.
+
+For connected bipartite inputs set \(\ell=2n+m-1\). The formula gives a yes answer exactly when there is a matching cut with both shores nonempty. The latter problem is NP-complete even under a fixed diameter restriction by {Le and Le}~\cite{ref2}. This proves NP-completeness. On connected bipartite inputs of even order the threshold \(2n+m-n/2\) instead tests whether a cut is a perfect matching. By {Le and Telle}~\cite{ref3} this also gives hardness for maximum degree three and arbitrarily large prescribed girth. Odd orders can be mapped to the fixed no instance \(P_3,\ell=1\). The degree and girth restrictions concern the input graph.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.researchgate.net/publication/223514991_Simplicial_Powers_of_Graphs}.
+\bibitem{ref2} \href{https://doi.org/10.1016/j.tcs.2018.10.029}{doi:10.1016/j.tcs.2018.10.029}.
+\bibitem{ref3} \href{https://doi.org/10.1016/j.tcs.2022.07.035}{doi:10.1016/j.tcs.2022.07.035}.
+\end{thebibliography}
+\end{document}

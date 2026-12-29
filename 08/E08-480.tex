@@ -1,0 +1,180 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Parallel Simulation of a Greedy Plane-Sweep Triangulation}{Parallel Simulation of a Greedy Plane-Sweep Triangulation}
+\paperabstract{For a simple polygon the specified greedy triangulation can be computed in $N$C. The algorithm also handles a fixed number of holes.}{plane sweep, triangulation, parallel complexity}
+
+\section{Introduction}
+
+Atallah, Callahan and Goodrich~\cite{ref1} considered the triangulation obtained by sweeping a polygonal domain from top to bottom. On reaching a vertex one inserts all admissible incident diagonals that do not cross earlier diagonals. They proved P-completeness for domains with holes and asked whether a polygon without holes admits an NC algorithm. The same question appears as Problem $B$.6.2 of Greenlaw, Hoover and Ruzzo~\cite{ref2,ref3}.
+
+\textbf{Theorem.} For every fixed integer \(h\ge0\), a deterministic uniform NC algorithm computes the prescribed sweep triangulation of any polygonal domain with at most \(h\) holes. The algorithm works with any total order of the vertices, resolving ties one vertex at a time, and more generally with any prescribed order of the candidate diagonals.
+
+Coordinates can be binary rational numbers (with bit lengths included in input size); all geometry uses exact rational predicates in $N$C. In a real-arithmetic model use the corresponding exact comparisons/determinants. The domain is a usual polygon with disjoint simple boundary cycles (one outer, $h$ inner), positive area, no touching distinct boundary cycles, no repeated vertices along a cycle except closure. Consecutive collinear vertices are allowed. A diagonal is a segment joining distinct boundary vertices, not a boundary edge, with its open segment strictly inside the domain. Thus it cannot contain another boundary vertex in its interior or overlap a boundary segment. This is the usual proper-diagonal convention necessary for a triangulation. For non-general-position sweep heights fix a total tie order (e.g. $x$-coordinate and input index); the original general-position instances need no tie convention. A simultaneous unspecified tie rule is not treated as a distinct deterministic algorithm.
+
+The exponent in the work bound depends on \(h\). For \(h=0\), lexicographic weights reduce the problem to an additive interval recurrence of the type treated by Rytter~\cite{ref4}, whose Theorem 1 and Corollary 1.2 give an NC algorithm for such recurrences and for optimal triangulation. We use weights of polynomial bit length. For fixed positive \(h\), we first reduce the problem by cutting along a tree and ordering the resulting chords. The weighted grammar argument below uses Rytter’s treatment of partial computations with a gap.
+
+\section{Greedy Output is a Maximum-Weight Noncrossing Set}
+
+Let $D$ be the set of valid proper diagonals, computable independently for every pair of vertices. Two such segments that share a boundary endpoint do not cross in their open interiors: if collinear in the same direction, the farther would contain the nearer endpoint, contradicting strict interior. Otherwise they meet only at that endpoint. Two diagonals without common endpoints can have only a proper transverse interior crossing or be disjoint, since an endpoint of one is a boundary vertex and cannot be interior to the other.
+
+Order the diagonals $e1,\allowbreak \cdots$,eM by the time their earlier endpoint is encountered in the sweep, breaking ties arbitrarily among diagonals with that earlier endpoint (they are mutually noncrossing). A later encounter of the other endpoint changes nothing: a diagonal already inserted remains, and one rejected earlier was blocked by a previously inserted diagonal which is permanent. Thus the sweep output is exactly the greedy algorithm on this ordered list: insert an edge if and only if it crosses none previously selected. Diagonal validity (strict interior) is checked against the given domain before this test, not against a different domain at later times. A diagonal not crossing selected diagonals lies entirely within one current face except endpoints, so is geometrically legal.
+
+Give $e_{j}$ the weight $2^{M-j}$. In the family of pairwise-noncrossing subsets, the greedy set is the unique maximum total weight set. Indeed weights are superincreasing, so total weights compare exactly by the earliest differing edge in their characteristic vectors. Suppose an alternative feasible subset is better, and consider its earliest differing $e_{j}$. The alternative selects $e_{j}$ but greedy did not, so some earlier greedy edge crosses it, and the alternative also selected that earlier edge. Contradiction. Conversely all sets have distinct binary weights. Since $M\le n(n-1)/2$, weights have polynomial bit length, despite their large numerical values.
+
+The maximal feasible set is a triangulation of the domain, as is also part of the original sweep specification. To justify without an assumption of general position, use the classical fact that a planar straight-line graph (PSLG) can be augmented to a triangulation of its vertices respecting every given edge (e.g. L. P. Chew, \emph{Constrained Delaunay Triangulations}, Algorithmica 4 (1989), 97–108,~\cite{ref5}). Applied to all boundary edges and the greedy diagonals (which have no improper contacts), the augmentation triangulates the convex hull of the given vertices. Restrict its triangles to the domain: boundary edges are constraints, so triangles cannot straddle them. Every added inner edge is a valid diagonal. Maximality means none were omitted by greedy. In particular the domain triangulation has connected 1-skeleton (it is a triangulation of a connected region). No Steiner points are used.
+
+The geometry predicates can be done concurrently. To test a candidate segment, test all intersections with boundary edges, forbidding any contact in its open segment (including touching a boundary vertex); then test its midpoint for strict containment inside outer and outside all holes by winding/ray-crossing count. Since the open segment avoids the entire boundary, its component of the complement is constant; midpoint decides. Orientations, overlap tests, comparisons and counting use exact polynomial-bit integer operations after rational denominators are cross-multiplied. A half-open standard ray-crossing convention avoids double counting polygon vertices (or use an infinitesimal generic direction). Testing pairwise crossings is standard determinant sign comparison. Sorting by $y$ and labels is NC.
+
+\section{Topological Cut-Tree Reduction for a Fixed Number of Holes}
+
+Write $b\le h$ for the actual number of holes. There are $b+1$ boundary cycles. For any triangulation, contract each boundary cycle to a point in its connected 1-skeleton. The edges between the resulting $b+1$ points include a spanning tree. Thus the triangulation contains a set $B$ of exactly $b$ diagonals, each with endpoints on distinct original boundary cycles, whose edges on the set of cycles form a tree. The diagonals in $B$ are pairwise noncrossing. For $b=0$ use the empty set.
+
+Enumerate in parallel all $b$-element candidate sets of this type and retain those noncrossing and inducing a spanning tree on boundary-cycle indices. There are at most $M^{b}$ candidates, polynomial for fixed $h$. For each retained $B$ compute optimum among noncrossing sets containing $B$; choose the greatest weight over all B. There is at least one candidate (in the greedy triangulation, by \S 2). Every such constrained noncrossing set is an unconstrained feasible set, and the unconstrained optimum is included for its own B. Therefore the maximum is exactly greedy.
+
+It remains to solve the constrained problem in $N$C. Discard $B$ from the candidates (its fixed weight will be added at the end) and discard every other diagonal crossing an edge of B. Let $G_{B}$ be the plane graph of original boundary edges and B. It is connected: boundaries are joined by a tree of bridges. Every original boundary cycle has as many edges as vertices, so the graph has $n$ vertices, $n+b$ edges, and $b+2$ faces by Euler's formula. These faces are the exterior of the outer polygon, the $b$ open hole interiors, and \textbf{one domain face} F. The bridges create no new face; each appears twice on $F$'s boundary walk. All boundary edges incident on $F$ and all surviving diagonals' open interiors lie in F. No surviving diagonal intersects any boundary or cut edge in its open interior.
+
+We use the boundary walk of $F$, rather than pretending its closure is a simple Euclidean polygon. A connected plane graph may have repeated vertices and edges on a face walk. Each occurrence of a vertex on this walk corresponds to a \textbf{corner}, the angular sector at that vertex between two consecutive incident darts bounding F. A surviving diagonal has its initial ray at each endpoint strictly inside exactly one such sector; a coincident ray with an existing boundary or cut edge would give overlapping segments or an endpoint in the other segment's interior, which is forbidden. Thus it joins two uniquely specified corner occurrences, except that several diagonals may attach to the same corner.
+
+To justify the disk model rigorously, cut the domain along $B$, equivalently take an arbitrarily thin regular neighborhood of the connected plane graph $G_{B}$ and consider the domain complementary to that neighborhood. Its component corresponding to $F$ has one simple boundary curve, ordered by the face walk. One may see this by thickening a connected plane embedding on the sphere to a connected genus-zero surface: every boundary circle has a complementary disk, by the Jordan curve theorem and connectedness, so one disk corresponds to each face walk. Or successively slit between different boundary components along the bridge tree, reducing their number by one at each slit, ending with a disk. Choose the neighborhood sufficiently thin at the finitely many edges and vertices; all proper diagonal crossings, finitely many and away from $G_{B}$, remain in the complementary disk. For each surviving diagonal, trim its two tiny endpoint portions; it is now a simple arc with endpoints on the disk boundary at its specified corners. This can be done without any additional intersections and without deleting an existing proper crossing: choose pairwise disjoint small endpoint disks and sufficiently narrow edge strips avoiding every relevant segment outside its endpoint disks. There are finitely many positive distances to keep. Occurrences of the same original vertex in different corners are separated by the boundary strips and hence distinct in the disk. No actual geometric perturbation coordinates need be constructed by the algorithm.
+
+Two surviving diagonals cross in their interiors if and only if their disk-boundary endpoints alternate cyclically (for distinct boundary endpoints). One implication follows from the Jordan separation property for a properly embedded arc in a disk; the other follows because straight segments intersect transversally at most once and crossing changes which side of the first arc the second arc lies on. Trimming preserves that count. Diagonals sharing an original endpoint have no proper crossing; if they use different corners, their trimmed endpoints are already distinct and therefore cannot alternate.
+
+For computation, give every diagonal its own endpoint position within each corner block, avoiding coincidences. At a common corner, order endpoint copies in \textbf{reverse} cyclic order of their other endpoint corners, starting from the corner in question. Counterpart corners of two diagonals sharing that corner are distinct: otherwise the diagonals connect the same original vertex pair and are the same diagonal. This makes two diagonals sharing one corner nonalternating (nested in boundary order). If they have four distinct corner occurrences, no alternation is changed. If they have one common original endpoint but different corners, alternation was already absent and remains absent. Thus this symbolic endpoint refinement gives exactly the proper-interior crossing conflict graph, with each of the $2M$' endpoints unique. It does not rely on a geometric perturbation lemma with a potentially ambiguous endpoint order.
+
+Compute the rotation system of $G_{B}$ by polar ordering outgoing edge vectors (halfplane then determinant comparisons; nonoverlap means no equal outgoing ray). Traverse the dart permutation keeping the face on its left, beginning at a CCW outer boundary dart, to obtain $F$'s unique closed boundary walk; cycle ranking in NC labels all corner occurrences with their positions in the walk. At each surviving diagonal endpoint, compare its ray with the two bounding rays of each relevant corner; select the unique open sector containing it. This is an NC circular-order predicate including reflex sectors, not an assumption that every sector has angle less than pi. Reverse-order sorting the endpoint copies produces the required chord instance. For $b=0$ exactly the same construction uses the original outer cycle and its ordinary boundary order.
+
+\section{Noncrossing Weighted Chords in an Interval Grammar}
+
+We have distinct endpoints at positions $1,\allowbreak \cdots ,\allowbreak L (L=2M')$ in cyclic order, with one fixed partner \(\pi(i)\) for each; all chord weights are positive integers. Choose any starting position to linearize the circle. Alternation of endpoints is unchanged under this cut. A subset of chords is feasible if and only if nonalternating. Define $F(i,\allowbreak j)$ as maximum weight of chords selected using only endpoints in $[i,\allowbreak j]$, with empty interval weight zero. Its exact recurrence is:
+
+\entry{Skip $i$: $F(i+1,\allowbreak j)$.}
+
+\entry{If \(i<k=\pi(i)\le j\), take chord $(i,\allowbreak k)$ and add its weight to $F(i+1,\allowbreak k-1)+F(k+1,\allowbreak j)$.}
+
+The maximum of these options is $F(i,\allowbreak j)$. If $i$'s partner lies outside interval or earlier, only skip is possible. \emph{Proof.} after a chosen chord $i-k$, all other selected chords lie fully in the open intervening interval or fully in the remaining suffix (otherwise endpoints alternate), and independently feasible solutions in those two intervals combine. This recurrence also holds with missing endpoints, but here every endpoint is paired exactly once.
+
+This is a weighted binary derivation grammar of polynomial size: one symbol for each interval, an empty terminal $E$ with weight 0 (or all empty interval symbols), skip represented by the binary rule $X(i,\allowbreak j)\to E X(i+1,\allowbreak j)$ of weight zero, and take by $X(i,\allowbreak j)\to X(i+1,\allowbreak k-1) X(k+1,\allowbreak j)$ with the chord weight. Every full derivation has at most $L$ rule applications because each rule consumes at least its first endpoint and subintervals are disjoint. Every partial derivation with one designated unexpanded symbol (context or gap) has the same bound; $E$ has no rules. Values are additive, and -infinity denotes impossible. Constructing the grammar is uniform $N$C. If $L=0$ return zero.
+
+For completeness a self-contained parallel evaluator follows (closely related to Rytter's prior gap DP). It evaluates these recurrences without iterating $L$ sequential layers or assuming a shallow optimal triangulation.
+
+\section{Balanced Complete Trees and Single-Hole Contexts}
+
+For each nonterminal A, keep $D[A] =$ best weight so far of a complete derivation rooted A. For symbols $A,\allowbreak B$ keep $C[A,\allowbreak B] =$ best weight so far of a context rooted A with a single designated unexpanded occurrence of $B$ and all other leaves terminal. The hole carries no weight. Initially $D[E]=0$, other complete entries -infinity; $C[A,\allowbreak A]=0$ (identity context with zero rules), others -infinity. If multiple empty terminal symbols, set each complete value zero. A context's designated occurrence is unique even if its symbol repeats elsewhere. Sums of weights of composed derivations are therefore exact, with no double counting.
+
+In each synchronous round retain old entries, and consider concurrently:
+
+1. Rule $A\to XY$ of weight $w$ with complete child trees: $D[A]$ may take $w+D[X]+D[Y]$.
+
+2. Same rule with one context child and one complete sibling: $C[A,\allowbreak B]$ may take $w+C[X,\allowbreak B]+D[Y]$ or $w+D[X]+C[Y,\allowbreak B]$.
+
+3. Compose contexts: $C[A,\allowbreak B]$ may take $C[A,\allowbreak Z]+C[Z,\allowbreak B]$.
+
+4. Plug a complete tree: $D[A]$ may take $C[A,\allowbreak B]+D[B]$.
+
+Take maximum over all choices; use only previous-round arrays on each right-hand side. Each candidate expression is a valid derivation/context by construction, even if same symbols appear in two places (syntactic occurrences remain separate). For this interval grammar, restriction to disjoint subintervals ensures every full derivation is feasible and consumes each endpoint at most once. No cyclic or unbounded-size derivations can be introduced, since interval size strictly decreases in each nonterminal child and terminal $E$ is a leaf.
+
+\textbf{Depth lemma.} Every finite full derivation or one-hole context of $m$ binary rule occurrences can be built from terminal leaves, identities and grammar rules in $O(\log (m+1))$ synchronous rounds of the above operations. We prove a uniform bound by induction using $m$ as size measure, not original derivation height.
+
+For $m\le 4$ a direct bottom-up construction through each rule along with its subcontexts takes a constant number of rounds ($\le 8$ suffices).
+
+For a full derivation with $m\ge 5$, descend into a child of largest subtree rule count until the first subtree with at most $3m/4$ rules. Its previous parent had $>3m/4$ rules, and its two child subtree counts sum to parent's count minus one. Hence the chosen subtree has more than $3m/8-\frac{1}{2}$ rules, which is at least $\frac{m}{4}$ for $m\ge 4$ (strict or weak inequality suffices). The subtree thus has between $\frac{m}{4}$ and $3m/4$ rules. Replace it by its root-symbol hole to obtain a context of complementary size, also at most $3m/4$. The full tree is one plug operation after constructing these two pieces.
+
+For a context with $m>4$ rules, consider the spine from root to its hole. Each spine rule has precisely one off-spine child, a complete tree (possibly a terminal), whose number of rules is $s_{i}$. Give that spine position weight $1+s_{i}$. These weights sum to $m$. Pick a weighted median spine position: the sums strictly before and strictly after it are each $\le  \frac{m}{2}$. Split the context at this rule into a prefix context, a suffix context (both $\le \frac{m}{2}$), the median rule, and its off-spine complete child tree of size $s$. If $s\le 3m/4$, all three proper pieces have size $\le 3m/4$. If $s>3m/4$, then $s\ge 4$ and the full-tree splitting argument above splits that complete child into a context and a complete tree each $\le 3s/4\le 3m/4$; restore the child by one plug. Now combine the median rule, its complete child and the suffix context using operation 2, and compose the prefix using operation 3. The number of additional rounds after all small pieces are ready is at most three. Empty prefix/suffix are identity contexts. This argument also covers a skip rule, whose off-spine child may be the zero-rule terminal $E$; its grammar is binary despite consuming just one endpoint.
+
+Thus taking the worst construction height over full trees and contexts of size $\le m$ gives $H(m)\le H(\lfloor 3m/4\rfloor )+3$ for $m>4$ and constant $H(m)$ for $m\le 4$. By induction $H(m)=O(\log (m+1))$. Each abstract operation contributes a candidate to the corresponding real table at the next round, regardless of other possible best entries because all operations are monotone sums and maxima. Consequently after $O(\log (L+1))$ rounds the root $D$ value attains a maximizing full derivation, and no larger value can occur since entries always represent actual derivations.
+
+The number of symbols $O(L^{2})$, context entries $O(L^{4})$, candidate transitions polynomial (e.g. enumerate all triples of symbols for composition and all rule/hole combinations). All finite weights remain sums of at most $L$ rule weights, each of $M$ bits. Thus they need at most $M+O(\log  L)$ bits (even smaller for this exact binary-edge scoring). Addition and comparison of polynomial-bit integers are deterministic uniform NC operations. A maximum over polynomially many candidates can be selected via parallel comparisons and tie-breaking; no numerical unit-cost assumption on huge weights. Polynomial work and polylog depth hold even with very crude state arrays. Repeating for all cut choices, and adding their fixed cut weights and choosing max, preserves NC for fixed $h$. The final integer weight has the binary edge indicator of the unique lexically optimal set; read all bits in parallel, so no serial backtracking is needed.
+
+\section{Conclusion}
+
+This proves the 1990/1995 explicitly open hole-free plane-sweep question in NC (the authors' conjectured direction), with exact same greedy output, and extends to any fixed number of holes. The 1990 arbitrary-hole P-completeness is unchanged and credited. Prior interval optimization and context contraction are acknowledged; the problem-specific lexical encoding and boundary/cut-to-chord reduction are the operative answer.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://ics.uci.edu/~goodrich/pubs/C-14.pdf}.
+\bibitem{ref2} \url{https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf}.
+\bibitem{ref3} \url{https://yancouto.github.io/p-completeness-compendium/problems/pst/}.
+\bibitem{ref4} \url{https://wrap.warwick.ac.uk/id/eprint/60800/7/WRAP_cs-rr-104.pdf}.
+\bibitem{ref5} \url{https://www.wias-berlin.de/people/si/course/files/Chew89cdt.pdf}.
+\end{thebibliography}
+\end{document}

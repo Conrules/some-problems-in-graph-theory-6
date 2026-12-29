@@ -1,0 +1,189 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Complexity of Imbalance on Split Graphs}{The Complexity of Imbalance on Split Graphs}
+\paperabstract{We prove that deciding whether a split graph admits a vertex order of total imbalance at most a prescribed bound is NP-complete, even when every vertex in the independent set has degree two. We express the contribution of the clique to the imbalance in terms of a bisection of the source graph.}{split graph, imbalance, computational complexity}
+
+\section{Introduction}
+
+For a linear order \(\pi\) of \(V(G)\), write \(u_\pi(v)\) for the number of neighbors of \(v\) preceding \(v\) minus the number following \(v\). Biedl, Chan, Ganjali, Hajiaghayi and Wood, Discrete Appl. Math. 148 (2005), 27--48, introduced the imbalance
+
+\[
+\operatorname{im}(G)=\min_\pi\operatorname{im}(\pi),\qquad
+\operatorname{im}(\pi)=\sum_{v\in V(G)}|u_\pi(v)|.
+\]
+
+Gorzny and Buss gave a reduction for split graphs in their 2019 paper on imbalance and cutwidth. In the subsequent errata~\cite{ref1}, Gorzny withdrew the reduction and reopened the question. Figure 4.16 of his thesis~\cite{ref2} exhibits the obstruction to that argument. We use their median normalization for the independent set to express the cost on the clique as a function of a bisection.
+
+\textbf{Theorem.} Deciding whether \(\operatorname{im}(G)\le b\) is NP-complete for split graphs. This holds even when all vertices in the independent set have degree two and each vertex of the clique has at most three neighbors in the independent set.
+
+\section{Independent Vertices Can Be Normalized}
+
+Let $(K,\allowbreak I)$ be a split partition: $K$ a clique, I independent. Suppose each vertex of I has even degree. Fix any linear order pi, and retain the relative order of all $K$ vertices throughout. For any $v$ in I, move it toward a position with equal numbers of its neighbors before and after it, using adjacent transpositions. Transposing $v$ with a nonneighbor changes no imbalance at all. When moving toward the median across an adjacent neighbor $u$, the imbalance of $v$ decreases by exactly two (even degree; stop at equality); only $u$ has another changed imbalance, and it increases by at most two, since its signed value changes by two. Thus the total cost never increases. Moving $v$ across another vertex of I likewise changes nothing because I is independent. Normalizing one independent vertex does not change the set of clique neighbors earlier than any other independent vertex (relative order of those $K$ vertices is unchanged). Moving all independent vertices one by one therefore yields an order with all I vertices balanced, with cost at most the original.
+
+In particular, there exists a global optimum where all I vertices are median-balanced, and this holds for any fixed relative $K$ order.
+
+\section{Exact Formula via Universal Independent Vertices (General Source Graph)}
+
+Take an arbitrary simple graph $H=(K,\allowbreak E_{H})$ of even order $k=2h\ge 2$. Write $b(H)$ for its minimum bisection width, i.e. minimum number of $H$ edges between two equal-size shores of size $h$.
+
+Construct a split graph $S_{M}(H)$:
+
+\entry{make $K$ a clique (so all original $H$ vertices now mutually adjacent);}
+
+\entry{for each edge $e=$uv of $H$ add an independent vertex $x_{e}$ adjacent only to $u,\allowbreak v$;}
+
+\entry{add $M$ extra independent vertices, each adjacent to every vertex of $K$.}
+
+There are no edges between any two introduced vertices. The graph is connected and simple; all I degrees are even (2 or $k$).
+
+By the normalization argument above, choose an optimal order in which every vertex of \(I\) is balanced. Fix the induced $K$ order $(v_{1},\allowbreak \cdots ,\allowbreak v_{k})$. Each $x_{e}$ lies between its two clique neighbors. Each extra independent vertex must lie between $v_{h}$ and $v_{h+1}$. Consequently the signed imbalance of clique vertex $v_{i}$ equals
+
+\[
+u(v_i)=2i-k-1+\sigma_iM+\delta_i,
+\]
+
+where $\sigma _{i}=-1$ if $i\le h$ and $\sigma _{i}=+1$ if $i>h$, and
+
+\[
+\delta_i=|\{j<i:v_iv_j\in E(H)\}|-|\{j>i:v_iv_j\in E(H)\}|.
+\]
+
+Indeed the clique contributes $2i-k-1$, extra vertices all later or earlier contribute the indicated signed $M$, and each edge-vertex $x_{e}$ gives -1 at its earlier endpoint and $+1$ at its later endpoint. All independent vertices contribute zero.
+
+Take $M=k$ (more generally $M\ge \Delta (H)-1$ is sufficient, allowing equality at zero). As $|\delta _{i}|\le \Delta (H)\le k-1$ and $|2i-k-1|\ge 1$, this guarantees that $\sigma _{i} u(v_{i})\ge 0$, so absolute imbalance equals $\sigma _{i} u(v_{i})$. Summing:
+
+\entry{$\sum _{i} |2i-k-1| = 2 \sum _{j=1}^{h} (2j-1)=2h^{2}=k^{2}/2$;}
+
+\entry{extra $M$ contributes kM;}
+
+\entry{each $H$ edge between two vertices in the same half contributes -$\sigma _{earlier}+\sigma _{later}=0$, and each crossing edge contributes $+2$.}
+
+Thus every normalized $K$ order has total cost
+
+\[
+\operatorname{im}(\pi)=\frac{k^2}{2}+kM+2e_H(\{v_1,\ldots,v_h\},\{v_{h+1},\ldots,v_k\}).
+\]
+
+Conversely, for any ordered $K$, place the edge-vertices between their endpoints and extra independent vertices at the central gap. There are no $I-I$ edges, so always possible. Every bisection of $H$ can arise as first half of some $K$ order. Therefore the exact identity is
+
+\[
+\operatorname{im}(S_k(H))=\frac32k^2+2b(H).
+\]
+
+This is a polynomial-size many-one reduction from Minimum Bisection.
+
+For completeness, general Minimum Bisection NP-hardness follows immediately from MAX CUT: given an $n$-vertex graph $D$, form $H$ as the complement of $D$ disjoint union $n$ isolated vertices (total $2n$). Any cut of $D$ extends to an equal-size partition of the $2n$ vertices by allocating isolated vertices appropriately, and every such equal partition gives a cut of D. Across any equal partition there are $n^{2}$ possible pairs, so $cut_{H} = n^{2}-cut_{D}$. Therefore $b(H)=n^{2}$-maxcut$(D)$. For a MAX CUT decision threshold $c$, the IMBALANCE threshold is $(\frac{3}{2})(2n)^{2}+2(n^{2}-c)$. This proves NP-hardness without any additional special-source complexity assertion. NP membership: provide the vertex order and count its earlier/later neighbors. All graphs are connected split graphs, hence also chordal.
+
+\section{Stronger Version: Independent Side Entirely Degree Two, without Universal Vertices}
+
+Use $H$ of even order $k$ and maximum degree at most 3. Let $S_{0}(H)$ be the same construction but OMIT every extra independent vertex $(M=0)$. Normalize the order as above. For any resulting clique order,
+
+\[
+\operatorname{im}(\pi)=\sum_i|2i-k-1+\delta_i|\ge\sum_i\sigma_i(2i-k-1+\delta_i)=\frac{k^2}{2}+2e_H(\{v_1,\ldots,v_h\},\{v_{h+1},\ldots,v_k\}).
+\]
+
+This inequality is valid regardless of sign. It implies im$(S_{0}(H))\ge k^{2}/2+2 b(H)$.
+
+Now suppose a bisection $(A,\allowbreak B)$ has at least one crossing edge uv, $u$ in $A,\allowbreak v$ in B. Choose a $K$ order putting A first, $B$ last, with $u$ at position $h$ (last of $A),\allowbreak v$ at position $h+1$ (first of $B$). All other positions have clique signed magnitude $|2i-k-1|\ge 3$; since $|\delta _{i}|\le 3,\allowbreak \sigma _{i} u(v_{i})\ge 0$ there (zero harmless). At the middle boundary:
+
+$\delta _{h}(u) = d_{H}(u)-2 d_{H}(u,\allowbreak B) \le  3-2=1$, hence -$1+\delta _{h}\le 0$.
+
+$\delta _{h+1}(v) = 2 d_{H}(v,\allowbreak A)-d_{H}(v) \ge  2-3=-1$, hence $1+\delta _{h+1}\ge 0$.
+
+So signs agree at every vertex, and the inequality above is equality. Put each edge-vertex $x_{e}$ at a gap between its endpoints. Therefore every positive-width bisection can be represented with exact cost $k^{2}/2+2 cut_{H}(A,\allowbreak B)$. In particular if $b(H)>0$,
+
+\[
+\operatorname{im}(S_0(H))=\frac{k^2}2+2b(H).
+\]
+
+We use the NP-hardness of MIN-BISECTION on maximum-degree-three graphs, a classical result. Berman–Karpinski, \emph{Approximation Hardness of Bounded Degree MIN-CSP and MIN-BISECTION}, ECCC TR01-026 (2001),~\cite{ref3} and primary PDF~\cite{ref4}, Section 3 and Theorem 2 provide an optimum-preserving reduction to maximum-degree-three graphs (the abstract calls it 3-regular). We need only the weaker maximum-degree-three restriction. Earlier Bui–Chaudhuri–Leighton–Sipser, \emph{Graph bisection algorithms with good average case behavior}, Combinatorica 7 (1987), 171–191, is also credited as the classical 3-regular source; the Berman–Karpinski constructive reduction suffices for our statement. In case one uses the connected cubic source directly, $b(H)>0$ is automatic. To avoid requiring connectedness of the source, test $b(H)=0$ separately: this happens if and only if a union of connected components of $H$ has size $\frac{k}{2}$, which is decidable by elementary subset-sum DP on component sizes with capacity $\frac{k}{2}$, in polynomial time because the graph is explicit. If $b(H)=0$, the original decision threshold already determines YES/NO, so output a fixed corresponding instance of the target restriction. For example take $S_{0}(K_{4})$, whose exact optimal cost is $4^{2}/2+2*4=16$, with threshold 16 (YES) or 15 (NO). If $b(H)>0$ use $S_{0}(H)$ and threshold $k^{2}/2+2b_{requested}$. This is a polynomial many-one reduction of the NP-hard bisection problem. It yields NP-completeness on connected simple split graphs with all I vertices degree exactly 2 and each clique vertex at most three neighbors in I. If the cubic source is used, every clique vertex has exactly three such neighbors. No universal vertices, pendants, or vertex weights are needed.
+
+Both reductions count the same reopened split-graph problem and make no assertion about different graph-imbalance definitions or about approximation ratios of the target (the large additive baseline would matter for approximation).
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://jgorzny.ca/wp-content/uploads/2025/02/imbalance-errata.pdf}.
+\bibitem{ref2} \url{https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/5b6ac4c8-cd91-4d4a-b07e-e49d81fff234/content}.
+\bibitem{ref3} \url{https://eccc.weizmann.ac.il/report/2001/026/}.
+\bibitem{ref4} \url{https://theory.cs.uni-bonn.de/ftp/reports/cs-reports/2001/85223-CS.pdf}.
+\end{thebibliography}
+\end{document}

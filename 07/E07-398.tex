@@ -1,0 +1,132 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Recognizing Helly Circular-Arc Bigraphs with Isolated Vertices}{Recognizing Helly Circular-Arc Bigraphs with Isolated Vertices}
+\paperabstract{A gap condition in a circular order yields a polynomial recognition algorithm, both for prescribed sides and for free bipartitions.}{circular-arc bigraph, Helly property}
+
+\section{Introduction}
+
+Groshaus, Guedes and Kolberg~\cite{ref1,ref2} characterized Helly circular-arc bigraphs without isolated vertices by the consecutive arrangement of their biclique points. In Section 3 they asked how to recognize such graphs in the presence of isolated vertices, in particular for \(C_6\)-free graphs. We give a polynomial-time algorithm for all finite bipartite graphs, including disconnected graphs and isolated vertices on either side. We consider both recognition with a prescribed bipartition and recognition when the bipartition can be chosen.
+
+The model assigns each vertex a nonempty proper open circular arc, and vertices from opposite shores are adjacent if and only if their arcs intersect. A Helly bi-model requires every maximal complete bipartite subgraph with both shores nonempty to have a common arc point. The original's isolate discussion ($p506$: an isolate can occupy a gap missing one family) and Figure 3 establish this nonempty-shores convention; allowing vacuous empty-shore complete subgraphs in the Helly axiom would instead require every entire shore to have a common point and contradict that discussion. We address that alternate literal convention separately in Section 4. Arc families are indexed (twins allowed; if geometrically distinct arcs desired, perturb endpoints independently).
+
+Write $B$ for the family of maximal bicliques having an edge; delete isolates to form $G_{0}$. $B$ is unchanged by deletion. The input shores are $X,\allowbreak Y$, and $X0,\allowbreak Y0$ denote their nonisolated parts.
+
+\section{At Most 2n Maximal Bicliques and Circular Incidence Criterion}
+
+In a Helly model choose a common point $p_{K}$ for each $K$ in B. Since $K$ has an edge, any additional arc containing $p_{K}$ would extend $K$, so the set of all containing arcs is exactly K. Distinct maximal bicliques therefore have distinct points. Since all arcs are open, $p_{K}$ can be perturbed into an open cell between consecutive endpoints without losing any of $K$; maximality again says the coverage set there is exactly K. The at most $2n$ endpoints determine at most $2n$ open cells. Thus a necessary condition is $|B|\le 2n$. This bound needs no $C_{6}$-free hypothesis.
+
+For $v$ in $G_{0}$, let $S_{v}=\{K\in B$:$v\in K\}$; nonempty. For $m=|B|\ge 2$, take any cyclic ordering of $B$; call a gap the open interval between two successive distinct biclique points in that order (for $m=2$ there are two gaps). Row $v$ is full if $S_{v}=B$; otherwise it is proper. A gap with endpoints P,$Q$ is \textbf{available to shore $Z$} if no proper row $v\in Z_{0}$ contains both P and Q. This definition only depends on the unordered pair.
+
+\begin{claim}
+$G$ has a Helly bi-model if and only if $(i)$ all $S_{v}$ are consecutive in some common cyclic order; $(ii)$ for each shore $Z$ opposite at least one isolate, this same order has an available gap for Z. The gaps for $X$ and $Y$ need not coincide, but may.
+\end{claim}
+
+Necessity: choose biclique points in a model as above. An arc intersects them in a consecutive set. An isolate on the opposite shore to $Z$ has a nonempty open arc disjoint from every arc in $Z$; choose an interior point $z$ of it. Every biclique point lies in some arc from $Z$, so $z$ is in a gap. If a proper row $v$ from $Z$ contains both endpoints of that gap, it omits some other biclique point. A connected circular arc containing both endpoints but omitting the interior point $z$ must traverse the other circular route, which contains every other biclique point. This contradicts the proper row. Thus the gap is available. (For $m=2$ there is no proper row containing both, consistently.)
+
+Sufficiency: place the $m$ biclique points at equally spaced positions on a circle of circumference $m$. For each proper row, take the unique directed consecutive block of its points (one point if singleton), and extend its closed spanning arc at both endpoints by $\varepsilon$, with $0<\varepsilon <\frac{1}{10}$. A full row can be drawn as the whole circle minus a closed gap middle of length $1-2\varepsilon$, leaving $\varepsilon$ margins on its two endpoint points; choose the available gap assigned to its shore when required, and any gap otherwise. Thus each arc contains exactly its designated biclique points. Moreover intersection of two such arcs implies a common biclique point: a point in the $\varepsilon$-neighborhood of a column can only be covered by arcs containing that column; a point in the middle of a gap can only be covered by arcs containing both endpoints (and not omitting that gap). This gives all and only the required edges between nonisolated vertices, since every edge lies in a maximal biclique, and each biclique has its designated witness. Each required gap's open central interval is disjoint from all arcs of its respective shore, by availability and by the choice of omitted gap for every full row of that shore. Place all isolated vertices opposite that shore in a tiny open subinterval of that middle. If both shores use the same gap, reserve two disjoint tiny subintervals therein. Multiple isolates on the same shore may overlap; distinct endpoints can be chosen. No new cross edge arises. Every nonempty-shore biclique remains a biclique of $G_{0}$, so the Helly property holds.
+
+Degeneracies: $m=0$ means no edges, realized by disjoint tiny intervals for the two shores. When $m=1,\allowbreak G_{0}$ is one complete bipartite graph; put all its arcs in a tiny open interval about its single biclique point, leaving a long gap where any isolates on both shores can be given disjoint tiny subintervals. Either case accepts.
+
+\section{Polynomial Algorithm}
+
+Make an auxiliary graph $J$ from $G_{0}$ by completing each shore into a clique. Maximal cliques of $J$ meeting both shores are exactly B. There are at most two additional maximal cliques, the pure shores. Enumerate $J$'s maximal cliques with a polynomial-delay algorithm, stopping as soon as $2n+1$ members of $B$ have appeared, and reject then. $E$.$g$. Tsukiyama–Ide–Ariyoshi–Shirakawa, \emph{A New Algorithm for Generating All the Maximal Independent Sets}, SIAM J. Comput. 6 (1977), 505–517, DOI 10.1137/0206036, applied to the complement, provides $O(nm_{J})$ delay. Thus the capped enumeration takes polynomial time even on NO instances with exponentially many maximal bicliques.
+
+Form the 0/1 matrix with row $v$, column $K$, entry 1 if and only if $v\in K$. Handle $m=0,\allowbreak 1$ separately. For each shore $Z$ opposite isolates, list all unordered pairs \{P,$Q\}$ of distinct columns such that no proper row of $Z$ contains both. If any required shore lacks candidates, reject. Enumerate one pair from each required list (at most two lists, $O(m^{4})$ choices overall). If neither is required, perform just one test. For each selected pair append a new matrix row whose support is precisely this pair. Use a polynomial-time circular-ones algorithm, e.g. Hsu–McConnell, \emph{PC Trees and Circular-Ones Arrangements}, Theoret. Comput. Sci. 296 (2003), 99–116, DOI 10.1016/S0304-3975(02)00435-8. A size-2 row is consecutive exactly when the two columns are adjacent ($m=2$ always). A YES ordering for any test meets exactly conditions of \S 2; conversely every valid order occurs in at least one pair test. Output the model constructed above. Linear PC-tree implementation yields a conservative $O(n^{6})$ total bound for fixed shores, since matrix size $O(n^{2})$ and $O(n^{4})$ tests. The algorithm is deterministic.
+
+If bipartition is not prescribed, color every nontrivial connected component arbitrarily. All maximal bicliques have an edge and hence lie within a single component; their vertex subsets and the original matrix are invariant under component flips. With isolates, any valid model can discard all its isolates and retain one available gap, and then all isolates can be assigned opposite this gap. For candidate pair \{P,$Q\}$, the set of proper rows containing both must lie on the shore not required to be uncovered. Such an orientation exists if and only if in every component those rows belong to at most one of its two color classes. Test this and orient each component accordingly. Add that pair row to the circular-ones test. The same criterion works if there are no isolates, since there is no gap requirement. Thus both graph and prescribed-bigraph interpretations are solved.
+
+Kolberg's recognition algorithm~\cite{ref3} assumes that there are no isolated vertices. In that case the consecutivity lemma already permits maximal biclique enumeration followed by a circular-ones test. The simultaneous choice of gaps above accounts for the isolated vertices in both parts. For related results on biclique graphs and vertex orderings of circular-arc bigraphs, see~\cite{ref4} and~\cite{ref5}, respectively.
+
+\section{If Empty Shores Are Allowed in the Biclique Helly Axiom}
+
+Under a strictly vacuous reading, maximal cliques of $J$ including pure shores all require common points. Then use all maximal cliques of $J$, including at most two pure ones. Every vertex belongs to some maximal clique even if isolated. Distinct maximal cliques still have distinct witnesses: all arcs containing such a point are a complete bipartite set after shore completion, so maximality applies also to pure shores. The same $2n$ bound holds and the ordinary circular-ones criterion is sufficient by the above arc construction without additional gap requirements. This solves even that alternate convention, but the source's isolate-gap formulation is the main result.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/pii/S1571066119300957}.
+\bibitem{ref2} \url{https://www.academia.edu/115834473/Subclasses_of_Circular_Arc_Bigraphs_Helly_Normal_and_Proper}.
+\bibitem{ref3} \url{https://acervodigital.ufpr.br/xmlui/handle/1884/72009}.
+\bibitem{ref4} \url{https://www.lawcg.mat.br/lawcg22/LAWCG_2022_book_of_abstracts.pdf#page=92}.
+\bibitem{ref5} \url{https://www.sciencedirect.com/science/article/pii/S0012365X26001329}.
+\end{thebibliography}
+\end{document}

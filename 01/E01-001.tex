@@ -1,0 +1,215 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Super Edge-Magic Probability and Deficiency in Random Graphs}{Super Edge-Magic Probability and Deficiency in Random Graphs}
+\paperabstract{We answer two questions of Araujo, Figueroa-Centeno, Ichishima and Muntaner-Batle. For a uniform bipartite graph of order \(n\), the probability of a super edge-magic labeling is \(2^{-n^2/4+O(n\log n)}\). For a uniform graph the probability of finite super edge-magic deficiency is \(\exp(-\Theta(n^2))\). Both estimates hold in the labeled and unlabeled models.}{super edge-magic labeling, deficiency, random graph}
+
+\section{Introduction}
+
+Araujo, Figueroa-Centeno, Ichishima and Muntaner-Batle~\cite{ref1} asked for the asymptotic probability that a graph is super edge-magic conditional on being bipartite or a tree, and for the probability that a graph has finite super edge-magic deficiency. We answer their Questions 1 and 3. Since the questions also concern counts up to isomorphism, we consider both uniform labeled graphs and uniform unlabeled graphs.
+
+\textbf{Theorem.} In either model a uniform bipartite graph of order \(n\) is super edge-magic with probability \(2^{-n^2/4+O(n\log n)}\). The probability that a uniform graph of order \(n\) has finite super edge-magic deficiency is \(\exp(-\Theta(n^2))\). The latter estimate also holds for \(G(n,p)\) at every fixed \(0<p<1\).
+
+For \(G(n,c/n)\) with \(0<c\le1\) fixed the deficiency is finite with high probability. For \(G(n,C\log n/n)\) with \(C>2\) fixed it is infinite with high probability. The question conditional on being a tree is separate.
+
+\section{Definitions and Elementary Equivalence}
+
+Following the terminology in Gallian~\cite{ref3}, a graph \(G\) on \(n\) vertices and \(m\) edges is super edge-magic (SEM) if a bijection of vertices and edges to $[1,\allowbreak n+m]$ has vertex labels $[1,\allowbreak n]$ and the sum of edge label and its two endpoint labels constant on edges. This is equivalent to a vertex bijection to $[1,\allowbreak n]$ whose $m$ edge endpoint sums are consecutive distinct integers. Indeed the edge labels must be $n+1,\allowbreak \ldots ,\allowbreak n+m$; given consecutive distinct sums $s,\allowbreak \ldots ,\allowbreak s+m-1$, give an edge with endpoint $\sum  s+i$ the edge label $n+m-i$. Hence $m\le 2n-3$ for any nonempty SEM graph.
+
+Its SEM deficiency $\mu _{s}$ is the least $r\ge 0$ such that the disjoint union $G+$rK$_{1}$ is SEM, or infinity if no $r$ exists. Finiteness is equivalent to an injection of $V(G)$ into the integers for which all existing edge sums form one consecutive interval: given such labels, translate to positive integers and add isolated vertices to fill the unused labels through the maximum. There is no condition on sums of nonedges; padding with isolated vertices does not add edges. This is precisely the source notion of adding arbitrarily many isolated vertices, not an induced-sum-graph labeling.
+
+\section{Bipartite Conditional Probability, Q1}
+
+Put $N=\binom{n}{2},\allowbreak B=\lfloor n^{2}/4\rfloor$. There are at least $2^{B}$ labeled bipartite graphs by fixing one balanced bipartition and choosing every cross edge independently. There are at most $2^{n}\cdot 2^{B}$ by counting all partitions (overcounting allowed). The unlabeled count is between $2^{B}/n$! and $2^{n}\cdot 2^{B}$.
+
+Every SEM graph has at most $2n-3$ edges. The total number of labeled graphs with that many edges or fewer is $n^{O(n)}$: e.g. for $n\ge 3,\allowbreak \sum _{j=0}^{2n-3} \binom{N}{j} \le (2n) \max (1,\allowbreak N^{2n-3})$. The unlabeled numerator is bounded by the same expression. Each numerator is at least 1, for instance a star is SEM (label center 1, leaves $2,\allowbreak \ldots ,\allowbreak n$). Thus in either model
+
+\[
+-\lfloor n^2/4\rfloor-n\le\log_2\Pr(\mathrm{SEM}\mid\text{bipartite})\le-\lfloor n^2/4\rfloor+O(n\log n).
+\]
+
+Thus the leading term in the base-two logarithm of the probability in Question 1 is \(-n^2/4\).
+
+\subsection{Upper Bound by Endpoint Sums Modulo the Edge Count}
+
+Suppose $G$ has $m\ge 1$ edges and finite deficiency. Reduce the integer vertex labels of a witness modulo $m$, obtaining some map $f\colon V\to Z_{m}$. This map need not be injective. Its $m$ edge sums are the $m$ distinct residues, because the original sums comprise a consecutive interval of length $m$.
+
+For any fixed map $f$, partition all $N$ candidate unordered vertex pairs by their sum residue. Let $a_{0},\allowbreak \ldots ,\allowbreak a_{m-1}$ be their cardinalities, with sum N. Every graph for which $f$ serves as a residue witness arises by selecting exactly one candidate pair from each residue class. There are exactly Prod$_{i} a_{i}$ such edge sets, including zero if any $a_{i}=0$. For all positive integers $a,\allowbreak a\le 3^{\frac{a}{3}}$, hence Prod$_{i} a_{i}\le 3^{\frac{N}{3}}$. (If $a\ge 3,\allowbreak \log  a/a$ decreases; $a=1,\allowbreak 2$ are checked.) At most $m^{n}$ maps $f$ exist. Overcounting witnesses or even graphs that do not actually have finite deficiency is harmless. Thus the labeled count of finite-deficiency graphs is at most
+
+\[
+1+\sum_{m=1}^Nm^n3^{N/3}\le1+N^{n+1}3^{N/3}.
+\]
+
+The graph with $m=0$ is safely included as one. The uniform unlabeled denominator is at least $2^{N}/n$!, since each isomorphism class has at most $n$! labeled representatives; its numerator is bounded by the labeled count. Therefore the uniform labeled and unlabeled probabilities both obey
+
+\[
+\log_2\Pr(\mu_s<\infty)\le-N+\frac{N\log_2 3}{3}+O(n\log n).
+\]
+
+This is stronger than a connected/diameter-two reduction to ordinary harmonious labeling: neither injectivity modulo $m$ nor connectivity nor any property of a typical graph is needed.
+
+\subsection{A Dense Explicit Family for the Reverse Exponential Order}
+
+For $n\ge 12$ put $k=\lfloor \frac{n}{6}\rfloor ,\allowbreak b=n-3k$. Partition a fixed $n$-element vertex set into a left side with $3k$ vertices and right side with $b$ vertices. Give left labels $1,\allowbreak \ldots ,\allowbreak 3k$, indexed as $r+$ks for $1\le r\le k,\allowbreak 0\le s\le 2$. Give right labels $M+kj,\allowbreak 0\le j\le b-1$, where $M=3k+1$, ensuring all vertex labels distinct.
+
+For each $\sum  M+kt+r$ with $2\le t\le b-1$ and $1\le r\le k$, choose exactly one of the three pairs (left $r+ks$, right $M+k(t-s)),\allowbreak s=0,\allowbreak 1,\allowbreak 2$. These are legitimate distinct pairs: all $t-s$ are in $[0,\allowbreak b-1]$. The sums range through the complete interval [$M+2k+1,\allowbreak M+$bk], of length $m=k(b-2)$. Distinct choices at any sum create different edge sets; a pair appears at most once because it has a unique sum. Do not add any other edges. There are exactly $3^{m}$ different labeled graphs in this family. They have finite deficiency by the integer-label equivalence (label gaps filled by genuinely isolated vertices); sums of nonchosen pairs are irrelevant.
+
+Here $m=n^{2}/12+O(n)=\frac{N}{6}+O(n)$. Passing to unlabeled graphs may divide the count by at most $n$!. Hence in both uniform models,
+
+\[
+\log_2\Pr(\mu_s<\infty)\ge-N+\frac{N\log_2 3}{6}-O(n\log n).
+\]
+
+Together the upper and lower bounds prove $\exp (-\Theta (n^{2}))$, answering $Q_{3}'s$ limit in both models.
+
+\subsection{Fixed Edge Probability and Sparse Upper Regime}
+
+In $G(n,\allowbreak p)$, fixed $p$ in $(0,\allowbreak 1),$ a fixed map \(f\) as in the modular argument above yields the event of exactly one edge from each of its sum classes. The class events are independent because their candidate edge sets are disjoint. Thus the probability is Prod$_{i} (a_{i} p (1-p)^{a_{i}-1})$ when all classes nonempty, zero otherwise. Set
+
+\[
+\eta_p=\sup_{a\ge1}\left(ap(1-p)^{a-1}\right)^{1/a}.
+\]
+
+This is $<1$: every term is $<1$ (probability of exactly one success in a nondegenerate binomial experiment), and terms tend to $1-p<1$ as a tends to infinity. The witness union bound gives at most $N^{n+1}\eta _{p}^{N}$ plus the edgeless graph probability $(1-p)^{N}$, yielding $\exp (-\Omega _{p}(n^{2}))$. The family constructed above has probability $3^{m} p^{m}(1-p)^{N-m}=\exp (-O_{p}(n^{2})),$ a matching exponential order.
+
+For uniform labeled $G(n,\allowbreak m)$, AM-GM gives the alternative product bound $(N/m)^{m}$, so
+
+\[
+\Pr(\mu_s<\infty)\le\frac{m^n(N/m)^m}{\binom Nm}.
+\]
+
+If $m=o(N)$, Stirling yields log $\binom{N}{m}=m \log (N/m)+m+O(m^{2}/N+\log  m)$, and the right logarithm is at most $n \log  m-m+o(m)$ (for growing $m$). In $G(n,\allowbreak C \log  n/n)$, fixed $C>2$, the edge count is $(\frac{C}{2}+o(1))n \log  n$ with probability tending to one. Uniformly in a small fixed relative window around this typical count we have $n \log  m=(1+o(1))n \log  n$, so the displayed probability tends to zero, even exponentially in $n \log  n$ conditional on the window. No sharp sparse threshold asserted.
+
+\section{Opposite Probability for the Entire Subcritical and Critical Regime}
+
+We prove that for any fixed $0\le c\le 1,\allowbreak G(n,\allowbreak c/n)$ has finite deficiency a.a.s. The proof uses isolated edges already present as components to fill consecutive-sum holes. The following known input is explicitly credited: Figueroa-Centeno, Ichishima and Muntaner-Batle, \emph{On the super edge-magic deficiency of graphs}, Ars Combinatoria 78 (2006), 33–45~\cite{ref2}, Theorem 5.1 (every tree has finite SEM deficiency). The new result is the random-graph argument with cyclic components and spare isolated edges.
+
+\subsection{A Deterministic Filling Lemma}
+
+Let $H$ be the union of components containing a cycle, with $h$ vertices, $q$ edges and maximum degree $D$ (take $h=q=D=0$ if empty). If $H$ nonempty, greedily label its vertices with distinct positive integers $\le h+$Dq$+1$ so that edge sums are all distinct. When assigning a vertex $v$, there are fewer than $h$ previous vertex labels to avoid, and at most Dq forbidden values formed by an already assigned edge sum minus an already assigned neighbor label. New edges formed at this vertex have distinct sums because their other endpoints have distinct labels. Thus a permissible label always exists. All edge sums lie between 2 and $2(h+$Dq$+1$), so their interval has at most $2(h+$Dq$+1$) holes.
+
+If the rest of $G$ contains at least this many isolated-edge components, fill each hole $t$ with one such component, choosing two distinct as-yet-unused integer labels $x$ and $t-x$. The forbidden choices of $x$ are finite, so this is always possible. All present edge sums are then the interval between the minimum and maximum sum of H. If $H$ is empty skip this step.
+
+The remaining components are trees and isolated vertices. For a nontrivial tree, use the credited result to find distinct integer labels with consecutive edge sums. Shift one bipartition shore by a free integer a, the other by $b-a$, choosing $b$ to align those sums immediately after the current interval. Cross-shore collisions and collisions with already labeled vertices forbid only finitely many a, and same-shore distinctness is preserved. Iterate. If there is not yet an interval, simply start with any tree's interval. Assign isolated vertices fresh arbitrary labels. After a common translation to positive integers and padding by new isolates, the whole graph is SEM. This proves the deterministic lemma including the forest case.
+
+\subsection{A Small Cyclic-Component Union in G(n,c/n)}
+
+For $c=0$ the graph has no edges. For $c$ fixed in (0,1], write $p=c/n$. We show $h=o_{P}(n/\log ^{2} n)$, which is enough for the preceding lemma ($q\le$ Dh/2 and $D=O(\log  n)$ a.a.s.). Here $o_{P}$ means convergence of the ratio to zero in probability.
+
+Explore the component of a fixed vertex by breadth-first search. The number of new vertices at each explored vertex is conditionally Bin$(k,\allowbreak p),\allowbreak k\le n$, and can be coupled below independent offspring Bin$(n,\allowbreak 1/n)$ by fresh Bernoulli trials. Thus component size is dominated by total progeny $T$ of a Galton-Watson process with this offspring law. It is nondegenerate critical for $n\ge 2$, hence finite a.$s$. We need the uniform tail Pr$(T\ge K)=O(K^{-\frac{1}{2}})$.
+
+For clarity the usual cyclic-lemma argument gives
+
+\[
+\Pr(T=t)=\frac1t\Pr(\operatorname{Bin}(nt,1/n)=t-1).
+\]
+
+Indeed the exploration queue starts at one; among sequences of $t$ offspring counts summing to $t-1$, exactly one indexed cyclic rotation has queue positive until its last step. This elementary rotation statement follows by choosing the first minimum of the prefix sums of increments offspring$-1$ (total $-1$), then starting immediately after it; no other rotation keeps every earlier prefix nonnegative. The law of the independent identically distributed sequence is rotation invariant, giving the identity. Stirling’s formula gives the uniform bound \(\max_j\Pr(\operatorname{Bin}(nt,1/n)=j)\le C/\sqrt t\), since the binomial variance is \(t(1-1/n)\ge t/2\). Summing $O(t^{-\frac{3}{2}})$ over $t\ge K$ proves the tail. Almost sure extinction also follows from the standard generating-function argument: the strictly convex offspring generating function $f$ has $f(1)=f'(1)=1$, so $f(s)>s$ for $0\le s<1$, and the extinction probability (smallest fixed point) is one.
+
+Consequently the expected number of vertices in components of order at least $K$ is $O(n/\sqrt{K})$. A vertex in a cyclic component of order less than $K$ sits on a simple cycle or can be reached from a vertex of a simple cycle by a simple path avoiding that cycle except at the first point. Count all such ordered cycle/path witnesses with cycle length \(3\le\ell<K\) and path length \(0\le r<K\). The expected count for a given \ensuremath{\ell},$r$ is at most
+
+\[
+\frac{n^\ell}{2\ell}p^\ell\cdot \ell n^rp^r=\frac{c^{\ell+r}}2\le\frac12.
+\]
+
+Each vertex in the small cyclic components has at least one witness, hence their expected total size is $O(K^{2})$. Take $K=\lfloor n^{\frac{1}{4}}\rfloor$; then $E h=O(n^{\frac{7}{8}})$, and Markov gives $h=o_{P}(n/\log ^{2} n)$. This argument includes critical $c=1$ without assuming bounded cyclic-component size.
+
+A union bound on binomial degrees gives $D(G)=O(\log  n)$ a.a.s.: for $k=\lceil \log  n\rceil$ and fixed $c\le 1$, Pr(degree $\ge k)\le \binom{n-1}{k}(c/n)^{k}\le (e/k)^{k}$. Thus $h+$Dq$=O(h(1+D^{2}))=o_{P}(n)$.
+
+\subsection{Many Isolated Edges}
+
+Let $X$ count isolated-edge components. For fixed $c>0$,
+
+\[
+\mathbb E X=\binom n2p(1-p)^{2(n-2)}\sim\frac{ce^{-2c}}2 n.
+\]
+
+Variance is $O(n)$: a single indicator variance is bounded by its expectation; indicators of two sharing an endpoint have nonpositive covariance; for disjoint pairs their joint probability is $p^{2}(1-p)^{4n-12}$, whereas product of expectations is $p^{2}(1-p)^{4n-8}$. The covariance per such pair is $O(p^{3})=O(n^{-3})$, and there are $O(n^{4})$ pairs. Chebyshev gives $X\ge (c e^{-2c}/4)n$ a.a.s. The deterministic lemma now applies: only $o_{P}(n)$ isolated edges are needed. This proves finite SEM deficiency a.a.s. for all fixed $c\le 1$.
+
+This sparse result concerns finiteness, not zero deficiency. The tree SEM conjecture and the original conditional-tree Question 2 are not proved here.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/jcmcc/Volume%20065/vol-065-paper%203.pdf#page=7}.
+\bibitem{ref2} \url{https://combinatorialpress.com/article/ars/Volume%20078/volume-78-paper-4.pdf#page=10}.
+\bibitem{ref3} \url{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf#page=172}.
+\end{thebibliography}
+\end{document}

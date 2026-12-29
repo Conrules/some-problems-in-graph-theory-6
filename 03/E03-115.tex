@@ -1,0 +1,157 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Recognition of Matchable Equimatchable Hypergraphs}{Recognition of Matchable Equimatchable Hypergraphs}
+\paperabstract{We prove that deciding whether an explicitly listed hypergraph has a perfect matching and all its maximal matchings have the same size is DP-complete. We also give a coNP-completeness proof for the property that every maximal matching is perfect. These properties agree on uniform hypergraphs but can differ when edge sizes vary.}{equimatchability, hypergraph, recognition}
+
+\section{Introduction}
+
+Caro, Sebő and Tarsi~\cite{ref1,ref2} asked in Section 2.3 for the complexity of recognizing greedily matchable hypergraphs of unbounded rank with explicitly listed edges. Their Theorem 2.3 gives a polynomial algorithm for bounded rank. In the nonuniform case it is important to distinguish two properties.
+
+\entry{P. Every maximal matching covers every vertex, or equivalently every matching extends to a perfect matching.}
+
+\entry{Q. There is a perfect matching and all maximal matchings have the same cardinality.}
+
+The formulation used in the discussion following Theorem 4.6 of \emph{Matchings and Flows in Hypergraphs}~\cite{ref3} is P. The definition in terms of matchability and equal cardinalities gives Q. For uniform hypergraphs both properties agree, since a matching with as many edges as a perfect matching covers all vertices. For nonuniform hypergraphs the edges \(\{1\}\) and \(\{1,2\}\) on two vertices give $Q$ but not P.
+
+\textbf{Theorem.} Recognizing P is coNP-complete. Recognizing $Q$ is DP-complete, and is coNP-complete when a perfect matching is supplied.
+
+For P, a nonperfect maximal matching is a polynomial negative certificate. For $Q$, two maximal matchings with unequal cardinality certify failure, but a single nonperfect maximal matching does not certify absence of every perfect matching. $Q$ might nonetheless be true if all maximal matchings have equal size (nonuniform case). Therefore unrestricted $Q$ is in DP (NP perfect matchability intersect coNP equal-cardinality), and \S 4 below proves matching DP-hardness. Under a supplied perfect matching $Q$ is coNP. The full original P interpretation is coNP-complete with no promise required.
+
+\section{Prior 2026 Reduction and its Needed Stronger Facts}
+
+Rongchuan Tao, Mengxi Yang, Wenan Zang, "How Difficult Is It to Recognize CIS Graphs?", arXiv:$2608.11289v1 (11$ August 2026),~\cite{ref4}. Their theorem reduces 3SAT to non-CIS. In their proof, (11),(12),(14) and Sufficiency/Necessity establish stronger properties of the constructed graph $G$:
+
+\entry{An explicit maximal clique $C$ of clause vertices is supplied.}
+
+\entry{If formula satisfiable, a maximal independent set I disjoint from $C$ exists.}
+
+\entry{If unsatisfiable, every maximal clique meets every maximal independent set.}
+
+\entry{There is a readily constructed maximal independent set meeting \textbf{all} maximal cliques regardless of satisfiability.}
+
+\entry{In unsatisfiable case all maximal independent sets have size $2n-2$ for $n\ge 4$ variables; satisfiable case has both sizes $n$ and $2n-2$.}
+
+For completeness, the exact construction and short proof of these facts are given here, based directly on that paper rather than rediscovered. Assume clauses contain three different variables without tautologies, $n\ge 4$, at least one clause, no literal appearing in every clause, every literal appearing in some clause. These harmless preprocessing conditions are as in the prior paper: remove tautological clauses, simplify pure literals, recognize trivially satisfied or constant-size residual instances and map to fixed YES/NO as necessary. Small $n$ can be handled by brute force; the restricted 3SAT family remains NP-hard. One can use their exact preprocessing or simply note that if any literal occurs in every clause the answer is immediately yes, and each pure variable can be simplified. For the test cases we directly ensure these conditions.
+
+For each variable $i$ introduce two adjacent literal vertices $u_{i},\allowbreak \neg u_{i}$, with no edges between different variable pairs. For each clause $j$ construct $H_{j}$ as isolated $c_{j}$ plus one disjoint edge of two copies of literals for each variable not in that clause. Completely join $H_{j},\allowbreak H_{k}$ for distinct clauses. A literal in clause $j$ is adjacent to every $H_{j}$ vertex; its complementary literal has no $H_{j}$ neighbors. A literal of a variable absent from clause $j$ is adjacent only to its corresponding copy inside $H_{j}$.
+
+Every maximal independent set $S$ is one of two types.
+
+Type I: contained in original literals. It selects exactly one literal per variable and is maximal precisely if the assignment satisfies all clauses, as otherwise $c_{j}$ can be added. Conversely satisfying literal choices dominate every $H_{j}$ because at least one selected literal is joined to all $H_{j}$.
+
+Type II: meets some $H_{j}$, and no other $H_{k}$ by joins. It avoids all three literals of clause $j$, so maximality forces their complements. For every absent variable $i$, at least one of the two original literals must be selected: if neither were, at most one copied literal lies in $S$, and the other original literal can be added. Hence exactly one original literal per variable. Then $c_{j}$ is forced into $S$, and for each absent variable the copy opposite to the selected original literal is forced. No other vertices; size $n+1+(n-3)=2n-2$. Conversely each such set is independent and maximal since it dominates every vertex outside (other clause modules via $c_{j}$, each variable pair, each local copied pair). Such a set exists for every clause by falsifying its three literals and assigning other variables arbitrarily.
+
+Each Type II $S$ intersects every maximal clique K. If disjoint, $K$ contains at most one original literal pi, since any edge of a variable pair meets S. If pi exists, it is either a clause-$j$ literal or the opposite of a selected original literal of an absent variable. If $K$ has no $H_{j}$ vertex, add some $H_{j}$ vertex adjacent to pi (if any) and all other $K$ by joins, contradiction; such vertex exists because $n\ge 4$ ensures at least one absent-variable copied pair. Otherwise $c_{j}$ is excluded from $K$, and $K$ must have exactly one copied literal $\omega ^{j}$ of an absent variable, since $S$ contains the other copy. If pi absent or a clause-$j$ literal, add that other copy to $K$, contradiction. If pi is an absent-variable literal, its adjacency to $\omega ^{j}$ forces $pi=\omega$, so $S$ contains both opposite original literal and opposite copy, adjacent by construction, contradiction. Thus Type II meets all maximal cliques.
+
+The clique $C=\{c_{j}$:all clauses\} is maximal: every copy in $H_{j}$ misses its own $c_{j}$; every original literal misses some $c_{j}$ by assumption. Type I is disjoint from $C$, so SAT gives non-CIS; unsat only Type II and CIS. This reproduces the prior theorem and its additional facts precisely, including the explicit strong-type witness.
+
+\section{New Polynomial Reduction to Explicit g-PMH}
+
+Given $G$ and supplied maximal clique $C$, take a polynomial family $Q$ of maximal cliques of $G$ as follows. Include C. For every edge and every isolated vertex (or every vertex), greedily extend that edge/singleton to a maximal clique, scanning vertices and appending whenever adjacency to all current vertices holds. Delete duplicates. Every graph edge is contained in some listed clique; every vertex belongs to some listed clique; size $\le 1+|E(G)|+|V(G)|$, total explicit size polynomial.
+
+Define hypergraph $H$ with vertex set $Q$, and one nonempty hyperedge $E_{v}=\{K\in Q$:$v\in K\}$ for every graph vertex $v$. Then two distinct vertices $u,\allowbreak v$ of $G$ have intersecting $E_{u},\allowbreak E_{v}$ if and only if they are adjacent, because every adjacency is covered and only cliques were listed. Matching choices therefore correspond exactly to independent sets of $G$; inclusion-maximality agrees as well. A matching is perfect if and only if the corresponding independent set intersects every listed clique. Duplicate hyperedges if any come from adjacent true twins in this representation; retaining them as separate identities makes no difference, as they cannot coexist. If simple hypergraphs are required, deduplicate identical hyperedges, preserving maximal matching sizes, unions, and the property of covering $Q$ (one may choose any representative for each duplicate).
+
+Unsatisfiable formula gives CIS graph $G$, so every maximal independent set intersects every listed clique. Thus every maximal matching in $H$ is perfect. Their cardinalities are all $2n-2$ as well by \S 2.
+
+Satisfiable formula gives a Type I maximal independent set I of size $n$, omitting the listed $C$; hence $H$ has a nonperfect maximal matching. At the same time any Type II set yields a perfect matching, with size $2n-2>n$ for $n\ge 4$. That perfect matching can be constructed explicitly by choosing one clause and falsifying its literals, as above. Thus even on promised-matchable inputs, both properties fail for satisfiable formulas. Under either interpretation the complement has polynomial certificates on promised inputs. For P full language, one nonperfect maximal matching certifies failure, so coNP-complete outright.
+
+The distinction in \S 1 about unrestricted $Q$ is real: matchability need not follow from equal maximal cardinality, and the two conditions do not guarantee that each maximal matching is perfect (hypergraph with edges $\{a,\allowbreak b\}$ and $\{a\}$, both singleton-cardinality maximal, has a perfect matching but not all perfect). The old paper's intended property P, as clarified by its structural theorem and later reference, is fully settled. Additionally $Q$ under supplied perfect matching is fully settled. The exact unrestricted $Q$ classification follows next.
+
+\section{Unrestricted Property Q is DP-Complete (Additional Independent Reduction)}
+
+Use Exact Cover by 3-Sets $(X3C)$, with ground set $U$ and listed triples $S_{i},\allowbreak i=1,\allowbreak \cdots ,\allowbreak r$. Construct a simple hypergraph $J$ with vertex set $U$ plus distinct private markers $v_{i}$. Its two edges for each $i$ are the singleton $\{v_{i}\}$ and $\{v_{i}\}\cup S_{i}$. These edges intersect because of the marker, and choices from different markers intersect only when their original triples intersect. Every inclusion-maximal matching contains exactly one of the two edges for each $i$: it contains at most one due to the marker, and if neither is used the singleton can be appended without conflict. Thus $J$ is always equimatchable with maximal size $r$. A perfect matching of $J$ exists exactly when its chosen augmented triples cover $U$, i.e. exactly when the original $X3C$ instance has an exact cover, because all markers are already forced and triple disjointness is mandatory. This is a polynomial reduction even with rank $\le 4$.
+
+Given a pair ($X3C$ instance, 3SAT formula), take disjoint union of $J$ and $H$ from \S 3. Matchability of the union is equivalent to matchability of both components; $H$ is always matchable and $J$ is matchable if and only if $X3C$ YES. In a disjoint union, maximal matchings are precisely unions of maximal matchings of the components, so equal-cardinality of all maximal matchings holds if and only if both components are equimatchable: failure in either is preserved by fixing a maximal matching in the other. $J$ is always equimatchable, $H$ is equimatchable if and only if 3SAT UNSAT. Consequently $Q$ holds if and only if $X3C$ YES and 3SAT NO. $X3C$ is NP-complete and UNSAT coNP-complete, so this paired language is DP-complete under polynomial many-one reductions (reduce SAT-UNSAT, the canonical DP-complete conjunction, componentwise). Therefore $Q$ is DP-hard and, by \S 1, DP-complete. This settles the literal definition too, without falsely asserting equivalence to P in nonuniform hypergraphs.
+
+\section{Further Remarks}
+
+The prior $G$ construction has $N=O(mn)$ vertices; clique extension is polynomial even without listing exponentially many maximal cliques. $H$ has at most $N$ hyperedges of size $O(N^{2})$, and at most $O(N^{2})$ vertices with incidence total $O(N^{3})$; this is an explicit polynomial output. A matching and its maximality are checked by pairwise disjointness and intersection with every unchosen hyperedge, in polynomial time. Given perfect matching as part of instance, verify its cover and disjointness directly. The hardness reduction uses arbitrarily large hyperedge rank and degree, so it does not contradict either of the earlier bounded-parameter polynomial results.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://pagesperso.g-scop.grenoble-inp.fr/~seboa/sebo_files/papers/jalg96cst.pdf}.
+\bibitem{ref2} \url{https://www.academia.edu/101265424/Recognizing_Greedy_Structures}.
+\bibitem{ref3} \url{https://d-nb.info/1183675755/34#page=108}.
+\bibitem{ref4} \href{https://arxiv.org/html/2608.11289v1}{arXiv:2608.11289v1}.
+\end{thebibliography}
+\end{document}

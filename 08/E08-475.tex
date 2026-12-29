@@ -1,0 +1,180 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Finite Random Graph Laws from Distinct Vertex Kernels}{Finite Random Graph Laws from Distinct Vertex Kernels}
+\paperabstract{At each fixed sample size a binary and a nonbinary kernel can induce identical graph laws while having different spectra. A full-rank moment map provides the construction.}{random graph, vertex kernel}
+
+\section{The Finite Law}
+
+In Questions 5.1 and 5.4, Beer, Fill, Janson and Scheinerman~\cite{ref1} ask about alternative representations of a finite random graph law. For each fixed \(n\ge4\) we obtain both a binary kernel and a kernel with all entries strictly between zero and one giving the same labeled law. Their multisets of nonzero squared eigenvalues differ.
+
+Given a symmetric kernel \(W\) on a probability space \((X,\mu)\), sample independent types \(X_1,\ldots,X_n\) with law \(\mu\), then include each unordered pair independently given the types with probability \(W(X_i,X_j)\). For a simple graph \(F\), put
+
+\[   t(F,W,\mu)=\mathbb E\prod_{ij\in E(F)}W(X_i,X_j).  \]
+
+This is the probability of containing all prescribed edges. It factors over components, with isolated vertices contributing one. For an exact labeled graph \(F\) on \([n]\), inclusion-exclusion over its missing edges gives probability \(\sum_{A\subseteq E(\overline F)}(-1)^{|A|}t(F+A,W,\mu)\), where \(F+A\) is obtained by adding the edges in \(A\). Thus agreement of the moments for connected graphs on two through \(n\) vertices implies equality of the entire labeled laws.
+
+\section{A Nonsingular Binary Family}
+
+List all such connected graphs up to isomorphism as \(H_1,\ldots,H_L\) in lexicographically nondecreasing order of vertex and edge counts. Set \(h_i=|V(H_i)|\). Let \(A_j\) be the adjacency matrix of \(H_j\) padded with isolated vertices to order \(n\). Its moment matrix under uniform types is \(M_{ij}=n^{-h_i}\operatorname{hom}(H_i,H_j)\) since a homomorphism from a connected graph with an edge cannot use a padded isolate.
+
+Factoring each homomorphism through its image graph, with only its image edges, gives
+
+\[   \operatorname{hom}(H_i,H_j)=  \sum_t \frac{\operatorname{sur}(H_i,H_t)}{|\operatorname{Aut}(H_t)|}  \operatorname{inj}(H_t,H_j).  \]
+
+Here surjectivity is required on both vertices and edges and injections need only preserve edges. The automorphism divisor counts the possible names for the image. The first factor is lower triangular with unit diagonal, and the second upper triangular with positive diagonal since equality of both sizes forces an injective homomorphism to be an isomorphism. Hence \(M\) is invertible.
+
+Form the block diagonal binary matrix \(B\) with blocks \(A_j\) and one extra isolated type. Give each type in block \(j\) mass \(p_j/n\) and the extra type mass \(1-\sum_jp_j\), where all masses are positive. Denote this measure by \(\mu_p\). A connected graph with an edge contributing to a moment must use just one block. Thus its moment is \(\sum_j p_j^{h_i}M_{ij}\). At the interior point \(p_j=p_*=1/(2L)\), the Jacobian in the block masses has entries \(h_i p_*^{h_i-1}M_{ij}\) and is invertible.
+
+\section{Deformation and Spectrum}
+
+Put \(B_\theta=(1-\theta)B+\theta/2\) entrywise. The map sending \((p,\theta)\) to the connected moment vector is polynomial. The implicit function theorem provides an analytic curve \(p(\theta)\) through the equal-mass point preserving every moment, hence the entire \(n\)-vertex law. For small positive \(\theta\) all masses remain positive and all kernel entries are strictly interior.
+
+For the kernel operator \(f\mapsto\int W(\cdot,y)f(y)d\mu(y)\), the sum of squared eigenvalues equals \(\int W^2d\mu^2\) by the finite-dimensional spectral theorem. With \(W=B_\theta\), the quantity \(W(1-W)\) is everywhere \((\theta/2)(1-\theta/2)\). Therefore the sum is the fixed single-edge moment minus \((\theta/2)(1-\theta/2)\), strictly decreasing for \(0\le\theta<1\). The representations even have pairwise different squared spectra along a nontrivial interval. The type set depends on \(n\), as the argument fixes only a finite list of moments.
+
+\section{A Second Construction with Rational Probabilities}
+
+Here we use only finite spaces and rational probabilities. The $n\le 3$ overlap was already known; our target is every $n\ge 4$. The source Proposition 5.2/Corollary 5.3 already establishes the implication from a positive answer to 5.1 to a positive answer to 5.4, and this implication is credited. The source Proposition 5.8 excludes nonbinary finite-rank examples when $n\ge 4(r+1)$; our rank is permitted to grow with $n$.
+
+This is a finite-sample statement, not a claim that two kernels yield the same infinite exchangeable graph law. The dimension of the constructions is allowed to depend on $n$.
+
+\subsection{A Finite Homomorphism Matrix}
+
+Let $C$ consist of one representative of each isomorphism type of connected simple graph on 2 through $n$ vertices. Order it lexicographically by (number of vertices, number of edges), resolving equal keys arbitrarily. Let $H$ be the square integer matrix $H(F,\allowbreak K)=$hom$(F,\allowbreak K)$, counting ordinary graph homomorphisms.
+
+For connected nontrivial $F$ and $K$, any graph homomorphism $F\to K$ has a connected nontrivial image graph: its vertex set consists of the image vertices, its edge set consists exactly of the image edges (not necessarily all induced edges). Write sur$(F,\allowbreak J)$ for homomorphisms onto both vertices and edges of $J$, and inj$(J,\allowbreak K)$ for injective homomorphisms. Factoring through the image graph gives
+
+\[ H(F,K)=\sum_{J\in C}\frac{\operatorname{sur}(F,J)\operatorname{inj}(J,K)}{\operatorname{aut}(J)}. \]
+
+Indeed each factorization of an individual map through a fixed isomorphism representative of its image corresponds to one isomorphism onto that image, and there are aut$(J)$ of them. All image graphs belong to C. The sur matrix is lower triangular: vertex and edge surgery never increases either count. At equal vertex and edge counts a surjective map is an isomorphism, so its diagonal entry at $J$ is aut$(J)>0$. The inj matrix is analogously upper triangular with positive diagonal aut$(J)$. Thus $H$ is nonsingular over $Q$.
+
+Pad each $K\in C$ with $n-|V(K)|$ isolated points, obtaining a simple graph $K^{+}$ on exactly $n$ points. Let $W_{K}$ be its binary kernel with uniform latent vertex distribution on those $n$ points. For connected nontrivial $F$ every vertex has an incident edge; no homomorphism into $K^{+}$ can use an added isolated vertex. Consequently its homomorphism density in $W_{K}$ is
+
+\[ B(F,K)=t(F,W_K)=\frac{H(F,K)}{n^{|V(F)|}}. \]
+
+Common padding is important: the normalization is a row factor rather than an uncontrolled factor depending on both $F$ and K. Therefore $B$ is also nonsingular over $Q$.
+
+\subsection{Exact Rational Construction}
+
+Let $V$ be the constant 1/2 kernel on one latent point; write $b_{F}=2^{-|E(F)|}=t(F,\allowbreak V)$. Solve Bc$=b$ over Q. Choose a common positive denominator $D$ so that $z_{K}=D c_{K}$ is integral. Then
+
+\[ \sum_{z_K>0}z_Kt(F,W_K)=D\,t(F,V)+\sum_{z_K<0}(-z_K)t(F,W_K)\qquad(F\in C). \tag{1} \]
+
+This identity has a probabilistic realization.
+
+Build two finite latent spaces divided into $M$ equally likely blocks, where
+
+\[ M=\max\left\{\sum_K\max(z_K,0),D+\sum_K\max(-z_K,0)\right\}. \]
+
+On the first side place $z_{K}$ copies of $W_{K}$ for each positive coefficient. On the second place $-z_{K}$ copies of $W_{K}$ for every negative coefficient and $D$ copies of V. Pad each side to $M$ blocks with all-zero one-point kernels. Between distinct blocks every kernel entry is zero. Inside each block retain the indicated kernel, with its own conditional latent distribution. Let the resulting kernels be $\Psi$ and $\Phi$.
+
+Both probability spaces are finite with rational point probabilities. $\Psi$ is binary; $\Phi$ is genuinely nonbinary since a pair of independent draws lands in one of its $D$ constant-half blocks with probability $D/M^{2}>0$. In this model two sample vertices are distinct even if their latent types coincide. The kernel value at the repeated latent type determines the probability of their edge, not a graph loop. This exactly matches the original simple-graph model: only pairs of distinct sample indices can be edges.
+
+Because $F$ is connected and has an edge, any nonzero contribution to $t(F,\allowbreak \Psi )$ or $t(F,\allowbreak \Phi )$ requires every sampled latent vertex of $F$ to belong to one common block. The contribution of a block of mass $1/M$ is its internal density times $M^{-|V(F)|}$. Thus (1) gives
+
+\[ t(F,\Psi)=t(F,\Phi)\qquad(F\in C). \]
+
+For a disconnected $F$ with $\le n$ vertices, the density factors as a product of its connected component densities (independent latent draws, product integrand). Isolated vertices contribute 1. Hence the equality holds for \textbf{every} simple graph on at most $n$ vertices.
+
+\subsection{Equality of the Complete n-Sample Laws}
+
+Fix an arbitrary labeled graph A on $[n]$, edge set $E$ and unordered nonedge set N. Under a vertex-edge kernel $W$, conditional independence of all sampled-pair edge indicator variables gives
+
+\[ \begin{aligned}\Pr(G(n,W)=A)&=\mathbb E\left[\prod_{ij\in E}W(X_i,X_j)\prod_{ij\in N}(1-W(X_i,X_j))\right]\\&=\sum_{S\subseteq N}(-1)^{|S|}t(([n],E\cup S),W).\end{aligned} \]
+
+Every summand agrees for $\Psi$ and $\Phi$. Thus all labeled graph probabilities agree, proving that $G(n,\allowbreak \Psi ),$ a VRG, is also represented by the nonbinary VERG kernel $\Phi$. This is the desired positive answer to 5.1.
+
+There is no limiting approximation in the proof. The integer system and all probabilities are finite and exact; the construction works for each $n\ge 2$ independently. It need not be economical in the number of latent points.
+
+\subsection{Distinct Squared Spectra}
+
+For a finite probability kernel, the self-adjoint integral operator has squared Hilbert–Schmidt norm $E[W(X_{1},\allowbreak X_{2})^{2}]$, equal to the sum of squared eigenvalues counted with multiplicity. (Equivalently, conjugate the operator to the real symmetric matrix whose ij entry is $\sqrt{p_{i} p_{j}}W(i,\allowbreak j)$.) Since $\Psi$ is binary, its squared norm equals $t(K_{2},\allowbreak \Psi )=t(K_{2},\allowbreak \Phi )$. But $\Phi$ differs from a binary kernel in its $D$ constant-half blocks:
+
+\[ \mathbb E[\Phi(1-\Phi)]=\frac D{4M^2}>0. \]
+
+Consequently sum $\lambda _{i}(\Psi )^{2} -$ sum $\lambda _{i}(\Phi )^{2} = D/(4M^{2})$, so the multisets of nonzero squared eigenvalues differ. This also explicitly verifies the implication already noted by the source Corollary 5.3. Problem 5.4 is affirmatively answered.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.37236/597}{doi:10.37236/597}.
+\end{thebibliography}
+\end{document}

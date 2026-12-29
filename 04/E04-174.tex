@@ -1,0 +1,158 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Half-Duplex One-Port Gossip on Rectangular Grids}{Half-Duplex One-Port Gossip on Rectangular Grids}
+\paperabstract{We determine the minimum number of rounds for half-duplex one-port gossip on every rectangular grid. In particular, no four-row grid admits a schedule of diameter length. A compression argument reduces the lower bounds for arbitrary lengths to finitely many instances.}{gossiping, grid graph}
+
+\section{Introduction}
+
+In Question 3 of Section 11.2 of \emph{Gossiping in Minimal Time}, Krumme, Cybenko and Venkataraman~\cite{ref1,ref2}~\cite{ref3,ref4}~\cite{ref5} asked for the optimum on small two-dimensional grids in the half-duplex one-port model. They obtained schedules of diameter length when both dimensions are at least seven, and excluded such schedules if either dimension is two or three. They also cited upper bounds of Bagchi, Hakimi, Mitchem and Schmeichel for grids with a long side of length at least six.
+
+Initially every vertex knows one distinct token. Each synchronous round consists of a directed matching of grid edges. A sender retains all its tokens and sends them to the receiver, which adds them to its own set. Thus a token may traverse one directed edge or wait in each round. Let \(T\) be the least number of rounds needed for every vertex to know all tokens.
+
+\begin{theorem}
+For the \(m\) by \(n\) grid, let \(2\le m\le n\) and \(D=m+n-2\). The excess over the diameter is as follows.
+\end{theorem}
+
+\[
+\begin{array}{c|llll}
+&T-D=0&T-D=1&T-D=2&T-D=3\\\hline
+m=2&\text{--}&n\ge6&2\le n\le5&\text{--}\\
+m=3&\text{--}&n\ge8&4\le n\le7&n=3\\
+m=4&\text{--}&n\ge6&4\le n\le5&\text{--}\\
+m=5&n\ge9&5\le n\le8&\text{--}&\text{--}\\
+m=6&n\ge7&n=6&\text{--}&\text{--}\\
+m\ge7&n\ge m&\text{--}&\text{--}&\text{--}
+\end{array}
+\]
+
+\section{Lower Bounds by Path Compression}
+
+Fix grid height $m,$ a nonnegative integer slack $s$ and a finite nonempty list P of $r$ ordered pairs $(i,\allowbreak j)$ of row indices. For every grid of length $n\ge 2$, ask merely for simultaneous existence of the specified temporal paths from $(0,\allowbreak i)$ to $(n-1,\allowbreak j)$ in $T=n-1+s$ rounds, compatible with a directed matching in each round. This is weaker than gossip. No demand is made of other tokens or pairs.
+
+A temporal path's horizontal displacement is $n-1$. Every round moving right contributes $+1$; a left move contributes -1, and a vertical move or wait contributes 0. Thus the difference $T-(n-1)=s$ equals the number of vertical/wait rounds plus twice the number of left rounds. In particular each path has at most $s$ rounds not moving right. The union of all $r$ lists of such rounds has cardinality at most rs.
+
+For $n >$ rs$+s+1$, choose an integer call round $q$ from $s$ to $n-2$ inclusive in which every one of the $r$ paths moves right. There are $n-s-1$ candidates, exceeding rs. (Call round $q$ takes the path from time $q$ to $q+1$, and rounds are numbered from 0.) Delete this round. Leave each path's earlier coordinates unchanged and translate all its later coordinates one column left; before the deleted call its column is at most $q\le n-2$, and after it, at any old time $t\ge q+1$, its column is at least $t-s\ge 1$. Hence all coordinates fit in the shorter grid of length $n-1$. Since the deleted call moved right, the two path positions at the seam coincide after translation. Consecutive positions remain a legal wait or unit nearest-neighbor move. At each retained time all selected paths are either simultaneously unchanged or simultaneously translated. Their distinct directed arcs therefore still form a matching; multiple paths may share one arc. Paths start in column zero and finish in column $n-2$, using $T-1=(n-1)-1+s$ rounds.
+
+Conversely any feasible one-way demand system can extend to length $n+1$ by adding a new rightmost column and one final round using the $m$ directed edges from the old rightmost column to the new one, in their respective rows. The arcs form a matching, and a path ending on row $j$ receives its last right step. Thus the one-way demand system is feasible for some length $n\ge 2$ \textbf{if and only if} it is feasible at any fixed length $N\ge rs+s+1$ and $N\ge 2$. If starting at length$>N$, repeatedly compress until $N$; if starting shorter, pad until N. This argument uses only uniform translation of paths, not contraction of schedules that might have combined calls differently. In particular it preserves all pairwise simultaneous conflicts exactly.
+
+Apply this theorem with slack $s=m-1$, corresponding to $T=D$, and the following demand lists:
+
+\entry{$m=2,\allowbreak s=1$, all four row pairs, $r=4,\allowbreak N=6$. The certificate has 104 variables, 166 initial clauses, 10 learned RUP clauses.}
+
+\entry{$m=3,\allowbreak s=2$, all nine row pairs, $r=9,\allowbreak N=21$. Certified 1514 variables, 3306 initial clauses, 695 learned RUP clauses.}
+
+\entry{$m=4,\allowbreak s=3$, the five row pairs ($0,\allowbreak 3),(1,\allowbreak 1),(3,\allowbreak 2),(3,\allowbreak 0),(2,\allowbreak 3),\allowbreak r=5,\allowbreak N=20$ (the formula already permits $N=19$). Certified 2378 variables, 6019 initial clauses, 4302 learned RUP clauses.}
+
+Each finite system is UNSAT; see the exact certificates and encoding in \S\S 5–6. Thus no grid with a dimension 2,3,4 can gossip in $D$ rounds, regardless of its other dimension. The $m=4$ theorem is stronger than the 1992 lower bound; the $m=2,\allowbreak 3$ instances independently confirm the known theorem. This is a reusable finite compression principle for one-sided, fixed-slack temporal routing; no conclusion for the general hypercube is inferred.
+
+\section{Upper Extension and Finite Seed Table}
+
+If length $n\ge 2$ admits a $T$-round gossip schedule at height $m$, then length $n+2$ admits a $T+2$ schedule. Place the old grid in columns 1..$n$. First send each new outer column inward into its respective adjacent old boundary column. These $2m$ distinct edges form a matching because $n\ge 2$. Each new token has joined an old token; the old gossip schedule sends both to every old vertex. Finally reverse the first round to disseminate all information to the new vertices. The same construction extends height by 2.
+
+The actual 29 seed schedules are in schedules.json. Their entries use vertex index $i*n+j$ for row $i$ and column $j$. replay.py directly simulates the matching constraint, every token union, and full final knowledge. The seeds $2x6/7,\allowbreak 3x8/9,\allowbreak 4x6/7,\allowbreak 5x9/10,\allowbreak 6x7/8$ extend all the corresponding infinite branches by the two-column operation. The three $7x7,\allowbreak 7x8,\allowbreak 8x8$ seeds and transposition extend both dimensions independently to all grids with $m\ge 7$. These large grids were already covered by the source (our seed schedules supply an independent upper certificate). The remaining small rectangles use their exact explicit schedules.
+
+For the thin small rectangles, the finite lower cases are 2xn for $n=2$..5 at $T=D+1$; 3xn for $n=3$..7 at $T=D+1$ (and $3x3$ at $T=D+2$); $4x4$ and $4x5$ at $T=D+1$. The duplicate $3x2$ orientation is also independently checked. For $5x5$ through $5x8$ and $6x6$, the finite lower check is at $T=$D. Every shorter schedule could be padded with idle rounds, so UNSAT at one less than the claimed optimum excludes all shorter schedules. Together with the arbitrary-length no-$D$ theorem and the diameter trivial bound, these checks prove the table.
+
+\section{Direct CNF Encoding: All Finite Cases}
+
+The proof directory contains a CNF for each stated finite lower case, and a proof trace. The CNF is generated from the problem, not accepted as an unexplained formula. There are Boolean variables $E(t,\allowbreak u,\allowbreak v)$ for a directed grid arc in round $t$ and $K(t,\allowbreak s,\allowbreak u)$ as an asserted existence-witness that source $s$ can reach $u$ by time $t$. For every vertex and time, pairwise clauses forbid two incident directed arcs (including both directions of the same edge). $K(T,\allowbreak s,\allowbreak u)$ is required for every distinct source-target pair in full gossip cases, and only for the listed terminal demands in the compression cases.
+
+Generate $K$ obligations recursively backwards. For $u=s$, time zero or any later time is a valid witness. For any other $u,\allowbreak K(t,\allowbreak s,\allowbreak u)$ is impossible if graph distance$(s,\allowbreak u)>t$. Otherwise it implies one of: a valid previous $K(t-1,\allowbreak s,\allowbreak u)$ witness (waiting), a direct $E(t-1,\allowbreak s,\allowbreak u)$ witness where $s$ is a neighbor, or an auxiliary P$(t,\allowbreak s,\allowbreak v,\allowbreak u)$ for a neighbor $v$ of $u$ satisfying distance$(s,\allowbreak v)\le t-1$. Each such P implies both $E(t-1,\allowbreak v,\allowbreak u)$ and $K(t-1,\allowbreak s,\allowbreak v)$. There is no false reverse implication requirement; this is a one-way witness encoding. Any actual temporal path sets these obligations consistently, and conversely induction on $t$ proves that each asserted $K$ has a valid temporal path. Thus satisfiability is equivalent to existence of the requested compatible path system. At $t=0$ only $s$ itself can occur, since the generator prunes by Manhattan distance. For the terminal-only formulas, calls never appearing in a possible witness need not be represented; constraints are added for every represented incident call. Unrepresented calls can be idle. This is sufficient for necessary lower bounds and indeed exact for the requested path system.
+
+The implementation replaces any unit clause $x$ by ($x$ or a) and ($x$ or not a) with a private fresh variable, an equisatisfiable replacement that avoids proof-trace input simplifications. The generator removes duplicate clauses and renumbers by first appearance. No graph or time-reversal symmetry is imposed, no restriction to perfect matchings or a prescribed sender parity. A satisfying schedule may be any length-$T H_{1}$ schedule.
+
+\section{Verification by Reverse Unit Propagation}
+
+The supplied traces were generated by $Z_{3}'s$ Boolean SAT tactic with DRAT output; every accepted addition can be verified by \textbf{reverse unit propagation (RUP)}, so no trust in solver correctness or advanced RAT rule is needed. The proof checker is standalone $C++17$ (rup.cpp). It reads the actual DIMACS formula, compares all initial $i$ lines with the corresponding original clauses (literal order irrelevant); for each later added clause $C$ it assumes negations of all literals in $C$ and uses only unit propagation against the original clauses plus previously certified additions. It accepts only if contradiction occurs. The checker intentionally ignores deletion records: keeping earlier certified clauses is sound because every addition is already a logical consequence of the original formula; any later contradiction of that stronger collection therefore proves a contradiction of the original. It insists on the empty clause as the last checked successful addition. Every learned addition used in the proof is RUP against that monotonically growing database. The watched-literal implementation has no heuristic SAT search.
+
+The verification script regenerates the formulas from the grid and the demands, checks the traces and simulates the 29 positive schedules. The path compression and extension arguments extend these finite cases to arbitrary lengths.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1137/0221010}{doi:10.1137/0221010}.
+\bibitem{ref2} \url{https://electronicsandbooks.com/edt/manual/Magazine/J/Journal%20of%20Computing%20SIAM/V21.pdf#page=122}.
+\bibitem{ref3} \url{https://electronicsandbooks.com/edt/manual/Magazine/J/Journal%20of%20Computing%20SIAM/V21.pdf#page=125}.
+\bibitem{ref4} \url{https://electronicsandbooks.com/edt/manual/Magazine/J/Journal%20of%20Computing%20SIAM/V21.pdf#page=138}.
+\bibitem{ref5} \url{https://www.academia.edu/63970644/Gossiping_in_Minimal_Time}.
+\end{thebibliography}
+\end{document}

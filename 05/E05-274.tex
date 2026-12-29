@@ -1,0 +1,171 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Mean Reliability of Sparse Connected Networks and Binomial Random Graphs}{Mean Reliability of Sparse Connected Networks and Binomial Random Graphs}
+\paperabstract{We compute the asymptotic average reliability of connected networks with many degree-two vertices and a smaller cubic kernel. For connected binomial random graphs we give a thinning identity and integral formula.}{network reliability, sparse graph}
+
+\section{Introduction}
+
+For a connected graph \(G\), delete edges independently with probability \(q\), let \(R_G(q)\) be the probability of remaining connected, and put \(A(G)=\int_0^1 R_G(q)\,dq\). J. I. Brown, T. Kolokolnikov and R. E. Kooij, \emph{New approximations for network reliability}, {Networks 84 (2024), Section 6}~\cite{ref1}, ask for this average in two random network models. Their approximation (5.23) motivates the first calculation. Throughout, connectivity of the initial graph is part of the sampling convention.
+
+\textbf{Theorem 1.} Choose uniformly among connected simple labeled graphs with \(N\) specified vertices of degree two and \(m\) specified vertices of degree three. Suppose \(m\) is positive and even, \(N\to\infty\), \(m=o(N)\), and set \(M=3m/2\). If \(m\to\infty\), then
+
+\[   \frac{N}{\sqrt M}A(G)\longrightarrow\frac{\sqrt\pi}{2}  \]
+
+in probability and in \(L^1\). For fixed \(m\), the argument for a finite kernel below gives the limiting distribution and mean of \(N A(G)\). When \(m=0\), the graph is a cycle. Since at most one edge can fail without disconnecting it, \(R_G(q)=(1-q)^N+Nq(1-q)^{N-1}\), and hence \(A(G)=2/(N+1)\).
+
+\section{The Kernel}
+
+Pair all labeled half-edges uniformly. Exclude components consisting entirely of degree-two vertices. Following chains from cubic half-edges to their counterparts gives a cubic pairing \(K\) with \(M\) edges. Fix an order and orientation of its pairs. For any nonnegative lengths \(L_e\) summing to \(N\), where \(L_e\) counts internal vertices, exactly \(N!2^N\) original pairings realize this specification. Order all internal vertices, cut the list into the prescribed chains and choose the forward half-edge at each internal vertex. Thus \(K\) is uniform and independent of the uniform weak composition \(L\). Conditioning further on connectedness simply conditions \(K\) to be connected.
+
+Simplicity of the original pairing then holds with probability tending to one. Indeed, loops of \(K\) must have \(L_e\ge2\), and parallel edges cannot both have zero internal vertices. These conditions suffice because chains are internally disjoint. The expected loop count of an unrestricted cubic pairing is \(3m/(3m-1)\), and the expected number of parallel pairs is bounded by \(18\binom m2/((3m-1)(3m-3))\). Conditioning on connectedness preserves bounded expectations by Section 3 for growing \(m\), and by positive probability for fixed \(m\). Each of \(\Pr(L_e=0)\) and \(\Pr(L_e=1)\) is \(O(M/N)\) by counting compositions. Independence gives the claim. Every simple graph has the same number \((2!)^N(3!)^m\) of pairings.
+
+\section{Robustness of the Cubic Pairing}
+
+For growing \(m\), remove a uniform set of at most \(D=\lceil\sqrt m\log m\rceil\) edges, with size independent of the pairing. We show that the resulting multigraph is connected with probability tending to one, including the case of no deletions. Given a pairing, a cut of size \(c\) is entirely deleted with probability at most \(r^c\), where \(r=D/M\).
+
+A set of \(k\le m/2\) vertices with exactly \(j\) internal pairs has cut size \(3k-2j\). Specifying \(j\) disjoint internal pairs costs probability at most \((3m-3k)^{-j}\), and there are at most \(8^k(3k)^j\) specifications. For \(k\le m/\log^8 m\), the probability of any deleted cut with this smaller side is bounded by
+
+\[   \sum_{j=0}^{\lfloor3k/2\rfloor}(em/k)^k8^k(2k/m)^j r^{3k-2j}  \le [C\sqrt{k/m}(\log m)^3]^k.  \]
+
+Here \(r=O(\log m/\sqrt m)\) and \(k^{j-k}\le k^{k/2}\). Summing gives \(o(1)\).
+
+For larger \(k\) only \(c\le D\) matters. For a fixed side the exact probability of \(c\) crossing pairs is
+
+\[   \frac{\binom{3k}c\binom{3(m-k)}c c!  (3k-c-1)!!(3(m-k)-c-1)!!}{(3m-1)!!}  \]
+
+when the parities permit. Multiplying by \(\binom mk\) and taking logarithms gives at most \(-mH(k/m)/2+O((D+1)\log m)\), where \(H(x)=-x\log x-(1-x)\log(1-x)\). Indeed Stirling's formula gives \(\log((s-1)!!)=(s\log s-s)/2+O(\log(m+2))\) for even \(s\le3m\), and changing its main term by shifting \(s\) by \(c\) costs \(O((c+1)\log m)\). The remaining cut factors cost \(O(c\log m)\). Since \(mH(k/m)\ge k\log2\), the large-cut sum is also \(o(1)\).
+
+\section{The Reliability Window}
+
+Write \(\ell_e=L_e+1\). Generate independent mean-one exponentials \(E_i\), normalize by their sum to obtain \(X_i\), then take multinomial counts of \(N\) samples with probabilities \(X_i\). By the Dirichlet integral each composition has mass \(N!(M-1)!/(N+M-1)!\). The law of large numbers gives \(M\sum X_i^2\to2\), and \(\max X_i=O_{\Pr}(\log M/M)\). Also \(\mathbb E\sum (L_i/N-X_i)^2\le1/N\). The Euclidean norm triangle inequality gives, in probability,
+
+\[   \frac M{N^2}\sum_i\ell_i^2\to2,\qquad  \frac{\sqrt M}{N}\max_i\ell_i\to0.  \]
+
+Connectivity after failures requires and suffices that every chain suffer at most one failure and that the kernel with every affected edge removed remain connected. Two failures isolate internal vertices, whereas a singly broken chain attaches all its internal vertices to its endpoints, also for a loop. The first condition has probability
+
+\[   P_0=\prod_i f_{\ell_i}(q),\qquad  f_\ell(q)=(1-q)^\ell+\ell q(1-q)^{\ell-1}.  \]
+
+For \(q=t\sqrt M/N\) and fixed \(t\ge0\), expand \(1-f_\ell=\binom\ell2q^2+O((\ell q)^3)\). The cubic errors sum to \(o_{\Pr}(1)\) by the maximum bound. Since \(q^2\sum\ell_i=o(1)\), taking logarithms gives \(P_0\to e^{-t^2}\) in probability and in mean absolute deviation.
+
+Independently number the kernel edges in uniform order. By exchangeability of the lengths, the set of affected edges is uniform given its size and independent of the pairing in this numbering. Its expected size is at most \((N+M)q=O(\sqrt m)\), hence at most \(D\) edges are affected with high probability. By Section 3 the probability of losing kernel connectivity is \(o(1)\), also conditional on its initial connectivity. Thus \(\mathbb E(P_0-R_G(q))=o(1)\). Conditioning on simplicity preserves convergence in \(L^1\).
+
+For uniform integrability in the variable \(t\), concavity of \(\log f_\ell(q)\) in the real variable \(\ell\) gives \(P_0\le f_{1+N/M}(q)^M\). Moreover
+
+\[   \frac{d}{dq}\log f_\ell(q)=  -\frac{\ell(\ell-1)q}{(1-q)(1+(\ell-1)q)}.  \]
+
+Dropping \(1-q\) from the denominator and integrating yields an upper bound \(-\ell[y-\log(1+y)]/(\ell-1)\) for \(\log f_\ell\), with \(y=(\ell-1)q\). Since the bracket is at least \(c\min(y^2,y)\), we obtain
+
+\[   R_G(t\sqrt M/N)\le\exp[-c\min(t^2,t\sqrt M)]  \]
+
+with the integrand extended by zero beyond \(q=1\). Dominated convergence for the expected absolute error proves Theorem 1.
+
+\section{A Finite Kernel}
+
+For fixed positive even \(m\), take \(K\) uniform among connected cubic pairings and \(X\) independent uniform on the \(M\)-coordinate probability simplex. The above coupling gives \(L/N\to X\) in probability. At \(q=t/N\) the zero- and one-failure probabilities on chain \(i\) tend respectively to \(e^{-tX_i}\) and \(tX_i e^{-tX_i}\). Summing over allowable failure sets and using the previous integrable bound at \(t/\sqrt M\) gives
+
+\[   NA(G)\ \Rightarrow\  \sum_{D\subseteq E(K):\,K-D\ {\rm connected}} |D|!\prod_{e\in D} X_e .  \]
+
+The means converge to the expectation over \(K\) of the same sum with each product replaced by \((M-1)!/(M+|D|-1)!\), by the Dirichlet integral. Simplicity again changes neither limit. With no cubic vertices, integrating \(f_N\) gives the cycle formula.
+
+\section{Binomial Random Networks}
+
+\textbf{Theorem 2.} Let \(F_n(u)=\Pr(G(n,u)\text{ is connected})\). For \(0<p\le1\) the exact conditional mean is
+
+\[   \mathbb E[A(G(n,p))\mid G(n,p)\text{ connected}]  =\frac{\int_0^p F_n(u)\,du}{pF_n(p)}.  \]
+
+Indeed the thinned graph has distribution \(G(n,p(1-q))\), and its connectivity implies that of the original. Divide the thinned connectivity probability by \(F_n(p)\) and integrate. This is computable for all \(n\) by conditioning on the component of vertex one:
+
+\[   F_1=1,\qquad F_n(u)=1-\sum_{k=1}^{n-1}  \binom{n-1}{k-1}F_k(u)(1-u)^{k(n-k)}.  \]
+
+For the Poisson degree regime \(np\to c>0\), this gives a conditional mean asymptotic to \((e^c-1)/(cn)\). To see this, use V. E. Stepanov, \emph{On the Probability of Connectedness of a Random Graph}, {Theorem 1}~\cite{ref2}, which gives uniformly on compact positive \(v\)-intervals
+
+\[   F_n(1-e^{-v/n})=(1+o(1))(1-v/(e^v-1))(1-e^{-v})^n.  \]
+
+Set \(z=-n\log(1-p)\to c\), \(w=(e^z-1)/n\), and substitute \(u=1-e^{-v/n}\). The range \(v<c/2\) contributes exponentially little relative to the endpoint value by monotonicity and the displayed estimate at \(c/2\) and \(z\). On the remaining range put \(v=z-wx\). The exponent \(g(v)=n\log(1-e^{-v})\) satisfies \(g'(z)=1/w\) and is concave. Hence \(g(z-wx)-g(z)\le-x\), with limit \(-x\) at each fixed \(x\). The other factors relative to their endpoint values are bounded and tend to one. Integration gives the claimed asymptotic \(we^{-z/n}/(np)\). All these binomial formulas concern the mean given initial connectivity.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1002/net.22215}{doi:10.1002/net.22215}.
+\bibitem{ref2} \href{https://doi.org/10.1137/1115004}{doi:10.1137/1115004}.
+\end{thebibliography}
+\end{document}

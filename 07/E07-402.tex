@@ -1,0 +1,125 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Domination on Line Graphs of Prescribed Diameter}{Domination on Line Graphs of Prescribed Diameter}
+\paperabstract{The dominating set problem on line graphs is NP-complete at each fixed diameter at least three, even with a bipartite root supplied.}{line graph, domination number}
+
+\section{Introduction}
+
+Bouquet, Delbot, Picouleau and Rovedakis~\cite{ref1} gave a polynomial-time algorithm for Dominating Set on line graphs of diameter two. They proved NP-completeness for claw-free graphs of any fixed diameter \(d\ge3\) and asked whether the restriction to line graphs remains tractable. We prove NP-completeness for every fixed \(d\ge3\), even if a bipartite root is supplied.
+
+All graphs are finite simple undirected. For a graph $G$, let $s(G)$ be the minimum size of an inclusion-maximal matching. A matching is maximal exactly when no edge joins two unmatched vertices (its endpoint set is a vertex cover). The line graph $L(G)$ has one vertex per edge of $G$, adjacency when two edges share an endpoint. The domination number satisfies $\gamma (L(G))=s(G)$, the classical edge domination/minimum maximal matching equality of M. Yannakakis and F. Gavril, \emph{Edge dominating sets in graphs}, SIAM J. Appl. Math. 38 (1980), 364–372, DOI 10.1137/0138030 (~\cite{ref2}). That paper establishes NP-completeness of deciding $s(G)\le k$ even for bipartite $G$ of maximum degree three. We use this as the source and may assume at least one edge, since edgeless source instances are trivial. We do not require the source to be connected.
+
+We shall use the following observation. For every \(Z\subseteq V(G)\),
+
+\[ s(G-Z)\ge s(G)-|Z|.\tag{1} \]
+
+Indeed, choose a maximal matching of \(G-Z\) of size \(s(G-Z)\) and extend it greedily to a maximal matching of \(G\). Each added edge has an endpoint in \(Z\), since otherwise it could have been added in \(G-Z\). The added edges are disjoint, so at most \(|Z|\) of them are needed.
+
+\section{Reduction Preserving Bipartite Roots}
+
+Fix $d\ge 3$. Put $\ell =0$ if $d=3$, and $\ell =d-1$ if $d\ge 4$. Let $b=1+\lfloor \ell /2\rfloor$ and $p=b+1\ge 2$. Given the bipartite source $G$ with shores $U,\allowbreak W$, form $p$ disjoint copies $G_{i}$ with respective shores $U_{i},\allowbreak W_{i}$. Add two new hub vertices a and $b0$ with edge ab0, put a in the $U$ shore, $b0$ in the $W$ shore, and add every edge from a to every $W_{i}$ vertex and from $b0$ to every $U_{i}$ vertex. These vertices and edges constitute the core. If $\ell >0$, attach a private simple path with $\ell$ edges, $a=z_{0},\allowbreak z_{1},\allowbreak \cdots ,\allowbreak z_{\ell}$, at a. Call the resulting graph X. It is simple, connected and bipartite by construction. The number of vertices and edges of $X$ is polynomial in the source input for fixed $d$; constructing $L(X)$ explicitly also takes polynomial time (at most quadratic in $|E(X)|$).
+
+\textbf{Matching lower bound.} Let $M$ be any maximal matching of X. In each $G_{i}$ let $Z_{i}$ consist of vertices matched by $M$ to a or $b0$ (the only possible external neighboring vertices of a copy). There are $q=\Sigma |Z_{i}|$ such matching edges, each pays for exactly one deleted vertex. $M$ restricted to $G_{i}$ is a maximal matching in $G_{i}-Z_{i}$: it covers exactly the internally matched vertices, and any addable edge of $G_{i}-Z_{i}$ would be addable in $X$, contradicting maximality. Therefore by (1),
+
+\[ |M|\ge q+\sum_i s(G_i-Z_i)\ge q+p\,s(G)-\sum_i|Z_i|=p\,s(G). \tag{2} \]
+
+\textbf{Matching upper bound.} Take a minimum maximal matching in each $G_{i}$, add ab0, and add any maximal matching in the path induced by $z_{1},\allowbreak \cdots ,\allowbreak z_{\ell} $ (empty if $\ell \le 1$). The union is maximal in $X$: every hub edge meets a matched hub; within each copy and within the remaining path no edge has two unmatched endpoints. The path contributes at most $\lfloor \ell /2\rfloor$ edges. Hence
+
+\[ p\,s(G)\le s(X)\le p\,s(G)+b<p(s(G)+1). \tag{3} \]
+
+It follows $s(G)=\lfloor s(X)/p\rfloor$. More directly, $s(G)\le k$ if and only if $s(X)\le pk+b$, so this is a many-one reduction (not merely an optimization oracle reduction).
+
+\section{Exact Diameter of L(X)}
+
+In the core, every edge has an endpoint on the $W$ side of the root bipartition, and that endpoint is adjacent to a (possibly via the hub edge ab0). For two core edges $e,\allowbreak f$ with respective $W$-side endpoints $r,\allowbreak r$', there is a line-graph walk $e,\allowbreak ar$,ar',$f$ of length at most three after deleting any repeated consecutive vertices. Thus all core line distances $\le 3$. Choose an original edge in one copy and an original edge in a different copy (possible since $G$ has at least one edge and $p\ge 2$). They are disjoint and no edge of $X$ joins their endpoints, so they are not adjacent in $L(X)$ and have no common line-graph neighbor. Their line distance is therefore exactly three. This remains true after path attachment, which has no edge between original copies.
+
+The path-edge vertices $f_{j}=z_{j-1}z_{j}$ for $j=1,\allowbreak \cdots ,\allowbreak \ell$ form an induced line-graph path, meeting the rest only through $f_{1}$ adjacent to core edges incident to a. For every core edge $e$, choose its $W$-side endpoint $r$: $e,\allowbreak ar,\allowbreak f_{1},\allowbreak \cdots ,\allowbreak f_{j}$ gives distance at most $j+1$ (delete duplicates), and if $e$ is any original copy edge then $e$ is not incident to a and has distance exactly two to $f_{1}$, since the two edges are disjoint and ar supplies a common neighbor. Every line walk from $e$ to $f_{j}$ must pass $f_{1}$ and then follow the attached line path, so for such an original edge the distance is $j+1$. Distances within the attached line path $\le \ell -1$. Thus the diameter of $L(X)$ is exactly $\max (3,\allowbreak \ell +1)$ if $\ell >0$ and exactly three for $\ell =0$, namely $d$ in either case.
+
+Therefore Dominating Set at threshold pk$+b$ is NP-hard on exact-diameter-$d$ line graphs of bipartite roots. It is in NP (verify a proposed set dominates, and class membership can be checked by standard line graph recognition and distance computation if not given as a promise). Even a root representation can be supplied. For $d\le 2$ the previously known methods from Bouquet et al. apply; diameter zero is the one-vertex graph, diameter one clique, diameter two their polynomial algorithm. This gives the full complexity dichotomy for the stated class, with NP-complete at $d\ge 3$. No claim that $P\ne NP$ is known unconditionally.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/2304.09701}{arXiv:2304.09701}.
+\bibitem{ref2} \url{https://epubs.siam.org/doi/10.1137/0138030}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,202 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Binary Ramsey Matrices from Low-Degree Polynomials}{Binary Ramsey Matrices from Low-Degree Polynomials}
+\paperabstract{For each fixed \(n\ge2\) and all sufficiently large powers \(q\) of two, we construct an \(N\times N\) binary matrix, \(N=q^n\), represented by one polynomial of degree \(q\) over \(\mathbb F_q\). Every constant square submatrix has order at most \(2\log_2N-2\log_2\log_2N+O(1)\). This answers Problem 12.5 of Rónyai, Babai and Ganapathy.}{Ramsey matrix, finite field}
+
+\section{Introduction}
+
+For a matrix \(A\), let \(\operatorname{mh}(A)\) be the largest order of a constant square submatrix. Rónyai, Babai and Ganapathy~\cite{ref1} asked in Problem 12.5 whether, for every fixed \(n\ge2\) and infinitely many \(N\), a binary \(N\times N\) matrix with \(\operatorname{mh}(A)=N^{o(1)}\) can be represented by the zero patterns of \(N^{o(1)}\) polynomials of degree at most \(N^{1/n+o(1)}\) in \(2n\) variables. Their definition allows rows and columns indexed by points of \(\mathbb F^n\) and a fixed function taking a zero pattern to an entry. Their Theorem 11.5 gives the degree exponent for an alphabet of size at most \(2^n\). We prove the binary case with just one polynomial.
+
+\textbf{Theorem.} Fix \(n\ge2\). For every sufficiently large power \(q\) of two, put \(N=q^n\). There is a polynomial over \(\mathbb F_q\) in \(2n\) variables of total degree \(q\) representing a binary \(N\times N\) matrix \(A\) with
+
+\[
+\operatorname{mh}(A)\le2\log_2 N-2\log_2\log_2 N+O(1).
+\]
+
+Its entries can be obtained by evaluating that polynomial directly: its values on all row/column pairs are 0 or 1 (in $F_{2}\subset F_{q}$). Thus zero versus nonzero determines the bit. In fact the construction provides a distribution of such matrices whose entries are $k$-wise independent fair bits for $k=\Theta ((\log  N)^{2})$, and has the displayed Ramsey bound with probability tending to one.
+
+We also give a version over \textbf{any fixed infinite field}, with a single polynomial, degree $d=N^{1/n+o(1)}$ and the same logarithmic homogeneous-submatrix bound for arbitrarily large N. Finally, a distinct construction trades the logarithmic homogeneous bound for polylogarithmic order, with only $n^{2}$ polynomials over fields of arbitrary characteristic. The first theorem by itself already gives the precise affirmative answer to Problem 12.5. The other branches strengthen robustness to field restrictions. We do not claim the coefficient 2 in the logarithmic upper bound is optimal for all binary matrices; the elementary general lower bound has order $\log  N$.
+
+\section{Projection Family Separating Any Small Collection of Cells}
+
+For any field $F$ and $s\in F$, define a linear functional on $F^{2n}$ by
+
+\[ \ell _{s}(z)=\sum _{h=0}^{2n-1} z_{h} s^{h}, z=(x, y), \]
+
+where $x$ is the $n$-dimensional row coordinate and $y$ the $n$-dimensional column coordinate. The $h=0$ term is $z_{0}$, including when $s=0$. For two distinct cell vectors $z,\allowbreak z$', the difference $\ell _{s}(z)-\ell _{s}(z')$ is a nonzero polynomial in $s$ of degree at most $2n-1$. Consequently it vanishes for at most $2n-1$ distinct $s$ (valid over every field).
+
+Let $k$ be a positive integer, and take a set $S$ of more than $(2n-1)\binom{k}{2}$ distinct slopes. Then for any collection $C$ of at most $k$ distinct cell vectors, the union of the bad slope sets over unordered pairs in $C$ has size at most $(2n-1)\binom{k}{2}<|S|$. Thus there is a slope $s\in S$ such that \textbf{all cell vectors in $C$ project to different scalars} under $\ell _{s}$. This property of a single slope for each whole collection is stronger than pairwise separation with a different slope for each pair.
+
+For finite-field $F_{q}$, when the whole cell universe is $F_{q}^{2n}$, there is also a smaller separating family of $O_{n}(k)$ slopes for $k=O((\log  q)^{2})$, if desired. Sample $L=\lceil (2n+1)k\rceil$ slopes independently uniformly from $F_{q}$. For any particular collection of exactly $k$ cells, the fraction of bad slopes is at most $C_{n} k^{2}/q$. There are at most $(q^{2n})^{k}=q^{2nk}$ possible collections, so the probability that there exists a collection for which no sampled slope is good is at most
+
+\[ q^{2nk}(C_{n} k^{2}/q)^{L} = \exp (-\Omega _{n}(k \log  q)) \]
+
+as $q\to \infty$ and $k=O(\log ^{2}q)$. Indeed $\log(C_nk^2)=O_n(\log\log q)=o(\log q)$. Deduplicating a successful sampled family preserves the property. Smaller collections can be extended to $k$ cells because $q^{2n}\gg k$. This refinement is not needed for the one-polynomial degree theorem, but reduces the number of independently sampled bit tables to $O_{n}(\log ^{2}N)$.
+
+\section{Random Binary Matrices with k-Wise Independent Entries}
+
+For any row coordinate set $X\subset F^{n}$ and column coordinate set $Y\subset F^{n}, |X|=|Y|=N$, let $W_{s}=\{\ell _{s}(x,\allowbreak y)$:$x\in X,\allowbreak y\in Y\}$. Choose a separating family $S$ as above for $k=t^{2}$, where $t$ is our desired side of forbidden homogeneous squares. For each slope $s$ independently choose a random fair bit $h_{s}(a)\in \{0,\allowbreak 1\}$ at each $a\in W_{s}$, all choices independent across slopes and scalars. Define
+
+\[ A(x, y) = \bigoplus_{s\in S} h_{s}(\ell _{s}(x, y)). \]
+
+For any $m\le k$ distinct cells, there exists a slope $s$ whose projected values there are all distinct. Conditional on the entire bit tables for all other slopes, the $m$ chosen cells are obtained by XOR-ing deterministic bits with $m$ independent fair bits from different entries of table $h_{s}$. Hence their joint distribution is uniform on $\{0,\allowbreak 1\}^{m}$, regardless of that conditioning. This proves $k$-wise independence, not merely a pairwise statement. In particular a fixed $t\times t$ square, which has exactly $t^{2}$ distinct cells, is homogeneous with probability $2^{1-t^{2}}$. Taking a union bound over all choices of $t$ distinct rows and $t$ distinct columns gives
+
+\[ \Pr(\operatorname{mh}(A)\ge t)\le2\binom Nt^2\,2^{-t^2}. \]
+
+With $L_{N}=\log _{2} N$ and $t=\lceil 2L_{N}-2\log _{2} L_{N}+3\rceil$, the logarithm base 2 of this probability is bounded by
+
+\[ 1+2t \log _{2}(eN/t)-t^{2} \]
+
+\[ =1+t[2L_{N}-2\log _{2} t+2\log _{2} e-t]. \]
+
+Here $\log _{2} t=1+\log _{2} L_{N}+o(1)$, so the bracket is $\le 2\log _{2} e-2-3+o(1)<-2+o(1)$. Thus failure probability tends to zero. In particular the desired matrix exists for all sufficiently large grid sizes where a separating family is available, and its homogeneous square side is $O(\log  N)=N^{o(1)}$.
+
+For context, any $N\times N$ binary matrix admits a homogeneous square of side $\Omega (\log  N)$, by choosing $t$ rows, pigeonholing columns by their $t$-bit patterns, and retaining a majority color of that common pattern. For example $t=\lfloor \log _{2} N-2\log _{2} \log _{2} N\rfloor$ yields at least $\log ^{2} N$ columns with the same pattern, and at least $\lceil \frac{t}{2}\rceil$ same-bit rows. Thus the logarithmic \textbf{order} of our upper bound is optimal, though no optimal leading coefficient is claimed.
+
+\section{Over Fields of Characteristic Two, Combine All Slope Tables into One Polynomial}
+
+Take $q$ a power of two tending to infinity, $X=Y=F_{q}^{n},\allowbreak N=q^{n}$. Then $W_{s}=F_{q}$ for every $s$, since the coefficient of $x_{0}$ in $\ell _{s}$ is one. The deterministic separating family in \S 2 requires only $O_{n}((\log  N)^{4})$ slopes, fewer than $q$ for all sufficiently large $q$. The optional thinner family is $O_{n}(\log ^{2}N)$.
+
+For each $s$ interpolate its arbitrary bit table $h_{s}$ on $F_{q}$ by a univariate polynomial $H_{s}(Z)\in F_{q}[Z]$ of degree at most $q-1$. Lagrange interpolation applies to the $q$ distinct field values. Concretely, since $q$ is a power of two and $(Z-a)^{q-1}$ evaluates to 0 at a and to 1 at every other field element, a convenient interpolation expression is
+
+\[ H_{s}(Z)=\sum _{a\in F_{q}:h_{s}(a)=1} [1-(Z-a)^{q-1}]. \]
+
+(The minus sign equals plus in characteristic two.) Form one polynomial
+
+\[ P(x,y)=\sum_{s\in S}H_s(\ell_s(x,y)). \]
+
+Its total degree is at most $q-1$ because each $\ell _{s}$ is linear. Every evaluation on a cell is a sum of elements in the prime subfield $F_{2}$, so equals their XOR and is exactly the binary matrix value from \S 3. Set P'$(x,\allowbreak y)=$P$(x,\allowbreak y)+(x_{0}^{q}-x_{0})$. This vanishing padding is zero at every cell, so does not change A. It has highest term $x_{0}^{q}$ which cannot cancel against P of degree $\le q-1$. Thus P' has total degree exactly $q=N^{1/n}$, and its zero-pattern alone determines $A(x,\allowbreak y)$. The sequence length of polynomials in Problem 12.5 is one, even though the auxiliary generation uses several random tables and their interpolants.
+
+With the $t$ of \S 3 and $k=t^{2}$, this proves the first theorem and solves Problem 12.5 for every fixed $n$ over an infinite sequence of N. It also gives $k$-wise independent entries with one such polynomial.
+
+\section{Fixed Infinite Fields of Arbitrary Characteristic}
+
+The original question did not require a particular fixed field, but this extension shows the result is not dependent on allowing finite fields of variable order. We build grids where $\ell _{s}$ has image size near $v=N^{1/n}$, and retain $m=O_{n}(\log ^{4}N)$ separately factored polynomials instead of aggregating their bit values as field sums.
+
+\subsection{Characteristic Zero}
+
+Every such field contains the integers. Choose $V=\{0,\allowbreak 1,\allowbreak \cdots ,\allowbreak v-1\},\allowbreak X=Y=V^{n},\allowbreak N=v^{n}$. Take the slopes $S=\{1,\allowbreak \cdots ,\allowbreak B\}$ with $B=(2n-1)\binom{k}{2}+1=O_{n}(\log ^{4}N)$. Then every image $W_{s}$ is contained in an integer interval of length at most $1+(v-1)\sum _{h=0}^{2n-1}s^{h} \le 1+2$nv $B^{2n-1}=v N^{o(1)}$; it contains at least $v$ distinct elements because of the coefficient 1 of the first input coordinate. All integers remain distinct in $F$, and the universal projection lemma works.
+
+\subsection{Positive Characteristic and Infinite Algebraic Extension of the Prime Field}
+
+An infinite algebraic extension of $F_{p}$ contains finite subfields of arbitrarily large order $q$: every finite subset generates a finite field, and bounded finite subfield sizes would give a bounded total field cardinality by taking any finite subset of larger size. Select one of these subfields, $V=F_{q},\allowbreak X=Y=V^{n},\allowbreak N=q^{n}$, choose $S\subset F_{q}$ with size $B\le q$ for large $q$. Every $W_{s}=F_{q}$, of size $v=q$.
+
+\subsection{Positive Characteristic and Some Transcendental Element}
+
+Fix a transcendental element $T$ over $F_{p}$. For positive a let $V$ consist of polynomials in $T$ with coefficients in $F_{p}$ of degree$<a$, so $v=|V|=p^{a},\allowbreak X=Y=V^{n}$ and $N=v^{n}$. Choose $r$ the least integer with $p^{r+1}\ge B$, and take $B$ distinct slopes among polynomials in $T$ of degree $\le r$. Because $T$ is transcendental, all these elements are distinct. Each projection value is a polynomial in $T$ of degree$<a+(2n-1)r$. Hence
+
+\[ v \le  |W_{s}| \le  p^{a+(2n-1)r}=v\cdot (\log  N)^{O_{n}(1)}. \]
+
+Again the lower bound uses the first free coordinate. These three cases cover all infinite fields.
+
+For each of these fixed-field constructions choose independent fair bit tables as in \S 3, and for each $s$ take the polynomial
+
+\[ f_{s}(x, y)=\prod _{a\in W_{s}: h_{s}(a)=0} (\ell _{s}(x, y)-a). \]
+
+Its evaluation at any cell is zero if and only if $h_{s}(\ell _{s}(x,\allowbreak y))=0$, by distinctness of elements of $W_{s}$ in the field and the integral-domain property. Thus the zero-pattern of the $B$ polynomials determines the matrix by the fixed XOR of corresponding nonzero bits, exactly as permitted by Definition 11.2. The maximum degree is at most $v(\log N)^{O_n(1)}=N^{1/n+o(1)}$. With probability tending to one, every random table has at least $|W_{s}|/3$ zero bits (Chernoff and $B=(\log N)^{O_n(1)}, |W_s|\ge v\to \infty$). Each $f_{s}$ then has degree at least $\frac{v}{3}$ because it is a product of that many nonconstant linear factors over a field, and at most $v(\log N)^{O_n(1)}$. This gives the required degree equality in exponent, as well as $m=B=N^{o(1)}$. Simultaneously the event of no $t\times t$ homogeneous square has probability tending to one by \S 3. The same argument works in any finite characteristic along unbounded $q$, with $v=q,\allowbreak W_{s}=F_{q}$.
+
+One can in fact aggregate this fixed-infinite-field encoding to a single polynomial too. In characteristic two interpolate $H_{s}$ as a polynomial on the distinct set $W_{s}$ taking the values $h_{s}\in \{0,\allowbreak 1\}$, then use their sum composed with the respective $\ell _{s}$ as in \S 4. In any other characteristic interpolate $H_{s}$ on $W_{s}$ with values $(-1)^{h_{s}(a)}$, and use the single polynomial
+
+\[ P(x,y)=1-\prod_{s\in S}H_s(\ell_s(x,y)). \]
+
+On a cell the product is (-1) raised to the XOR of the bit values; P is zero if and only if $XOR=0$ and takes the nonzero value 2 if and only if $XOR=1$. Since $|S|=(\log N)^{O_n(1)}$ and $|W_{s}|\le v(\log N)^{O_n(1)}$, interpolation degrees $|W_{s}|-1$ give total degree $\le v(\log N)^{O_n(1)}$ in either characteristic. To ensure the lower degree exponent regardless of cancellations, add a polynomial vanishing on all cells, of degree $\max (v$,deg P$+1$): specifically the factor $\prod _{a\in V}(x_{0}-a)$ multiplied by the appropriate power of $x_{0}$. Its leading monomial cannot cancel, and the total degree remains $v(\log N)^{O_n(1)}=N^{1/n+o(1)}$. This leaves a one-polynomial representation over each fixed infinite field. The same product trick works for the finite-field family in odd characteristic, also with degree $N^{1/n+o(1)}$; characteristic two permits the stronger exact degree $q$ construction.
+
+No fixed finite field could give unbounded $N$ with row and column vectors in its fixed $n$-dimensional space without repeating labels and hence rows or columns. The original question makes no such restriction; our fixed infinite field statement therefore resolves every natural fixed-field variant that allows an unbounded index grid.
+
+\section{Constant-Length Polynomial-Family Strengthening over Arbitrary Large Fields}
+
+If one wishes to keep $m$ independent of $N$ even outside characteristic two, there is a simpler polylog homogeneous-bound tradeoff. For fixed $n$ take $V\subset F$ of size $v$ with $|V+V|\le 2v-1$ (for $F_{q}$ use $V=F_{q}$; for any infinite characteristic-zero field use $V=[v]$; the original paper's Lemma 11.7 gives this for all fields with $|F|\ge v$). Rows and columns are $V^{n},\allowbreak N=v^{n}$. For every ordered coordinate pair $i,\allowbreak j\in [n]$ choose independently at random a binary table $h_{ij}$ on $V+$V. Set
+
+\[ A(x, y)=\bigoplus_{i, j} h_{ij}(x_{i}+y_{j}). \]
+
+It is determined by $n^{2}$ polynomials $f_{ij}=\prod_{s:h_{ij}(s)=0}(x_i+y_j-s)$, each of degree $\le 2v-1$. These are full cross-coordinate pairs, rather than only corresponding coordinates in a tensor product.
+
+Set $t=\lceil 8 \log _{2} N+10\rceil$, and suppose a homogeneous square has row and column sets of size at least $t^{2n}$. Some row coordinate $i$ has $\ge t^{2}$ distinct projections and some column coordinate $j$ has $\ge t^{2}$ distinct projections, since otherwise their Cartesian possibilities are fewer than $t^{2n}$. Select $t^{2}$ representatives with distinct $i$-projections and $t^{2}$ representatives with distinct $j$-projections. From these two size-$t^{2}$ sets P,$Q$ one can find $t$-element subsets $A,\allowbreak B$ with at least $t^{2}/2$ distinct sums: choose uniformly random $t$-element subsets independently. For every distinct pair collision $(a,\allowbreak b),(a',\allowbreak b')$ with $a+b=a'+b$', the two a-values are distinct and the two $b$-values are distinct. The total number of unordered collisions on $P\times Q$ is at most $t^{6}/2$ (given $a,\allowbreak b,\allowbreak a$' the other $b'$ is determined). A collision survives with probability exactly $(t(t-1)/(t^{2}(t^{2}-1)))^{2} = 1/[t^{2}(t+1)^{2}]$, so the expected number is $<t^{2}/2$. Some subsets therefore have distinct sum count $\ge t^{2}$ minus that collision count $>t^{2}/2$. This is the familiar Ajtai–Alon–Orlitsky sum-selection idea also credited in the original Lemma 11.6; our short calculation establishes the needed abelian group form.
+
+Use the corresponding $t\times t$ original subrectangle, which has at least $t^{2}/2$ distinct indices $x_{i}+y_{j}$ of the chosen table. Conditional on all other $n^{2}-1$ tables, the probability it is homogeneous is at most $2^{1-t^{2}/2}$, since for either prescribed color at least one independent fair bit at each distinct sum must take a specified value. A union bound over $n^{2} N^{2t}$ possible coordinate choices and $t\times t$ subrectangles gives vanishing failure for the stated $t$. Consequently mh$(A)<t^{2n}=O_{n}((\log  N)^{2n})$. As in \S 5 the random-table degree has order $v$ with high probability because $|V+V|\ge v$. This establishes $m=n^{2}$ fixed in any characteristic, at the expense of a larger but still subpolynomial homogeneous-side bound.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://people.cs.uchicago.edu/~laci/papers/zero.pdf}.
+\end{thebibliography}
+\end{document}

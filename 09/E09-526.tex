@@ -1,0 +1,145 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Output-Sensitive Enumeration of Locally Bounded Colorings of Trees}{Output-Sensitive Enumeration of Locally Bounded Colorings of Trees}
+\paperabstract{We reduce the exponent in the bit complexity of computing the local color-count table and show it is sharp for explicit output.}{bounded coloring, output-sensitive enumeration}
+
+\section{Introduction}
+
+Let \(T\) be a tree of order \(n\) with a prescribed partition \(V_1,\ldots,V_p\) of its vertices. Each proper \(k\)-coloring gives a table \((n_{ij})\), where \(n_{ij}\) is the number of vertices of color \(j\) in \(V_i\). Bentz and Picouleau~\cite{ref1,ref2} enumerated the feasible tables in \(O(n^{2pk-1}\log n)\) time for fixed \(p,k\). In Section 5 they asked whether the running time can be improved. Since each row sums to \(|V_i|\), just \(p(k-1)\) entries determine the whole table. We show that this number of independent entries determines the optimal exponent for explicit enumeration when \(k\ge3\).
+
+\begin{theorem}
+For fixed \(p\ge1\) and \(k\ge2\), all feasible tables can be enumerated deterministically in \(\widetilde O(n^{p(k-1)})\) bit operations, and a coloring realizing any given feasible table can be recovered within the same bound. For \(k\ge3\) the exponent is best possible. For \(k=2\), a connected tree has just two choices of its labeled bipartition and these can be checked in linear time up to the cost of reading the input.
+\end{theorem}
+
+The algorithm allows arbitrary lists of permitted colors. For positive integral vertex weights and prescribed local weight sums it takes \(\widetilde O(W^{p(k-1)})\) bit operations, where \(W\) is the total weight. This weighted bound is pseudopolynomial.
+
+\section{Compressed Count State}
+
+Put $d=p(k-1)$. Store only colors $1,\allowbreak \cdots ,\allowbreak k-1$ in each group. On any subproblem vertex set $C$, the last coordinate of each group is determined by its total number of vertices (or total weight in the weighted extension). Let $D(C)$ be the set of vertices of $C$ adjacent to $V(T)$ minus C. Initially $C=V(T),\allowbreak D$ empty. For each fixed labeling of $D$ with colors, compute the exact set of attainable $d$-vectors among proper list colorings of $T[C]$ consistent with those labels.
+
+All coordinates are nonnegative, and at most $|C|$ (or $W(C)$). For a disconnected union of independently solved components after choosing a separator color, coordinate vectors add, and all implicit final coordinates still recover from the combined vertex set. This is a Minkowski-sum support computation; it counts feasibility, not number of colorings.
+
+\section{Two-Boundary Balanced Decomposition}
+
+Every recursive $C$ is connected and has $|D|\le 2$. If $|D|\le 1$, remove an ordinary centroid $v$ of $T[C]$, so each component has at most $|C|/2$ vertices. If $D=\{a,\allowbreak b\}$, take the unique a–$b$ path in $T[C]$. Project each vertex of $C$ to the unique nearest vertex on this path and use the resulting nonnegative integer multiplicities as weights on the path. Choose a weighted median $v$: strictly to either side there is at most $|C|/2$ weight (possible by cumulative sums). Remove $v$.
+
+In both cases, each child $C_{i}$ is connected and has one neighbor $u_{i}$ of $v$, by the tree property. Its boundary is exactly $(D\cap C_{i})\cup \{u_{i}\}$; equality $u_{i}$ in $D$ causes no difficulty. When two old boundary vertices exist, $v$ on the path ensures no child contains both. Thus the boundary stays of size at most two. In the weighted-median case, a child containing an old boundary vertex is contained fully on one side of the path and has at most half the vertices. The only possible oversized child contains neither old boundary vertex and therefore has just one boundary vertex; the next recursive step uses an ordinary centroid and halves it. Along every descending branch every two steps reduce the vertex count by a factor at least two; depth $O(\log  n)$. At each depth the vertex sets are disjoint. Centroid/path-median computation and component construction can be done by linear-time tree walks per $C$, totaling $O(n \log  n)$ elementary work (up to logarithmic encoding overhead).
+
+\section{Recurrence}
+
+For each boundary assignment $\eta$ and each permitted color $c$ of $v$ (also $\eta (v)$ if $v$ is a boundary vertex), compute each child's set $A_{i}$ by union over its boundary assignments agreeing with $\eta$ on inherited boundary vertices and requiring the port $u_{i}$ to have a color different from $c$. This uses at most $k^{2}$ child assignments; use a union rather than intersection. The components have no edges between them. The support for this $c$ is exactly
+
+\{count-vector$(v,\allowbreak c)\} + A_{1} + \cdots  + A_{t}$.
+
+Taking the union over $c$ gives the state's full support. The leaf case is included by the singleton count-vector and no child. This follows by both restricting a coloring and combining arbitrary independent compatible child colorings. Number of states per $C$ is $\le k^{2}$, and per state at most $k$ trials. No dependence on the degree of $v$ in the number of assignments (each port independently checked).
+
+Use pairwise binary merging, including the singleton $v$. At merge level $j$ the disjoint underlying vertex sets partition $C$; the merged support contains exactly the attainable sums of its pieces. There are $O(\log  n)$ merge levels at each $C$.
+
+\section{Exact Fast Convolution}
+
+For two sets $A,\allowbreak B$ of $d$-vectors on disjoint pieces, let $s$ be the sum of their vertex counts (or positive weights). Set radix $R=s+1$ and $M=R^{d}$. Define index $I(x)=\sum _{j=0}^{d-1} x_{j} R^{j}$. All coordinates of any possible $\sum  x+y$ are $\le s$, so $I(x+y)=I(x)+I(y)<M$ with no carry between coordinates. This is ordinary Kronecker substitution, not a randomized hash.
+
+Use coefficient base \(Q=2^L,\ L=\lceil\log_2(M+1)\rceil\), and encode A as $U_{A}=\sum _{x\in A} Q^{(I(x))}$, similarly B. Every coefficient of the polynomial product is at most $|A|\le M$, since a fixed target count determines $y$ uniquely given $x$. Thus it is strictly below $Q$; there are no coefficient carries either. The $Q$-digit at position $I(z)$ in $U_{A} U_{B}$ is nonzero if and only if $z$ is feasible. (Empty supports can short-circuit.) Integers have \(O(ML)\) bits. Packing and unpacking the consecutive fixed-width binary digit blocks, and converting between indices and tuples, takes \(O_d(M\operatorname{polylog}n)\) bit work. One can use byte-aligned digit widths and arrays; this does not need repeated whole-integer shifts. Deterministic fast integer multiplication takes soft-\(O(ML)\) bit operations; the classical Schönhage–Strassen bound suffices, and the stronger result of Harvey and van der Hoeven, \emph{Integer multiplication in time $O(n \log  n)$}, Annals of Mathematics 193 (2021), 563–617, DOI 10.4007/annals.2021.193.2.4, is also available. Therefore one merge takes soft-$O(s^{d})$ bit operations for fixed $d$.
+
+\section{Total Complexity and Witness}
+
+At each binary merge level inside $C$, the disjoint piece sizes $s_{i}$ sum to at most $|C|$, so $\sum  s_{i}^{d}\le |C|^{d} (d\ge 1)$. There are at most $O(\log  n)$ merge levels. Enumerating the $k^{3}$ trials, unions, support shifts, and all compatibility checks costs soft-$O_{p,\allowbreak k}(|C|^{d})$, including all child and intermediate support lengths. At each recursive decomposition depth sum $|C|^{d}\le n^{d}$; the $O(\log  n)$ depth gives soft-$O_{p,\allowbreak k}(n^{d})$. The same bounds include storing every support and its merge/union provenance. Weighted inputs replace each size in digit and cost bounds by the corresponding $W(C)$, with $\sum  W(C)\le W$ at each level; depth still uses vertex count, hence soft-$O(W^{d})$ as $W\ge n$.
+
+At the root, restore the suppressed coordinates and compare with the target. For upper-bound variants, test each feasible tuple in the same output pass. To recover one coloring, choose a separator trial whose set contains the requested vector. Traverse its stored binary merge tree: at a merge with target $z$, scan one support for $x$ with $z-x$ in the other support, using the other support's Boolean lookup table. Such $x$ exists exactly by the convolution recurrence. Then recurse with the two targets. At a child union, choose a compatible boundary coloring containing its required tuple; continue recursively. Singleton records determine actual vertex colors. Only one boundary/trial is traced per visited subproblem. Each merge scan costs soft-$O(s^{d})$, and the same aggregate bounds apply. This yields a witness without an extra factor $n$ in runtime. Invalid target counts (negative or wrong row sum) are rejected initially; if their encoded bit length is large include the linear input reading cost.
+
+For $k=2,$ a nonempty connected tree has just two candidate colorings (including the one-vertex case), check both by traversal. For $k=1$, only an edgeless tree can be colored. The theorem's fixed parameters encompass all original cases, with exponents $p(k-1)<2$pk$-1$.
+
+\section{Output Lower Bound}
+
+For $k\ge 3$, fix $p,\allowbreak k$. Build a double star with adjacent centers $v,\allowbreak u$ colored 1,2, respectively; for each group put $m$ leaves adjacent to each center in that group. Assign both centers to group 1. Thus $n=2$pm$+2$. Independently in each group, color any $a_{1},\allowbreak a_{2}\in \{0,\allowbreak \cdots ,\allowbreak \lfloor \frac{m}{4}\rfloor \}$ leaves with colors 1,2 using the leaves at $u,\allowbreak v$ respectively. For each $j=3,\allowbreak \cdots ,\allowbreak k-1$ choose independently $a_{j}\in \{0,\allowbreak \cdots ,\allowbreak \lfloor m/(4k)\rfloor \}$, using those leaves at $v$. All leftover leaves get color $k$. Each choice is valid, since leaves have only one neighboring center, and all used capacities fit $m$. The first $k-1$ counts in each group include at most the fixed center offsets, so distinct choices give distinct tuples. Number is $\Omega _{p,\allowbreak k}(m^{(p(k-1))})=\Omega (n^{d})$. This is an explicit-output lower bound, not a lower bound on merely deciding existence.
+
+Related algorithms for locally bounded list colorings on graphs of bounded treewidth and for locally checkable problems of bounded mim-width appear in~\cite{ref3} and~\cite{ref4}, respectively. Here the running time follows from the preceding count of the table entries and their combinations.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1051/ro/2009003}{doi:10.1051/ro/2009003}.
+\bibitem{ref2} \url{https://www.numdam.org/item/10.1051/ro/2009003.pdf}.
+\bibitem{ref3} \href{https://arxiv.org/abs/1709.05000}{arXiv:1709.05000}.
+\bibitem{ref4} \url{https://www.sciencedirect.com/science/article/pii/S0166218X23004912}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,215 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Equality in Upper Bounds for the Differential Chromatic Number}{Equality in Upper Bounds for the Differential Chromatic Number}
+\paperabstract{We characterize the trees whose differential chromatic number is one more than their maximum degree. We also determine equality in the three bounds involving the packing number, the induced paired domination number and the independent domination number. These results answer Questions 2, 3 and 4 of Pushpam, Hamid and Yokesh.}{differential coloring, tree, extremal graph}
+
+\section{Introduction}
+
+Let \(G\) be a connected graph of order \(n\ge2\). An independent set \(C\) is positive if \(|N(C)|\ge |C|\). The differential chromatic number \(c(G)=\chi_{\partial}(G)\) is the least number of positive classes in a partition of \(V(G)\). Pushpam, Hamid and Yokesh~\cite{ref1,ref2} asked which graphs attain their upper bounds in terms of maximum degree for trees, and in terms of packing, induced paired domination and independent domination for general graphs. We answer Questions 2, 3 and 4 of their final section.
+
+If \(m_v=|N(v)\cap C|\), then counting incidences between \(C\) and \(N(C)\) yields
+
+\[
+|N(C)|-|C|=\sum_{u\in C}(d(u)-1)-\sum_{v\in V(G)}\max\{m_v-1,0\}.
+\]
+
+For trees we control the second sum by the first. For the other bounds we use the fact that an independent pair fails to be positive precisely when both vertices are leaves with the same neighbor. Indeed, every vertex has a neighbor, so the union of the two neighborhoods has size one precisely in this case.
+
+\section{Positive Color Classes}
+
+Every singleton is positive, while \(c(G)\ge\chi(G)\ge\omega(G)\). We recall three observations of Pushpam, Hamid and Yokesh~\cite{ref1}.
+
+\entry{$c(G)=n$ if and only if $G$ is complete or a star. Indeed for either graph no independent pair is positive. Conversely absence of a positive independent pair says every nonadjacent $x,\allowbreak y$ must have the same unique neighbor $z$, since both have at least one neighbor. If $G$ is not complete, choose such a pair. Then $x$ has degree one with neighbor $z$, and any $w$ other than $x,\allowbreak z$ is nonadjacent to $x$, so also has sole neighbor $z$. Hence $G$ is a star. This is the original Theorem 1.}
+
+\entry{$c(G)=2$ if and only if $G$ is bipartite with equal part sizes. In a proper two-coloring of a connected graph all neighbors of either class lie in the other, and positivity in both directions forces equal sizes. Conversely in a connected bipartite graph every vertex of one part has a neighbor in the other, giving equality of the counts. Also from Theorem 1.}
+
+\entry{Every induced paired dominating set $S$ (dominating and $G[S]$ a perfect matching) of size $2m$ partitions into two independent sets of $m$ vertices by taking one endpoint from each pair on either side. Each such set has $m$ distinct neighbors (its mates). The remaining $h=n-2m$ vertices can be singleton classes, so $c(G)\le h+2$. This is original Theorem 4. The parameter $\gamma _{ipr}$ is the minimum cardinality of such a set, only considered in graphs where one exists.}
+
+\section{Trees Attaining the Maximum Degree Bound}
+
+We show that a tree \(T\) of order at least two satisfies \(c(T)=\Delta(T)+1\) exactly when \(T\) is a star or a path of odd order. This answers Question 2 of Pushpam, Hamid and Yokesh~\cite{ref1}. Their values for paths and stars are also immediate from the preceding observations.
+
+Suppose that \(D=\Delta(T)\ge3\) and that \(T\) is not a star. Call a vertex high if it has degree \(D\), low otherwise, and internal if its degree is at least two. Since a nonstar tree contains a path of length three, the internal vertices induce a tree on at least two vertices. We call this tree the core.
+
+We construct a proper \(D\)-coloring. For each color class \(S_c\), write \(m_v(c)=|N(v)\cap S_c|\). The incidence identity above shows that it suffices to assign each of the \(m_v(c)-1\) repeated occurrences at vertices with \(m_v(c)>1\) to vertices \(u\) of color \(c\), using each \(u\) at most \(\deg(u)-1\) times.
+
+Root the tree at some internal vertex $r$, to be chosen. For every nonroot internal $v$, after $v$ and its parent have been colored, color $v$'s children as follows.
+
+\entry{If $v$ is low, use distinct colors different from $v$ and its parent. This is possible because number of children is $\operatorname{deg}(v)-1 \le  D-2$.}
+
+\entry{If $v$ is high, give exactly one child the color of its parent and the other $D-2$ children the other colors besides $v$'s and its parent's color, each exactly once. In particular a designated child may be given any color other than $v$'s. This creates exactly one duplicate color in $v$'s neighborhood, namely its parent's color. Charge this one unit to its parent.}
+
+The rule does not need to process leaves. At any vertex $u$ other than the root, the number of charges from high children is at most $\operatorname{deg}(u)-1$, as required. There are two root cases.
+
+\subsection{Case 1: a Low Internal Vertex Has a Nonhigh Neighbor}
+
+Use such a vertex $r$ as the root. Color it arbitrarily and color all its children with different colors other than its own $(\operatorname{deg}(r)\le D-1)$. Then use the nonroot rule recursively. The root makes no duplicate charge, and it receives at most $\operatorname{deg}(r)-1$ charges because at least one of its children is nonhigh. Every vertex stays within surplus capacity.
+
+\subsection{Case 2: Every Low Internal Vertex Has All Neighbors High}
+
+Every leaf of the core is high: a core leaf has at least one original tree leaf neighbor (its degree in $T$ exceeds its degree 1 in the core); that original tree leaf is not high. Since the core has at least two vertices, choose distinct core leaves $r$ and $s$, both high. Root at $r$.
+
+The root has a unique internal child, and exactly $D-1$ leaf children. First give the root an arbitrary color and the internal child a different color; leave root's leaf children until the end. Color the core and all nonroot leaf children using the nonroot rule. We show that this can be done with color$(s)$ different from color$(r)$.
+
+If $s$ is the unique internal child of $r$, this is immediate. Otherwise let $p$ be the parent of $s$.
+
+\entry{If $p$ is high, its child $s$ can be given any color other than color$(p)$. Since $D\ge 3$, choose one other than color$(r)$.}
+
+\entry{If $p$ is low and $D\ge 4,\allowbreak s$ can be given any of the $D-2$ colors excluding color$(p)$ and its parent color. Choose one other than color$(r)$.}
+
+\entry{If $p$ is low and $D=3,\allowbreak p$ has degree 2 and is on the $r$-to-$s$ path, so has a parent $q$ and child $s$. By Case $2,\allowbreak q$ is high. If $q=r$, the child $s$ must use the third color distinct from $r$ and p. If $q\ne r$ and $q$ and $r$ have the same color, again $s$ automatically differs from $r$. Otherwise, when processing $q$, give its child $p$ the root color (legally, since $q$ is high and its child may receive any color other than $q$'s), after which $s$ must differ from $p$, hence from $r$.}
+
+All these are merely single prescribed child choices during the greedy traversal; no choices elsewhere are constrained. Now color the $D-1$ root leaf children so that among its $D$ neighbors all $D-1$ colors other than the root color occur at least once, with exactly one extra occurrence of color$(s)$. Since one internal child was already assigned a permissible color, this is always possible by subtracting that occurrence from the required multiset of total size D. Charge the root's single duplicate unit to $s$, which has that color; adjacency of the charged vertex to the root is not required by the surplus identity.
+
+The root receives at most one charge from its sole internal child, and $\operatorname{deg}(r)-1=D-1\ge 2$. The nonroot $s$ has only original leaves as children, so receives zero charges from the nonroot rule, and has surplus $\operatorname{deg}(s)-1=D-1\ge 2$ for the additional root charge. Every other nonroot $u$ receives at most $\operatorname{deg}(u)-1$ charges as before. Thus every color's duplicates are paid by available surplus of that color.
+
+In either case all classes have nonnegative differential. This is a constructive $\Delta$-coloring for every nonstar tree of maximum degree at least three. It uses only elementary tree traversal and per-vertex color assignment.
+
+For a star, each color class comprising leaves can contain at most one leaf, because the common neighborhood of any nonempty leaf subset is the center only. The center must be a separate color; hence $\chi _{partial}=\Delta +1$, including the 2-vertex star. For a tree of maximum degree $2 (a$ path) of even order the bipartition is balanced and gives $\chi _{partial}=2$; of odd order no 2-coloring meets both positive differentials, since its unique bipartition has unequal sizes. Three colors suffice by alternating along all but one vertex of the path, using a third color on that endpoint: each of the two remaining nonempty color classes has size $(n-1)/2$, and its union neighborhood has size at least ($n-1)/2 ($e.g. select the next vertex along the path for each vertex of the class). This agrees with the authors' Proposition 1. The degree-1 case is the 2-vertex star. Classification is complete.
+
+\section{Stars with Subdivided Edges}
+
+Given integers $a,\allowbreak b\ge 0,\allowbreak a+b\ge 1$, form a tree by joining a direct leaves and $b$ once-subdivided leaf arms to a root $r$. If $a=0$, its differential chromatic number is $3 (b\ge 1)$; if $a\ge 1$, it equals $a+1$. For $a=0$, the bipartition sizes $b$ and $b+1$ rule out 2; using root color0, all intermediate vertices color1, all distal leaves color2 suffices (class1 sees root plus $b$ leaves, class2 sees $b$ intermediates). For $a=1$ the bipartition is balanced and uses 2. For $a\ge 2$ use root color0, assign the a direct leaves the distinct colors $1,\allowbreak \cdots ,\allowbreak a$, all intermediates color1 and all distal leaves color2. Each class has nonnegative differential: class1 has $b+1$ vertices and sees root and $b$ distal leaves; class2 has $b+1$ vertices and sees root and $b$ intermediates; other direct leaf classes and root singleton are positive.
+
+For the lower bound when $a\ge 1$, take any color $c$ different from root's which contains $s$ direct leaves, $m$ intermediates and $l$ distal leaves. No selected intermediate has its distal leaf in the same class. Its neighborhood consists of the root if $s+m>0$, each selected intermediate's distinct distal leaf, and each selected distal leaf's distinct intermediate: hence size at most $1+m+l$. Positivity requires $s\le 1$. All a direct leaves thus need distinct colors different from root. In particular $a=\Delta -1,\allowbreak b=1,\allowbreak \Delta \ge 3$ gives an arbitrary-degree nonstar tree with $\chi _{partial}=\Delta$, proving the new upper bound sharp.
+
+A second radius-two subclass where the root has exactly two internal children $u,\allowbreak v$ and no direct leaves, each with $A\ge B\ge 1$ pendant leaves respectively, has exact $\chi _{partial}=\max (3,\allowbreak A-B+1)$. The bipartition is unbalanced, so at least 3. Root color0 can contain at most one leaf (neighborhood size 2). If $u,\allowbreak v$ have the same color1, any other color except 0 can contain at most one leaf adjacent to $u$ (and at most one adjacent to $v$), since there are only these two possible neighborhood vertices and if two $u$-leaves occur in a class then adding $v$-leaves cannot repair their deficit. Thus $A\le 1+(k-2)=k-1$. If $u,\allowbreak v$ have distinct colors1,2, respectively, color2 can hold at most $B+1$ leaves adjacent to $u$: the center $v$ plus those leaves see at most root, $u$ and the $B$ leaves adjacent to $v$. The remaining $k-3$ colors can each contain at most one $u$-leaf, so $A\le 1+(B+1)+(k-3)=B+k-1$. For sufficiency when $k=\max (3,\allowbreak A-B+1)$, color root$0,\allowbreak u1,\allowbreak v2$; all $B$ leaves adjacent to $v$ color1, which remains positive. Place one leaf of $u$ in color0, up to $B+1$ of its remaining leaves in color2, and at most one leaf in each of the other $k-3$ colors. Enough capacity since $A\le B+k-1$; each class passes its neighborhood count. This includes the path $P_{5}$ case.
+
+\section{Equality in the Packing Bound}
+
+A positive pair is an independent pair with at least two neighbors in total.
+
+Let $\rho$ denote the maximum size of a $2$-packing (vertices at pairwise distance at least 3, as defined just before original Theorem 3). Then
+
+$c(G)=n-\rho +1$ if and only if $G$ is a complete graph or star.
+
+\emph{Proof.} If $\rho =1$, this is exactly original Theorem 1; complete graphs and stars indeed have $\rho =1$. If $\rho \ge 2$, choose a maximum packing $S=\{s_{1},\allowbreak \cdots ,\allowbreak s_{\rho }\}$ and one neighbor $y_{i}$ of each $s_{i}$. These neighbors are all outside $S$, distinct, and none of the $y_{i}$ is adjacent to $s_{j}$ for $j\ne i$. Indices interpreted cyclically, form the $\rho$ disjoint pairs $\{y_{i},\allowbreak s_{i+1}\}$, using all $2\rho$ vertices. Each is independent, and its neighborhood contains the distinct vertices $s_{i}$ and $y_{i+1}$, so it is positive. Using singleton classes for others gives $c(G)\le n-\rho$, strictly better than the old bound.
+
+This strengthened bound is sharp for every $\rho \ge 2$: take the corona of $K_{\rho }$ by adding one private leaf at each vertex. All leaves form a $\rho$-packing; any packing contains at most one endpoint of each private edge, so packing number is $\rho$. The graph contains $K_{\rho }$ and $n=2\rho$, giving $c(G)\ge \rho =n-\rho$. Hence equal.
+
+\section{Equality in the Induced Paired Domination Bound}
+
+Suppose $\gamma _{ipr}=2m$ exists, and write $h=n-2m$. The exact classification is:
+
+1. If $m=1$: equality if and only if $G$ is complete or a star.
+
+2. If $m\ge 2$ and $h=1$: equality always.
+
+3. If $m\ge 2$ and $h\ge 2$: equality if and only if $\omega (G)=h+2$.
+
+In case 3, an equivalent structural criterion is that, for a minimum induced paired dominating set $S$ (indeed for every such $S$ when equality holds), the complement $H=G[V$ minus $S]$ is a clique, and some matched pair of $S$ has both endpoints adjacent to all of H. Connectedness excludes $h=0$ for $m\ge 2$.
+
+\emph{Proof.} Case 1 is the old $c(G)=n$ characterization. Case 2 has odd $n$ and requires at least three colors by the old two-color criterion, and the upper bound is 3.
+
+Let $m\ge 2,\allowbreak h\ge 2,\allowbreak S$ be minimum and $H$ its outside induced graph. If $H$ contains a positive pair, use it as an additional grouped class, besides the two positive endpoint classes of $S$ and singleton remaining outside vertices. This gives $c(G)\le h+1$. Therefore equality requires that $H$ has no positive pair. Suppose $H$ nevertheless has nonadjacent $x,\allowbreak y$. Then $x,\allowbreak y$ are degree-one vertices of $G$ with the same sole neighbor $z$, which must be in $S$ since $S$ dominates H. For any other $w$ of $H,\allowbreak x$ and $w$ are also nonadjacent, so $w$ is another degree-one vertex with sole neighbor $z$. Thus all of $H$ consists of leaves attached to $z$, and $G[S]$ is a union of $m$ disjoint edges with no edges between them. For $m\ge 2$ this would make $G$ disconnected. Consequently equality forces $H$ to be a clique.
+
+Now suppose $H$ is a clique but no matched pair of $S$ has both endpoints complete to H. For each pair choose one endpoint a missing at least one $H$ vertex $y$, and assign a to the color of such a $y$. Assign all the other pair endpoints a single extra color. Give each $y$ in $H$ its own color, so there are $h+1$ colors total. This is proper: all selected endpoints are independent, each assigned endpoint is nonadjacent to its assigned $y$, and all unselected endpoints form an independent set. The extra color class is positive by its distinct mates. For the color class $\{y\}$ union $A_{y}$, its neighborhood contains the $h-1$ other $H$ vertices, plus the $|A_{y}|$ distinct mates of the selected endpoints (all in $S$, not in this class). As $h\ge 2, (h-1)+|A_{y}|\ge 1+|A_{y}|$; this class is positive. Hence $c(G)\le h+1$.
+
+It follows that equality implies $H$ clique with some matched pair complete to $H$; this forms a clique of size $h+2$, and the general upper bound then forces $\omega (G)=c(G)=h+2$. Conversely $\omega (G)=h+2$ immediately implies equality by the upper bound, completing all cases.
+
+Nontrivial equality witnesses exist for every $m\ge 3,\allowbreak h\ge 2$: build a clique $H$ of size $h$, one extra disjoint matched pair adjacent with both endpoints to every $H$ vertex, and $m-1$ two-edge pendant arms attached to a single vertex $x$ of H. The $S$ consisting of the extra pair and all arm edges is induced paired dominating, cardinality $2m$. In any induced paired dominating set, each arm's middle vertex must occur: its distal leaf must either be included (and paired to its middle) or dominated by it. Since there are at least two arms, $x$ cannot be in the set as it would have at least two neighbors there. Each arm middle must then include its distal mate, so $2(m-1)$ vertices are mandatory. At least two more are needed to dominate the universal extra pair, by parity of the induced perfect matching. Thus $\gamma _{ipr}=2m$, and $H$ plus extra pair gives equality. For $h=1,\allowbreak m\ge 2$ the plain once-subdivided $m$-leaf star has $\gamma _{ipr}=2m$ by the same arm argument and attains equality 3. The $h\ge 2,\allowbreak m=2$ criterion cannot occur: if $H$ clique and one pair complete to $H$, some $H$ vertex $x$ is adjacent to an endpoint $c$ of the other pair (connectedness), and the edge xc alone dominates all vertices. This contradicts $m=2$.
+
+\section{Equality in the Independent Domination Bound}
+
+Let $i$ be the minimum size of an independent dominating set, and assume $i\le \frac{n}{2}$ as in original $Q_{4}$ (original Theorem 5). Then
+
+$c(G)=n-i+1$ if and only if $G$ is complete or a star.
+
+Moreover if $i\ge 2$ and $i\le \frac{n}{2},\allowbreak c(G)\le n-i$; this is sharp for every $i\ge 2$.
+
+\emph{Proof.} If $i=1,$ a singleton dominates, and the proposed equality is simply $c(G)=n$, handled by Theorem 1 (both complete and stars have $i=1$). Suppose $i\ge 2$ and choose minimum independent dominating $S$ of size $i$. Put $H=V$ minus $S,\allowbreak h=n-i\ge i$. Since $S$ dominates $H,\allowbreak N(S)=H$, so $S$ is positive.
+
+If $H$ contains a positive pair, group $S$, that pair and all remaining singletons, giving $c(G)\le h$. Otherwise $H$ must be a clique: if $x,\allowbreak y$ in $H$ are nonadjacent, then their failure to be positive implies they are degree-one sharing a sole neighbor $s$ in $S$ (since $S$ dominates). Every other $H$ vertex is nonadjacent to $x$, hence has exactly the same sole neighbor $s$. As $S$ independent and $G$ connected this forces $S=\{s\}$, contradicting $i\ge 2$.
+
+In the clique case, each $y$ of $H$ has exactly one neighbor in S. To prove this, the set $\{y\}$ union ($S$ minus $N(y)$) is independent and dominating: all of $H$ is dominated by $y$, and every $S$ vertex either belongs to the set or is adjacent to $y$. Minimality of $i$ gives $i\le 1+i-|N(y)$ intersect $S|$. Since $S$ is dominating, the intersection has size at least one, so exactly one.
+
+Every $s$ in $S$ has a neighbor in $H$ by connectedness. No $s$ is adjacent to all of $H$ because $i\ge 2$ and every $H$ vertex has exactly one $S$-neighbor, while each of the other $S$ vertices must have some neighbor. Assign each $s$ to any nonadjacent $y$ in $H$ and give every $y$ a distinct color, together with its assigned $A_{y}$ subset of S. The classes are independent. The neighborhood of $\{y\}$ union $A_{y}$ contains all other $H$ vertices and the unique neighbor of $y$ in $S$, which is not in this class. Thus the neighborhood has at least $h$ vertices, while the class has at most $1+(i-1)=i\le h$ (as one $S$ vertex neighbors $y$ and cannot be assigned to it). This is a positive partition in $h$ colors. This rules out equality for $i\ge 2$.
+
+For sharpness for each $i\ge 2$ take the corona $K_{i}$ with one private leaf per clique vertex. Any dominating set must meet each private edge in at least one endpoint, and all leaves form an independent dominating set, so independent domination number is $i$. The clique lower bound is $i=n-i$, and we have proved the upper bound $n-i$. Thus equality in the strengthened bound follows.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.rs.tus.ac.jp/sutjmath/_userdata/47-2/05-PushpamHamidYokesh.pdf}.
+\bibitem{ref2} \url{https://projecteuclid.org/journals/sut-journal-of-mathematics/volume-47/issue-2/Differential-Coloring-of-Graphs/10.55937/sut/1326390046.pdf}.
+\end{thebibliography}
+\end{document}

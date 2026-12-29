@@ -1,0 +1,145 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Local Optimization with Maximal Independent Set Extensions}{Local Optimization with Maximal Independent Set Extensions}
+\paperabstract{The local search problem is PLS-complete under the prescribed maximal extension rule. The reduction isolates instances with a forced extension.}{independent set, local optimization}
+
+\section{Introduction}
+
+Shimozono~\cite{ref1,ref2,ref3} proved PLS-completeness of the weighted maximal independent set problem with a greedy extension rule. He conjectured that replacing the lexicographic extension by an NC algorithm for maximal independent sets preserves PLS-completeness. We prove this for any deterministic polynomial-time extension rule.
+
+\begin{theorem}
+Fix any deterministic polynomial-time algorithm A for computing a maximal independent set of an arbitrary graph. In the WGMIS local search problem, replace the greedy extension stage by A on the available residual graph. The resulting optimization problem is PLS-complete. In particular this holds for any fixed deterministic NC maximal-independent-set algorithm, and its local-optimality verifier and improving-neighbor routine are themselves in $N$C. Hardness remains on simple graphs of maximum degree six and girth at least six, whose degree-two reward vertices form an independent set and deletion of all rewards leaves a matching. We use positive binary integer vertex weights.
+\end{theorem}
+
+We use the graph constructed by Komusiewicz and Morawietz~\cite{ref4} in their proof of hardness for a neighborhood defined by exchanges of size at most seven. The key observation here is that the residual graph in each relevant move has a unique maximal independent set. Thus every extension algorithm produces the same neighbor on those moves.
+
+\subsection{Problem Definition and PLS Membership}
+
+Input: a simple undirected graph $H$ with positive binary-encoded integer vertex weights, solution any independent set $S$ (equivalently require maximal sets, since a nonmaximal independent set has an improving neighbor). Its cost is the sum of selected vertex weights. For each $u$ outside $S$, first retain the independent seed
+
+\[ R_u=\{u\}\cup(S\setminus N_H(u)). \]
+
+Then apply A to the graph induced by the still addable vertices (the unselected vertices with no neighbor in $R_{u}$), and append its returned maximal independent set to $R_{u}$. This is the fixed neighbor $S_{u}$. Shimozono's original pseudocode scans remaining vertices in descending weight to maximize this extension greedily; the open variant replaces that scan by an NC algorithm. Members deleted at the first stage are all adjacent to $u$, so are never addable; it makes no difference whether the available set is initially $V$ minus $S$ or $V$ minus $R_{u}$, after deleting incompatible vertices. Allowing $u\in S$ as an additional seed also changes nothing at a maximal solution.
+
+All independent sets have polynomial encodings, one can construct an initial feasible set (empty or A's maximal output), evaluate weight in polynomial time, enumerate the at most $|V|$ neighbors and find an improving one or certify none, so for fixed polynomial A the problem belongs to PLS. If A is deterministic NC, all residual instances and A invocations can be constructed/executed in parallel with polynomial size, weight sums and comparisons are parallel integer arithmetic, and selecting one improving neighbor is $N$C. This is a genuine PLS neighborhood with an NC verification/improvement procedure; it is \emph{not} a claim that finding a local optimum lies in $N$C. For example, deterministic NC MIS algorithms are known (Goldberg–Spencer 1989, cited by the 1990 source). Randomized unspecified extension choices are not themselves a deterministic PLS definition, though the hardness implication below is valid for every possible completed neighbor.
+
+\subsection{Reduction}
+
+Reduce from positive/binary edge-weighted Max-Cut/FLIP, PLS-complete even for simple input graphs $F=(V,\allowbreak E)$ of maximum degree five, by Elsässer–Tscheuschner 2011 (arXiv 1004.5329; earlier general PLS-completeness Schäffer–Yannakakis 1991). Primary sources:
+
+See~\cite{ref5}.
+
+See~\cite{ref6}.
+
+Zero-weight edges may simply be omitted.
+
+Let $w(e)$ be the input edge weights; choose $M=1+2 \sum _{e} w(e)$. The target graph $H$ has two adjacent selectors $v_{0},\allowbreak v_{1}$, each of weight $M$, for every original vertex $v$. All selector edges are precisely these private pair edges. For each edge $uv\in E$, add two reward vertices $r_{u=0,\allowbreak v=1}$ and $r_{u=1,\allowbreak v=0}$, each of weight $w(uv)$. Make each reward adjacent to exactly the two inconsistent selectors of its indicated endpoint assignment. Thus $r_{0,\allowbreak 1}$ is adjacent to $u_{1}$ and $v_{0}$, and $r_{1,\allowbreak 0}$ to $u_{0}$ and $v_{1}$. Rewards are pairwise nonadjacent. This is the MFCS 2022 graph just credited (they use harmless constant weight scaling). There are $2|V|+2|E|$ vertices, $|V|+4|E|$ edges, polynomial bit lengths. Every selector has degree $1+d_{F}(v)\le 6$, every reward degree two.
+
+If $S$ lacks both selectors of any $v$, inserting $v_{0}$ deletes no selector because its only selector neighbor $v_{1}$ was absent. It deletes at most the total weight of all rewards, namely $2 \sum _{e} w(e)<$M. Hence the seed already has strictly greater weight than $S$, and every maximal extension (algorithm A arbitrary) can only increase it. Thus all local optima contain one selector per $v$, exactly one since the pair is an edge.
+
+Every local optimum $S$ is maximal: an unselected vertex with no neighbor in $S$ could be added without deletion and positive gain. Hence once all selectors are present, every reward consistent with the encoded assignment is included (no conflict with selectors or other rewards), all inconsistent rewards excluded. Write $S(c)$ for this canonical set for a cut $c$. For every source edge with unequal endpoint bits exactly one reward is present, otherwise none. Consequently
+
+\[ W(S(c))=M|V|+\operatorname{cutWeight}(c). \]
+
+Crucial unique-extension lemma: start from $S(c)$, choose the opposite selector \(v_{1-c(v)}\), and retain the seed R. The flip removes old selector \(v_{c(v)}\) and exactly those former rewards inconsistent with the new bit; all other selected selectors survive. Thus the seed already has one selector per original vertex, encoding exactly the one-bit-flipped cut $c'$. Every still addable vertex must be a reward compatible with $c'$ not yet selected, and all such vertices are mutually nonadjacent. Their induced residual graph has no edges. Its maximal independent set is unique: the entire set of available compatible rewards. Accordingly \textbf{every} A completion equals $S(c')$, independent of its order, weights, random choices or other behavior. The gain equals cutWeight$(c')-$cutWeight$(c)$. If any source flip improves the cut, this specific target neighbor therefore strictly improves $S(c)$ under any maximal extension A.
+
+Define a total solution map by returning $c(v)=1$ if and only if $v_{1}\in S$, defaulting unrepresented variables to 0. Every target local optimum is canonical and cannot have an improving source flip. This is the required PLS reduction; the source and target are in PLS, so completeness follows. The converse is not needed and is not claimed: inserting an unselected reward may provoke multiple variable changes under some extensions. This proof is precisely about the one-vertex insertion followed by arbitrary maximal completion, not about mere existence of an improving 7-swap.
+
+\subsection{Girth Strengthening}
+
+A cycle can be viewed as a sequence of private selector-pair edges (length one) and reward paths between their two selector neighbors (length two). No two distinct pair edges can be consecutive, since selectors' pair edges form a matching. No two distinct rewards share both their neighbors, since the source graph is simple and rewards for opposite endpoint assignments are distinct, with disjoint neighbor pairs. Triangles are impossible: a reward's two selectors belong to different source vertices, and are not joined directly. A four-cycle would need two distinct reward paths between the same selector endpoints, impossible, or multiple consecutive matching edges, impossible. A five-cycle would have one pair edge and two reward paths (three pair edges impossible as above). Then its two reward paths join opposite selectors of one variable through the same intermediate selector of another variable. But for a fixed source edge the two rewards incident to the first variable's opposite selectors are incident to opposite, not equal, selectors of the other variable, contradiction. Thus girth is at least six (and each source edge yields its evident 6-cycle). Isolated original vertices give disjoint selector edges, which do not harm the restriction. This also displays the bounded-degree/triangle-free nature of the old NC-extension answer.
+
+\subsection{Quantifier Clarification}
+
+The PLS result concerns each fixed efficient maximal-extension rule, as in the original NC-algorithm question. A different relation would declare a solution local-optimal only if \textbf{no} possible maximal extension after \textbf{any} insertion improves it, allowing exponentially many extensions per seed. That verification is in general coNP-complete, even with a maximal starting set: given an unweighted graph $F$ and integer $k\ge 2$, add a universal vertex $s$ of weight $k-1$, original vertices of weight 1, and take $S=\{s\}$. Every maximal extension after inserting an original vertex deletes $s$ and is a maximal independent set of $F$ containing that vertex. There exists an improving extension if and only if $\alpha (F)\ge k$. This is NP-complete for the existential relation and membership follows by giving the maximal set; hence its complement is coNP-complete. This small clarification is not an additional historical-question claim. It shows why a fixed NC completion and an implicit neighborhood of all maximal completions should not be conflated.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://hdl.handle.net/2324/3141}.
+\bibitem{ref2} \url{https://catalog.lib.kyushu-u.ac.jp/opac_download_md/3141/rifis-tr-33.pdf}.
+\bibitem{ref3} \url{https://www.sciencedirect.com/science/article/pii/S0304397596001351}.
+\bibitem{ref4} \url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol241-mfcs2022/LIPIcs.MFCS.2022.66/LIPIcs.MFCS.2022.66.pdf}.
+\bibitem{ref5} \href{https://arxiv.org/abs/1004.5329}{arXiv:1004.5329}.
+\bibitem{ref6} \href{https://doi.org/10.1137/0220004}{doi:10.1137/0220004}.
+\end{thebibliography}
+\end{document}

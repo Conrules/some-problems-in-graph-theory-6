@@ -1,0 +1,183 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The First Two Greedy Color Classes of a Random Ordering of a Tree}{The First Two Greedy Color Classes of a Random Ordering of a Tree}
+\paperabstract{The path minimizes the expected combined size of the first two color classes exactly through order five. We construct smaller expectations at every larger order.}{greedy coloring, random ordering, tree}
+
+\section{Introduction}
+
+Give each vertex of a tree \(T\) an independent uniform priority in \([0,1]\). This is First Fit in a uniformly random order.
+
+Krivelevich, Mészáros, Michaeli and Shikhelman~\cite{ref1,ref2} proved that the path minimizes the expected size of the first color class among trees of the same order. They asked whether this remains true for the first two classes together.
+
+\begin{theorem}
+The path \(P_n\) minimizes the expected combined size of the first two classes among trees of order \(n\) if and only if \(n\le5\).
+\end{theorem}
+
+Let \(H(T)\) be the expected number of vertices receiving color at least three. The quantity to be minimized is \(n-H(T)\), so it suffices to construct a tree with \(H(T)>H(P_n)\) for each \(n\ge6\).
+
+\section{A Short Hand Calculation for n=6}
+
+Use the rooted three-arm spider $S_{6}$ with arm lengths 2,2,1, vertex set 0..5 and edges 01,12,03,34,05. Let $a_{j}(t),\allowbreak b_{j}(t)$ denote the probabilities that the endpoint of a path of $j$ vertices (oriented towards a deleted parent) has priority below $t$ and receives First Fit color 1,2 respectively. Its degree in the direction away from the parent is $\le 1$, so no higher color is used at that endpoint. Therefore
+
+$a_{j}(t)=\sum _{i=1}^{j} (-1)^{i-1} t^{i}/i!,\allowbreak b_{j}(t)=t-a_{j}(t)$,
+
+by the recurrence $a_{j}'(t)=1-a_{j-1}(t),\allowbreak a_{0}=0$. If a vertex in a path has two branches of lengths $l,\allowbreak r$, its probability of color at least 3, conditional on its priority $t$, is $a_{l}(t)b_{r}(t)+b_{l}(t)a_{r}(t)$; the branches have independent random priorities. The two interior types of $P_{6}$ have $(l,\allowbreak r)=(1,\allowbreak 4)$ and (2,3). Integrating from 0 to 1 gives respectively 71/720 and 13/90. The endpoints receive at most 2. Hence
+
+$H(P_{6})=2*(\frac{71}{720}+\frac{13}{90})=\frac{35}{72}$.
+
+For the spider center the branches have $(a,\allowbreak b)=(a2,\allowbreak b2),(a2,\allowbreak b2),(t,\allowbreak 0)$, where $a2=t-t^{2}/2$ and $b2=t^{2}/2$. Inclusion-exclusion for occurrence of both colors among earlier neighbors gives its probability of color at least 3 as the integral of
+
+$1-(1-a2)^{2}(1-t)-(1-b2)^{2}+(1-t)^{3}$.
+
+This integral equals 29/120. In either long-arm middle vertex, the earlier leaf may have color 1 and the center-side branch root color 2. At the center-side root, after deleting the middle vertex, the two remaining branches have lengths 2 and 1, so its function $B$ satisfies
+
+$B'(t)=(1-b2(t))-(1-t)^{2}=2t-3t^{2}/2$,
+
+$B(0)=0$. Thus the middle vertex's high-color probability is integral$_{0}^{1} t B(t) dt=\frac{3}{20}$. All three leaves have probability zero. Summing gives
+
+$H(S_{6})=\frac{29}{120}+2*(\frac{3}{20})=\frac{13}{24}$.
+
+The difference is 1/18, strictly positive. In the original language the expected first-two sizes are 131/24 for $S_{6}$ vs 397/72 for $P_{6}$. All arithmetic can also be checked by the 720 vertex orderings in each graph; total counts of vertices with high colors across orderings are 390 and 350 respectively.
+
+\section{Exact Polynomial Message Recurrence on Any Finite Tree}
+
+For a rooted branch after deleting its parent edge, $A_{v}(t),\allowbreak B_{v}(t)$ are the probabilities the branch-root vertex $v$ has priority $<t$ and takes colors 1 and 2 in that branch. If $v$ is reached at time $u$, any child reached earlier has taken the same color as in its branch without $v$, since $v$ then has not been processed. The child events depend on disjoint subtrees and independent priorities. Thus, with $w$ ranging over the children,
+
+\[ A_v(t)=\int_0^t\prod_w(1-A_w(u))\,du, \]
+
+\[ B_v(t)=\int_0^t\left[\prod_w(1-B_w(u))-\prod_w(1-A_w(u)-B_w(u))\right]du. \]
+
+The leaf case is $A=t,\allowbreak B=0$. The first formula is absence of color 1; the second is absence of color 2 and presence of color 1. Rooting the entire tree at $v$ yields high-color probability $1-A_{v}(1)-B_{v}(1)$. Summing these quantities over all possible roots gives $H(T)$. All polynomials have rational coefficients and degree at most the branch order (integration adds one); the recurrence is an exact finite algorithm, not a simulation. With straightforward polynomial multiplication and memoized branch messages it uses polynomially many rational arithmetic operations and polynomial bit lengths (the coefficient of $t^{j}$ has denominator dividing $j$! by induction, since products introduce multinomial coefficients in exponential-generating-function notation and integration sends $t^{j}/j$! to $t^{j+1}/(j+1)$!; numerators have polynomial bit length: if $L_{v}=1+||A_{v}||_{1}+||B_{v}||_{1}$ denotes the sum of absolute coefficient masses plus one, the three products and integration give $L_{v}\le 1+3$ product$_{w} L_{w}\le 4$ product$_{w} L_{w}$, so $L_{v}\le 4^{branch size}$, and any numerator over $j$! is at most $4^{n} n!$). The computation gives exact Fractions and compares with completely independent permutation enumeration wherever feasible.
+
+\section{All Orders}
+
+For $n\ge 6$ take $T_{n}$ to be the spider of arm lengths $2,\allowbreak 2,\allowbreak n-5$ (except $n=8$, use 2,1,4). The recurrence gives the following exact positive differences:
+
+$n | H(T_{n})-H(P_{n})$
+
+$6 | \frac{1}{18}$
+
+$7 | \frac{5}{168}$
+
+$8 | \frac{163}{8064}$ (spider 2,1,4)
+
+$9 | \frac{283}{15120}$
+
+$10 | \frac{5569}{604800}$
+
+$11 | \frac{241331}{19958400}$
+
+$12 | \frac{1361071}{119750400}$
+
+$13 | \frac{1328903}{115315200}$
+
+$14 | \frac{71570071}{6227020800} > \frac{1}{100}$
+
+To extend this finite calculation to \textbf{every} $n\ge 14$, use coupling by independent priorities on the nonnegative integers. Write the spider $T_{n}$ with edges 01,12,03,34,05 and the common path $5,\allowbreak 6,\allowbreak \cdots ,\allowbreak n-1$. Label $P_{n}$ in the order $2,\allowbreak 1,\allowbreak 0,\allowbreak 3,\allowbreak 4,\allowbreak 5,\allowbreak 6,\allowbreak \cdots ,\allowbreak n-1$. Thus $T_{n}$ and $P_{n}$ differ only by replacing edge 45 with 05; they have identical tail from vertex 5. For $n\ge 14$ compare the signed difference $D_{n}=H(T_{n})-H(P_{n})$ with $D_{14}$.
+
+\textbf{Influence rule.} A vertex's First Fit color is a deterministic function of colors of its earlier neighbors. If its neighborhood is unchanged between two coupled graphs, and all earlier-neighbor colors are unchanged, its color is unchanged. A specified decreasing sequence of $r$ independent continuous priorities has probability $1/r$!.
+
+If $n=14$ no extension occurs. This gives total error $\le  \frac{10}{10}$! across these five vertices and the two graphs.
+
+For tail vertices $u=5,\allowbreak \cdots ,\allowbreak 9$, extension can affect their colors only if $u,\allowbreak u+1,\allowbreak \cdots ,\allowbreak 14$ is decreasing. Total error $\le  2 \sum _{r\ge 6} 1/r$!, since $r=15-u$ is at least 6 and each such $r$ occurs at most once.
+
+For tail vertices $u\ge 10$, compare $T_{n}$ with $P_{n}$ at fixed $n$. The only way their colors can differ is if $u,\allowbreak u-1,\allowbreak \cdots ,\allowbreak 5$ is decreasing, of probability $1/(u-4)$!. This also holds at size 14. Thus the entire contribution of these tail vertices to the difference between $D_{n}$ and $D_{14}$ (including the additional vertices at size $n$) has absolute value $\le  2 \sum _{r\ge 6}1/r$!.
+
+Combining,
+
+$|D_{n}-D_{14}| \le  \frac{10}{10}! + 4 \sum _{r\ge 6}1/r$!
+
+$\le  \frac{10}{10}! + 4*7/(6*6!) = \frac{2353}{362880} < \frac{1}{100}$.
+
+The last bound is the geometric majorant for the factorial tail, since consecutive terms have ratio $\le \frac{1}{7}$. The exact $D_{14}$ above is $>\frac{1}{100}$. Hence $D_{n}>0$ for every $n\ge 14$. This proves the infinite family assertion with rigorous uniform error, not extrapolation from enumerated $n$.
+
+For orders $n\le 5$, all tree types are elementary: $n\le 3$ all have $H=0$; $n4$ path $H=\frac{1}{4}$ while the star $H=0$; $n5$ the star $H=0$ and both path and the remaining type (spider arms $1,\allowbreak 1,\allowbreak 2) H=\frac{1}{3}$. These values follow from the same recurrence (or direct 24/120 order enumeration).
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.4230/LIPIcs.AofA.2020.20}{doi:10.4230/LIPIcs.AofA.2020.20}.
+\bibitem{ref2} \url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol159-aofa2020/LIPIcs.AofA.2020.20/LIPIcs.AofA.2020.20.pdf}.
+\bibitem{ref3} \href{https://doi.org/10.1002/rsa.21200}{doi:10.1002/rsa.21200}.
+\bibitem{ref4} \url{https://www.math.tau.ac.il/~krivelev/greedy_MIS.pdf}.
+\end{thebibliography}
+\end{document}

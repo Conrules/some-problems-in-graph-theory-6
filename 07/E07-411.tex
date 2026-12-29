@@ -1,0 +1,446 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Geodetic Number of Sparse Random Graphs}{The Geodetic Number of Sparse Random Graphs}
+\paperabstract{We sharpen the sparse estimate for the geodetic number to an additive error tending to zero after multiplication by the edge probability.}{geodetic number, random graph}
+
+\section{Introduction}
+
+Let \(G\) be a graph. For \(S\subseteq V(G)\), let \(C(S)\) be the union of \(S\) and the vertices on shortest paths between pairs of vertices of \(S\). The geodetic number \(g\) is the least size of a set with \(C(S)=V(G)\). The hull number \(h\) is defined analogously by allowing iteration of \(C\). The geodetic iteration number is the maximum, over all \(S\), of the number of applications of \(C\) before stabilization, with zero applications for a closed set.
+
+Chae, Palmer and Siu~\cite{ref1,ref2,ref3} proved that for fixed \(0<p<1\), the geodetic number of \(G(n,p)\) is asymptotic to \(\log_{1/(1-p)} n\) with high probability. For
+
+\[ p^2=\frac{2\ln n+\omega_n}{n^{1-c}},\qquad 0<c<1,\qquad \omega_n=o(\ln n), \]
+
+their Theorem 2 bounds the leading coefficient of \(g\) in units of \((\ln n)/p\) between \((1+c)/2\) and \(1\). In Section 4 they asked for a sharper estimate and raised questions about larger diameters, hull numbers and iteration. For fixed \(p\), their Corollary 4.1 already gives hull and geodetic iteration numbers equal to two with high probability.
+
+\textbf{Theorem A.} If \(p=n^{-\alpha+o(1)}\) for some fixed \(0<\alpha<1/2\), then
+
+\[ p\,g(G(n,p))=\ln(np)-\ln\ln(np)+o_{\mathbb P}(1). \]
+
+In particular, in the model of Theorem 2 we have \(\ln(np)\sim\frac{1+c}{2}\ln n\), so the smaller coefficient is sharp. We also determine the next logarithmic term.
+
+\entry{\textbf{Theorem $B$ (greater fixed diameters):} Let $d=np=n^{\beta +o(1)}$ with fixed integer $D\ge 2$ and $1/D<\beta <1/(D-1)$. Put $r=\lfloor \frac{D}{2}\rfloor$. Then diameter is $D$ whp and}
+
+\[ g(G(n,p))=(1+o_{\mathbb P}(1))\,\frac{n\ln(d^r)}{d^r}. \]
+
+These are all strictly interior polynomial fixed-diameter bands. We do not assert the result at the reciprocal-power transition boundaries.
+
+\entry{\textbf{Theorem $C$ (hull and iteration in original sparse model):} Under the original Theorem 2 scaling,}
+
+\[ h=2,\qquad \operatorname{gin}=\lceil\log_2(1+1/c)\rceil, \]
+
+whp. Every nonadjacent pair takes exactly this many rounds to close to $V$, and every nonclique set closes to $V$ by this many rounds. Cliques already are closed. The equality cases $c=1/(2^{K}-1)$ are included.
+
+\entry{\textbf{Theorem $D$ (fixed-density refinement):} Put $q=1-p,\allowbreak a=-\ln  q,\allowbreak \lambda =p/q,\allowbreak L=\ln  n$, and $\eta =(\ln  L)^{2}/$L. For fixed $0<p<1$ define}
+
+\[ t=\frac{L-\ln L+\ln(2\lambda)}a. \]
+
+Whp
+
+\[ \lfloor t-\eta\rfloor<g(G(n,p))\le\lceil t+\eta\rceil. \]
+
+Thus at most two consecutive integers are possible whp, and whenever $t$ is separated from integers by more than $\eta ,\allowbreak g=\lceil t\rceil$ whp. The same localization holds for the minimum independent 2-dominating set size.
+
+\entry{\textbf{Theorem $E$ (directed symmetric pair model):} For each unordered vertex pair independently, each of the two single-arc outcomes has probability $p-b$, the double-arc outcome $b$, and the empty outcome $h=1-2p+b$, with $0<p<1,\allowbreak \max (0,\allowbreak 2p-1)\le b<$p. The two arc marginals are p. In particular this includes independent arcs $(b=p^{2})$, random orientations with missing pairs $(b=0,\allowbreak p\le \frac{1}{2})$, and random tournaments $(b=0,\allowbreak p=\frac{1}{2})$. Let $g_{dir}$ use shortest directed paths for ordered endpoint pairs. Then, with a and $\eta$ as above and}
+
+\[ t_{\mathrm{dir}}=\frac{L-2\ln L+\ln(2a)}a, \]
+
+whp $\lfloor t_{dir}-\eta \rfloor <g_{dir}\le \lceil t_{dir}+\eta \rceil$.
+
+The perfectly symmetric case $b=p$ is instead the undirected theorem and has a different correction term.
+
+The notation $o_{P}(1)$ means convergence in probability to zero; every high-probability statement is for $n\to \infty$, all declared constants fixed.
+
+\section{Fixed-p and Sparse 2-Domination Counting Identities}
+
+Write $q=1-p,\allowbreak \lambda =p/q$ and $a=-\ln  q$, allowing $p$ to vary where stated. For $k$-subset $S$ in a graph of diameter at most $2,$ a vertex $v$ outside $S$ is geodetically covered by $S$ if and only if its neighbors in $S$ contain a nonedge: a shortest path through $v$ must have two nonadjacent endpoints in S. Given the internal graph $G[S]$, the failure probability for a particular outside vertex is therefore
+
+\[ w_S=q^k\sum_{C\text{ a clique in }G[S]}\lambda^{|C|}, \tag{1} \]
+
+including the empty clique. All failures at different outside vertices are independent conditional on $G[S]$. In particular
+
+\[ w_S\ge q^k(1+k\lambda+e(G[S])\lambda^2). \]
+
+If $S$ is independent, the exact failure probability is $w=q^{k}(1+k\lambda )$, and independent 2-domination suffices for geodetic covering even without a diameter assumption.
+
+An ordinary 2-dominating set requires every exterior vertex to have at least two neighbors in S. For fixed $p$ or varying $p$, let $X$ count such sets of size $k$, optionally requiring that $S$ is independent. Introduce $z=1$ for the independent version, $z=0$ otherwise. Then
+
+\[ \mathbb E X=\binom nk q^{z\binom k2}(1-w)^{n-k}. \tag{2} \]
+
+For two $k$-sets $S,\allowbreak T$ of intersection size $s$, the probability that a vertex outside their union fails both 2-domination requirements is
+
+\[ B_s=q^{2k-s}\big[(1+(k-s)\lambda)^2+s\lambda\big]. \tag{3} \]
+
+Indeed, either it has zero common-shore neighbors and independently at most one in each exclusive shore, or it has exactly one common neighbor and none in either exclusive shore. The bracket in (3) is at most $(1+k\lambda )^{2}$, so
+
+\[ B_s\le w^2q^{-s},\qquad B_s\le w. \]
+
+Conditioning on both sets being independent, when $z=1$, costs $q^{2 \binom{k}{2}-\binom{s}{2}}$; this uses only internal adjacencies, which are independent of edges from exterior vertices. Discard requirements on the symmetric difference, an upper bound. If $P_{s}=$Pr$(|S\cap T|=s)$ for two independent uniform $k$-subsets of $[n]$, division by $(2)^{2}$ yields
+
+\[ \frac{\mathbb E X^2}{(\mathbb E X)^2}\le\sum_{s=0}^kP_s q^{-z\binom s2}(1-w)^{-2(k-s)}\exp\left(\frac{(n-2k+s)(B_s-w^2)}{(1-w)^2}\right). \tag{4} \]
+
+This uses $1-2w+B_{s}=(1-w)^{2}+(B_{s}-w^{2})$ and $1+x\le \exp  x$; if the base is zero the upper bound still holds. We use both $B_{s}\le w$ and $B_{s}\le w^{2}q^{-s}$. In all following applications $k w=o(1)$, hence the prefactor $(1-w)^{-2(k-s)}=1+o(1)$ uniformly. Elementary hypergeometric bounds, for $s\ge 1$, are
+
+\[ P_s\le\binom ks\left(\frac{k}{n-k}\right)^s\le\min\left\{\left(\frac{ek^2}{(n-k)s}\right)^s,\left(\frac{k^2}{n-k}\right)^s\right\}. \tag{5} \]
+
+Indeed, take a union bound over prescribed \(s\)-subsets of \(S\) contained in \(T\), and then use \(\binom ks\le(ek/s)^s\) and \(\binom ks\le k^s\) separately.
+
+\section{Theorem D: Fixed p, Sharp Integer-Scale Location}
+
+All graph diameters are 2 whp at fixed $p$ by a union bound over pairs lacking a direct edge or a common neighbor. Set $t=(L-\ln  L+\ln (2\lambda ))/a,\allowbreak \eta =(\ln  L)^{2}/L$.
+
+\textbf{Lower bound.} Let $k=\lfloor t-\eta \rfloor$. Then $k=L/a+O(\ln  L)$, and
+
+\[ nw=\frac{L^2}{2a}\exp(a(t-k))(1+O(\ln L/L)). \]
+
+In particular
+
+\[ nw\ge\frac{L^2}{2a}+\Omega(L\ln^2 L). \]
+
+A successful set of size less than $k$ could be enlarged to size $k$ because geodetic covering is monotone in $S$; it suffices to rule out $k$-sets.
+
+Split candidates according to $e(G[S])>M k$ or $\le M k$, where $M$ is a sufficiently large fixed constant depending on p. In the first case (1) gives $w_{S}\ge  (1+M\lambda +o(1))w$. Conditional no exterior failure is at most $\exp (-(n-k)w_{S})$. Choose $M$ such that $1+M\lambda >3$, for example. Even the unrestricted count $\binom{n}{k}$ has logarithm $L^{2}/a+O(L \ln  L)$, and hence the expected number of such successful candidates is $o(1)$.
+
+For $e\le$ Mk, the probability of this internal sparse graph event is bounded by
+
+\[ q^{\binom k2}\sum_{j\le Mk}\binom{\binom k2}j\lambda^j\le\exp\left(-a\binom k2+O(k\ln k)\right), \]
+
+where the sum is restricted to possible $j$ and the bound follows from binomial counting with $O(k)$ choices. Regardless of internal edges, the probability of exterior success is at most $\exp (-(n-k)w)$. Consequently the expected number of these candidates is at most
+
+\[ \exp\left(\frac{L^2}{2a}+O(L\ln L)-nw+o(1)\right)=o(1). \]
+
+This uses $k w=o(1)$. On the event of diameter $\le 2$, every geodetic set is among these candidates; the graph's rare larger diameter event can simply be added to the failure probability. Thus $g>k$ whp.
+
+\textbf{Upper bound.} Let $k=\lceil t+\eta \rceil$. Now $n w\le L^{2}/(2a)-\Omega (L \ln ^{2} L)$, and $E X\to \infty$ for the independent version $z=1$ of (2), since
+
+\[ \ln\mathbb E X=\frac{L^2}{2a}+O(L\ln L)-nw+o(1). \]
+
+Here $n w^{2}=O(L^{4}/n)$. In (4) split overlaps at $s=k-C \ln  L$ where $C>5/a$. For $s$ up to that threshold,
+
+\[ nB_s\le nw^2q^{-s}\le nw(1+k\lambda)q^{k-s}\le O(L^3)L^{-aC}=o(1). \]
+
+For $s\ge 1$ in this range, (5) and $k=L/a+O(\ln  L)$ give
+
+\[ \ln(P_s q^{-\binom s2})\le-sL+O(s\ln L)+as^2/2\le-(1/2+o(1))sL. \]
+
+Hence their sum is $o(1)$, while the $s=0$ term is at most $1+o(1)$.
+
+For the remaining overlaps $k-C \ln  L<s\le k$, the same exponent bound sharpened with $s=L/a+O(\ln  L)$ is
+
+\[ \ln(P_s q^{-\binom s2})\le-\frac{L^2}{2a}+O(L\ln L). \]
+
+Using $B_{s}\le w$ in (4) contributes at most $n w+o(1)$ in the exponent. The gap $\Omega (L \ln ^{2} L)$ overwhelms the $O(L \ln  L)$ error and the $O(k)$ number of terms. Thus $E X^{2}/(E X)^{2}\le 1+o(1)$, and by the second moment method $X>0$ whp. An independent 2-dominating set is geodetic, so this proves the upper bound claimed.
+
+The minimum independent 2-dominating set, when it exists, is bounded below by $g$ and is witnessed above by the same X. Hence its identical localization. The inequalities are between two consecutive possible integer values once $2\eta <1$; when $t$ is strictly more than $\eta$ from either neighboring integer they determine $\lceil t\rceil$.
+
+\subsection{Optional General Independent j-Domination Consequence}
+
+For fixed $p$ and fixed integer $j\ge 1$, let $i_{j}$ be the minimum size of an independent set with at least $j$ neighbors in the set at every exterior vertex. The analogous formula is
+
+\[ t_j=\frac{L+(j-3)\ln L+\ln\big(2\lambda^{j-1}/((j-1)!\,a^{j-2})\big)}a. \]
+
+With the same $\eta ,\allowbreak \lfloor t_{j}-\eta \rfloor <i_{j}\le \lceil t_{j}+\eta \rceil$ whp. The $j=1$ case is related to existing independent domination theory.
+
+Here $w=q^{k} \sum _{i=0}^{j-1} \binom{k}{i}\lambda ^{i}$, and the analogue of (3) is
+
+\[ B_s=q^{2k-s}\sum_{h=0}^{j-1}\binom sh\lambda^h\left[\sum_{i=0}^{j-1-h}\binom{k-s}i\lambda^i\right]^2. \]
+
+For all $s$ this is at most $O_{j,\allowbreak p}(w^{2}q^{-s})$: the bracketed polynomial has degree at most $2(j-1)$, while $w/q^{k}$ has degree $j-1$ with positive leading coefficient. Also $B_{s}\le w$. At $k=t_{j}+O(1),\allowbreak n w=(L^{2}/(2a))\exp (a(t_{j}-k))(1+O(\ln  L/L))$. The proof of the upper bound in \S 3 therefore applies with the low-overlap threshold $C \ln  L$ for sufficiently large $C$ depending on $j$,p. The lower bound cannot use monotone enlargement because independence is required, but for every $l\le \lfloor t_{j}-\eta \rfloor ,\allowbreak w_{l}\ge w_{k}$ and
+
+\[ \ln\binom n\ell-a\binom\ell2\le\frac{L^2}{2a}+O(L), \]
+
+by maximizing the concave upper quadratic $l L-a l(l-1)/2$. Thus first moments (sum over $l$) exclude them all, using $(n-l)w_{l}\ge (n-k)w_{k}$. This proves the displayed consequence.
+
+\section{Theorem A: Sparse Sharp Correction}
+
+Let $p=n^{-\alpha +o(1)}$ with fixed $0<\alpha <\frac{1}{2}$. In particular it includes the original model, $\alpha =(1-c)/2$. Put $R=\ln (n a)\to \infty$, and let $\eta _{R}=(\ln  R)^{2}/$R. Then $a\sim p,\allowbreak \lambda \sim p,\allowbreak R\sim \ln (np)$, and define the real scaled location
+
+\[ U=R-\ln R+\ln(\lambda/a). \]
+
+For $k=(U+O(1))/a$, we have
+
+\[ k\sim R/a,\qquad k^2/n=n^{2\alpha-1+o(1)}\to0, \]
+\[ w=q^k(1+k\lambda),\qquad nw=\frac{R^2}a\exp(U-ak)(1+O(\ln R/R)). \]
+
+The information term is
+
+\[ \ln\binom nk=\frac{R^2}a+O(R\ln R/a), \]
+
+because $\ln (n/k)=R-\ln  R+O(1)$, and $k=R/a+O(\ln  R/a)$. Moreover $k w=O(R^{3}/(n a^{2}))=o(1),\allowbreak n w^{2}=O(R^{4}/(n a^{2}))=o(1)$. The rare diameter$>2$ event tends to zero because $n p^{2}=n^{1-2\alpha +o(1)}\gg \ln  n$.
+
+At $k_{-}=\lfloor (U-\eta _{R})/a\rfloor$, the expectation of ordinary 2-dom sets in (2) satisfies
+
+\[ \ln\mathbb E X\le\frac{R^2}a+O(R\ln R/a)-nw+o(1)\le-\Omega(R\ln^2 R/a). \]
+
+Thus no such set, or any smaller geodetic set, exists whp, using enlargement of geodetic sets and the diameter-two condition.
+
+At $k=k_{+}=\lceil (U+\eta _{R})/a\rceil$, now with $z=0$, we have
+
+\[ nw\le\frac{R^2}a-\Omega(R\ln^2 R/a),\qquad \ln\mathbb E X\to\infty. \]
+
+We show concentration of $X$ by (4). Choose a small constant $\delta >0$ with
+
+\[ \delta(1-\alpha)<(1-2\alpha)/4. \]
+
+For $s\le \delta k,\allowbreak n B_{s}\le n w^{2} \exp (a s)\le n^{2\alpha -1+\delta (1-\alpha )+o(1)}=o(1)$. The sum of all positive-overlap terms in this region is $o(1)$ by $P_{s}\le (k^{2}/(n-k))^{s}$; the $s=0$ term is at most $1+o(1)$.
+
+For $\delta k<s\le k-C \ln  R/a$, with any large fixed $C$ (say $C=6), (5$) gives
+
+\[ \ln P_s\le-sR+O(s\ln R)\le-\Omega(R^2/a). \]
+
+Meanwhile
+
+\[ nB_s\le nw(1+k\lambda)e^{-a(k-s)}\le O(R^3/a)R^{-C}=o(R^2/a), \]
+
+so all such terms are exponentially negligible. For the remaining $s$ with $k-C \ln  R/a<s\le k$,
+
+\[ \ln P_s\le-\frac{R^2}a+O(R\ln R/a). \]
+
+Use $B_{s}\le w$ and $(1-w)^{-2}=1+o(1)$ in (4). The exponent from the latter factor is at most $n w+o(1)$, since $n w^{2}=o(1)$. Again the gap $\Omega (R \ln ^{2} R/a)$ dominates the error, and summing at most $k=n^{\alpha +o(1)}$ terms is harmless. We conclude $E X^{2}/(E X)^{2}=1+o(1)$, so $X/E X\to 1$ in probability.
+
+A $2$-dominating set need not be geodetic in the sparse graph. But only few defects need be repaired, as follows. For a fixed $S$ of order $k$ chosen before the graph, conditional on $S$ being 2-dominating, its internal graph remains a fresh $G(k,\allowbreak p)$. For each particular outside vertex, the probability that it has at least two neighbors in $S$ and these form a clique, before the conditioning, equals
+
+\[ q^k\sum_{j=2}^k\binom kj\lambda^jp^{\binom j2}. \]
+
+The terms in this sum have successive ratios $\le k \lambda  p^{j}/(j+1)=o(1)$ for all $j\ge 2$. Therefore the sum is $O(p(k\lambda )^{2})=O(p R^{2})$. Dividing by $1-w$ for the 2-domination conditioning, the expected number of defective outside vertices is
+
+\[ O(nq^k pR^2)=O(R^3), \]
+
+since $n q^{k}=\Theta (R/a),\allowbreak a\sim$p. This conditioning factor is exact: the 2-domination constraints for different exterior vertices use disjoint edge sets, independent of all edges internal to $S$.
+
+Let $Y$ be the count of 2-dom sets with more than $R^{4}$ defective exterior vertices. For each fixed $S$, Markov's inequality under the preceding conditioning gives Pr($S$ counted by $Y)\le O(1/R$) Pr($S$ counted by $X$). Thus $E Y=o(E X)$. Since $X/E X\to 1$ and $Y/E X\to 0$ in probability, with high probability some size-$k$ set is 2-dominating and has at most $R^{4}$ defects. Add all those defective vertices to S. Every formerly covered vertex remains geodetically covered (its nonadjacent pair of neighbors yields a length-two shortest path regardless of the global diameter); every added vertex is now an endpoint. The resulting size is at most $k+R^{4}$.
+
+This proves, in probability,
+
+\[ U-\eta_R-O(a)<ag\le U+\eta_R+a+aR^4. \]
+
+Here a $R^{4}\to 0$ for polynomially sparse p. Finally $a=p+O(p^{2}),\allowbreak R=\ln (np)+O(p),\allowbreak \ln (\lambda /a)=O(p)$, and $p \ln (np)\to 0$. Hence
+
+\[ pg=\ln(np)-\ln\ln(np)+o_{\mathbb P}(1), \]
+
+as claimed. This is a stronger answer to the original explicit request for sharpened bounds in Theorem 2. The exact integer-scale distribution inside this $o(1/p)$ window remains unclaimed.
+
+\section{Theorem B: All Interior Fixed-Diameter Polynomial Bands}
+
+Assume $d=np=n^{\beta +o(1)}$ with integer $D\ge 2$ and $1/D<\beta <1/(D-1)$, so $d$ grows polynomially, $d^{D-1}=o(n),\allowbreak d^{D}/n\gg \ln  n$, and $p\to 0$. Put $r=\lfloor \frac{D}{2}\rfloor$. Below, balls and distance layers are in $G$ itself.
+
+We first prove a uniform geodesic extension property. With high probability, the maximum degree is $(1+o(1))d$ by Chernoff and a union bound. For any starting vertex $s$, expose a BFS by processing each vertex of levels 0 through $D-2$ in order and revealing its edges only to vertices not yet discovered. For every processing step, conditional on its past, the number of newly discovered children is binomial with parameters $p$ and the current unseen population. As long as that population is $n-o(n),$ a Chernoff bound shows each count is $(1+o(1))d$, with failure probability $\exp (-n^{\Omega (1)})$. To make the simultaneous estimate without conditioning on unexposed edges, stop a particular BFS if more than a deterministic $O(d^{D-1})$ vertices have been discovered. Choose the constant in this bound larger than the geometric growth upper bound supplied by max degree $\le 2d$. Thus no such stop actually occurs on the high-probability max-degree event. A union bound over all $n$ roots and at most $n$ processing steps per root gives the simultaneous lower and upper child-count bounds on every actual step (relative errors can be chosen deterministic tending to zero, for example dominating $d^{-\frac{1}{4}}$ and $O(d^{D-1}/n)$). In particular every fixed level $j\le D-1$ has size $(1+o(1))d^{j}$ uniformly over its root. No edge from level $D-1$ to still unseen vertices has yet been exposed.
+
+Every remaining vertex outside $B_{D-1}(s)$ has probability at most $q^{(1-o(1))d^{D-1}}=\exp (-\Omega (d^{D}/n))$ of failing to have a neighbor in the last frontier. Conditional on the BFS history these edges are fresh. Union over all roots and all vertices implies diameter $\le D$ whp, while every $B_{D-1}(s)$ has $o(n)$ vertices, so diameter$=D$.
+
+For an ordered pair $(s,\allowbreak v)$ with distance exactly $r$, select the BFS just described rooted at $s$. The descendants of $v$ at level $D-1$ number $(1+o(1))d^{D-1-r}$; this also includes the case $D=2$ where the exponent is zero and $v$ itself is the only descendant. For each $t$ outside $B_{D-1}(s)$, test its fresh edges to this descendant set. The success probability is
+
+\[ 1-q^{(1+o(1))d^{D-1-r}}=(1+o(1))d^{D-r}/n, \]
+
+since $d^{D-r}\le d^{D-1}=o(n)$. These tests are independent over outside $t$. Chernoff, again uniformly over the roots and the at most $n$ choices of $v$ per root, gives a set $F_{s,\allowbreak v}$ of $(1+o(1))d^{D-r}$ such vertices. Each is at distance $D$ from $s$ because it lies outside $B_{D-1}(s)$ and has the displayed length-$D$ BFS extension path from $s$ through $v$. Its distance from $v$ equals $D-r$ by the same path and the triangle inequality. Thus $F_{s,\allowbreak v}$ consists entirely of endpoints $t$ for which a shortest path from $s$ to $t$ passes through $v$. This argument does not require disjointness between the $F_{s,\allowbreak v}$ of different $v$ or $s$.
+
+For the upper bound on $g$, condition on any graph with these uniform properties. Choose independently each vertex into $S$ with probability
+
+\[ z=(1+\varepsilon)\frac{\ln(d^r)}{d^r}, \]
+
+for a fixed $\varepsilon >0$. Each $v$ has layer $L_{r}(v)$ of size $(1+o(1))d^{r}$. If $v$ is not geodetically covered, either $S$ contains no point in that layer or, for each selected $s$ in that layer, $S$ misses $F_{s,\allowbreak v}$. For $s\ne t$ in these sets all the selection ticks are independent, and $s$ is not in $F_{s,\allowbreak v}$. A union bound thus shows
+
+\[ \begin{aligned}\Pr(v\text{ is not covered})&\le(1-z)^{|L_r(v)|}+\sum_{s\in L_r(v)}z(1-z)^{|F_{s,v}|}\\&\le(1+O(\ln d))\exp(-(1-o(1))zd^r).\end{aligned} \]
+
+We used $D-r\ge r$. The expected uncovered count is $o(n z)$. Add uncovered vertices to $S$; the enlarged $S$ covers the whole graph. Taking the expectation of its size supplies an actual set of size at most $(1+\varepsilon +o(1)) n \ln (d^{r})/d^{r}$ on every graph with the uniform properties. Sending $\varepsilon \to 0$ proves the upper bound.
+
+For the lower bound, every geodetic $S$ on a graph of diameter $D$ is an $r$-distance dominating set: a point on a shortest endpoint path of length $\le D$ has distance at most $\lfloor \frac{D}{2}\rfloor$ from one endpoint. We now rule out smaller such radius-$r$ dominating sets. Let
+
+\[ k=\left\lfloor(1-\varepsilon)\frac{n\ln(d^r)}{d^r}\right\rfloor. \]
+
+For a fixed $S$ of size $k$, expose its multi-source BFS through level $r-1$ (process only levels $<r-1$; for $r=1$ no processing is needed). On the high-probability global event of maximum degree $\le (1+o(1))d$, the entire discovered ball has size
+
+\[ |B_{r-1}(S)|\le(1+o(1))kd^{r-1}=O(n\ln d/d)=o(n). \]
+
+As before, do not condition on future degrees: instead bound the probability of success jointly with a past BFS of at most this deterministic size, since the max-degree event implies that size. The frontier $F$ at level $r-1$ has at most $(1+o(1)) k d^{r-1}$ vertices. For each point not yet discovered, all edges to $F$ are still fresh and independent, so the conditional probability that every undiscovered point gets a neighbor in $F$ is at most
+
+\[ \exp(-(n-o(n))q^{|F|})\le\exp\big(-(1-o(1))n(d^r)^{-1+\varepsilon/2}\big). \]
+
+Here $a|F|\le (1-\varepsilon +o(1)) \ln (d^{r})$. The logarithm of the number of $S$ is $O(n(d^{r})^{-1}(\ln  d)^{2})$, negligible compared with the exponent above because $d$ is a fixed positive power of $n$ asymptotically. A union bound excludes all size-$k r$-distance dominating sets, and also smaller ones by monotone enlargement. This yields the sharp lower bound and completes Theorem $B$.
+
+This answers the 2002 higher-diameter direction for every fixed interior polynomial band, not the reciprocal-power critical windows where a ball of depth $D-1$ need not be $o(n)$ or the final frontier may be insufficient to force the diameter.
+
+\section{Theorem C: Hull and Exact Number of Closure Rounds in the Original Sparse Diameter-Two Band}
+
+Use the original parameter $c\in (0,\allowbreak 1),\allowbreak p=n^{-(1-c)/2+o(1)}$ and more precisely $np^{2}\sim 2n^{c} \ln  n$. Let $B=np^{2}$ and $K=\lceil \log _{2}(1+1/c)\rceil$; hence $K\ge 2,\allowbreak c(2^{K}-1)\ge 1$ and $c(2^{K-1}-1)<1$. Diameter is 2 with high probability.
+
+\textbf{Uniform upper growth.} For a fixed set $S$ of size $u\ge 2$, every new point of its geodetic closure in diameter 2 must have at least two neighbors in S. The number of such exterior points is binomial with mean at most $B u^{2}/2$ (union over pairs in $S$). A Chernoff bound gives Pr(this count$>4 B u^{2})\le \exp (-\Omega (B u^{2})$), or the bound is automatic if the threshold exceeds $n$. Uniformly for $u\ge 2,\allowbreak B u^{2}\gg u \ln  n$. A union bound over every $S$ (at most $n^{u}$ choices at size $u$) shows simultaneously
+
+\[ |C(S)|\le5B|S|^2, \]
+
+on the diameter-two event, for all $|S|\ge 2$. No conditioning of the binomial law on diameter is needed, because we combine the independent deterministic implication with the rare diameter failure event. Iterating from a pair gives
+
+\[ |C^j(\{s,t\})|=O_K(B^{2^j-1}),\qquad 0\le j\le K-1. \]
+
+In particular the size after $K-1$ rounds is $o(n)$, using $c(2^{K-1}-1)<1$. This proves that no pair can cover all vertices in fewer than $K$ rounds.
+
+\textbf{Fresh blocks lower growth.} Fix any proposed starting nonedge pair $s,\allowbreak t$ and remove it from a deterministic partition of all other labels into $K-1$ blocks of sizes differing by $\le 1$. Condition only on the absence of the edge st. Starting with $A_{0}=\{s,\allowbreak t\}$, we construct active sets $A_{j}$ within block $j,\allowbreak j=1,\allowbreak \cdots ,\allowbreak K-1$, such that $A_{j}\subset C^{j}(\{s,\allowbreak t\})$. Reveal only the arcs of the undirected random graph needed in this construction: namely edges within the current active set (as needed for its nonedges), and then edges from that active set to the next fresh block.
+
+Choose a sufficiently small constant $\kappa >0$ depending on $K$ and prescribe sizes
+
+\[ u_0=2,\qquad u_j=\lfloor\kappa B u_{j-1}^2\rfloor,\qquad 1\le j\le K-1. \]
+
+Thus $u_{j}=\Theta _{K}(B^{2^{j}-1})$ for $j\ge 1$. Every $u_{j}=o(n)$ through $K-1$. At the stages $j\le K-1$ the prior active size satisfies $p u_{j-1}\to 0$, since $c(2^{K-1}-1)<1$ implies
+
+\[ c(2^{K-2}-1)<(1-c)/2. \]
+
+The assertion is immediate for $j=1$ where $u_{0}=2$.
+
+Conditional on all the previous history and on the selected active set at stage $j-1$ (trimming may be deterministic by vertex labels), edges internal to it are fresh independent Bernoulli$(p)$ when $j-1\ge 1$; its selection used only edges from the preceding active set, in a different block. With probability at least $1-\exp (-\Omega (u_{j-1}^{2}))$ this internal graph has at least a fixed positive fraction, say $\ge u_{j-1}^{2}/8$, of unordered pairs as nonedges for large $n$, by Chernoff (here $p\to 0$ and $u_{j-1}$ grows polynomially). For the initial pair this is true deterministically conditioned on its being a nonedge. For a candidate point in the next block, having exactly two neighbors in the current active set forming a nonedge has conditional probability at least
+
+\[ \frac{u_{j-1}^2}8p^2q^{u_{j-1}-2}\ge\frac{u_{j-1}^2}{16}p^2, \]
+
+for sufficiently large $n$. Such a point lies on a length-two shortest path between that nonedge pair and therefore is in the next geodetic closure. Candidates' edge tests are mutually independent and fresh. Their expected count is at least a constant times $B u_{j-1}^{2}$. For $\kappa$ sufficiently small, the probability of fewer than $u_{j}$ eligible points is $\exp (-\Omega (B u_{j-1}^{2}))$ by Chernoff. Trim the eligible points to exactly $u_{j}$, maintaining the fresh-block restrictions.
+
+For every $j$ each failure probability is $\exp (-n^{\Omega (c)})$ (or smaller) except the initial-pair nonedge condition, which is already given. As $K$ fixed, a union bound over the $O(n^{2})$ possible pairs shows that all starting nonedges possess such active sets simultaneously with high probability. The randomized graph is shared by all pairs, but the union bound needs only the failure probability for each fixed pair's own deterministic exposure process.
+
+The last active size $u_{K-1}$ has
+
+\[ pu_{K-1}=\Theta\left(p(np^2)^{2^{K-1}-1}\right)\gg\ln n. \]
+
+If $c(2^{K}-1)>1$ this follows from a positive power of $n$. If equality holds, the $n$ power cancels, but the logarithmic factor has exponent $2^{K-1}-1+\frac{1}{2}\ge \frac{3}{2}$, so the inequality still holds. The global clique number of $G$ is bounded by a constant $\ell =\ell (c)$ with high probability: \(\mathbb E[\# K_\ell]\le n^\ell p^{\binom{\ell}2}=o(1)\) for sufficiently large fixed $\ell$.
+
+For a fixed starting pair, consider any target vertex $v$ not among the starting endpoints or the chosen active sets. Its edges to the last active $A_{K-1}$ are still fresh after the above exposures. Only the preceding active set had its edges to the last block tested. All earlier exposures involved other blocks; if $v$ is in the last block but outside the active set its internal edges to that active set were not queried. Revealing the induced graph of the last active set, if desired, does not touch these edges. Conditional on the history, $v$ thus has Bin$(u_{K-1},\allowbreak p)$ active neighbors. The probability that it has at most $\ell$ neighbors is $\exp (-\Omega (p u_{K-1}))=n^{-\omega (1)}$. Union over all $v$ and starting pairs shows that all these tests succeed with high probability. Combine this event with the global clique-number bound: more than $\ell$ neighbors in the last active cannot be a clique and hence some nonedge pair among them covers $v$ in one additional geodetic round. All the active sets were already covered by stage $K-1$, so $C^{K}(\{s,\allowbreak t\})=V$ for every nonedge pair, with high probability.
+
+Every nonclique set contains a nonedge pair, so monotonicity of $C$ forces it to reach $V$ by round K. Every clique is already closed because all its endpoint distances are 1. Nonedge pairs exist whp and require exactly $K$ rounds by the upper growth count. Singletons are closed and do not hull a nontrivial graph. This proves $h=2$ and $gin=K$, including the exact $c$-boundaries stated above.
+
+\section{Theorem E: a Sharp Directed Density Window}
+
+Each unordered pair is sampled independently with the symmetric four-state law in \S 1. For every ordered pair $s,\allowbreak t$, the probability of no $s\to t$ path of length $\le 2$ is at most $(1-p^{2})^{n-2}$, using paths through independent third vertices; hence the directed diameter is at most 2 with high probability.
+
+Put $q=1-p,\allowbreak a=-\ln  q$, and $h=1-2p+b<q$. Given $S$ and outside $v,$ a necessary condition for geodetic covering in diameter 2 is that $v$ has both an incoming arc from $S$ and an outgoing arc to S. The failure probability of this two-sided domination condition is
+
+\[ w=2q^k-h^k. \]
+
+The outside vertices' conditions are mutually independent. Let $X$ count two-sided dominating $k$-sets, without any independence condition on the set itself. Then $E X=\binom{n}{k}(1-w)^{n-k}$. For two sets intersecting in $s$ vertices, the probability $B_{s}$ of simultaneous failure is at most $4q^{2k-s}$: use the union of four choices of a missing direction in each set. For identical choices of direction the probability is $q^{2k-s}$. Opposite choices have probability $q^{2(k-s)}h^{s}\le q^{2k-s}$. Also $B_{s}\le w$, and $w\ge q^{k}$, so $B_{s}\le 4w^{2} q^{-s}$. The proof of (4), with $z=0$, applies unchanged to these two-sided conditions (condition on exterior arcs only and discard symmetric-difference constraints).
+
+Set $L=\ln  n,\allowbreak \eta =(\ln  L)^{2}/L,\allowbreak t=(L-2 \ln  L+\ln (2a))/a$. At $k=t+O(1),\allowbreak h<q$ implies $h^{k}=o(q^{k})$ by a power of $n$ (with $h=0$ trivial), so
+
+\[ nw=\frac{L^2}a\exp(a(t-k))(1+o(1/L)), \]
+\[ \ln\binom nk=\frac{L^2}a+O(L\ln L). \]
+
+If $k=\lfloor t-\eta \rfloor$, then $\ln  E X\to -\infty$ with negative margin $\Omega (L \ln ^{2} L)$. Geodetic sets are increasing in vertex-set inclusion, so with high probability none of size $\le k$ exists.
+
+If $k=\lceil t+\eta \rceil ,\allowbreak \ln  E X\to \infty$ with positive margin $\Omega (L \ln ^{2} L)$. The second moment bound gives $X/E X\to 1$: for $s\le k-C \ln  L$ (large constant $C$), nB$_{s}\le 4 n w^{2} q^{-s}=O(L^{2})L^{-aC}=o(1)$, and positive overlaps contribute $o(1)$ by (5); the $s=0$ term $\le 1+o(1)$. For larger $s,\allowbreak \ln  P_{s}\le -L^{2}/a+O(L \ln  L)$, while $n B_{s}\le n w\le L^{2}/a-\Omega (L \ln ^{2} L)$. Prefactors and exponent corrections in (4) are $1+o(1)$ or $o(1)$ respectively because $k w,\allowbreak n w^{2}=o(1)$. This proves the asserted concentration of $X$.
+
+It remains to show actual geodetic covers among these sets; unlike ordinary two-sided domination, a two-step geodesic through $v$ requires distinct $s,\allowbreak t\in S$ with $s\to v$ and $v\to t$ present but $s\to t$ absent. Write $I=\{s\in S$:$s\to v\},\allowbreak O=\{t\in S$:$v\to t\}$. The extra failure event has $I,\allowbreak O$ both nonempty and every ordered pair $(s,\allowbreak t)\in$I\ensuremath{\times}O with $s\ne t$ having its arc $s\to t$ present internally to S. Conditional on $I,\allowbreak O$, internal graph arcs are fresh with the original independent-unordered-pair law. There are at least $(|I||O|-\min (|I|,|O|))/2$ distinct unordered pairs with at least one required arc, so the conditional probability is at most
+
+\[ p^{(|I||O|-\min\{|I|,|O|\})/2}. \]
+
+This remains valid when opposite arcs in one pair are correlated, because each demanded unordered pair has probability at most $p$ to satisfy its specified arc$(s)$, and different pairs are independent.
+
+We show the unconditional extra failure probability is $\le q^{k} \exp (-\delta  k)$ for some positive fixed $\delta$. Choose a small fixed $\varepsilon _{0}>0$ so that, when $h>0$,
+
+\[ h^k\exp(O(\varepsilon_0\ln(1/\varepsilon_0)k))\le q^k\exp(-\delta_0 k), \]
+
+for some $\delta _{0}>0$. This is possible since $h<q$; constants may depend on the fixed parameters. If $h=0$, take $\varepsilon _{0}<\frac{1}{4}$ so that both $|I|,|O|\le \varepsilon _{0} k$ is impossible, since each vertex contributes to at least one. More explicitly for $h>0$ the probability of both small is bounded by
+
+\[ \Pr(\operatorname{Bin}(k,1-h)\le2\varepsilon_0 k)\le h^k\exp(O_h(\varepsilon_0\ln(1/\varepsilon_0)k)). \]
+
+This uses the fact that $|I\cup O|$ is Bin$(k,\allowbreak 1-h)$, not independence of I and $O$.
+
+Now choose $\varepsilon >0$ sufficiently small relative to $\varepsilon _{0}$ and p. If both $|I|,|O|\ge \varepsilon  k$, the conditional internal-arc probability is $\exp (-\Omega (k^{2}))$, negligible. If $1\le \min (|I|,|O|)<\varepsilon  k$ but $\max \ge \varepsilon _{0} k$, first bound the probability of the small side by
+
+\[ \Pr(\operatorname{Bin}(k,p)\le\varepsilon k)\le q^k\exp(O_p(\varepsilon\ln(1/\varepsilon)k)). \]
+
+The required distinct arc-pair count is at least $(\varepsilon _{0} k-1)/2$, contributing $p^{(\varepsilon _{0} k-1)/2}$; choose $\varepsilon$ small so this dominates the entropy factor exponentially. Finally if max$<\varepsilon _{0} k$, use the both-small bound already proved. Union over these three cases gives the desired bound $q^{k} \exp (-\delta  k)$ (reduce $\delta$ if needed).
+
+For fixed $S$ of size $k=\lceil t+\eta \rceil$, conditioning on its being two-sided dominating affects only its arcs to outside vertices; internal edges stay independent, and at each individual outside vertex the conditioning is just that $I,\allowbreak O$ are both nonempty. Hence the expected number of extra-defective vertices under this conditioning is at most
+
+\[ \frac{nq^k\exp(-\delta k)}{1-w}=o(1), \]
+
+since $n q^{k}=O(L^{2})$ and $k\sim L/a$. By Markov, the expected number of two-sided dominating sets having any such defect is $o(E X)$. Another Markov inequality and $X/E X\to 1$ imply some such set has no defects whp. All vertices outside it then lie on a length-two directed geodesic with endpoints in $S$, and vertices inside $S$ are included as endpoints. This proves Theorem $E$ with no unjustified independence of opposite arcs.
+
+\section{Further Remarks}
+
+Theorem A answers the explicit Theorem 2 sharpening in its original full $c$-range, and Theorems $B$ and $C$ also substantially answer the two other final directions. Theorem $B$ does not cover all moving densities or critical diameter-transition windows, and Theorem $C$ is for the original sparse model, not the exact diameter-two threshold $p^{2}n=2\ln  n+O(1)$. Fixed-$p$ sharp integer localization and the general directed symmetric model are additional distinct refinements. No distribution inside near-integer transition windows is asserted.
+
+Theorem $B$ also extends verbatim to a fixed $D$ in the more general sparse regime $d^{D-1}=o(n),\allowbreak d^{D}/n\ge (2+\varepsilon )\ln  n$ with any fixed $\varepsilon >0$: the latter implies polynomial growth of $d$, the former ensures all intermediate BFS steps involve $n-o(n)$ unseen vertices, and the diameter proof's final union bound is $n^{2} \exp (-(1-o(1)) d^{D}/n)=o(1)$. All remaining estimates in \S 5 use only these two properties. More generally the upper bound uses just polynomial $d$ growth and $d^{D-1}=o(n)$; the lower bound additionally requires diameter $\le D$ whp, which can be supplied by an independent diameter theorem. For instance $D=2,\allowbreak p=o(1),\allowbreak np^{2}-2\ln  n\to \infty$ has diameter 2 whp by the elementary common-neighbor union bound, and hence $g\sim \ln (np)/p$ throughout that diameter-two range. This does not extend the finer correction of Theorem A to the exact transition window.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://ajc.maths.uq.edu.au/pdf/26/ajc_v26_p011.pdf}.
+\bibitem{ref2} \url{https://www.researchgate.net/publication/228589197_Geodetic_number_of_random_graphs_of_diameter_2}.
+\bibitem{ref3} \url{https://www.academia.edu/61061390/Geodetic_number_of_random_graphs_of_diameter_2}.
+\end{thebibliography}
+\end{document}

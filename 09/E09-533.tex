@@ -1,0 +1,214 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Uniqueness in the Directed Hamiltonian Completion Equations}{Uniqueness in the Directed Hamiltonian Completion Equations}
+\paperabstract{We correct the inclusion-exclusion term in the system of Gamarnik and Sviridenko and prove uniqueness for the intended generating functions.}{Hamiltonian completion, digraph}
+
+\section{Introduction}
+
+Gamarnik and Sviridenko~\cite{ref1} asked whether their generating-function equations (7)–(10) for directed Hamiltonian completion have a unique solution when \(0<c<1\), \(0\le x<1\) and \(0\le y\le1\). The generating functions are nonnegative and satisfy \(g_{00}+2g_{01}+g_{11}\le1\). At \(y=0\) the displayed system is singular and the generating functions are interpreted by continuity. We first derive the coefficient of the middle exponential in equation (9) using the branching process.
+
+\textbf{Theorem.} With the corrected coefficient, the system has a unique nonnegative solution of mass at most one whenever \(0<c\le2\), \(0\le x<1\) and \(0<y\le1\). For \(c>2\) uniqueness fails for some \(x,y\) in this domain. For \(c<1\) the solution extends continuously to the zero vector at \(y=0\). In contrast, for fixed \(0<c<1\) and \(0<y\le1\) the printed system admits no such solution for sufficiently small positive \(x\).
+
+The extension beyond the subcritical range concerns the equations themselves. In the subcritical range we also evaluate the directed and undirected limiting means by a capacity matching formula for trees.
+
+\section{The Generating Functions}
+
+Write $a=g00,\allowbreak b=g01=g10,\allowbreak d=g11,\allowbreak m=a+2b+d$. The original \S 3.2, printed pp152–155, defines $g_{ij}$ as a joint probability-generating function for the number of vertices $N$ and Hamiltonian completion count $H$ of a Poisson$(c)$ rooted tree whose edges receive independent fair directions. Child branches are independent. By its Proposition 5 and the four cases of Theorem 5, an incoming branch is usable exactly when its child has type 01 or 11; an outgoing branch is usable exactly when child has type 10 or 11. The root is type 00 when at least one usable branch of each direction exists (then $H=-1+\Sigma  H_{i}$), type 01/10 when exactly one direction exists (then $H=\Sigma  H_{i}$), and type 11 when neither exists (then $H=1+\Sigma  H_{i}$).
+
+The weighted exponential generating sum over all child lists is $e^{cm-c}$. Indeed for $k$ children the factor $e^{-c}c^{k}/k$! multiplies the symmetric independent child weight, assigning each orientation probability 1/2. The weight restricted to no usable incoming branch is $\exp (c[m-(b+d)/2]-c)$, with the same value for no usable outgoing. The weight restricted to neither is $\exp (c[m-(b+d)]-c)=\exp (c[a+b]-c)$. Inclusion-exclusion and the $H$ factors give the corrected system
+
+Writing \(\mathcal E(u)=e^{cu-c}\), we obtain
+
+\[
+\begin{aligned}
+d&=xy\mathcal E(a+b),\\
+b&=x\bigl(\mathcal E(a+3b/2+d/2)-\mathcal E(a+b)\bigr),\\
+a&=\frac{x}{y}\bigl(\mathcal E(a+2b+d)-2\mathcal E(a+3b/2+d/2)+\mathcal E(a+b)\bigr).
+\end{aligned}\tag{C}
+\]
+
+Here \(a,b,d\ge0\) and \(a+2b+d\le1\).
+
+In equation (9) as printed, the middle exponent is \(c(a+3b/2+d)-c\). A child of type 11 can supply either required direction with probability \(1/2\). Forbidding one direction therefore retains exactly half of its weight, which accounts for \(d/2\) and agrees with equation (8).
+
+Literal obstruction: fix $c>0,\allowbreak y>0$. A hypothetical nonnegative solution to printed equations with $m\le 1$ has each variable $O(x)$ as $x\to 0$ (bounded exponents), hence $d=$xy $e^{-c}+O(x^{2})$ and $b=O(x^{2})$ by (7),(8). Taylor expand the uncorrected (9): its constant terms cancel, its linear a and $b$ terms cancel, its linear $d$ term is $-cd$, so
+
+$a=(x/y)e^{-c}[-cd+O(x^{2})]=-c x^{2} e^{-2c}+O(x^{3})$.
+
+All error bounds uniform over putative feasible solutions since $c,\allowbreak y$ fixed and $m\le 1$. For sufficiently small $x$ this is negative, contradicting nonnegative generating coefficients. We do not assert absence of signed real solutions outside the probability domain.
+
+\section{Scalar Reduction}
+
+Assume $x>0,\allowbreak y>0$. Put $A=x \exp (c(a+b)-c)$ and $r=b+d$. Then $(C)$ is precisely
+
+$d=$yA, $b=A(e^{cr/2}-1),\allowbreak a=(A/y)(e^{cr/2}-1)^{2}$.
+
+Thus with $s(r)=y+e^{cr/2}-1$,
+
+$A=r/s(r),\allowbreak m=r s(r)/y,\allowbreak a+b=m-r$.
+
+All variables are reconstructed uniquely from $r>0$ and
+
+$x=X(r)$:$=[r/s(r)] \exp (c(1-m(r)+r))$.       (1)
+
+Conversely every $r>0$ with $m(r)\le 1$ and $X(r)=x$ gives a nonnegative solution by these displayed formulas. Since $m(0)=0$ and $m'(r)>0$, the feasible interval is $0\le r\le R$, with $R>0$ the unique root of $m(R)=1$. Moreover $m(r)\ge r$, so $R\le 1$. Define $X(0)=0$ continuously $(y>0)$. For $x=0$ all three equations have right sides zero, giving only (0,0,0).
+
+\section{Unimodality and Endpoint}
+
+Let $L(r)=\ln (r/s(r))$ on $r>0$, so $L'=1/r-s'/s$. The numerator $s-$rs' is strictly decreasing because derivative $-r s''<0$. It starts positive at $r=0$. Thus the sign of $L'$ is initially positive, can change at most once to negative, and remains negative thereafter. Wherever $L'\ge 0$, we have $s'/s\le 1/r$ and
+
+$L''=-1/r^{2}+(s'/s)^{2}-s''/s <0$.
+
+Also $m'(r)=s/y+$rs'$/y\ge 1$ and $m''=(2s'+$rs''$)/y>0$. Hence the derivative $(\ln  X)'=L'-c(m'-1)$ is strictly decreasing wherever $L'\ge 0$; on the remainder it is strictly negative. It tends to $+\infty$ as $r\downarrow 0$. Consequently $X$ is strictly increasing up to its unique possible maximum, and strictly decreasing thereafter if the maximum lies in the interval.
+
+At $r=R$ put $u=$cR/2. From $m(R)=1$,
+
+$y=R(e^{u}-1)/(1-R)$, implying $0<R<1$ and since $y\le 1,\allowbreak R\le e^{-u}$. For $c\le 2$ we additionally have $R\ge u>1-e^{-u}$. Therefore $R$ belongs to $[1-e^{-u},\allowbreak e^{-u}],$ a nonempty interval (the inequalities imply $e^{-u}\ge \frac{1}{2}$). The concave function $t(1-t)$ takes its minimum on this interval at the endpoints, with value $e^{-u}(1-e^{-u})$. Thus
+
+$X(R)=R(1-R)e^{2u}/(e^{u}-1)\ge 1$.            (2)
+
+Equality is possible only for $R=e^{-u}$, that is $y=1$. Since $X(0)=0$ and $X(R)\ge 1$, unimodality proves exactly one root of $X(r)=x$ for every $0<x<1$, on its increasing segment. This answers the intended uniqueness question. The formula also provides robust scalar bisection on the feasible interval: with $x<1$, the predicate $X(r)\ge x$ switches only once, even if $X$ is not globally increasing.
+
+For original $c<1$, the actual Poisson tree is finite almost surely and $H\ge 1$; by the authors' modeling derivation its generating functions lie in the domain and satisfy $(C)$. Uniqueness identifies the solution with these functions. For $y\downarrow 0$, each $g_{ij}\le y$ follows directly from $H\ge 1$ and $0\le x<1$, so the unique continuous extension is zero. The uncorrected singular expression at $y=0$ is not independently interpreted algebraically.
+
+\section{Sharp Algebraic Range Extension}
+
+For any fixed $c>2$, let $y\downarrow 0$. From $m(R)=1$ and $e^{cR/2}-1\ge$ cR/2 we have $R\le \sqrt{2y/c}\to 0$. The endpoint equation gives
+
+$1=R+(\frac{c}{2}+o(1))R^{2}/y$,
+
+so $R\sim \sqrt{2y/c}$. Then $s(R)\sim$cR/2 and $X(R)\to 2/c<1$. In contrast let $r=y^{\frac{3}{4}}$. This has $r<R$ for sufficiently small $y,\allowbreak r\gg y,\allowbreak s(r)\sim$cr$/2,\allowbreak m(r)=O(y^{\frac{1}{2}})\to 0$, and $X(r)\to (2/c)e^{c}>1$. Fix a value $x$ strictly between $2/c$ and 1. For sufficiently small $y$, continuity supplies a root in $(0,\allowbreak y^{\frac{3}{4}})$ and another in $(y^{\frac{3}{4}},\allowbreak R)$. Unimodality proves exactly two. Thus $c\le 2$ is the exact range where uniqueness holds simultaneously for all $x\in [0,\allowbreak 1),\allowbreak y\in (0,\allowbreak 1]$. These $c>1$ systems do not in general represent an almost-sure finite Poisson tree; we only characterize the stated algebraic feasibility domain there.
+
+\section{Closed-Form Subcritical HCP Limits (Supplement)}
+
+This uses ordinary tree matching / degree-capacitated matching, closely related to classical Karp–Sipser matching analysis. The original 2005 paper Theorem 1 gives integral formulas for $c<1$; the following is an explicit evaluation using that underlying finite-tree model. It is not claimed as a separate open problem.
+
+For a finite tree $T$ and integer $B\ge 1$, let $F_{B}(T)$ be the maximum number of selected edges of degree at most $B$ at every vertex. Define a binary message on each directed version $v\to u$ of a tree edge,
+
+\[ z_{v\to u}=\mathbf 1\left\{\sum_{w\in N(v)\setminus\{u\}}z_{w\to v}<B\right\}. \]
+
+These messages are well-defined by recursion on the component on the $v$ side of the edge, beginning at leaves. For rooted $T$, in the maximum matching-like optimization, a child may be connected to its parent with a gain of one if and only if its message is 1; otherwise forcing that edge displaces one equally useful child edge. This is proved by the ordinary bottom-up recurrence: if child-subtree optimum without parent capacity usage is $M_{i}$, and with one unit of its root capacity reserved is $M_{i}-(1-z_{i})$, then maximizing total selected edges gains $\min (B,\allowbreak \sum _{i} z_{i})$ over $\sum _{i} M_{i}$. Reducing the parent's capacity by one changes this gain by one if and only if $\sum _{i} z_{i}\ge B$, precisely the message definition. Induction starts at a leaf with gain 0. Hence $F_{B}(T)$ equals the sum over vertices of $\min (B$, incoming child messages) when rooted arbitrarily. Adding the parent message into each summand increases it by exactly $z_{v\to parent}z_{parent\to v}$. Therefore the root-independent exact identity is
+
+$F_{B}(T)=\sum _{v} \min (B,\allowbreak \sum _{w\in N(v)} z_{w\to v})-\sum _{uv\in E(T)} z_{u\to v}z_{v\to u}$.  (3)
+
+For the undirected subcritical $G(n,\allowbreak c/n)$, acyclic components contain all but $O_{P}(1)$ vertices (expected number in cyclic components $O(1)$ by summing cycles and their attached branching trees). On a forest, a selected degree-2 edge set is a disjoint collection of paths, and the minimum number of added edges to make a single Hamiltonian cycle is the number of selected-path components, $n-F_{2}$, subject to the harmless tiny-order conventions of the original paper. A cycle using existing edges on a nonforest component can alter the total by at most that component order, which is negligible after division by $n$. For fixed $c<1$, the root component of a uniformly random vertex converges to a Poisson$(c)$ branching tree; conditional on a specified edge present, the two sides converge to independent such trees. This standard elementary BFS limit can be seen by exploration of any fixed finite number of vertices (binomial to Poisson and collision probability $O(K^{2}/n)$ for $K$ explorations), together with uniformly exponential total-progeny tails from domination by Bin$(n,\allowbreak c/n)$ offspring (choose a small positive exponential tilt whose generating function gives a subcritical bound). The analogous conditional edge components are tight by the same domination.
+
+On a PGW$(c)$ message tree, the probability $z=1$ equals $t=$Pr(Poi$(ct)<B$); the equation has a unique solution because its right side is continuous nonincreasing while $t$ strictly increases. For $B=2,\allowbreak t=e^{-ct}(1+ct)$. In (3) the expected per-vertex contribution is $E \min (2$,Poi$(ct))=2-(2+ct)e^{-ct}$; the expected per-edge product is $t^{2}$. Since $E|E|/n\to \frac{c}{2}$, bounded summands and the preceding rooted limits give
+
+lim $E H(n,\allowbreak c)/n = (2+ct)e^{-ct}-1+(\frac{c}{2})t^{2}$.               (4)
+
+For the directed version each underlying edge has fair orientation, as in the paper's limiting PGW model. Split every vertex into its incoming and outgoing port; replace a directed arc by an edge between its tail outgoing port and head incoming port. When the underlying graph is a forest, the split graph is also a forest: a cycle there would project to a closed trail with distinct edges in the original forest. Ordinary matchings on the split graph exactly select directed disjoint paths, since indegree and outdegree at most one and there are no cycles. Hence (3) with $B=1$ applies. The availability message of a port has PGW$(\frac{c}{2})$ distribution because orientation is independently fair and only compatible further edges appear at that port. The two endpoint-port message trees across an original edge are independent in the limiting edge-root model. Let $t=e^{-ct/2}$ be the unique message availability probability. There are two port summands per original vertex, each has expectation $1-t$, and edge corrections average $(\frac{c}{2})t^{2}$. Thus
+
+lim $E H_{dir}(n,\allowbreak c)/n = 2t-1+(\frac{c}{2})t^{2}$.                    (5)
+
+If the directed model instead samples arcs independently with each directed edge probability $c/(2n)$, there are $O_{P}(1)$ reciprocal pairs, and coupling by deleting/adjusting $O_{P}(1)$ arcs gives the same limit. We only assert this parameterization, whose underlying mean degree tends to $c$, as required by the original tree model.
+
+For either random model the convergence is also in probability: Efron–Stein variance of HCN is $O(n)$, because independent unordered-pair edge states have total resampling-change probability $O(n)$ and changing the edge of a pair alters optimal completion by at most one (compare optimum number of original edges retained by a Hamilton cycle; replacement of an orientation cannot change it by more than one). Thus normalized variance $O(1/n)$. Formula (4)–(5) may alternatively be evaluated numerically without numerical differentiations in the original integral. They follow from finite-tree capacity matching and the same local limit as in the paper, not from a new general supercritical theorem.
+
+\section{Undirected Full-Range Uniqueness Beyond Proposition 1 (Same-Topic Supplement)}
+
+The source's Proposition 1 (printed pp140–141) proves uniqueness of its undirected equations (2)–(4) only when $y$ is sufficiently close to one; that suffices for their integration. One can remove this restriction. For every $0<c\le 1,\allowbreak 0\le x<1,\allowbreak 0<y\le 1$ there is exactly one nonnegative solution $(a,\allowbreak b)$ with $a+b\le 1$. Here $a=g0,\allowbreak b=g1$. Equations (2),(3) are equivalent, for $x>0$, to $A=x \exp (c(a-1)),\allowbreak b=A(y+cb),\allowbreak a=(A/y)(\exp (cb)-1-cb)$. Set $u=cb,\allowbreak f(u)=\exp (u)-1-u$. Then
+
+$A=b/(y+cb),\allowbreak a=b f(u)/(y(y+u)),\allowbreak m=a+b$,
+
+$X(b)=A \exp (c(1-a))$.
+
+All $b>0$ with $m\le 1$ and $X=x$ correspond bijectively to solutions. For $x=0$ the zero solution is forced. The denominator of original (2) equals $1-$cA$=y/(y+cb)>0$ for these reconstructed solutions. As in \S 4 the feasible interval is $[0,\allowbreak R],\allowbreak m$ increasing from 0 to 1. The log derivative is
+
+$(\ln  X)'=y/[b(y+cb)]-c a'(b)$.
+
+The first term strictly decreases. The second is nondecreasing because a is convex: expand $f(u)$ as a nonnegative sum of powers $u^{k}/k!,\allowbreak k\ge 2$. For every integer $d\ge 3$, the second derivative of $u^{d}/(y+u)$ has numerator $u^{d-2}[d(d-1)y^{2}+2d(d-2)$yu$+(d-1)(d-2)u^{2}]$ over $(y+u)^{3}$, nonnegative. Therefore $X$ is strictly increasing then possibly strictly decreasing, starting at $X(0)=0$.
+
+At the feasible endpoint $m(b,\allowbreak y)=1$, let $b0$ be solution of $m(b0,\allowbreak 1)=1$, equivalently $b0 \exp$ (cb$0)=1+$cb0. Since $m$ is nonincreasing in $y,\allowbreak b\le b0\le 1$. Put $y*=b(\exp (u)-c)$, positive for $b>0$ and increasing with $b$; $y*\le b0(\exp$ (cb$0)-c)=1$. Moreover at the endpoint $X=b \exp (u)/(y+u)$, so $X\ge 1$ if and only if $y\le y*$. We show $m(b,\allowbreak y*)\le 1$. Direct calculation gives
+
+$B(b)$:$=m(b,\allowbreak y*)=b+c h(u)J(u)$,
+
+$h(u)=u/(\exp (u)-c),\allowbreak J(u)=\int _{0}^{1} (1-t) \exp (-u(1-t))$ dt.
+
+For $0<c\le 1$ and $0<u\le 1,\allowbreak 0<h\le 1,\allowbreak J\le \frac{1}{2},\allowbreak J'\ge -\frac{1}{3}$, and $h'\ge -\frac{1}{2}$. To see the last inequality, $h'=1/(E-c)-$uE$/(E-c)^{2}$ with $E=\exp (u)$. Its derivative with respect to $c$ has numerator $E-c-2$uE over $(E-c)^{3}$, whose sign changes at most once from positive to negative; hence its minimum on $0\le c\le 1$ occurs at an endpoint. At $c=0,\allowbreak h'=(1-u)e^{-u}\ge 0$; at $c=1,\allowbreak h'+\frac{1}{2}=(E^{2}-1-2$uE$)/(2(E-1)^{2})\ge 0$ by sinh $u\ge u$. Therefore as function of $u,\allowbreak B'(u)\ge 1/c-c(\frac{1}{4}+\frac{1}{3})>0$. At $b=b0,\allowbreak y*=1$ and $B=1$. Consequently for any endpoint $b\le b0,\allowbreak m(b,\allowbreak y*)=B(b)\le 1=m(b,\allowbreak y)$; since $m$ strictly decreases with $y$ for $b>0,\allowbreak y\le y*$. This proves $X(R)\ge 1$ and the unimodality gives the unique root of every $x<1$. In the original $c<1$ case the continuous extension to $y=0$ is again zero by the probabilistic meaning $H\ge 1$.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.mit.edu/~gamarnik/Papers/HamCompletionPublished.pdf}.
+\end{thebibliography}
+\end{document}

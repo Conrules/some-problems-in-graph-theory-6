@@ -1,0 +1,316 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Leading Constant for Multiple-Vertex Identifying Codes in Random Graphs}{The Leading Constant for Multiple-Vertex Identifying Codes in Random Graphs}
+\paperabstract{For fixed \(\ell\ge1\) and \(0<p<1\), we determine the minimum size of an \(\ell\)-identifying code in \(G(n,p)\) up to an additive \(O(\log\log n)\) term with high probability. A finite convex optimization problem gives the leading constant. For \(p\ge1/2\) we give a closed formula.}{identifying code, random graph, threshold}
+
+\section{Introduction}
+
+Let \(N[v]\) be the closed neighborhood of \(v\) in \(G\). For \(X,C\subseteq V(G)\), write
+
+\[
+I(X,C)=C\cap\bigcup_{x\in X}N[x].
+\]
+
+We call \(C\) an \(\ell\)-identifying code if the sets \(I(X,C)\) are distinct for all \(X\) of size at most \(\ell\), including the empty set. Let \(\gamma_\ell(G)\) be the minimum size of such a code, with value infinity if no code exists.
+
+Frieze, Martin, Moncel, Ruszinkó and Smyth~\cite{ref1,ref2,ref3} gave an upper bound for \(\gamma_\ell(G(n,p))\) and asked after Theorem 9 for a tight lower bound when \(\ell\ge2\) and \(p\) is fixed. Type counting also occurs in the study of thresholds for random codes~\cite{ref4}. Here the vertices in a collision can play different roles, and the code may depend on the graph. We determine the leading constant by considering all ways in which two sets can have the same shadow. All logarithms are natural.
+
+Fix \(0<p<1\) and write \(P\) for the Bernoulli law of parameter \(p\). For \(1\le s\le2\ell\), take distinct \(X,Y\subseteq[s]\) of size at most \(\ell\) with \(X\cup Y=[s]\). Write \(a=|X\setminus Y|,\ b=|Y\setminus X|,\ c=|X\cap Y|\). Let \(E\subseteq\{0,1\}^s\) consist of the vectors for which the maximum over \(X\) equals the maximum over \(Y\), using zero for the maximum over the empty set. For a probability law \(\pi\) on \(E\), let \(\pi_S\) be its marginal on \(S\). Write \(D(Q\Vert R)=\sum_x Q(x)\log(Q(x)/R(x))\) for relative entropy, with \(0\log0=0\). Define
+
+\[
+\lambda_E=\min_{\pi}\max_{\varnothing\ne S\subseteq[s]}
+\frac{D(\pi_S\Vert P^S)}{|S|},\qquad
+\lambda_*=\min_E\lambda_E,\qquad C_*=\frac1{\lambda_*}.
+\]
+
+For each type, the expression being minimized is a maximum of convex functions on the probability simplex. The minimum is attained by continuity on a compact simplex (P has full support). Also $0<\lambda_*<\infty$: each $E$ is a nonempty proper subset, and $D(\pi ||$P$^{s})\ge -$log P$^{s}(E)>0$; take the full coordinate subset in the maximum. The formula is exact for every \ensuremath{\ell},p. Only maximal pair types are needed.
+
+\textbf{Theorem 1.} For each fixed integer $\ensuremath{\ell}\ge 1$ and fixed $0<p<1$ there is a finite constant $K=K($\ensuremath{\ell},$p$) such that with probability tending to one as $n$ tends to infinity,
+
+\[
+|\gamma_\ell(G(n,p))-C_*\log n|\le K\log\log n.
+\]
+
+In particular, $\gamma _{\ensuremath{\ell}}(G(n,\allowbreak p))=(\ensuremath{C_*}+o(1)) \log  n$ with high probability.
+
+\textbf{Theorem 2.} For $p\ge \frac{1}{2}$ and $\ensuremath{\ell}\ge 2$, put \(\alpha=1-p\). The variational constant is explicitly
+
+\[
+C_*=\max\left\{\frac{\ell+1}{-\log(1-2p\alpha^\ell)},\,\frac{2\ell}{-\log(1-2\alpha^\ell(1-\alpha^\ell))}\right\}.
+\]
+
+For $p=\frac{1}{2}$ this simplifies to
+
+\[
+C_*=\frac{\ell+1}{-\log(1-2^{-\ell})}.
+\]
+
+Thus the common $p=\frac{1}{2}$ case has exact elementary leading constant for all \ensuremath{\ell}, improving the previous general upper bound by the factor \((\ell+1)/(2\ell)\). For instance $\ensuremath{\ell}=2$ gives $3/\log (\frac{4}{3})=10.428\ldots$ multiplying $\log  n$, not the former $4/\log (\frac{4}{3})$. Theorem 1 gives the full variational constant for $0<p<\frac{1}{2}$ as well, where simple expected-collision estimates need not be sharp.
+
+\section{Type Probabilities}
+
+We use elementary finite-alphabet type counting. If $k$ independent rows have law $R$ with full support on a finite alphabet and empirical distribution $\tau $ (counts integers summing to $k$), then
+
+\[
+\Pr(\text{type }\tau)=\exp(-kD(\tau\Vert R)+O(\log k)),
+\]
+
+uniformly over all types, with alphabet fixed. This follows from the multinomial count $k! /$ Prod$_{x} (k\tau (x))$! and Stirling, taking $0\ne 1$. The number of types is $\le (k+1)^{|alphabet|}$. The upper bound without a polynomial factor follows also by comparing the multinomial probability under $\tau$ with 1.
+
+If $\pi$ is a fixed distribution on a finite support $E$, choose integer counts by rounding $k\pi (v)$ downward and distributing the bounded remaining count among members of E. This produces an exact type $\tau$ supported on $E$ within $O(1/k)$ of $\pi$ in every coordinate. The same holds for every marginal. The elementary modulus of continuity of $x \log  x$ on [0,1] is $O(\delta  \log (1/\delta ))$ for displacement $\delta$; e.g. integrate its derivative on intervals near or away from zero. Since reference probabilities $R$ are strictly positive and the alphabet size fixed,
+
+\[
+D(\tau_S\Vert P^S)=D(\pi_S\Vert P^S)+O((\log k)/k)
+\]
+
+uniformly over the finitely many subsets S. This also shows that $\lambda _{E}$ is effectively approximable to arbitrary accuracy by rational grids on its simplex, with an explicit finite-alphabet continuity error. By convexity one can additionally average $\pi$ under permutations of the $X$-only roles, the $Y$-only roles and the common roles (and swap exclusive roles when $a=b$); this cannot increase the objective. Thus a practical convex program can use probabilities indexed by the three numbers of ones, checking only corresponding subset cardinality types. No numerical optimization is needed for the proof.
+
+\subsection{Upper Bound: a Fixed Code Works}
+
+Choose a fixed deterministic $C$ of size \(k=\lceil C_*\log n+K\log\log n\rceil\), where $K$ is a sufficiently large constant. Suppose two sets $X\ne Y$, of order at most \ensuremath{\ell}, have identical shadows on C. Order the vertices of $X\cup Y$ into some role tuple of length $s\le 2$\ensuremath{\ell}, and remove exactly the code rows in $X\cup Y$, denoting the removed set by $R\subseteq C$. There are at most 2\ensuremath{\ell} removed rows. On the other $k'=k-|R|$ rows, the binary incidence matrix of the tuple has type $\tau$ supported on its corresponding E. Indeed, none of those code vertices equals a tuple vertex, so closed neighborhood membership is ordinary adjacency there.
+
+By the definition of $\lambda _{E}$, some nonempty subtuple $S$ of length $t=|S|$ has
+
+\[
+D(\tau_S\Vert P^S)\ge t\lambda_E\ge t\lambda_*.
+\]
+
+For every \textbf{fixed} ordered subtuple of distinct vertices of length $t$ and \textbf{fixed} $R\subseteq C$ containing the subtuple vertices lying in $C$, the rows $C\setminus R$ and the $t$ column vertices are disjoint. All their candidate edges are different unordered pairs, even in the undirected graph model, so the incidence entries are independent Bernoulli$(p)$. There are at most $n^{t}$ ordered choices for the subtuple and at most $(k+1)^{2\ensuremath{\ell}+1}$ choices for $R$ of size $\le 2$\ensuremath{\ell} (we do not have to count completions of the subtuple to the original pair!). A union bound over their types with divergence $\ge t\lambda_*$, by the type probability estimate, gives
+
+\[
+\Pr(\text{the fixed set }C\text{ fails})\le\sum_{t=1}^{2\ell}n^tk^{O_\ell(1)}\exp\left(-(k-2\ell)t\lambda_*+O_\ell(\log k)\right).
+\]
+
+With $k=\ensuremath{C_*} \log  n+K$ log $\log  n+O(1)$ and $\ensuremath{C_*}\lambda_*=1$, each summand tends to zero if $K$ is sufficiently large, since $k=\Theta (\log  n)$. This proves the upper bound. It rigorously accounts for all pairs including those containing code vertices, not just pairs external to $C$.
+
+\subsection{Lower Bound: No Adaptively Chosen Smaller Code Works}
+
+Choose \(k=\lfloor C_*\log n-K\log\log n\rfloor\) and fix any $C$ of that size. Take a bad-event type $E$ attaining $\lambda_*$, with $s$ roles, and a minimizer $\pi$ for it. Then for every nonempty subset $S$,
+
+\[
+D(\pi_S\Vert P^S)\le |S|\lambda_*.
+\]
+
+Round to a $k$-row type $\tau$ supported on \(E\) as above, so
+
+\[
+kD(\tau_S\Vert P^S)\le k|S|\lambda_*+O_{\ell,p}(\log k).
+\]
+
+Outside $C$, partition vertices into $B=\lfloor (\log  n)^{4}\rfloor$ disjoint batches, each of size $M=\lfloor (n-k)/B\rfloor$; discard leftovers. For any batch, the incidence columns of its vertices to $C$ are independent length-$k i$.$i$.$d$. Bernoulli$(p)$ vectors. The batches themselves are independent, as they involve disjoint edge sets from C. Self-incidence does not occur because columns are outside $C$.
+
+Within one batch, count ordered $s$-tuples of distinct vertices whose incidence matrix has type exactly $\tau$. Let $Z$ be this count and denote by $\rho$ the probability for a specified tuple. By the type probability estimate, $\rho =\exp (-$kD($\tau ||$P$^{s})+O(\log  k)$); $E Z=(M)_{s} \rho$.
+
+If two tuples have no common column vertices their indicators are independent. Suppose they share $t\ge 1$ columns, possibly in different role positions. Their required marginal empirical types on those shared columns must agree after aligning their positions; if they disagree, joint probability is zero. If aligned, let $\rho _{S}$ be the probability that the shared columns have the common marginal type $\tau _{S}$. Given a concrete sequence of shared row values with that type, the probability for extending it to a full $\tau$-type matrix is the same for every such sequence: any two sequences with that type are related by a row permutation, and other columns have independent identical row laws. Thus that conditional probability equals $\rho /\rho _{S}$. The unshared columns of the two tuples are conditionally independent. Consequently
+
+\[
+\Pr(\text{two specified tuples both qualify})=\frac{\rho^2}{\rho_S}
+\]
+
+when their shared marginals agree, and is zero otherwise. This includes complete overlap, even when the order differs. In particular the normalized variance is bounded by a fixed multiple of the sum, over all positive overlap sizes and role alignments, of
+
+\[
+M^{-t}\exp(kD(\tau_S\Vert P^S)+O(\log k)).
+\]
+
+Using $M=n/\Theta (\log ^{4} n)$ and the rounded-type bound, these terms are at most
+
+\[
+(\log n)^{-(K\lambda_*-4)t+O_{\ell,p}(1)}.
+\]
+
+Choose $K$ large enough that all tend to zero. Thus Var$(Z)/(E Z)^{2}=o(1)$, and by Chebyshev every batch has a qualifying tuple with probability at least 1/2 for all sufficiently large $n$. Any qualifying tuple realizes OR equality in every row, since $\tau$ is supported on $E$, so it gives two distinct sets of at most \ensuremath{\ell} vertices with the same $C$-shadow. The probability that the fixed $C$ is an \ensuremath{\ell}-ID code is at most $2^{-B}$. This estimate is uniform in C. Finally
+
+\[
+\Pr(\text{such a code }C\text{ exists})\le\binom nk 2^{-B}\le\exp(O((\log n)^2)-\Omega((\log n)^4))=o(1).
+\]
+
+Every superset of an \ensuremath{\ell}-ID code is again an \ensuremath{\ell}-ID code: distinct shadows remain distinct when extra coordinates are appended. Therefore absence at order $k$ implies absence at all smaller sizes. This proves the lower bound and Theorem 1.
+
+\subsection{Why the Optimization, Rather than Only Expected Collisions?}
+
+The number of possible bad tuples of a given full type is governed not only by its full divergence but also by rare marginal subtuples. For example $\ensuremath{\ell}=2,\allowbreak p=0.1,$ a containment pair has event probability 0.91, so its full-divergence-per-role is about 0.04716 under event conditioning. Yet the conditional marginal of the extra exclusive bit has divergence about 0.06901, larger than the full divergence divided by two. A naive untruncated second moment can therefore fail. The maximization over all marginal subsets and minimization over allowed types precisely accounts for this obstruction. These are exact finite probability optimizations, not numerical assumptions.
+
+\subsection{Maximal Types}
+
+A bad pair can be enlarged without destroying its OR equality: adding a fresh common member to both sets, or adding a member of one set into the other, preserves equality. First add fresh common members while both sets are smaller than \ensuremath{\ell}, until one has size \ensuremath{\ell}. If the smaller is contained in the larger, pad it inside the larger to size \ensuremath{\ell}$-1$. If the pair is incomparable, pad the smaller by members of the larger until both sizes equal \ensuremath{\ell}; incomparability of the original smaller set ensures they are still distinct. At each step the union size is nondecreasing. This leaves only nested type (\ensuremath{\ell}$-1$,\ensuremath{\ell}) or two distinct \ensuremath{\ell}-sets (with $r\ge 1$ exclusive members each, \ensuremath{\ell}$-r$ common).
+
+In the variational formula, an enlarged event on the same union contains the original event, hence $\lambda$ does not increase. If fresh coordinates are added, extend $\pi$ independently with P on those coordinates; every marginal divergence is equal to the divergence of its old-coordinate part, with denominator only enlarged, so the objective cannot increase. This proves that restricting the minimum to maximal types is valid for all p. It also proves the corresponding reduction for the first-moment ratio $-$log P$(E)/s$, since the event expands and the union size grows.
+
+\subsection{First-Moment Bound in the Dense Half}
+
+For the nested maximal pair, the distinguish probability in a row is $p \alpha ^{\ensuremath{\ell}-1}$; union size \ensuremath{\ell}.
+
+For two \ensuremath{\ell}-sets with $r$ exclusive coordinates each, it is
+
+\[
+g_r=2\alpha^\ell(1-\alpha^r),\qquad s=\ell+r.
+\]
+
+Hence for all distributions supported on such an event the full-divergence lower bound is \(h(r)/(\ell+r)\), where
+
+\[
+h(r)=-\log(1-2\alpha^\ell+2\alpha^{\ell+r}).
+\]
+
+For $p\ge \frac{1}{2},\allowbreak \ensuremath{\ell}\ge 2$, put $B=2\alpha ^{\ell}<1$. The function $h(r)$ is concave on [1,\ensuremath{\ell}], since its second derivative is
+
+\[
+-\frac{(\log\alpha)^2B\alpha^r(1-B)}{(1-B+B\alpha^r)^2}\le0.
+\]
+
+The ratio \(h(r)/(\ell+r)\) is therefore at least the minimum of its endpoint ratios: use the chord bound for $h$ and the exactly affine denominator. The nested event has distinguish probability $\ge g_{1}$ (since $2\alpha \le 1$) and smaller union, so gives no smaller lower bound. Consequently
+
+\[
+\lambda_*\ge\min\left\{\frac{h(1)}{\ell+1},\frac{h(\ell)}{2\ell}\right\}.
+\]
+
+We prove equality by exhibiting distributions on these two endpoint events.
+
+\subsection{Endpoint r=Ell (Disjoint Equal Sets)}
+
+Let $\pi$ be P$^{2\ensuremath{\ell}}$ conditioned on OR equality for the two disjoint \ensuremath{\ell}-sets. This distribution is invariant under all permutations within each set and their interchange, a transitive coordinate action. For any nonempty subset $S$ of coordinates, Shearer's entropy inequality on the orbit of $S$ (counting each coordinate equally often) gives $H(\pi _{S})/|S|\ge H(\pi )/(2$\ensuremath{\ell}). Here one can directly prove Shearer by the chain rule: entropy of a selected subset is at least the sum of individual entropies conditional on all earlier coordinates, and orbit inclusion counts are uniform. Because the reference distribution is the same product at each coordinate and $\pi 's$ single-coordinate marginals are identical, its cross-entropy per coordinate is independent of S. Subtracting entropy proves
+
+\[
+\frac{D(\pi_S\Vert P^S)}{|S|}\le\frac{D(\pi\Vert P^{2\ell})}{2\ell}=\frac{h(\ell)}{2\ell}.
+\]
+
+This attains the full-divergence value.
+
+\subsection{Endpoint r=1 (One Differing Member Each)}
+
+The $s=$\ensuremath{\ell}$+1$ coordinates consist of \ensuremath{\ell}$-1$ common bits and two exclusive bits. Let $\beta =2p \alpha ^{\ell}$ and $L=-\log (1-\beta )=h(1)$. The forbidden complement of $E$ is exactly the event that all common bits are zero and the two exclusive bits differ. Let $\pi$ be product P$^{s}$ conditioned on $E$, and let $R$ be the product distribution conditioned on its excluded event (here $R$ is a probability law, unrelated to the notation used above for row deletion).
+
+For any projection onto $S$ consisting of $u$ common bits and $t=0,\allowbreak 1,\allowbreak 2$ exclusive bits, the mixture identity P$^{S}=(1-\beta )\pi _{S}+\beta  R_{S}$ implies
+
+\[
+\chi^2(\pi_S\Vert P^S)=\frac{\beta^2}{(1-\beta)^2}\chi^2(R_S\Vert P^S),
+\]
+
+where $\chi ^{2}(Q||$P$)=$Sum$_{z} Q(z)^{2}/$P$(z)-1$. Relative entropy is no greater than $\chi ^{2}$, by $\log  x\le x-1$. The excluded-conditioned common bits are deterministically zero; the exclusive bits are uniform over (0,1),(1,0). Consequently
+
+\[
+\chi^2(R_S\Vert P^S)+1=\alpha^{-u} A_t,
+\]
+
+\[
+A_0=1,\qquad A_1=\frac1{4p\alpha},\qquad A_2=\frac1{2p\alpha}.
+\]
+
+For a proper nonempty projection and fixed $t$, the ratio $(\alpha ^{-u} A_{t}-1)/(u+t)$ is nondecreasing in $u$. To see this, cross multiply the denominators at $u+1$ vs $u$: the difference is $A_{t} \alpha ^{-u}[(u+t)(\alpha ^{-1}-1)-1]+1\ge 0$ since $u+t\ge 1$ and $\alpha \le \frac{1}{2} (A_{t}\ge 1)$. Thus it suffices to consider the maximum allowable $u$ in each $t$ class:
+
+\entry{$t=0$: $u=$\ensuremath{\ell}$-1$, size $h_{\max }=$\ensuremath{\ell}$-1,\allowbreak \beta \chi ^{2}(R_{S}||$P$^{S})=2p\alpha -\beta \le \frac{1}{2}-\beta$;}
+
+\entry{$t=1$: $u=$\ensuremath{\ell}$-1,\allowbreak h_{\max }=$\ensuremath{\ell}, $\beta \chi ^{2}=\frac{1}{2}-\beta$;}
+
+\entry{$t=2$: $u=$\ensuremath{\ell}$-2,\allowbreak h_{\max }=$\ensuremath{\ell}, $\beta \chi ^{2}=\alpha -\beta \le \frac{1}{2}-\beta$.}
+
+As $L\ge \beta$ and $(\frac{1}{2}-\beta )/(1-\beta )^{2}\le \frac{1}{2}$, these bounds imply $D(\pi _{S}||$P$^{S})/|S|\le L/(2h_{\max }$). When $\ensuremath{\ell}\ge 3$, every $h_{\max }\ge$ (\ensuremath{\ell}$+1)/2$. Therefore every proper nonempty projection has divergence per coordinate at most $L/($\ensuremath{\ell}$+1$), and the full projection has equality. The argument also works for $\ensuremath{\ell}=2$ and $t\ge 1$.
+
+The remaining case $\ensuremath{\ell}=2,\allowbreak t=0,\allowbreak u=1$ is one common bit. Direct calculation gives
+
+\[
+D(\pi_S\Vert P^S)=L+\frac{\alpha-\beta}{1-\beta}\log(1-\beta/\alpha).
+\]
+
+Set $f(x)=(1-x)(-\log (1-x))/x$, with $f(0)=1$. It is decreasing (differentiate), hence log $2\le f(x)\le 1$ when $0\le x\le \frac{1}{2}$. Both $\beta /\alpha =2p\alpha \le \frac{1}{2}$ and $\beta \le \frac{1}{2}$. The ratio of the subtracted positive term to $L$ is $f(\beta /\alpha )/f(\beta )\ge$ log $2>\frac{2}{3}$. Thus $D\le \frac{L}{3}$, as required for a one-coordinate projection when $s=3$. This finishes all endpoint projections.
+
+It follows that $\lambda$ for $r=1$ equals $h(1)/($\ensuremath{\ell}$+1$). Combining the two attained endpoint ratios and the global lower bound proves Theorem 2.
+
+\subsection{Specialization p=1/2}
+
+Then $g_{r}=2^{1-\ensuremath{\ell}}(1-2^{-r})$ and $g_{1}=2^{-\ensuremath{\ell}}$. For $1\le r\le$ \ensuremath{\ell},
+
+\[
+2(1-2^{-r})(\ell+1)\ge\ell+r,
+\]
+
+because the difference \ensuremath{\ell}$+2-r-($\ensuremath{\ell}$+1)2^{1-r}$ is nondecreasing in $\ensuremath{\ell}\ge r$ and at $\ensuremath{\ell}=r$ is $2-(r+1)2^{1-r}\ge 0 (r=1$ equality; $2^{r}\ge r+1$). Since $-\log (1-x)/x$ is increasing in $x$, this yields $h(r)/($\ensuremath{\ell}$+r)\ge h(1)/($\ensuremath{\ell}$+1$). The first endpoint thus prevails, proving the stated closed form.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/pii/S0012365X06006406}.
+\bibitem{ref2} \href{https://doi.org/10.1016/j.disc.2006.07.041}{doi:10.1016/j.disc.2006.07.041}.
+\bibitem{ref3} \url{https://www.math.cmu.edu/~af1p/Texfiles/VIcode.pdf#page=14}.
+\bibitem{ref4} \href{https://arxiv.org/abs/2009.04553}{arXiv:2009.04553}.
+\end{thebibliography}
+\end{document}

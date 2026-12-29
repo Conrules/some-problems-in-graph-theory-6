@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Randomized Threshold Rule for Covering Minimum Spanning Trees Can Fail}{A Randomized Threshold Rule for Covering Minimum Spanning Trees Can Fail}
+\paperabstract{A family of weighted graphs contradicts the proposed randomized bound for covering the minimum spanning trees of random subgraphs.}{minimum spanning tree, randomized algorithm}
+
+\section{The Proposed Threshold}
+
+After Lemma 5, Goemans and Vondrák~\cite{ref1} proposed the following bound for minimum spanning forests of random induced subgraphs. Keep vertices of a graph with distinct edge weights independently with probability \(0<p<1\). Write \(q=1-p\) and let \(\sigma_p(uv)\) be the probability, conditional on keeping both endpoints, that \(uv\) belongs to the minimum spanning forest of the induced graph. For integers \(k\ge1/p\), put \(Q_k=\{e:\sigma_p(e)\ge q^{k-1}\}\). The proposed inequality is
+
+\[   |Q_k|\le kn-\binom{k+1}{2}.  \]
+
+We disprove this for every fixed admissible pair \(p,k\). The {deterministic deletion theorem of Sorkin, Steger and Zenklusen}~\cite{ref2} concerns a bound on the number of deleted vertices. The independent model allows many more deletions.
+
+\section{The Path Construction}
+
+By Kruskal's algorithm an edge with retained endpoints is chosen exactly when those endpoints are disconnected in the subgraph of lighter retained edges. If one endpoint has at most \(k-1\) earlier neighbors, losing all those neighbors therefore suffices to place the edge in \(Q_k\).
+
+On vertices \(1,\ldots,n\) order first the edges \(ij\) with \(1\le j-i\le k\), in increasing order of \(j\) and breaking ties arbitrarily. At each such edge the larger endpoint has at most \(k-1\) earlier neighbors. For \(n\ge k\), summing over the larger endpoint gives exactly \(\sum_{j=1}^n\min\{k,j-1\}=kn-\binom{k+1}{2}\) qualifying edges.
+
+Choose a positive integer \(r\) with \(1-(1-q^k)^r\ge q^{k-1}\), possible since \(k\ge2\). Put \(L=rk+1\), \(n=LT+1\) with \(T\ge1\). Add the \(T\) edges joining successive members of \(1,1+L,\ldots,1+TL\), assigning them weights after the path edges in arbitrary order. For each new edge partition the \(rk\) interior vertices of its interval into \(r\) consecutive blocks of size \(k\). Conditional on retaining both endpoints, with probability \(1-(1-q^k)^r\) some block disappears entirely. No path-power edge crosses such a gap, and each earlier long edge lies wholly on one side. Thus every new edge qualifies.
+
+Complete the graph with still heavier edges, taking all weights to be distinct positive integers. No earlier decision changes, and the excess over the conjectured bound is at least \(T=(n-1)/L\).
+
+\section{Six Vertices}
+
+For \(p=1/2\), \(k=2\) it even suffices to order the nine edges of the square of the six-vertex path as above and then add the endpoint edge. Conditional on both ends being retained, disconnection in the earlier graph is equivalent to two consecutive missing internal vertices. Of the sixteen internal patterns exactly eight have this property since the number avoiding two consecutive losses is \(1+4+3=8\). Thus the tenth edge meets the threshold \(1/2\) while the proposed upper bound is nine.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1002/rsa.20115}{doi:10.1002/rsa.20115}.
+\bibitem{ref2} \href{https://arxiv.org/abs/0705.2439}{arXiv:0705.2439}.
+\end{thebibliography}
+\end{document}

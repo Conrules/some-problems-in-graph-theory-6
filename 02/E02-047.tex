@@ -1,0 +1,286 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Counting Self-Complementary Tournament Score Sequences}{Counting Self-Complementary Tournament Score Sequences}
+\paperabstract{We prove the two conjectures of Stockmeyer on counts of self-complementary tournament score sequences. For all such sequences and for the strong ones, the count is asymptotic to a positive constant times \(2^n n^{-3/4}\). We determine both constants and the limiting proportion of strong sequences.}{self-complementary tournament, score sequence}
+
+\section{Introduction}
+
+A tournament score sequence \(s_1\le\cdots\le s_n\) is self-complementary if \(s_i+s_{n+1-i}=n-1\) for all \(i\). It is strong if every proper Landau prefix inequality is strict. Write \(\operatorname{SCS}(n)\) and \(\operatorname{SSCS}(n)\) for the numbers of self-complementary score sequences and strong self-complementary score sequences, respectively. By Proposition 7 of Stockmeyer~\cite{ref1}, the latter are precisely the self-complementary score sequences of strongly connected tournaments. In Section 6, Stockmeyer conjectured that both counts have order \(2^nn^{-3/4}\). We determine their leading constants.
+
+Let \((S_t)_{t\ge0}\) be a simple symmetric random walk starting from zero. Write \(A_t=\sum_{i=1}^t S_i\) and let \(\tau_j\) be the time of the \(j\)th return to zero, with \(\tau_0=0\). Let \(N_j\) count the \(j\)-subsets of \(\{1,\ldots,2j-1\}\) whose elements sum to zero modulo \(j\). Put
+\[
+ D_m=\frac12\sum_{j=1}^m\frac1j\Pr(\tau_j=2m,\ |A_{2m}|\le m),
+ \qquad D=\sum_{m\ge1}D_m,\qquad
+ \lambda=\sum_{j\ge1}\frac{N_j}{j4^j}.
+\]
+
+\begin{theorem}
+The series defining \(D\) converges. With \(C=2^{-1/4}e^D/\Gamma(1/4)\), we have
+\[
+ \operatorname{SCS}(n)\sim C2^nn^{-3/4},
+ \qquad
+ \operatorname{SSCS}(n)\sim e^{-\lambda}C2^nn^{-3/4}.
+\]
+\end{theorem}
+
+In particular, the limiting proportion of strong sequences is \(e^{-\lambda}\), approximately \(0.718\). The constant \(\lambda\) also occurs in Kolesnik's enumeration of all tournament score sequences~\cite{ref6}. We encode the first half of a self-complementary sequence by a random walk bridge. The lengths and areas of its excursions give a generating function whose coefficients determine both constants.
+
+\section{The First Half of a Score Sequence}
+
+By Landau's theorem, a nondecreasing sequence of nonnegative integers is a score sequence if and only if its sum is \(\binom n2\) and \(\sum_{j=1}^i s_j\ge\binom i2\) for every \(i\). Complement symmetry gives the required total sum. Moreover, the numbers \(s_j-(j-1)\) in positions \(j\) and \(n+1-j\) are opposite. Thus the excesses in the inequalities at \(i\) and \(n-i\) agree. For \(n=2m\) or \(2m+1\) we need only check the first \(m\) inequalities.
+
+For \(n=2m\), the first \(m\) entries lie between zero and \(m-1\). For \(n=2m+1\) they lie between zero and \(m\), and the middle entry is \(m\). Conversely every such nondecreasing half satisfying the inequalities extends uniquely by symmetry. Put \(p_i=s_i+i\) for \(1\le i\le m\). Then \(1\le p_1<\cdots<p_m\le2m\). Interpret these as the down-step times of a walk of length \(2m\), all other steps being up. The walk returns to zero and determines the half by \(s_i=p_i-i\). For even \(n\) the additional condition \(p_m<2m\) means that the final step is up.
+
+Put \(d_0=0\) and \(d_i=\sum_{j=1}^i p_j-i^2\). The Landau inequalities are \(d_i\ge0\), with strict inequalities for strong sequences. Define the shifted area by
+\[
+ H_t=A_t+\lceil t/2\rceil.
+\]
+If \(S_{2i}=0\), then there have been exactly \(i\) down-steps, and
+\[
+ A_{2i}=\sum_{u=1}^{2i}u-2\sum_{j=1}^i(2i-p_j+1)
+       =2\sum_{j=1}^i p_j-2i^2-i.
+\]
+Consequently \(H_{2i}=2d_i\) at every return.
+
+\begin{lemma}
+All \(d_i\) are nonnegative if and only if \(H_t\ge0\) for all \(0\le t\le2m\). All \(d_i\) with \(i>0\) are positive if and only if \(H_t>0\) at every positive return time.
+\end{lemma}
+
+\begin{proof}
+Between consecutive returns the walk is either positive or negative. The increment \(H_t-H_{t-1}\) is \(S_t\) at even times and \(S_t+1\) at odd times, so the shifted area is monotone on each excursion. Hence its minimum occurs at a return or at zero.
+
+If some \(d_i<0\), take an index \(i>0\) of minimum value. For \(i=m\) the endpoint is a return. For \(i<m\) we have
+\[
+ p_i-(2i-1)=d_i-d_{i-1}\le0,\qquad
+ p_{i+1}-(2i+1)=d_{i+1}-d_i\ge0.
+\]
+Thus exactly \(i\) down-steps have occurred by time \(2i\), so \(H_{2i}=2d_i<0\). If every \(d_i\ge0\) and some \(d_i=0\) with \(i>0\), the same argument gives a positive return time with shifted area zero. Together with the return identity this proves both assertions.
+\end{proof}
+
+Donderwinkel and Kolesnik~\cite{ref2} used a related encoding of full score sequences with an additional restriction on the final area. Here the two parities differ only in the last step. Let \(P_m\) be the probability of the event \(S_{2m}=0\) and \(H_t\ge0\) for all \(t\le2m\), and let \(E_m\) be its probability with the additional requirement that the last step be up. Put \(P_0=E_0=1\). Since all walks of length \(2m\) have probability \(4^{-m}\),
+\[
+ \operatorname{SCS}(2m+1)=4^mP_m,\qquad
+ \operatorname{SCS}(2m)=4^mE_m.
+\]
+
+\section{The Generating Function}
+
+For the \(j\)th excursion put
+\[
+ L_j=\frac{\tau_j-\tau_{j-1}}2,\qquad
+ U_j=A_{\tau_j}-A_{\tau_{j-1}},\qquad X_j=U_j+L_j.
+\]
+The pairs \((L_j,U_j)\) are independent and identically distributed by the strong Markov property. Reflecting an excursion preserves \(L_j\) and changes the sign of \(U_j\). Since \(X_j\) is the increment of the shifted area, the required inequalities through \(k\) excursions are \(\sum_{j=1}^iX_j\ge0\) for \(1\le i\le k\).
+
+Write \(\varphi(z)=\mathbb E z^{L_1}\). Decomposing a bridge into excursions gives
+\[
+ \frac1{1-\varphi(z)}=\sum_{m\ge0}\binom{2m}{m}\frac{z^m}{4^m}
+ =(1-z)^{-1/2}.
+\]
+Thus \(\varphi(z)=1-\sqrt{1-z}\). We use the weak form of the Sparre Andersen identity~\cite{ref3}. For independent identically distributed real increments \(Z_j\), with \(T_i=\sum_{j=1}^iZ_j\), it states that
+\[
+ \sum_{k\ge0}u^k\Pr(T_i\ge0\text{ for }1\le i\le k)
+ =\exp\left(\sum_{k\ge1}\frac{u^k}{k}\Pr(T_k\ge0)\right)
+ \qquad(0<u<1).
+\]
+For \(0<z<1\), multiply the probability of each excursion by \(z^{L_j}/\varphi(z)\). This gives a probability law on excursions, under which we take independent copies. Apply the identity to \(X_j\) under this law with \(u=\varphi(z)\). The factor \(u^k\) cancels the \(k\) normalizing factors, leaving the weight \(z^{\tau_k/2}\). By the lemma,
+\[
+ P(z):=\sum_{m\ge0}P_mz^m
+ =\exp\left(\sum_{k\ge1}\frac1k
+ \mathbb E\left[z^{\tau_k/2}\mathbf1_{\{A_{\tau_k}+\tau_k/2\ge0\}}\right]\right).
+\]
+This change of law accounts for the dependence between the length and the area of an excursion.
+
+On \(\{\tau_k=2m\}\) the distribution of \(A_{2m}\) is symmetric. Hence
+\[
+ \Pr(\tau_k=2m,\ A_{2m}\ge-m)
+ =\tfrac12\Pr(\tau_k=2m)+\tfrac12\Pr(\tau_k=2m,\ |A_{2m}|\le m).
+\]
+Putting \(D(z)=\sum_{m\ge1}D_mz^m\), we obtain
+\[
+ \log P(z)=\frac12\sum_{k\ge1}\frac{\varphi(z)^k}{k}+D(z)
+          =-\frac14\log(1-z)+D(z).
+\]
+Both sides converge for \(0<z<1\), and consequently \(P(z)=(1-z)^{-1/4}\exp(D(z))\) as power series.
+
+\section{Estimates for the Coefficients}
+
+\begin{lemma}
+We have \(D_m=O(m^{-5/4})\) and \([z^m]\exp(D(z))=O(m^{-5/4})\) for \(m\ge1\).
+\end{lemma}
+
+\begin{proof}
+The joint local limit theorem of Aurzada, Dereich and Lifshits~\cite{ref4}, also stated as Lemma 9 in~\cite{ref5}, bounds each atom of \((S_{2m},A_{2m})\) by \(O(m^{-2})\). Summing over the at most \(2m+1\) possible values in the indicated interval gives
+\[
+ \Pr(S_{2m}=0,\ |A_{2m}|\le m)=O(m^{-1}).
+\]
+The events \(\{\tau_j=2m\}\) are disjoint as \(j\) varies. For \(j>m^{1/4}\) their contribution to \(D_m\) is therefore \(O(m^{-1/4}m^{-1})\).
+
+For \(1\le j\le m^{1/4}\) drop the area restriction. Since \(\varphi=z/(2-\varphi)\), Lagrange inversion gives
+\[
+ \Pr(\tau_j=2m)=[z^m]\varphi(z)^j
+ =\frac jm[t^{m-j}](2-t)^{-m}
+ =\frac jm\,2^{-(2m-j)}\binom{2m-j-1}{m-j}.
+\]
+Bounding the binomial coefficient by the largest coefficient in its row gives \(O(jm^{-3/2})\) for this probability. Dividing by \(j\) and summing over \(j\le m^{1/4}\) proves the first estimate. In particular \(D<\infty\).
+
+Choose \(K\) such that \(D_i\le Ki^{-5/4}\) for \(i\ge1\). In a product of \(j\) coefficients with indices summing to \(m\), at least one index is at least \(m/j\). Choosing its position in at most \(j\) ways and summing the other \(j-1\) coefficients freely gives
+\[
+ [z^m]D(z)^j\le Kj^{9/4}m^{-5/4}D^{j-1}.
+\]
+Multiplying by \(1/j!\) and summing over \(j\ge1\) proves the second estimate.
+\end{proof}
+
+The following observation applies to all three convolutions in the proof.
+
+\begin{lemma}
+Suppose \(f_m\sim bm^{-3/4}\) with \(b>0\) and \(g_i=O(i^{-1-\delta})\) for some \(\delta>0\). Then
+\[
+ \sum_{i=0}^m g_i f_{m-i}
+ =f_m\left(\sum_{i\ge0}g_i+o(1)\right).
+\]
+\end{lemma}
+\begin{proof}
+For \(i\le m/2\), the ratios \(f_{m-i}/f_m\) are uniformly bounded and tend to one for fixed \(i\). Since \(\sum_i|g_i|<\infty\), dominated convergence gives the assertion on this range. The remaining sum is bounded in absolute value by
+\[
+ O(m^{-1-\delta})\sum_{j\le m/2}|f_j|=O(m^{-3/4-\delta})=o(f_m).
+ \qedhere
+\]
+\end{proof}
+
+Apply the lemma with \(g_i=[z^i]\exp(D(z))\) and
+\[
+ f_m=[z^m](1-z)^{-1/4}
+ =\frac{\Gamma(m+1/4)}{\Gamma(1/4)\Gamma(m+1)}
+ \sim\frac{m^{-3/4}}{\Gamma(1/4)}.
+\]
+Since \(\sum_i g_i=e^D\), this gives \(P_m\sim e^Dm^{-3/4}/\Gamma(1/4)\).
+
+A bridge ending in a down-step has a positive final excursion. On this excursion the shifted area is nondecreasing, so the inequalities hold throughout the bridge if and only if they hold up to the preceding return. By symmetry, an excursion of half-length \(j\) is positive with probability \(1/2\) conditional on its length. Consequently,
+\[
+ E_m=P_m-\frac12\sum_{j=1}^m\Pr(L_1=j)P_{m-j}.
+\]
+The return probabilities sum to one and are \(O(j^{-3/2})\) by the coefficient formula above. A second application of the convolution lemma gives \(E_m\sim P_m/2\). Substituting in the two counting formulas and writing each in terms of \(n\) yields the same leading constant \(2^{-1/4}e^D/\Gamma(1/4)\) for both parities.
+
+\section{Strong Sequences}
+
+Let \(Q_j\) count all strong tournament score sequences of order \(j\). By Theorem 13 of Stockmeyer~\cite{ref1},
+\[
+ \operatorname{SSCS}(n)=\operatorname{SCS}(n)
+ -\sum_{j=1}^{\lfloor n/2\rfloor}Q_j\operatorname{SCS}(n-2j).
+\]
+Indeed, the proper equalities in Landau's inequalities determine the decomposition into strong blocks. For a reducible self-complementary sequence, the first block has size \(j\le n/2\) and determines the last block by symmetry. After subtracting \(j\) from each intervening entry we obtain an arbitrary self-complementary score sequence of order \(n-2j\). Conversely these data determine the original sequence, with one choice when the middle is empty.
+
+Kolesnik's results~\cite{ref6} give \(q_j=Q_j/4^j=O(j^{-5/2})\) and \(\sum_{j\ge1}q_j=1-e^{-\lambda}\). For the latter identity, the generating function of all score sequences evaluated at \(1/4\) is \(e^\lambda\) by the enumeration formula, and is also \((1-\sum_{j\ge1}q_j)^{-1}\) by the decomposition into strong blocks.
+
+Fix \(\delta\in\{0,1\}\) and put \(f_m=\operatorname{SCS}(2m+\delta)/4^m\). The preceding section gives \(f_m\sim b_\delta m^{-3/4}\) with \(b_\delta>0\). Dividing the recurrence by \(4^m\) and applying the convolution lemma to \(q_j\) gives
+\[
+ \frac{\operatorname{SSCS}(2m+\delta)}{\operatorname{SCS}(2m+\delta)}
+ \longrightarrow 1-\sum_{j\ge1}q_j=e^{-\lambda}.
+\]
+This proves the second assertion of the theorem.
+
+\section{A Direct Proof of the Two Orders}
+
+We finish with a shorter proof of the two conjectured orders. Corollary 5.1 of Donderwinkel and Kolesnik~\cite{ref7} gives
+\[
+ \Pr(A_t\ge0\text{ for all }t\le2m\mid S_{2m}=0)\sim b m^{-1/4}
+\]
+for some \(b>0\). Since \(\Pr(S_{2m}=0)\sim(\pi m)^{-1/2}\), the number of bridges with nonnegative ordinary area is \(\Theta(4^mm^{-3/4})\).
+
+Prepend an up-step and append a down-step to a bridge with nonnegative shifted area. At time \(t+1\) the ordinary area of the resulting bridge is
+\(1+t+A_t\ge1+t-\lceil t/2\rceil>0\), and the final step does not change the area. This injection gives the required upper bound for all self-complementary sequences.
+
+Conversely, applying the same construction to any bridge of length \(2m-2\) with nonnegative ordinary area gives a bridge of length \(2m\) with strictly positive shifted area at all positive returns. This gives the lower bound for strong sequences of order \(2m+1\). For order \(2m\), start at length \(2m-4\), apply the construction and append a down-step followed by an up-step. The shifted area is unchanged on this last excursion, so the strict inequalities persist and the final step is up. This gives the same lower bound for even orders.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://cs.uwaterloo.ca/journals/JIS/VOL26/Stockmeyer/stock14.pdf}.
+\bibitem{ref2} \href{https://arxiv.org/html/2403.12940v3}{arXiv:2403.12940v3}.
+\bibitem{ref3} \url{https://journals.msp.org/mscand/article/view/2916}.
+\bibitem{ref4} \href{https://arxiv.org/abs/1205.2895}{arXiv:1205.2895}.
+\bibitem{ref5} \href{https://arxiv.org/html/2403.12940v3\#S3.SS1}{arXiv:2403.12940v3}.
+\bibitem{ref6} \url{https://wrap.warwick.ac.uk/id/eprint/190177/1/s00493-023-00037-4.pdf}.
+\bibitem{ref7} \href{https://doi.org/10.1007/s10955-025-03560-4}{doi:10.1007/s10955-025-03560-4}.
+\end{thebibliography}
+\end{document}

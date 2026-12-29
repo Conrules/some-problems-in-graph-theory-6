@@ -1,0 +1,122 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Decision Complexity of Geodesic Centroids}{The Decision Complexity of Geodesic Centroids}
+\paperabstract{Let \(g\) be the minimum geodesic weight of a vertex of a connected graph. We prove that deciding whether \(g\ge k\) is NP-complete and deciding whether \(g\le k\) is coNP-complete. Testing membership in the geodesic centroid and testing its uniqueness are both \(\Theta_2^P\)-complete, even for graphs of diameter two.}{geodesic convexity, graph centroid}
+
+\section{Decision Formulations}
+
+{Rangan, Parthasarathy and Prakash}~\cite{ref1} established hardness of locating a geodesic centroid. P. Veeraraghavan, {The $G$-Convexity and the $G$-Centroids of Composite Graphs}~\cite{ref2}, \S 2.1, discusses the membership question. We distinguish the decision languages from the search task.
+
+A vertex set is convex if it contains every shortest path between its members. For a connected graph put \(w(v)=\max\{|S|:S\text{ convex},v\notin S\}\), \(g=\min_v w(v)\), and let \(C\) be the minimizers. Deciding \(g\ge k\) is NP-complete and deciding \(g\le k\) is coNP-complete. Membership of a specified vertex in \(C\) and uniqueness of the centroid are both \(\Theta_2^P\)-complete. All lower bounds hold at diameter two.
+
+\section{A Join Identity}
+
+We use the structure in Propositions 13–14 of Veeraraghavan. Let \(J(H)=H\vee I_2\), with new nonadjacent vertices \(a,b\). A convex set containing two nonadjacent vertices of \(H\) contains both \(a,b\), which in turn force every vertex of \(H\). Hence the proper convex sets are precisely the cliques. Thus \(w(a)=w(b)=\omega(H)+1\) and \(w(h)=\omega(H-h)+1\). If the intersection \(M\) of all maximum cliques of \(H\) is nonempty then \(C=M\). Otherwise every vertex is a minimizer.
+
+\section{Complexity}
+
+To certify \(g\ge k\) give one convex set of size at least \(k\) avoiding each vertex in turn. Distances test convexity by ruling out equality in the triangle inequality through an excluded vertex. Taking \(H=X\sqcup X\) gives \(M=\varnothing\) and \(g=\omega(X)+1\), proving hardness by CLIQUE. Complementing the threshold one higher gives the opposite direction.
+
+In parallel, query for every vertex and every size whether an avoiding convex set of at least that size exists. These NP queries recover all weights. We use completeness of maximum clique size comparison for parallel NP queries, due to {Spakowski and Vogel}~\cite{ref3}. Inputs may be nonempty by joining a singleton to both.
+
+For comparison graphs \(A,B\) form
+
+\[  H=(A\vee K_1)\sqcup B\sqcup B.  \]
+
+If \(\omega(A)+1>\omega(B)\), all maximum cliques contain the added singleton. Otherwise the two copies of \(B\) give disjoint maximum cliques. Hence \(a\in C(J(H))\) exactly when \(\omega(A)<\omega(B)\). Replacing \(A\) by two disjoint copies before the join makes the intersection in the first case exactly the singleton. Uniqueness thus decides the complementary comparison.
+
+Even an oracle returning one minimizer suffices. Use \(H=(A\vee A\vee K_1)\sqcup(B\vee B\vee K_2)\). The competing clique sizes are \(2\omega(A)+1\) and \(2\omega(B)+2\). Only the winning component contains minimizers, since its added clique lies in every maximum clique.
+
+\section{A Correction Concerning a Complete Factor}
+
+The formula for a vertex of the other factor in Proposition 16 of Veeraraghavan needs a distance-two closure condition. For a nonempty clique \(Q\) and \(u\in H\), the correct weight in \(Q\vee H\) is \(|Q|\) plus the maximum size of a set in \(H-u\) containing every common neighbor in \(H\) of each nonadjacent pair in that set. Indeed all such pairs have join distance two, and adjoining all of \(Q\) to a set satisfying this condition preserves convexity.
+
+For \(H=P_5\), \(Q=K_1\), and \(u\) the middle vertex, the original weight is two. In the join the clique vertex together with vertices 1, 2 and 5 is convex. Taking all four available path vertices would force \(u\) via 2 and 4. The weight is therefore four, whereas adding the clique order to the original weight gives three. This issue does not affect the two-independent-vertex join used in the reductions.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/ars/Volume%20050/volume-50-paper-23.pdf}.
+\bibitem{ref2} \href{https://doi.org/10.3390/math8111927}{doi:10.3390/math8111927}.
+\bibitem{ref3} \href{https://doi.org/10.1007/3-540-44450-5_28}{doi:10.1007/3-540-44450-5\_28}.
+\end{thebibliography}
+\end{document}

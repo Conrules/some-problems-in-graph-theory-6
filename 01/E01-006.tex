@@ -1,0 +1,161 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Interpolating Orientable Genera While Preserving Two Essential Cycles}{Interpolating Orientable Genera While Preserving Two Essential Cycles}
+\paperabstract{We prove that if a graph has an orientable cellular embedding of genus \(h\) with two vertex-disjoint noncontractible cycles, then it has such an embedding at every genus from \(h\) to its maximum orientable genus. This proves a conjecture of Mohar and Robertson. We also prove an interpolation theorem for prescribed vertex-disjoint nonseparating cycles.}{graph embedding, orientable genus, essential cycle}
+
+\section{Introduction}
+
+Mohar and Robertson~\cite{ref1,ref2} conjectured that the orientable genera admitting an embedding with two vertex-disjoint noncontractible cycles form an interval. Their work on disjoint essential cycles~\cite{ref3,ref4} concerns the structure of embeddings in which no such pair exists. The usual interpolation theorem for orientable genus does not require the intermediate embeddings to retain a pair of essential cycles.
+
+We consider cellular embeddings of finite graphs in closed connected orientable surfaces. Thus every face is an open disk.
+
+Disjoint means vertex-disjoint. Loops and parallel edges are allowed, consistent with \S 1 of the 1996 paper; a length-one or length-two graph cycle is permitted when its image is an embedded simple closed curve. A graph cellularly embedded in a connected surface is connected, since attaching disk faces along connected boundary walks cannot join components of the graph. If instead arbitrary noncellular embeddings are allowed, the original interpolation question is immediate by adding handles away from the graph; the collapse map to the original surface preserves noncontractibility.
+
+\section{Theorems}
+
+\textbf{Theorem 1 (prescribed nonseparating cycles).} Let $G$ be a connected finite graph and let $C_{1},\allowbreak \cdots ,\allowbreak C_{r}$ be any specified pairwise vertex-disjoint simple graph cycles. Assume each $C_{i}$ can be nonseparating in some orientable cellular embedding of $G$, not necessarily the same embedding. Then a maximum-genus orientable cellular embedding of $G$ exists in which all the $C_{i}$ are simultaneously nonseparating. Moreover, the set of genera of all cellular orientable embeddings of $G$ in which all these specified cycles are nonseparating is an interval of integers, ending at the maximum orientable genus $\gamma _{M}(G)$.
+
+\textbf{Theorem 2 (two essential cycles).} If $G$ has an orientable cellular embedding of genus $h$ with two vertex-disjoint essential cycles (essential $=$ noncontractible), then for every integer $k$ with $h\le k\le \gamma _{M}(G),\allowbreak G$ has an orientable cellular embedding of genus $k$ with two vertex-disjoint essential cycles. In particular the two endpoint assumptions of the original question imply every intermediate genus, with no need to assume the upper endpoint contains essential cycles.
+
+The proof uses only elementary rotation systems, the two sides of a cycle, and the genus change when an edge band is attached or moved. All intermediate rotation systems are embeddings of the \textbf{entire original graph}, not just spanning subgraphs.
+
+\section{Cycle Bridges and a Local Test for Nonseparation}
+
+Fix an oriented graph cycle C. At any vertex of $C$ there are exactly two distinguished incident half-edges (darts), one for each traversal of $C$ into/out of the vertex; a loop has two distinct darts. The cyclic rotation divides all other darts at that vertex into two ordered lists, in the intervals between the two $C$ darts. Choosing the surface orientation and direction of $C$ consistently identifies them as its two sides, called 0 and 1.
+
+A $C$-bridge is either a non-$C$ edge whose two endpoints lie on $C$ (including a chord loop), or a connected component of $G-V(C)$ together with all edges attaching it to vertices of C. The \textbf{attachment darts} of a bridge are the non-$C$ darts at vertices of $C$ belonging to those edges; a chord contributes two, even if its endpoints coincide. Each bridge has at least one attachment dart since $G$ is connected. A bridge is mixed if it has attachment darts on both sides of $C$.
+
+\textbf{Lemma 3.} In an orientable cellular embedding, $C$ is nonseparating if and only if some $C$-bridge is mixed.
+
+\emph{Proof.} Cut the surface along the embedded simple closed curve $C$, duplicating each vertex and edge of $C$ into the two boundary copies. For each original non-$C$ dart at a $C$ vertex, attach it to the corresponding boundary copy indicated by its side. An outside component of $G-V(C)$ is unchanged, and a chord attaches according to its two darts. Consequently the cut graph is connected exactly when some bridge connects the two copies of $C$, i.e. some bridge is mixed: otherwise every bridge attaches wholly to one of the two copies, giving exactly two components. The original disk face interiors are disjoint from $C$ and each remains a disk in the cut surface; cutting may duplicate portions of its boundary but does not disconnect its interior. Thus the cut surface is obtained from the cut graph by attaching its disk faces. A disk has connected boundary, so cannot connect distinct graph components. The cut graph and cut surface therefore have the same number of components. Since $C$ is two-sided in an orientable surface, nonseparation means precisely connectivity of the cut surface. This proves the lemma, including length-one and length-two cycles. \hfill\(\square\)
+
+It follows in particular that $C$ is capable of being nonseparating in some orientable embedding exactly when there is a $C$-bridge with at least two attachment darts. Necessity follows from the lemma; sufficiency follows by assigning two of those darts to opposite sides in their local rotations (any prescribed choices for all side bits are realizable by putting the two lists between the two $C$ darts). The rotations determine a cellular orientable embedding by capping the orientable ribbon neighborhood.
+
+\section{A Genus-Nondecreasing Repair of One Separating Cycle}
+
+Suppose $C$ has a bridge $B$ with at least two attachment darts, but $C$ is separating in the current embedding of genus $g$. By Lemma 3 all bridges are monochromatic. Choose one dart $d$ of $B$, belonging to a non-$C$ edge $e$. Remove $e$ from $G$ and restrict the local rotations on the remaining graph $H=G-e$. This graph is connected: if $e$ is a chord, its endpoints remain connected along $C$; otherwise $e$ is an attachment edge, the internal component of $B$ remains connected to $C$ via another attachment edge. The rest of $G$ is still connected to $C$ by all other bridges. This includes repeated endpoints and loops.
+
+The restricted embedding of $H$ is defined by capping its connected regular ribbon neighborhood. Its genus $g_{H}$ is either $g$ or $g-1$. Indeed reinserting an untwisted edge band either attaches to two arcs of the same ribbon boundary component, splitting it (genus unchanged), or joins two distinct boundary components (genus increases by one). This follows at once from the Euler characteristic of a compact orientable surface with boundary; adding a band decreases its Euler characteristic by one.
+
+In $H$ the same $C$ remains separating: removing an edge neither creates a mixed bridge nor changes any other side assignments. The original component of $B$ still attaches to $C$ on its original side after deletion. If $e$ is a chord, its other attachment corner remains on that side. Restore $e$ but move just its $C$-end dart $d$ to a corner on the \emph{opposite} side of $C$ in the rotation at its $C$ vertex; the other end remains in its original corner. The insertion corners now belong to distinct faces of $H$, since they are on different sides of the separating curve C. If the unchanged endpoint is outside $C$ it is in the original-side component (because $B$ has another attachment there); if on $C$ its unchanged corner specifies that same original side. For a loop chord, the two darts are distinct, and the unchanged one is restored in its original-side gap; the moved one is inserted in the opposite-side gap. Face interiors cannot cross $C$, so opposite-side corners indeed lie in different faces, even for repeated facial walks.
+
+Thus reinserting $e$ at its new positions \textbf{joins two different boundary components} and increases genus by one. The resulting full $G$ has genus $g_{H}+1 \ge  g$, and at most $g+1$. In this full graph $B$ is mixed, so $C$ becomes nonseparating. The operation only changes the rotation at the moved endpoint on $C$ (the other end's order is restored exactly), and consequently all side assignments and the nonseparation status of any cycles vertex-disjoint from $C$ remain unchanged by Lemma 3.
+
+This proves a particularly useful conclusion: in any maximum-genus embedding, the repair has genus change exactly zero, because an increase is impossible. Applying it successively to the specified pairwise vertex-disjoint cycles proves the first assertion of Theorem 1.
+
+\section{Fixed Nonseparating Cycles Have an Interval of Genera}
+
+We show that all rotation systems of the entire $G$ in which the specified cycles are simultaneously nonseparating can be joined by a sequence of moves each changing genus by at most one, while keeping every specified cycle nonseparating. This is enough because a sequence of integers with adjacent differences at most one takes every integer between its endpoints.
+
+First consider one specified C. Its side assignment consists of a $\frac{0}{1}$ bit for every attachment dart. It is admissible precisely when at least one bridge is mixed. Darts of different bridges are disjoint variables.
+
+\textbf{Side-assignment connectivity.} A bridge with $k\ge 3$ darts has a connected space of mixed assignments under single-bit changes: the $k$-cube with its two constant vertices removed is connected. For example rotate any nonconstant bit vector to one with exactly one 1 by turning other $1s$ to 0 while retaining one 1; to change the position of that 1, turn its desired replacement to 1 and then the old one to 0, never reaching either constant vector $(k\ge 3)$. If at least two bridges have at least two darts, use any one mixed bridge as a buffer to change all darts of other bridges as needed. More explicitly, choose any bridge mixed in the target assignment; if it is not the current mixed bridge, first set it to its target mixed assignment while keeping the current mixed one, then set every other bridge. If the current and target mixed bridge is the same but its target assignment cannot be reached internally, first make a second bridge mixed, change the first, and finally set the second. Darts in bridges with one attachment can always change freely. Therefore the whole admissible assignment space is connected under single-bit changes, except that there may be just one bridge of size $\ge 2$ and that bridge has exactly two darts. In that exceptional case there are two components distinguished by the active bridge's bits 01 and 10; all other bits can change freely within either.
+
+\textbf{Lifting side changes to rotations.} For a fixed side assignment, permuting darts within either side list at each vertex by adjacent swaps allows any desired local order. To change one bit, first move that dart within its side list to the end adjacent to a $C$ dart, then swap it across that $C$ dart. Every intermediate side assignment before that last swap is unchanged, and the final assignment is admissible by construction. A transposition of two consecutive darts in one cyclic rotation changes its successor permutation by a $3$-cycle (or leaves it unchanged in a degenerate small-valence case). The face permutation is the rotation permutation composed with reversal of the edge darts. Multiplying by a $3$-cycle changes its number of cycles by 0 or $\pm 2$, as it is a product of two transpositions. The full graph's vertex and edge numbers are unchanged, so by Euler's formula its genus changes by at most one. Thus the admissible side-assignment paths and the within-side reorderings give the required rotation paths.
+
+\textbf{The exceptional two-dart bridge.} Suppose $C$ has precisely one bridge $B$ with two attachment darts and every other bridge has one. Both admissible assignments of $B$ have its two darts on opposite sides. Reverse the entire rotation at every vertex of $C$ and do not change any rotation outside C. This interchanges all its side bits, in particular switching 01 to 10, and preserves genus as follows.
+
+Each one-dart bridge consists of a connected outside graph attached to $C$ by a single edge. That edge is a graph bridge. Attaching connected ribbon graphs by a bridge adds their genera, independently of the insertion corners (the new band joins distinct ribbon components and does not add a handle). We can therefore remove all those pendant pieces when comparing genera, and then restore them, keeping their own rotations unchanged.
+
+The remaining core is $C$ plus B. If $B$ is a chord, its two darts on opposite sides mean that attaching its untwisted band to the planar cycle ribbon merges its two distinct faces; this gives genus one both before and after the reversal. If $B$ has an outside connected component $H_{B}$, the core consists of the cycle and $H_{B}$ linked by exactly two edges. Attach the first: this connects the two ribbon components and adds no genus beyond the capped genus of $H_{B}$ (the cycle itself has genus zero). Its attachment uses one of the two faces of the isolated cycle. The other cycle face remains a distinct boundary component. Since the second attachment lies on this other cycle face, the second band joins two distinct boundary components (the $H_{B}$ endpoint is either in the merged boundary from the first attachment or another $H_{B}$ boundary; neither is the other cycle boundary), and increases genus by one. Thus the core genus is genus$(H_{B})+1$, before and after reversal, regardless of the internal rotation of $H_{B}$, which is not changed. Restoring the single-attachment bridges preserves equality of the genera. This proves the required genus-zero move between the two exceptional components. It is an actual change of the rotations of the same full graph, not a switch to a subgraph or to a different genus normalization.
+
+For several pairwise vertex-disjoint specified cycles, their side assignment variables occur at disjoint vertex sets, and Lemma 3 tests each cycle solely by its own side bits and the abstract graph. We can therefore perform the entire procedure for each cycle in turn, changing only its vertices. This includes the exceptional genus-preserving reversal, and none of these moves affects nonseparation of any other specified cycle. At all vertices not on a specified cycle the rotation can be permuted arbitrarily through adjacent swaps, without changing any specified cycle's side assignment. Consequently any two admissible full rotation systems are connected by these moves, with genus increments 0 or $\pm 1$. The simultaneous embedding of maximum genus constructed above supplies the upper endpoint. This completes Theorem 1.
+
+\section{From Two Essential Cycles to Two Nonseparating Cycles}
+
+Let $C,\allowbreak D$ be vertex-disjoint essential simple graph cycles in a particular orientable cellular embedding. If they are already both nonseparating, nothing is needed. Otherwise suppose $C$ is separating. Since $C$ is essential, cutting along it gives two connected surfaces each with one boundary and each of positive genus: genus zero and one boundary would be a disk, contradicting essentiality. Since $D$ is disjoint from $C$, it lies wholly on the interior of one side. Let $S'$ be the other closed side, including $C$ as boundary, and take the portion of $G$ in $S'$. This includes $C$ and is connected (a path from an interior vertex to the rest of $G$ can leave $S'$ only through $C$). Capping the boundary by a disk yields a cellular embedding of this subgraph in a closed orientable surface of positive genus. Indeed the old faces on that side are still open disks and the cap is just one additional disk face. The graph's cycle space over $F_{2}$ surjects onto the first homology of this surface since the graph is a cellular 1-skeleton. Hence some graph cycle has nonzero homology (decompose a nonzero homology Eulerian subgraph into simple graph cycles). Choose one such simple cycle $C'$. Its homology class remains nonzero in the original closed surface: for a compact orientable side with a single boundary, the boundary class is zero, and the inclusions of the two sides into the surface give the direct sum of their first homology groups (equivalently, an essential nonseparating cycle of the capped side can be intersected oddly by a transverse curve entirely in that side, after moving off its cap and boundary). Thus $C'$ is nonseparating in the original surface. It is vertex-disjoint from $D$ because it lies entirely in the opposite closed side of $C$ and $D$ meets no boundary vertex. This argument also works when $C'$ uses edges or vertices of $C$.
+
+Replace $C$ by $C'$. If $D$ is also separating, apply the identical argument to $D$, taking the closed side not containing $C'$. This yields a nonseparating cycle $D'$ vertex-disjoint from $C'$. We have obtained two vertex-disjoint nonseparating cycles in the original embedding of the same genus.
+
+Now fix those two cycles and apply Theorem 1. Their full-graph genus spectrum contains $h$ and ends at $\gamma _{M}(G)$, so contains every integer between them. Nonseparating cycles are essential in an orientable surface. This proves Theorem 2 and hence the original Mohar–Robertson conjecture. \hfill\(\square\)
+
+The prescribed cycles in the interpolation theorem are nonseparating. In the application to two essential cycles, the two nonseparating cycles obtained above may differ from those in the initial embedding.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sfu.ca/~mohar/Problems/INTCYCLE.HTM}.
+\bibitem{ref2} \url{https://users.fmf.uni-lj.si/mohar/Problems/INTCYCLE.HTM}.
+\bibitem{ref3} \href{https://doi.org/10.1006/jctb.1996.0073}{doi:10.1006/jctb.1996.0073}.
+\bibitem{ref4} \url{https://doczz.net/doc/8353484/disjoint-essential-cycles}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,159 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Cubic Relaxation for Particles on a Circle}{Cubic Relaxation for Particles on a Circle}
+\paperabstract{We prove matching cubic bounds on the relaxation time in the particle number, uniformly over larger circle sizes.}{particle system, relaxation time}
+
+\section{Introduction}
+
+Consider \(m\) particles in \(K>m\) boxes arranged in a circle, with at most one particle per box. At each step choose a box uniformly. If it is occupied, do nothing. Otherwise choose either direction with equal probability and move the first particle encountered in that direction to the chosen box. Write \(P\) for the transition matrix on the \(m\)-subsets \(\Omega\) of \(\mathbb Z/K\mathbb Z\) and \(\tau_2=1/(1-\lambda_2(P))\) for its relaxation time, with eigenvalues ordered algebraically.
+
+In Example 14.32 Aldous and Fill~\cite{ref1,ref2} conjectured that \(\tau_2=\Theta(m^3)\) uniformly in \(K\). They also asked for a uniform total variation mixing bound of order \(m^3\log m\). Cuéllar and Montoya~\cite{ref3} established a cubic lower bound and a polynomial mixing bound. We give a direct proof of the lower bound and a comparison proving the matching upper bound for relaxation.
+
+\begin{theorem}
+For all integers \(K>m\ge1\),
+\[ \frac{m^3}{8\pi^2}\le\tau_2\le 2m^2(m+1). \]
+\end{theorem}
+
+In particular the constants are uniform both when \(K-m=1\) and when \(K/m\to\infty\). The lazy chain has the same order of relaxation time. The associated variation bound \(O(m^3(\log\binom Km+\log(1/\epsilon)))\) still depends on \(K\).
+
+\section{The Exchange Walk}
+
+Define \(Q\) by choosing a particle \(a\in S\) and a box \(b\) independently and uniformly. If \(b\notin S\), replace \(a\) by \(b\). Otherwise keep \(S\). Every nontrivial transition has probability \(1/(mK)\). Thus \(Q\) is symmetric and irreducible. The chain \(P\) is also symmetric, since the reverse move follows the same empty arc, and irreducible, since it permits nearest-neighbor exclusion moves. Both chains have the uniform stationary distribution \(\pi\). Every legal clockwise move along an empty arc has probability at least \(1/(2K)\) in \(P\).
+
+For completeness, gap$(Q)=1/m$ follows from elementary path coupling on $d(S,\allowbreak T)=|S\setminus T|$. If $d=1$, write $S=C+a,\allowbreak T=C+b$, common part $|C|=m-1$. Select paired source vertices so common particles are matched to themselves, and unique $a,\allowbreak b$ are paired.
+
+\entry{If the unique source is chosen (probability $1/m$), couple targets to be the same uniformly chosen box. The new sets coalesce when it is either unique site $a,\allowbreak b$ or any site outside $S\cup T$, altogether $K-m+1$ targets. Otherwise their distance remains 1.}
+
+\entry{If a common source is chosen, use the same target except swap a and $b$ in the second walk. When the first target is $b$ and second is a, both move that source and coalesce. When first target is a and second $b$ both stay, and all other choices preserve distance 1.}
+
+Both marginals are correct, and coalescence probability is ($K-m+1)/($mK$)+(m-1)/($mK$)=1/m$. For any function $f, |$Qf$(S)-$Qf$(T)|\le (1-1/m)$ Lip$(f)$ on adjacent states. Because $d$ is the graph distance in the exchange graph, this gives Lip(Qf$)\le (1-1/m$)Lip$(f)$ everywhere. Any nonconstant eigenfunction of $Q$ has positive Lipschitz seminorm, so $|\lambda |\le 1-1/m$. Equality is achieved by the centered occupancy of a fixed box: conditioned on $S,$ a present box becomes absent with probability ($K-m)/($mK), an absent box becomes present with probability 1/K. Their sum is $1/m$. This proves the stated exact gap without relying on Johnson graph spectrum.
+
+\section{Simulation of Arbitrary Exchange via Legal P Moves}
+
+For any ordered $Q$ transition from $S$ to $T=S-a+b$, choose the clockwise arc from $a\in S$ to $b\notin S$, and list its occupied boxes $x_{0}=a,\allowbreak x_{1},\allowbreak \ldots ,\allowbreak x_{\ell -1}$, followed by \(x_\ell=b\), where $1\le \ell \le m$. Move the particles in reverse order:
+
+\[ x_{\ell-1}\to b,\quad x_{\ell-2}\to x_{\ell-1},\quad\ldots,\quad x_0\to x_1. \]
+
+Each move follows an empty clockwise arc in the current set, so is an allowed P transition with probability $\ge 1/(2K)$. Every intermediate set is the original $S$ with $b$ added and exactly the current hole removed (the first step is from $S$ itself), and the final set is T. The transitions are distinct. This constructs a path of length at most $m$ for every ordered nontrivial reference transition.
+
+Fix an ordered P transition $U\to U-u+v$. If it occurs in any of these deterministic paths, its original destination $b$ is either the first hole $v$ itself (initial step) or a member of $U$ (later step). There are at most $m+1$ choices. For a given $b$ the original $S$ is recovered uniquely: $S=U$ when $b=v$, otherwise $S=U-b+v$. The original source a is one of the $m$ elements of this S. These data reconstruct the whole deterministic path, so at most $m(m+1)$ ordered $Q$ transitions can use this directed P transition. In particular the congestion bound does not depend on $K$; counting arbitrary coordinates instead of the recovered original configurations would lose this essential feature.
+
+\section{Dirichlet Comparison}
+
+For a reversible matrix $W$ on $\Omega$, write $E_{W}(f)=\frac{1}{2} \sum _{S,\allowbreak T} \pi (S) W(S,\allowbreak T) (f(S)-f(T))^{2}$. On each canonical path, Cauchy–Schwarz bounds the squared endpoint difference by path length times the sum of squared step differences. Summing the resulting inequalities over all $Q$ transitions and grouping by ordered P edges, each such edge has load at most
+
+\[ m(m+1)\cdot m\cdot\frac{\pi(U)}{mK}=\frac{\pi(U)m(m+1)}K, \]
+
+at most $2m(m+1)$ times its capacity $\pi (U)$P$(U,\allowbreak U-u+v)\ge \pi (U)/(2K)$. Therefore
+
+\[ E_Q(f)\le2m(m+1)E_P(f). \]
+
+Since Var$_{\pi }(f)\le m E_{Q}(f)$ by Section 2, the upper bound $\tau _{2}($P$)\le 2m^{2}(m+1$) follows. The path count also yields a completely explicit multicommodity flow witness for arbitrary $K,\allowbreak m$.
+
+\section{Uniform Cubic Lower Bound (Known Order, Rederived)}
+
+For $K\ge 3$ take $f(S)=\sum _{i\in S} \sin (2\pi  i/K)$. The uniform sample-without-replacement variance is
+
+\[ \operatorname{Var}_\pi f=\frac{m(K-m)}{2(K-1)}. \]
+
+Indeed the underlying values sum to zero and their average squared value is 1/2. If the chosen target box is empty, let $D$ be the number of steps around the selected direction to the first particle; otherwise define $D=0$. By rotation/reflection invariance and sampling without replacement,
+
+\[ \Pr(D\ge d)=\frac{(K-m)_d}{(K)_d}\le\frac{K-m}K\left(1-\frac m{K-1}\right)^{d-1},\qquad d\ge1, \]
+
+with falling factorials and the probability zero for $d>K-m$. Writing $a=m/(K-1)$, summing the tail gives
+
+\[ \mathbb E D^2=\sum_{d\ge1}(2d-1)\Pr(D\ge d)\le\frac{K-m}K\frac{2-a}{a^2}\le\frac{2(K-m)(K-1)^2}{Km^2}. \]
+
+The change in $f$ has absolute value at most $2\pi  D/K$ (the sine function is periodically Lipschitz along the chosen arc). Thus $E_{P}(f)\le (\frac{1}{2})(2\pi /K)^{2} E D^{2}$, and the Rayleigh ratio $E_{P}(f)/$Var$_{\pi }(f)\le 8\pi ^{2}(K-1)^{3}/(K^{3}m^{3})\le 8\pi ^{2}/m^{3}$. This gives the lower bound for $\tau _{2}$. $K=2,\allowbreak m=1$ is the uniform two-state chain with $\tau _{2}=1$ and also satisfies it.
+
+\section{Mixing Time}
+
+For the lazy chain \((I+P)/2\), the standard \(L^2\) bound on total variation gives \(t_{\mathrm{mix}}(\varepsilon)=O(m^3(\log\binom Km+\log(1/\varepsilon)))\). For \(P\) every holding probability is at least \(m/K\), and when \(m=1\) the transitions of \(P\) and \(Q\) coincide, so one step suffices. The conjectured uniform \(O(m^3\log m)\) bound for the mixing time of \(P\) as \(K\to\infty\) remains open.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch14.S7.html}.
+\bibitem{ref2} \url{https://www.stat.berkeley.edu/users/aldous/RWG/Chap14.pdf#page=32}.
+\bibitem{ref3} \href{https://doi.org/10.1016/S0304-4149(97)00004-5}{doi:10.1016/S0304-4149(97)00004-5}.
+\end{thebibliography}
+\end{document}

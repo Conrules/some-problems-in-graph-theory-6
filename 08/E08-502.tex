@@ -1,0 +1,179 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Measurable List Colorings of Locally Finite Graphs}{Measurable List Colorings of Locally Finite Graphs}
+\paperabstract{The measurable list chromatic number and the measurable chromatic number both equal the supremum of the fractional chromatic numbers of finite subgraphs.}{measurable graph, list coloring}
+
+\section{Introduction}
+
+Hladký, Král’, Sereni and Stiebitz~\cite{ref1,ref2,ref3} conjectured that the measurable chromatic number equals the measurable list chromatic number for every locally finite graph. Their preliminary version~\cite{ref4} addressed countable graphs using a different fractional coloring parameter. We prove the published conjecture for graphs of arbitrary cardinality.
+
+Let \((X,\mathcal M,\mu)\) be atomless. A measurable coloring assigns each vertex \(v\) a measurable set \(c(v)\) of measure at least one, with \(c(v)\cap c(w)=\varnothing\) whenever \(vw\) is an edge. The infimum of \(\mu(X)\) over all such spaces and colorings is \(\chi_m(G)\). In a measurable list coloring we also require \(c(v)\subseteq L(v)\). The list parameter \(\chi_{m,l}(G)\) is the infimum of the \(\alpha\) such that every assignment of measurable lists of measure \(\alpha\) in any atomless space admits a coloring. Atomlessness permits trimming each color set to measure one and each longer list to the prescribed length.
+
+For a finite graph \(H\), let \(\chi_f(H)\) be the minimum \(p/q\) such that each vertex receives \(q\) distinct symbols from \([p]\), adjacent vertices receiving disjoint subsets. For a nonempty finite graph this minimum is attained by rational linear programming over the independent sets. Put
+
+\[ c(G)=\sup\{\chi_f(G[F]):F\subseteq V(G),\ F\text{ finite}\}. \]
+
+\begin{theorem}
+If every vertex of \(G\) has finite degree, then \(\chi_m(G)=\chi_{m,l}(G)=c(G)\). In particular, when \(c(G)<\infty\), every assignment of lists of finite measure \(\alpha>c(G)\) admits a measurable list coloring.
+\end{theorem}
+
+The assertion including empty $G$ uses infimum 0. For nonempty $G,\allowbreak c(G)\ge 1$. This theorem does not assert measurable list colorability at $\alpha =c(G)$; the source already exhibits a counterexample to that stronger assertion in a locally finite bipartite graph (published Proposition 5; preliminary Proposition 6).
+
+\section{Easy Inequalities}
+
+For each finite induced subgraph $H$, restrict any measurable coloring of $G$ to H. Partition the union of the finitely many assigned sets according to the membership pattern of all vertices in H. Every nonempty pattern is an independent set, so its measure gives weight to that independent set, with coverage at least one at each vertex. These weights form a feasible fractional coloring of total weight at most $\mu (X)$. This proves $\chi _{f}(H)\le \chi _{m}(G)$, then $c(G)\le \chi _{m}(G)$. On the other hand, if lists of length $\alpha$ always admit a coloring, use identical lists $[0,\allowbreak \alpha ]$ in a Lebesgue space to get $\chi _{m}(G)\le \alpha$. Taking the infimum gives $\chi _{m}(G)\le \chi _{m},\allowbreak l(G)$. If $c(G)=\infty$ the three quantities are therefore infinite. Henceforth assume $1\le c=c(G)<\infty$.
+
+\section{Finite Conditional Splitting Lemma}
+
+In an atomless measure space, every measurable set A of finite measure can be partitioned into $m$ parts of equal measure for any positive integer $m$. This is the standard divisibility property of nonatomic finite measures, already used in the source's finite-graph theorem. A quick proof: every positive-measure set $E$ of finite measure contains a positive-measure subset of measure at most any $\delta >0$, since repeated atomless splitting and keeping the smaller positive piece at least halves its measure. To obtain measure $a\in (0,\allowbreak \mu (A))$, grow nested $C_{n}\subseteq A$ of measure $\le a$, adding at each step a piece of the remainder whose measure is at least half the supremum of available measures that do not overshoot a. If $\mu (\cup C_{n})=b<a$, the remainder contains a fixed subset of positive measure at most $a-b$. This piece is available at every step, contradicting convergence of the increasing measures to $b$. Thus the union has measure a. Repeated cuts yield the required equal parts. We need the following local form.
+
+Let $Z_{1},\allowbreak \ldots ,\allowbreak Z_{j-1}$ be already defined measurable maps with finite ranges (not necessarily independent globally), let $B_{1},\allowbreak \ldots ,\allowbreak B_{s}$ be a finite family of measurable sets of finite measure, and let $m$ be a positive integer. There exists a new measurable map $Z_{j}$:$X\to [m]$ such that, for every $B_{i}$ and every atom A of the joint partition induced by $Z_{1},\allowbreak \ldots ,\allowbreak Z_{j-1}$, one has
+
+\[ \mu(A\cap B_i\cap\{Z_j=a\})=\mu(A\cap B_i)/m\qquad(a\in[m]). \]
+
+Indeed, $U=\cup _{i} B_{i}$ has finite measure. Refine the previous joint partition by the membership patterns in $B_{1},\allowbreak \ldots ,\allowbreak B_{s}$, restricting to $U$; this is a finite measurable partition of a finite-measure set. Split each resulting cell into $m$ equal-measure pieces and define $Z_{j}$ by their labels. Outside $U$, assign a constant value. Null cells can be assigned arbitrarily. Equality for $A\cap B_{i}$ follows by summation. This is valid without requiring the entire space $X$ to have finite measure or a countably generated $\sigma$-algebra.
+
+In particular, for a fixed $B$ of positive finite measure and finite index set $J$, if $B$ was included as one of the $B_{i}$ at every step $j\in J$, then the tuple $(Z_{j})_{j\in J}$ is exactly a tuple of independent uniform variables in the probability space $(B,\allowbreak \mu |_{B}/\mu (B))$. \emph{Proof.} in increasing order of the indices $j\in J$, conditional splitting gives the stipulated uniform probability jointly on $B$ and every preceding full-variable atom, hence also on every preceding selected-variable atom by summing over unused earlier indices. Multiply these identities by induction. This observation is about the entire joint distribution on each \emph{individual} list, not mere pairwise independence or a single global independent random variable.
+
+\section{Construction for a Connected Component}
+
+It is enough to prove existence of an $\alpha$-list coloring for a single connected component; independent constructions on other components introduce no inter-component conflict. A connected locally finite graph has finite distance layers from any root $o$ (induct on radius), so the layers are indexed by integers $\ell (v)=\operatorname{dist}(o,\allowbreak v)\ge 0$, each finite. This also shows every such component is at most countable, even when the entire graph is uncountable. Along an edge uv, $|\ell (u)-\ell (v)|\le 1$.
+
+Fix $\alpha >c$ and a measurable list $L(v)$ of measure $\alpha$ at each vertex. Choose integers $r\ge 3$ and $M\ge 1$, to be specified below. Put
+
+\[ I(v)=\{\ell(v)+1,\ldots,\ell(v)+r\}. \]
+
+For each positive integer $j$ let $H_{j}$ be the finite induced graph on vertices $v$ with $j\in I(v)$. In fact $H_{j}$ lies in the union of layers with $\max (0,\allowbreak j-r)\le \ell \le j-1$. If nonempty, fix a finite fractional coloring of $H_{j}$ with $p_{j}$ symbols and demand $q_{j}$, attaining $\chi _{f}(H_{j})=p_{j}/q_{j}\le c$. The symbol classes $S_{j,\allowbreak 1},\allowbreak \ldots ,\allowbreak S_{j,\allowbreak p_{j}}$ are independent sets of $H_{j}$ (empty classes are harmless), and each vertex of $H_{j}$ belongs to $q_{j}$ of them. For empty $H_{j}$ use a single empty class with $p_{j}=1$.
+
+For a vertex $v$ let $N[v]$ be its closed neighborhood (including $v$), and define its relevant index and common index sets
+
+\[ U(v)=\bigcup_{w\in N[v]}I(w),\qquad D(v)=\bigcap_{w\in N[v]}I(w). \]
+
+These are finite. Since adjacent layers differ by at most one, $U(v)\subseteq \{\ell (v),\allowbreak \ldots ,\allowbreak \ell (v)+r+1\}\cap$ positive integers and $D(v)\supseteq \{\ell (v)+2,\allowbreak \ldots ,\allowbreak \ell (v)+r-1\}$. In particular $|U(v)|\le r+2$ and $|D(v)|\ge r-2$, and $D(v)\subseteq I(v)\subseteq U(v)$.
+
+We construct, for $j=1,\allowbreak 2,\allowbreak \ldots$, measurable variables $Z_{j}=(P_{j},\allowbreak T_{j})$ with joint finite range $[M]\times [p_{j}]$. Here $P_{j}$ is a priority and $T_{j}$ a color-class label. At step $j$ apply the finite conditional splitting lemma with $m=M p_{j}$ and the lists $L(v)$ of all vertices $v$ with $j\in U(v)$. This is a finite family: if $j\in U(v)$ then $\max (0,\allowbreak j-r-1)\le \ell (v)\le j$, hence only finitely many possible $v$. This is where local finiteness is essential. The lemma gives each pair of possible values identical measure within each previous joint cell in each relevant list.
+
+For any fixed $v$, the finite joint family $((P_{j},\allowbreak T_{j}))_{j\in U(v)}$ is therefore exactly independent and uniform on its respective product of ranges when $x$ is sampled from $L(v)$ with normalized measure $\mu /\alpha$. In particular, all the priorities in $U(v)$ are independent uniform $[M]$, and jointly independent of all the local class labels, which are respectively uniform $[p_{j}]$. No global independence over all infinitely many variables on $X$ is demanded or inferred.
+
+At a point $x$ define the provisional color set $C(v)\subseteq L(v)$ by the following rule:
+
+\entry{The minimum of the finitely many priorities $\{P_{j}(x)$:$j\in U(v)\}$ must be unique, say at $j$.}
+
+\entry{This $j$ must belong to $D(v)$.}
+
+\entry{$v$ must belong to the independent class $S_{j,\allowbreak T_{j}(x)}$ of $H_{j}$.}
+
+All conditions are measurable (finitely many measurable finite-valued variables). Since $j\in D(v)\subseteq I(v),\allowbreak v$ indeed belongs to $H_{j}$.
+
+\subsection{Adjacent Vertices Receive Disjoint Sets}
+
+Suppose $x\in C(v)\cap C(w)$ for adjacent $v,\allowbreak w$, and let $j,\allowbreak k$ be their selected indices. From $x\in C(v),\allowbreak j$ lies in both $I(v)$ and $I(w)$, and is the unique minimum priority on $U(v)$, hence on $I(w)$ in particular. From $x\in C(w),\allowbreak k\in I(w)$ is the unique minimum on $U(w)$, hence on $I(w)$. Thus $j=k$. Both $v$ and $w$ lie in $H_{j}$ and both belong to its one selected independent class $S_{j,\allowbreak T_{j}(x)}$, contradicting $vw\in E(G)$. This proves literal disjointness, not only disjointness modulo null sets.
+
+\subsection{Each Set Has Enough Measure}
+
+Fix $v$ and use the normalized probability measure on $L(v)$. Let $m=|U(v)|$ and $s=|D(v)|$. The probability of a tie among the $m$ independent uniform priorities is at most $\binom{m}{2}/M$ by the union bound. Conditional on there being a unique minimum, its index is uniformly distributed on $U(v)$, by permutation symmetry of the priorities. Thus the probability that it is unique and in $D(v)$ is at least
+
+\[ \frac sm-\frac{\binom m2}M\ge\frac{r-2}{r+2}-\frac{\binom{r+2}2}M. \]
+
+For each such selected $j$, its class label is still independently uniform on $[p_{j}]$ (because the event depends only on priorities). The chance that its class contains $v$ is $q_{j}/p_{j}\ge 1/c$. Hence
+
+\[ \mu(C(v))\ge\frac\alpha c\left[\frac{r-2}{r+2}-\frac{\binom{r+2}2}{M}\right]. \]
+
+This bound holds for every vertex, independently of its degree or list. Since $\alpha >c$, choose $r$ and $M$ so the bracket exceeds $c/\alpha$. For example, set $\delta =1-c/\alpha >0$, choose $r\ge \lceil 16/\delta \rceil ,\allowbreak M\ge \lceil 4 \binom{r+2}{2}/\delta \rceil$. The two subtractions from 1 are each at most $\delta /4$, so the bracket is at least $1-\delta /2>1-\delta =c/\alpha$. Consequently $\mu (C(v))>1$. Choose a measurable subset $c(v)\subseteq C(v)$ of measure exactly one, using nonatomic divisibility; the original lists and literal disjointness are preserved.
+
+This completes the construction for a connected component. Apply it independently to each component (ordinary choice, no need of joint independence across components). Every list assignment in every atomless space of the stipulated list length is thus colorable. Taking $\alpha \downarrow c$ gives $\chi _{m},\allowbreak l(G)\le c$. Combined with the easy inequalities, this proves the theorem and answers the final published conjecture.
+
+\section{The choice of the fractional parameter}
+
+For an infinite graph \(G\), taking the infimum of the ratios \(p/q\) over colorings of all of \(G\) with a finite palette may give a larger value than \(c(G)\). As observed in~\cite{ref1}, the disjoint union of the graphs \(KG(3n,n)\), \(n\ge1\), has \(\chi_m=\chi_{m,l}=3\). Its ordinary chromatic number is unbounded, so there is no such finite-palette coloring.
+
+Our argument uses the strict inequality \(\alpha>c(G)\) to discard the points for which neighboring vertices have different minimum indices. The number of relevant indices is controlled by the distance layers, independently of the degrees. Since the list parameter is an infimum, this proves equality without assuming that the infimum is attained.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1002/jgt.20335}{doi:10.1002/jgt.20335}.
+\bibitem{ref2} \url{https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jgt.20335#page=9}.
+\bibitem{ref3} \url{https://citeseerx.ist.psu.edu/document?doi=8656ed8f9da821d9d41dcadffc023a6f7c416d97&repid=rep1&type=pdf#page=11}.
+\bibitem{ref4} \url{https://kam.mff.cuni.cz/kamserie/clanky/2007/s816.pdf}.
+\end{thebibliography}
+\end{document}

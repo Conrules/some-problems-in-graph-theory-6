@@ -1,0 +1,224 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Counting and Maximizing Perfect Codes on Trees}{Counting and Maximizing Perfect Codes on Trees}
+\paperabstract{We count the unlabeled trees of each order admitting a perfect code, both with and without a root. If \(M_n\) is the largest number of perfect codes in a tree on \(n\) vertices, we determine \(M_n\) for every \(n\) and prove \(M_{n+7}=3M_n\) for \(n\ge48\).}{perfect code, tree enumeration}
+
+\section{Introduction}
+
+A perfect code in a tree \(T\) is a subset \(S\) such that \(|N[v]\cap S|=1\) for every vertex \(v\). Yue~\cite{ref1} asked in Section 7 how to enumerate the trees admitting a perfect code and how to maximize the number of such codes at each order. The first question counts a tree only once even if it has several perfect codes. The second counts distinct subsets of the same tree. We also consider counting these subsets up to automorphisms.
+
+Livingston and Stout gave linear-time algorithms for a given tree. The asymptotic mean for colored tree isomorphism classes was studied in~\cite{ref2,ref3}. Rosenfeld~\cite{ref4} obtained the exponential growth rate \(3^{1/7}\) for the maximum \(M_n\) and gave the bilinear recursion that we use below. We determine the finite-order maximum, construct extremal trees and prove \(M_{n+7}=3M_n\) for all \(n\ge48\).
+
+\section{The Three States}
+
+Root any tree $T$ at its vertex $u$. A subset $S$ is in one of three states if every nonroot vertex is dominated exactly once within $T$, and the root is:
+
+\entry{$R$: selected, and dominated exactly once;}
+
+\entry{$B$: not selected and undominated (it needs a future selected parent);}
+
+\entry{$C$: not selected and dominated exactly once by a child.}
+
+Let $(r,\allowbreak b,\allowbreak c)$ count such subsets; a singleton has vector (1,1,0). The actual number of perfect codes of $T$ is $r+c$. For children with vectors $(r_{i},\allowbreak b_{i},\allowbreak c_{i})$, the aggregate vector is
+
+\[ r=\prod_i b_i,\qquad b=\prod_i c_i,\qquad c=\sum_i r_i\prod_{j\ne i}c_j. \]
+
+
+These formulas follow by considering whether the root is selected (each child must be $B$); undominated (each child $C$); or dominated by a unique selected child (that one $R$, all others $C$). Empty products are one.
+
+Equivalently take disjoint rooted trees A and $Q$, add an edge from the root of A to the root of $Q$, keep root Q. The resulting vector is the bilinear map
+
+\[ F(a, d) = (a_{B} d_{R}, a_{C} d_{B}, a_{C} d_{C} + a_{R} d_{B}). \]
+
+This is componentwise nondecreasing on nonnegative integer vectors. The Boolean version (replace positive with 1 and zero with 0 after each operation) precisely records state feasibility. There are at most eight masks, including the zero mask; seven suffice since (1,1,1) cannot arise, but we need not exploit that.
+
+\section{Enumerate Distinct Uncolored Rooted Tree Types}
+
+Let $f_{k,\allowbreak a}$ be the number of rooted unlabeled trees of order $k$ with Boolean state mask a. We seek these counts, not sums of numbers of codes. A rooted tree is a new root whose children are an unordered multiset of rooted tree isotypes. Start with empty multiset state (1,1,0). For each child size $k\ge 1$ and mask a, there are $f_{k,\allowbreak a}$ distinct isotypes available; choosing $m$ children among these types with repetition gives
+
+\[ w(k,\allowbreak a,\allowbreak m) = \binom{f_{k,a}+m-1}{m} \]
+
+when $f>0$, with $w(0)=1$ and $w(m>0)=0$ for $f=0$. The aggregate state after adding them is obtained by applying $F_{bool}(a$,.$) m$ times, because only their feasibility masks matter for the root; this does not count or assign any selected subsets. Their order contribution is mk. Thus multiply a polynomial array indexed by total child size $j$ and current Boolean mask $d$ by this finite multiset factor, updating coefficient at $j+$mk and the successive new mask with $w(k,\allowbreak a,\allowbreak m)$ times the old coefficient.
+
+For output through order $N$, truncate total child size at $N-1$. Begin at $j=0,\allowbreak d=(1,\allowbreak 1,\allowbreak 0)$ with coefficient one. For $k=1,\allowbreak \cdots ,\allowbreak N$, first read $f_{k,\allowbreak a}$ from current product coefficient at $j=k-1$. Only already processed child sizes less than $k$ could contribute; then add the eight factors for child size $k$ to all remaining polynomial degrees. This is a well-founded online recurrence. Each factor depends on a class of distinct rooted child types, not a count of possible chosen codes, so every rooted tree isotype contributes exactly once. The number of perfectly dominated rooted tree isotypes is
+
+\[ A_n=\sum_{a:\,a_R\lor a_C}f_{n,a}. \]
+
+For the complexity, there are eight masks and total child sizes $\le N-1$; for given $k$ the multiplicity sum requires $O(N^{2}/k+N)$ arithmetic operations (constant factors for mask updates). Summing gives $O(N^{2} \log (N+1))$ arithmetic operations and $O(N)$ polynomial slots, plus $O(N)$ output counts. Weights are computable successively using binomial recurrences. Intermediate integer bit sizes are $O(N)$: for an actual rooted-type multiset of total order $j$, adding a root yields a rooted tree of order $j+1$, and their number is at most the number of plane rooted trees of that order, less than $4^{j+1}$. Thus the coefficient algorithm is polynomial in $N$, including bit complexity. It does not enumerate exponentially many rooted shapes.
+
+\section{Enumerate Distinct Uncolored Unrooted Trees}
+
+Splitting a tree at a distinguished edge gives an unordered pair of rooted halves. Two Boolean masks $a,\allowbreak d$ are compatible exactly if
+
+\[ (a_R\land d_B)\lor(a_B\land d_R)\lor(a_C\land d_C). \]
+
+These are exactly the possibilities for the endpoints of a tree edge when both halves must be dominated, considering the possible cross-edge contribution. Consequently the number of uncolored edge-rooted feasible tree isotypes $E_{n}$ can be read from the $f$ counts:
+
+\entry{for half sizes $i<j,\allowbreak i+j=n,\allowbreak \sum  f_{i,\allowbreak a} f_{j,\allowbreak d}$ over all compatible ordered masks $a,\allowbreak d$;}
+
+\entry{for $i=j$, order masks once, summing products for distinct compatible masks and $\binom{f_{i,a}+1}{2}$ for a compatible with itself.}
+
+Let $S_{n}$ be the count of edge-rooted feasible trees admitting an automorphism interchanging the endpoints of the distinguished edge. Such a swap exists if and only if the uncolored rooted halves are isomorphic, so $S_{2i}=\sum _{a compatible with itself} f_{i,\allowbreak a},\allowbreak S_{n}=0$ for odd $n$.
+
+Apply Otter's tree dissimilarity relation to each uncolored feasible tree: $1 =$ (number of root-vertex orbits) $-$ (number of root-edge orbits) + (number of edge orbits in which endpoints can be swapped). The latter is 0 or 1. The property of admitting a perfect code does not depend on root choice or on a selected witness; therefore summing this relation gives exact number of distinct unrooted feasible tree isotypes
+
+\[ U_{n} = A_{n} - E_{n} + S_{n}. \]
+
+This is consistent with standard dissymmetry for unlabeled trees but applied to our undecorated existence class. Summing over half sizes and the constant mask universe adds $O(N^{2})$ arithmetic operations through order N. This completely answers the enumeration-method question for both root conventions. For labeled trees one instead uses ordinary label-selection multinomial coefficients in a SET construction; the same Boolean state logic applies.
+
+\section{Exact All-Order Maximum over Actual Vertex Subsets}
+
+Write $D_{n}$ for the componentwise Pareto-maximal attainable state count triples over all rooted trees of order $n$, where Pareto means that any other attainable triple componentwise $\ge$ it must be equal. Then
+
+\[ D_{1} = \{(1, 1, 0)\}, \]
+
+\[ D_n=\operatorname{Pareto}\left(\bigcup_{i=1}^{n-1}\{F(a,d):a\in D_i,\ d\in D_{n-i}\}\right). \]
+
+Indeed each non-singleton rooted tree admits a child-edge split with smaller rooted trees of both orders. The original vectors can be replaced by componentwise larger Pareto vectors of the same respective orders; the replacements produce an actual rooted tree and cannot reduce any coordinate because $F$ is nondecreasing. Conversely every generated vector is attainable. Hence the formula is exact, including ties and zero coordinates. In particular $M_{n}=\max _{v\in D_{n}}(v_{R}+v_{C})$ is the maximum number of distinct actual perfect-code subsets over all trees of order $n$.
+
+\textbf{Finite certificate and all-order theorem.} The accompanying independent exact-integer verifier evaluates this recurrence for $n\le 111$ and verifies the 57 set equalities
+
+\[ D_{n} = 3 D_{n-7}        (55 \le  n \le  111). \]
+
+It uses no floating arithmetic, external solver, stored candidate frontier or sampled input. Monotonic bilinearity justifies a short induction extending these equalities to every $n\ge 55$. Suppose $n\ge 112$ and all earlier equalities hold. In each split $i+j=n$ one summand is $\ge 56$, and is less than $n$. Replace that frontier by three times the frontier seven positions earlier, so each generated product in $D_{n}$ is three times a product of a split of $n-7$. Thus every vector in $D_{n}$ is dominated by a vector of $3D_{n-7}$. Conversely a split $i+j=n-7\ge 105$ has a summand $\ge 53$. Increase that summand by seven; its new index is $\ge 60$ and strictly less than $n$, so by induction its frontier is exactly three times the former. This realizes three times every product used to obtain $D_{n-7}$ as a product for $D_{n}$; each such vector is in turn dominated by $D_{n}$. The two frontiers are mutually domination-equivalent and are finite antichains, hence equal. No assumption of eventual periodicity beyond the checked base interval is made.
+
+Therefore $M_{n}=3M_{n-7}$ for every $n\ge 55$. Exact $n\le 47$ values are supplied in verification.log, and for every $n\ge 48$, write $n=48+7k+j$ with $0\le j\le 6$. Then
+
+\[ M_{n} = 3^{k} \times  [1728, 2187, 2304, 2916, 3072, 3888, 4374]_{j}. \]
+
+Only 54 initial integer values and the finite period certificate are needed to determine every order. The sharp exponent from Rosenfeld is recovered as a consequence, but the new information is the exact periodic sequence of normalized maxima and all-order upper bound matching it.
+
+\section{Explicit Extremal Trees for Every Order}
+
+For integer $t\ge 1$, take $t$ paths of length two attached to a common center. This subdivided star has $2t+1$ vertices. In any perfect code the center is absent: if it were selected then each middle vertex would be absent, forcing every degree-one leaf into the code; each middle vertex would then be dominated twice. With the center absent, exactly one of the $t$ middle vertices must be selected to dominate it; select that middle vertex and the leaves of all other arms, giving exactly $t$ choices.
+
+Join any finite collection of such modules by a tree on their center vertices, using these center-center edges as the only intermodule edges. All centers remain forced absent by the same local leaf argument. Consequently a perfect code is specified independently by choosing one middle vertex in each module. Its count is the product of their $t$ parameters.
+
+Define $Q_{0}=1$ and for $n\ge 1$ the integer dynamic program $Q_n=\max\big(\{0\}\cup\{t Q_{n-2t-1}:t\ge1,2t+1\le n\}\big)$. This is the maximum product over all representations $n=\sum (2t_{i}+1)$, with zero if none exist. Each positive $Q_{n}$ is attained by the simple module construction just described. The verifier checks $Q_{n}=M_{n}$ for every $n\le 54$ except 1,2,4. For $n\ge 55$, induction and the option $t=3$ give $Q_{n}\ge 3Q_{n-7}=3M_{n-7}=M_{n}$; the opposite inequality is already proved because $Q_{n}$ is attained by a tree. Thus for every $n\ge 3$ other than $n=4$,
+
+\[ M_n=\max\left\{\prod_i t_i:\sum_i(2t_i+1)=n,\ t_i\in\mathbb Z_{>0}\right\}. \]
+
+Singleton, edge, and four-vertex path attain the exceptional $M_{1}=1,\allowbreak M_{2}=2,\allowbreak M_{4}=1$. The construction generalizes Rosenfeld's known seven-vertex module to an exact extremal family with all residue classes and all finite exceptions. It provides a direct maximizing-tree search by integer product partitions and a linear-order explicit tree witness. It does not assert every maximizing tree must belong to that family. For all maximizers (if a complete structural list is desired), the unpruned triple recurrence can be equipped with backpointers recording every split and type, filtrating $r+c=M_{n}$; this is an exact combinatorial grammar, not a claim of a short classification.
+
+\section{Alternative Convention: Perfect Codes up to Automorphisms}
+
+Yue's ordinary generating functions count pairs (tree, selected subset) up to rooted or unrooted isomorphism, not every subset separately in a fixed tree. For example $K_{2}$ has two actual perfect codes but one unrooted isomorphism type of such code. The original description of a maximal tree in terms of its largest number of perfect dominating sets naturally also permits the literal actual-subset meaning treated in \S\S 4–5. To avoid ambiguity, here is an exact algorithm for the maximum under the orbit interpretation as well (we do not claim the same closed formula).
+
+For a rooted \emph{uncolored} type $T$ use vector $(r,\allowbreak b,\allowbreak c)$ now counting inequivalent selected subsets in the three states under root-fixing automorphisms. Group its child subtrees by identical rooted type, with multiplicity $m\ge 1$ and child vector $(r_{i},\allowbreak b_{i},\allowbreak c_{i})$. For that group the number of possibilities when all children are $B$ is $\binom{b_{i}+m-1}{m}$; when all are $C$ it is $u_{i}=\binom{c_{i}+m-1}{m}$; when precisely one is $R$ and all others $C$ it is $v_{i}=r_{i} \binom{c_{i}+m-2}{m-1}$. Use the convention a multiset of zero types of size zero has one possibility, and of positive size has zero. Thus the group update on current aggregate $(R,\allowbreak B,\allowbreak C)$ is
+
+\[ (R \binom{b_{i}+m-1}{m}, B u_{i}, C u_{i}+B v_{i}). \]
+
+There is no additional factor $m$ in $v_{i}$, because identical branches are interchangeable by the root stabilizer. Different types form independent groups. Consequently this recurrence computes the exact rooted orbit count $r+c$.
+
+For an unrooted tree with unique center vertex, root there, which accounts for all automorphisms. A rooted tree has its root as unique center if and only if its two largest branch heights measured from the root are equal (pad a missing second branch by height zero). If they differ by one, the root and its deepest-branch neighbor are the two centers. If they differ by at least two, moving towards the deepest branch strictly reduces eccentricity. The first two assertions follow because all paths within one branch have length at most twice its height minus two, while a path through the root between deepest two branches has length the sum of their heights. Handle singleton separately as both heights zero.
+
+For a bicentered tree, split the central edge into two rooted trees of equal heights. If the halves are nonisomorphic, no automorphism swaps them; the exact orbit count is $r_{1} b_{2}+b_{1} r_{2}+c_{1} c_{2}$. If isomorphic, a swap merges the two $R/B$ orientations and makes the $C/C$ choices an unordered pair, giving rb$+\binom{c+1}{2}$. Conversely joining two arbitrary rooted halves of equal heights produces a tree bicentered at the joining edge, by the same diameter argument. These formulas determine the orbit-count maximum by optimizing over rooted types with the appropriate center condition and equal-height pairs.
+
+One need not explicitly materialize all rooted trees to execute this algorithm. Keep a table of how many rooted types share order, height, top two branch heights and orbit vector, plus an optional representative recipe. When a previously computed group has $N$ distinct types with given order $k$, height $h$ and vector $v$, enumerate multiplicity-frequency profiles $z_{m}\ge 0$: $z_{m}$ of those types appear exactly $m\ge 1$ times, with $k \Sigma  m z_{m}\le$ remaining order and $\Sigma  z_{m}\le N$. The number of choices of such profile is $N!/[(N-\Sigma  z_{m})! \prod  z_{m}!]$. Apply the group update above $z_{m}$ times for each $m$, and update branch heights by the same number of branch instances. Distinct type labels within this group affect only this multinomial count, not resulting height or orbit vector. Across groups multiply and add counts at identical output states. The recurrence is well-founded by child size; table finite at each order, and grouping is exact. To find maximum over unique-center types take highest $r+c$ among states with equal top-two heights. For equal-height bicenter pairs, distinct types from one table class are possible if and only if its count is at least two; different classes automatically distinct. Also allow identical type twice to use the swapped formula. Backtracking gives witnesses, using actual rooted representatives or reconstructing as many distinct representatives as required. This is an exact arbitrary-order algorithm for both conventions; no polynomial bound or orbit-count closed form is claimed in this section.
+
+\section{Additional Labeled-Tree First Moment}
+
+For a uniform vertex-labeled tree on $[n],\allowbreak n\ge 2$, count pairs $(T,\allowbreak S)$ with $|S|=k$. Since the closed neighborhoods of $S$ partition vertices into $k$ vertex-disjoint stars, every nonselected vertex chooses a unique center in S. Let $t_{i}$ be the number assigned to center $i$; each $t_{i}\ge 1$ since $T$ is connected and $n\ge 2$. All forced star edges are included. Remaining tree edges connect two nonselected vertices from different star components. Contract each star to one vertex. The resulting graph is a tree on $k$ vertices, and each edge ij permits $t_{i} t_{j}$ choices of endpoints. The weighted Cayley formula (direct from Prüfer sequences) gives $(\prod _{i} t_{i})(\sum _{i} t_{i})^{k-2}$ choices, also for $k=1$ since the expression then equals 1. Summing over assignments of $n-k$ vertices, each factor $\prod  t_{i}$ can be interpreted as choosing one different representative leaf vertex per center and assigning the remaining $n-2k$ leaves freely. Consequently the number of pairs is exactly
+
+\[ \binom{n}{k} \cdot  (n-k)!/(n-2k)! \cdot  k^{n-2k} \cdot  (n-k)^{k-2} \]
+
+for $1\le k\le \lfloor \frac{n}{2}\rfloor$, zero otherwise. Dividing by $n^{n-2}$ and summing gives the expected number of actual perfect codes. Uniform logarithmic Stirling bounds give its exact exponential rate $\exp (\max  f(x))$ where $0<x\le \frac{1}{2}$ and
+
+\[ f(x)=(1-3x)\ln  x-(1-2x)\ln (1-2x)+x \ln (1-x)-x \]
+
+with 0ln$0=0$ and $f\to -\infty$ as $x\downarrow 0$. The approximation error in the logarithm is $O(\log  n)$ uniformly in $k$, and the maximum is attained in the interior, so a nearest-integer $k$ and the sum upper bound of at most $n$ terms prove the limit. Indeed
+
+\[ f'(x)=-3\ln  x+2\ln (1-2x)+\ln (1-x)+1/x-2-x/(1-x), \]
+
+\[ f''(x)=-3/x-4/(1-2x)-1/(1-x)-1/x^{2}-1/(1-x)^{2}<0. \]
+
+At $x=\frac{37}{100},\allowbreak f<-0.081$ and $f'$ lies in $(-0.059,-0.057)$, so the concavity tangent gives $\max  f\le -0.081+0.37\cdot 0.059<-0.059$. These elementary rational log bounds can be checked by the convergent series $\ln  z=2 \sum _{j\ge 0} ((z-1)/(z+1))^{2j+1}/(2j+1)$ with geometric remainder bound; see verifier. Thus even the expected number decays exponentially in the labeled-tree model. This is a supplementary count, not a new claim about the prior unlabeled isotype-average limit or ordinary $G(n,\allowbreak p)$.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.scirp.org/journal/paperinformation?paperid=80569}.
+\bibitem{ref2} \url{https://probxiv.com/problems/do-almost-all-trees-have-no-perfect-dominating-set}.
+\bibitem{ref3} \url{https://probxiv.com/problems/do-almost-all-trees-have-no-perfect-dominating-set-2}.
+\bibitem{ref4} \url{https://www.lirmm.fr/~mrosenfeld/SODA21-120.pdf}.
+\end{thebibliography}
+\end{document}

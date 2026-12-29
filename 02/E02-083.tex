@@ -1,0 +1,257 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Logarithmic Threshold for Warmth in Random Graphs}{A Logarithmic Threshold for Warmth in Random Graphs}
+\paperabstract{For each fixed \(d\ge2\), we locate the transition in the warmth of \(G(n,p)\) from \(d+1\) to \(d+2\) at \(np^d=(d-1)\log n\) to leading order. The logarithmic factor disproves the proposed transition at a constant multiple of \(n^{-1/d}\).}{graph warmth, random graph}
+
+\section{Introduction}
+
+In Conjecture 8.1, Fadnavis, Kahle and Martinez-Figueroa~\cite{ref1,ref2} proposed that for every fixed \(d\ge2\) the transition between warmth at most \(d+1\) and warmth at least \(d+2\) in \(G(n,p)\) occurs at \(p=C_dn^{-1/d}\) for some constant \(C_d\). We prove that a logarithmic factor is necessary.
+
+\begin{theorem}
+Fix an integer \(d\ge2\) and let \(\varepsilon>0\). For the warmth \(w\) of the binomial random graph the following assertions hold with high probability.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If \(p=n^{-1/d+o(1)}\) and \(np^d\le(d-1-\varepsilon)\log n\), then \(w(G(n,p))\le d+1\).
+\item If \(np^d\ge(d-1+\varepsilon)\log n\), then \(w(G(n,p))\ge d+2\).
+\end{enumerate}
+\end{theorem}
+
+Here and throughout, logarithms are natural and an event holds with high probability if its probability tends to one as \(n\to\infty\). The theorem and the power-law bounds of Fadnavis, Kahle and Martinez-Figueroa~\cite{ref4} imply that, for \(p=(c\log n/n)^{1/d}\) with fixed \(c>0\), the warmth is \(d+1\) when \(c<d-1\) and \(d+2\) when \(c>d-1\), with high probability. In particular, at \(p=Cn^{-1/d}\) the warmth is at most \(d+1\) for each fixed \(C>0\). This disproves Conjecture 8.1.
+
+We use the characterization of warmth by stable families. Below the threshold all singletons form such a family. Above it, a neighborhood expansion argument forces any stable family to contain a singleton. We show that a singleton in a stable family would then give a bounded collection of \(d\)-sets with few common neighbors. Counting the required edges and the distinct \(d\)-sets together excludes all such collections.
+
+\section{Stable Families}
+
+For a simple graph \(G\) with vertex set \(V\), put \(N(A)=\bigcup_{x\in A}N(x)\) for \(A\subseteq V\). A \(d\)-stable family is a nonempty family \(\mathcal F\) of nonempty proper subsets of \(V\) such that for every \(A\in\mathcal F\) there exist \(A_1,\ldots,A_d\in\mathcal F\), with repetitions allowed, satisfying
+\[
+ A=\bigcap_{i=1}^d N(A_i).
+\]
+A homomorphism from the rooted infinite \(d\)-branching tree to \(G\) is cold if there exists a vertex of \(G\) that cannot be the image of the root under any homomorphism agreeing with it on the vertices of depth \(k\), for every \(k\ge1\). The warmth is at least \(d+2\) if there is no such cold homomorphism. Indeed, a cold homomorphism on a tree of smaller branching number extends to one on the \(d\)-branching tree by repeating branches.
+
+We recall the criterion of Brightwell and Winkler, also stated as Theorem 2.4 in~\cite{ref3}. All random graphs considered below have no isolated vertices with high probability, since \(np\) grows at least as a positive power of \(n\).
+
+\begin{lemma}
+If \(G\) has no isolated vertices, then \(w(G)\le d+1\) if and only if \(G\) admits a \(d\)-stable family.
+\end{lemma}
+
+\begin{proof}
+Given a \(d\)-stable family, assign one of its sets \(A\) to the root and choose its image in \(A\). At a node with image in \(A\), use the displayed representation of \(A\) to assign each child a set \(A_i\) and choose its image in \(A_i\) adjacent to the image of the parent. This produces a homomorphism. Keeping the images at depth \(k\) fixed forces each image above that level to lie in its assigned set, by induction towards the root. Any vertex outside the root set witnesses coldness.
+
+Conversely, let \(\varphi\) be cold. For a node \(v\) let \(S_v(k)\) be the set of possible images of \(v\) in its descendant subtree when the images at distance \(k\) below it agree with \(\varphi\). These sets contain \(\varphi(v)\) and are increasing in \(k\), since an assignment agreeing at level \(k\) extends below that level by \(\varphi\). They stabilize to a set \(S_v\) by finiteness. Writing \(C(v)\) for the children of \(v\), independence of the choices in the child subtrees gives
+\[
+ S_v(k+1)=\bigcap_{u\in C(v)}N(S_u(k)),\qquad S_v=\bigcap_{u\in C(v)}N(S_u).
+\]
+The limit at the root is proper. Take the family of all proper limits. Since \(N(V)=V\), deleting any full child sets from a representation of a proper limit leaves at least one proper child set and does not change the intersection. Repeating one remaining factor to give \(d\) factors proves stability.
+\end{proof}
+
+\section{Singletons Below the Threshold}
+
+Take \(0<c<d-1\) and suppose \(np^d\le c\log n\). Choose \(\beta,\eta>0\) with \(c/d<\beta<1-1/d-\eta\). We prove the first assertion for the larger range \(p\ge n^{-1/d-\eta}\). Put \(r=\lfloor n^\beta\rfloor\) and \(T=\lceil K\log n\rceil\), where \(K\) is a large constant. Since \(np/(rT)\) grows at least as a positive power of \(n\), Chernoff's inequality and a union bound show that every vertex has at least \(rT\) neighbors with high probability.
+
+Fix \(v\) and expose its incident edges. If \(v\) has at least \(rT\) neighbors, choose deterministically \(T\) disjoint sets \(B_1,\ldots,B_T\) of \(r\) neighbors each, and put \(B=\bigcup_jB_j\). For each \(j\), let \(Z_j\) count the \(d\)-subsets of \(B_j\) having no common neighbor outside \(B\cup\{v\}\). For a single \(d\)-set this has probability
+\[
+ g=(1-p^d)^{n-1-|B|}\ge n^{-c+o(1)}.
+\]
+Hence \(\mathbb E Z_j=\binom rd g\ge n^{d\beta-c+o(1)}\to\infty\). For distinct \(d\)-sets meeting in \(h\) vertices, the joint probability is
+\[
+ (1-2p^d+p^{2d-h})^{n-1-|B|}.
+\]
+It equals \(g^2\) when \(h=0\). Otherwise \(h\le d-1\), so the ratio to \(g^2\) is at most \(\exp(O(np^{d+1}))=1+o(1)\). Summing over the pairs gives
+\[
+ \frac{\operatorname{Var}(Z_j)}{(\mathbb E Z_j)^2}
+ \le\frac1{\mathbb E Z_j}+o(1)=o(1).
+\]
+Thus each group has \(Z_j>0\) with probability \(1-o(1)\), uniformly over the conditioned neighborhood. The counts are independent, since the edges from different groups to \(V\setminus(B\cup\{v\})\) are disjoint sets of random variables. For large \(K\), Chernoff's inequality gives at least \(T/2\) successful groups except with probability at most \(n^{-3}\).
+
+From each successful group choose a counted \(d\)-set using only the exposed edges. Write these sets as \(S_1,\ldots,S_t\) and put \(W=\bigcup_iS_i\), so that \(t\ge T/2\) and \(|W|=dt\). The edges inside \(B\) are still independent with probability \(p\).
+
+Suppose each \(S_i\) has a common neighbor \(x_i\in B\setminus S_i\), and let exactly \(h\) of the \(x_i\) lie in \(W\). Those outside \(W\) require \(d(t-h)\) distinct edges to \(W\), even when some of the \(x_i\) coincide, since the \(S_i\) are disjoint. Those in \(W\) require \(dh\) incidences within \(W\), each unordered edge accounting for at most two. These two groups of edges are disjoint. Conditional on all observations so far, the probability that every \(S_i\) has such a neighbor is at most
+\[
+ \sum_{h=0}^t\binom th |B|^{t-h}|W|^h p^{d(t-h)+dh/2}
+ =\left(|B|p^d+|W|p^{d/2}\right)^t.
+\]
+The base is at most \(n^{\beta-1+o(1)}+n^{-1/2+o(1)}\), so this probability is \(\exp(-\Omega((\log n)^2))\). Taking a union bound over \(v\), we conclude that with high probability every vertex \(v\) is the unique common neighbor of some \(d\)-set. Thus all singletons form a \(d\)-stable family, proving the first assertion.
+
+\section{Excluding Stable Families Above the Threshold}
+
+We first assume \(c_0\log n\le np^d\le C\log n\) for fixed \(d-1<c_0<C\). All estimates in this section are uniform in this range.
+
+\subsection{A minimum member is a singleton}
+
+We claim that with high probability, simultaneously for every \(2\le k<n\) and all \(A_1,\ldots,A_d\) of size at least \(k\),
+\[
+ \left|\bigcap_{i=1}^d N(A_i)\right|>k. \tag{E}
+\]
+Since enlarging a set can only enlarge its neighborhood, it suffices to take \(|A_i|=k\). Choose \(\theta>0\) sufficiently small that
+\[
+ (1-\theta/2)^dc_0>d/2^{d-1},
+\]
+which is possible since \(c_0>d-1\ge d/2^{d-1}\).
+
+For \(k\le\theta/p\), count the vertices outside \(\bigcup_i A_i\) with a neighbor in every \(A_i\). At a fixed vertex these \(d\) events are increasing functions of independent edge indicators. By Harris's inequality their intersection has probability at least \((1-(1-p)^k)^d\), even if the sets overlap. For distinct outside vertices the relevant edges are disjoint. Thus the count \(Z\) is binomial, with mean
+\[
+ \mu\ge(n-dk)(1-(1-p)^k)^d
+ \ge(1-o(1))(1-\theta/2)^d c_0 k^d\log n.
+\]
+Here \(dk=o(n)\) and \(1-(1-p)^k\ge kp-\binom k2p^2\). By the choice of \(\theta\) and \(k\ge2\), there exists \(\gamma>0\) such that \(\mu\ge(d+\gamma)k\log n\). Chernoff's inequality gives
+\[
+ \Pr(Z\le k)\le\exp(-\mu+k+k\log(\mu/k))=\exp(-(1-o(1))\mu),
+\]
+uniformly since \(\mu/k\to\infty\). Summing over at most \(n^{dk}\) choices of the sets and then over \(k\ge2\) gives \(o(1)\).
+
+For \(\theta/p\le k\le K_0\log n/p\), where \(K_0=6(d+2)\), the same count has mean \(\Omega(n)\) and \(k=o(n)\). The failure probability is \(\exp(-\Omega(n))\), whereas \(dk\log n=O((\log n)^2/p)=o(n)\). The union bound again applies.
+
+For \(K_0\log n/p\le k<n\), a failure of (E) gives \(n-k\) vertices each missing all neighbors in some \(A_i\). At least \(b=\lceil(n-k)/d\rceil\) of them miss the same \(A_i\). Let \(B\) consist of \(b\) such vertices. Even when the two sets overlap there are at least \((kb-|A_i\cap B|)/2\ge kb/3\) possible edges between them, by deleting loops and counting each unordered pair at most twice. The probability that all are absent is at most \(\exp(-pkb/3)\). There are at most
+\[
+ \binom nk\binom nb\le n^{\min(k,n-k)+b}\le n^{(d+1)b}
+\]
+choices. Since \(pkb/3\ge2(d+2)b\log n\), summing over \(k\) gives \(o(1)\), proving (E).
+
+In a stable family let \(A\) be a member of minimum size \(k\). Every set occurring in a stable representation of \(A\) has size at least \(k\). Since \(A\) is proper, (E) forces \(k=1\).
+
+\subsection{Representations of small sets}
+
+The following estimate will be used twice. For a vertex set \(U\) write \(C(U)=\bigcap_{u\in U}N(u)\) for its common neighborhood.
+
+\begin{lemma}
+Fix \(v,e,q,M\) independently of \(n\). Prescribe \(e\) distinct edges and \(q\) distinct \(d\)-subsets \(U_1,\ldots,U_q\) on \(v\) labeled vertices. The expected number of injections of these vertices into \(G(n,p)\) for which all prescribed edges occur and each \(U_i\) has at most \(M\) common neighbors is at most
+\[
+ n^{v-e/d-c_0q+o(1)}.
+\]
+\end{lemma}
+
+\begin{proof}
+For a fixed injection, the edge requirements have probability \(p^e\). Independently, a vertex outside the image belongs to at least one common neighborhood with probability \(\pi=qp^d+O(p^{d+1})\), by the first two terms of inclusion-exclusion, since any two distinct \(d\)-sets have union of size at least \(d+1\). These events are independent over the outside vertices. If each set has at most \(M\) common neighbors then at most \(qM\) outside vertices belong to the union. Since \(np^{d+1}=o(1)\) and \(n\pi=O(\log n)\),
+\[
+ \Pr(\operatorname{Bin}(n-v,\pi)\le qM)
+ \le e^{-(n-v-qM)\pi}\sum_{i=0}^{qM}\frac{(n\pi)^i}{i!}
+ \le n^{-c_0q+o(1)}.
+\]
+Multiplying by \(p^e=n^{-e/d+o(1)}\) and by at most \(n^v\) injections proves the lemma.
+\end{proof}
+
+Choose an integer \(T\ge2\) with \((c_0-1)T>d-1\). With high probability every set of at most \(d-1\) vertices has more than \(T\) common neighbors. Indeed, the mean number outside the set is at least \((n-d)p^{d-1}=\Omega(n^{1/d}(\log n)^{(d-1)/d})\), and a Chernoff bound suffices for a union bound over all such sets.
+
+Suppose \(A=\bigcap_iN(A_i)\) with \(1\le|A|<T\) and each \(A_i\) nonempty. Then the \(A_i\) are pairwise disjoint. Otherwise, choosing the same vertex in two sets and any one vertex in each remaining set gives at most \(d-1\) distinct vertices whose common neighborhood is contained in \(A\), a contradiction. If some \(A_i\) has size at least \(T\), choose \(T\) vertices in it and a single vertex in each other set. This produces \(T\) distinct \(d\)-sets on \(T+d-1\) vertices, each having fewer than \(T\) common neighbors. Applying the lemma with \(e=0\) and \(q=T\) gives an expected count at most \(n^{T+d-1-c_0T+o(1)}=o(1)\).
+
+It follows that with high probability every such representation uses only sets of size less than \(T\). Since a stable family contains a singleton, its members of size less than \(T\) themselves form a nonempty stable family.
+
+\subsection{Excluding the remaining families}
+
+Suppose such a family exists, and let \(S\) be the union of its members. For each \(x\in S\) choose a member \(A\) containing \(x\) and a representation \(A=\bigcap_i N(A_i)\). Take a neighbor of \(x\) in each \(A_i\). The sets \(A_i\) are disjoint by the preceding argument, so these neighbors form a \(d\)-set \(U_x\) satisfying
+\[
+ U_x\subseteq S\cap N(x),\qquad C(U_x)\subseteq A,\qquad |C(U_x)|<T.
+\]
+On \(S\) draw the arcs \(x\to u\) for \(u\in U_x\). Choose a sink strongly connected component \(H\). Then \(U_x\subseteq H\) for each \(x\in H\). Every vertex in \(H\) occurs in at least one of the sets \(U_x\) for \(x\in H\), since \(H\) is strongly connected and \(|H|\ge d+1\).
+
+Choose an integer \(Q\) with \((c_0-d+1)Q>1\). Starting at a vertex of \(H\), process each discovered vertex \(x\) by recording \(U_x\) and the \(d\) edges from \(x\) to \(U_x\), adding its neighbors to the discovered vertices. Stop when \(Q\) distinct sets have been recorded or every discovered vertex has been processed. Let \(v,e,q\) denote the numbers of discovered vertices, distinct recorded edges and distinct recorded sets.
+
+A repeated set adds no vertex, so \(v\le1+dq\). The recorded edges connect all discovered vertices, giving \(e\ge v-1\). If \(q=Q\), then
+\[
+ v-e/d-c_0q\le 1+(d-1)Q-c_0Q<0.
+\]
+Otherwise every vertex of \(H\) has been processed by strong connectivity. Each occurs in a recorded set, giving \(v\le dq\), and the recorded graph has minimum degree at least \(d\). Consequently
+\[
+ v-e/d-c_0q\le v/2-c_0q\le(d/2-c_0)q<0.
+\]
+Passing to the sink component removes the possible extra initial vertex in the last bound, which is needed when \(d=2\).
+
+There are only finitely many choices up to relabeling for the graph and the sets recorded, since \(v\le1+dQ\). For each choice the lemma with \(M=T-1\) gives expected count \(o(1)\). Thus with high probability none occurs. This excludes every stable family in the stated range of \(p\).
+
+\subsection{Larger edge probabilities}
+
+Choose \(C>\max\{d+1,c_0\}\) and put \(p_0=(C\log n/n)^{1/d}\). At \(p_0\), every \(d\)-set has at least two common neighbors with high probability, since for each such set the failure probability is \(n^{-C+o(1)}\). Smaller sets have the same property by extension to a \(d\)-set. Property (E) also holds at \(p_0\).
+
+Both properties are increasing under the addition of edges. Coupling by independent uniform labels on the potential edges therefore gives both properties simultaneously for \(p\ge p_0\). The first would give at least two vertices in every stable representation obtained by choosing one point of each \(A_i\), whereas (E) forces a singleton member. This is impossible. Taking \(c_0=d-1+\varepsilon\) proves the second assertion of the theorem. This argument uses monotonicity only of the two auxiliary properties.
+
+\section{The Two Adjacent Values of Warmth}
+
+Let \(p=(c\log n/n)^{1/d}\) for fixed \(c>0\). Theorem 3.1 of Fadnavis, Kahle and Martinez-Figueroa~\cite{ref4} gives \(w\ge d+1\) with high probability since \(p=\Omega(n^{-1/d})\). For any fixed \(1/(d+1)<\alpha<1/d\) we have \(p=O(n^{-\alpha})\), so the same theorem gives \(w\le\lfloor1/\alpha+2\rfloor=d+2\) with high probability. Our theorem now gives \(w=d+1\) for \(c<d-1\) and \(w=d+2\) for \(c>d-1\). Thus the transition occurs at \(((d-1)\log n/n)^{1/d}\) to leading order.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/abs/1009.0792v3}{arXiv:1009.0792v3}.
+\bibitem{ref2} \href{https://arxiv.org/pdf/1009.0792\#page=15}{arXiv:1009.0792}.
+\bibitem{ref3} \href{https://arxiv.org/pdf/1009.0792\#page=3}{arXiv:1009.0792}.
+\bibitem{ref4} \href{https://arxiv.org/pdf/1009.0792\#page=4}{arXiv:1009.0792}.
+\end{thebibliography}
+\end{document}

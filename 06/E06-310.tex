@@ -1,0 +1,206 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Distance-Three Matchings in Trees}{Distance-Three Matchings in Trees}
+\paperabstract{We prove the extremal result at distance three and uniqueness from order six onward. A finite recurrence certificate also yields the best nonpath trees from order twelve.}{matching, extremal tree}
+
+\section{Introduction}
+
+The distance between two edges is the minimum distance between their endpoints. An \(r\)-matching is a set of edges at pairwise distance at least \(r\). In particular, a \(3\)-matching may have any cardinality, including zero. Kang, Kim, Kim and Law~\cite{ref1} asked in Problem 4.5 whether the path maximizes the number of \(r\)-matchings among trees of a given order for \(r\in\{3,4,5,7,9\}\). Rosenfeld~\cite{ref2} gave counterexamples for \(4,5,7,9\) and determined the exponential growth rate for \(r=3\). We settle the remaining case and obtain the second extremum.
+
+\begin{theorem}
+Let \(M_3(T)\) count the \(3\)-matchings of \(T\), and put \(f_0=f_1=1,\ f_2=2,\ f_3=3\) and \(f_n=f_{n-1}+f_{n-4}\) for \(n\ge4\). Then \(M_3(T)\le M_3(P_n)=f_n\) for every tree of order \(n\ge1\), with equality only for the path if \(n\ge6\). For \(n\le5\), all trees attain equality.
+\end{theorem}
+
+For \(n\ge12\), the maximum over nonpaths is
+
+\[
+g_n=9f_{n-9}+6f_{n-10}+4f_{n-11}+4f_{n-12}.
+\]
+
+It is attained by three paths of lengths \(4,4,n-9\) sharing one endpoint and otherwise disjoint. For \(n=4,\ldots,11\) the nonpath maxima are \(4,5,6,9,13,18,24,33\), respectively. We prove the general bounds by induction using finite dominance certificates.
+
+\section{Cumulative Four-State Rooted Vectors}
+
+For a rooted tree A, let $a_{t}$ count its 3-matchings in which the distance from the root to every endpoint of every selected edge is at least $t,\allowbreak t=0,\allowbreak 1,\allowbreak 2,\allowbreak 3$. The empty matching belongs to all four states. Write $a=(a_{0},\allowbreak a_{1},\allowbreak a_{2},\allowbreak a_{3})$. This is a nonnegative nonincreasing vector; $a_{0}$ is $M_{3}(A)$. The rooted singleton has vector (1,1,1,1).
+
+Take disjoint rooted trees $A,\allowbreak B$ with vectors $a,\allowbreak b$; add an edge joining their roots and root the resulting tree at the root of B. Denote its vector by $F(a,\allowbreak b)$ (note the orientation: $B$ keeps its root). The unique path between an endpoint within A and one within $B$ travels through their roots and the new edge. This gives the exact recurrence
+
+\[
+c_1=b_1a_1+b_2(a_0-a_1),\qquad
+F(a,b)=\big(c_1+(b_0-b_1)a_2+b_3a_3,\ c_1,\ b_2a_1,\ b_3a_2\big).
+\]
+
+The second coordinate counts choices not using the joining edge and with no selected edge incident to $B$'s root: if A has no selected edge incident to its root, $B$ may use state $b_{1}$; otherwise $B$ needs state $b_{2}$ so the nearest cross distance is at least $1+0+2=3$. For the first coordinate add choices where $B$'s root is incident to a selected edge of $B (A$ then needs state $a_{2}$), and choices where the joining edge itself is selected (each half requires state $t=3$). For coordinate $t=2,\allowbreak B$ needs state 2 and A state 1, and cross compatibility automatic; for $t=3$ the analogous states are 3 and 2. This counts disjoint cases and includes the empty matching.
+
+Crucially, $F$ is bilinear and \textbf{nondecreasing in each argument under componentwise comparison on the cone of nonnegative nonincreasing vectors}. For coordinate zero, two algebraically equal expressions are
+
+\[ b_2a_0+(b_1-b_2)a_1+(b_0-b_1)a_2+b_3a_3, \]
+
+\[ a_2b_0+(a_1-a_2)b_1+(a_0-a_1)b_2+a_3b_3. \]
+
+Each is nonnegative-coefficient linear in one argument for the other fixed in the cone. For coordinate one use $c_1=b_2a_0+(b_1-b_2)a_1$, or $c_1=a_1b_1+(a_0-a_1)b_2$, and for coordinates two and three use the products. Thus $F(a,\allowbreak b)\le F(a',\allowbreak b')$ whenever $a\le a',\allowbreak b\le b$' and all four arguments lie in the cone, by applying the two monotone comparisons successively. $F$ also maps the cone into itself: it suffices to consider the generating nonnegative rays (1,0,0,0), (1,1,0,0), (1,1,1,0), (1,1,1,1) in each argument, since these express every cone vector by differences and $F$ is bilinear; the formulas directly give nonnegative nonincreasing outputs for all such 16 pairs. Alternatively the inequalities follow by rearranging the recurrence. Our candidate sequences explicitly stay in the cone by addition, which is all needed below.
+
+Every nonsingleton rooted tree splits into two smaller rooted trees at an edge incident to its root. Therefore the exact Pareto frontier $D_{n}$ (componentwise maximal attainable cumulative vectors among all rooted trees of order $n$) satisfies
+
+\[ D_{1}=\{(1,\allowbreak 1,\allowbreak 1,\allowbreak 1)\} \]
+
+\[ D_n=\operatorname{Pareto}\left(\bigcup_{i=1}^{n-1}\{F(a,b):a\in D_i,\ b\in D_{n-i}\}\right). \]
+
+For an actual tree whose constituent vectors are not in their respective Pareto frontiers, each can be replaced by a dominating attainable vector of the same order; by monotonicity, this only increases the result. Every resulting product is attainable by joining actual rooted trees. This proves the recurrence exactly. It agrees with the usual path count recurrence at an endpoint: removing an end edge if not chosen leaves a path of order $n-1$, whereas choosing it excludes the first four vertices from any other chosen edge, leaving a path of order $n-4$ (with $f_{0}=1$). Thus $f_{n}$ indeed counts all path 3-matchings.
+
+\section{A Finite Inductive Envelope for All Orders}
+
+The attached verifier evaluates $D_{n}$ exactly for $n\le 60$, sorting each Pareto frontier in decreasing lexicographic order. At each of the four orders 31,32,33,34 its size is 21. Label these 21 vectors by their indices 0,...,20, denoting $p_{n,\allowbreak h}$. For $n\le 30$ use the entire actual frontier with its own finite index set. For larger $n\ge 35$ define exactly 21 candidate upper vectors by
+
+\[ p_{n,h}=p_{n-1,h}+p_{n-4,h}\qquad(0\le h\le20). \]
+
+Since these are sums of nonnegative nonincreasing vectors, all belong to the required cone. Attainability of these candidate vectors at orders beyond the finite checked range is unnecessary.
+
+The following is the finite certificate, generated afresh by the script, with full seed arrays printed in verification.log. Every comparison is entrywise on four integers.
+
+1. For $i,\allowbreak j\le 30$, every merge from their frontiers is dominated by an output candidate at $i+j$. This follows from the exact recurrence through 60 and the verified equality of the candidate list with $D_{n}$ for $31\le n\le 60$.
+
+2. For every fixed $i<31$, each $a\in D_{i}$, each fixed large index $h$, and each of the two argument orders of $F$, there is a \textbf{single output index $t$} such that
+
+\[ F(a,\allowbreak p_{j,\allowbreak h}) \le  p_{i+j,\allowbreak t} \]
+
+(or with $F$ arguments reversed) simultaneously for $j=31,\allowbreak 32,\allowbreak 33,\allowbreak 34$. We find $t$ by intersecting the sets of output indices that pass the four exact comparisons. All 14,574 such choices have nonempty intersection.
+
+3. For every fixed pair of large indices $h,\allowbreak k$, there is a \textbf{single output index $t$} such that
+
+\[ F(p_{i,\allowbreak h},\allowbreak p_{j,\allowbreak k}) \le  p_{i+j,\allowbreak t} \]
+
+simultaneously for the 16 pairs $i,\allowbreak j\in \{31,\allowbreak 32,\allowbreak 33,\allowbreak 34\}$. All 441 ordered index pairs have nonempty intersection. Output sequences for these checks are generated by the recurrence through $n=68$, not borrowed from an assumed exact frontier at those orders.
+
+4. For $n\le 34$ every candidate first coordinate is $\le f_{n}$; checked exactly.
+
+Here is why these finite checks suffice. Fix a choice of indices including the common $t$ in item 2. For $j\ge 35$, both $j-1,\allowbreak j-4\ge 31$. By bilinearity,
+
+\[ F(a, p_{j, h}) = F(a, p_{j-1, h}) + F(a, p_{j-4, h}) \]
+
+\[ \le  p_{i+j-1, t}+p_{i+j-4, t} = p_{i+j, t}. \]
+
+The last equality is valid since $i+j\ge 36$. This proves item 2 for every $j\ge 31$ by induction, in either direction, with the same $t$ independent of $j$. For item 3 fix $h,\allowbreak k$ and its common $t$; the same induction first extends $i$ to every $i\ge 31$ for each of the four seed $j$, then extends $j$ to every $j\ge 31$ for each fixed $i$. Both indices obey the recurrence at the reduced positions and output order is always $\ge 35$ when extending. No mixing of different output indices is allowed in either induction, which is precisely why the common-index property was checked.
+
+Now induct on $n$ for arbitrary rooted trees. The singleton is covered exactly. Split its first root-edge into smaller trees, replace their vectors by dominating candidates by induction, and apply monotonicity. Depending on whether the two sizes are small or large, item 1, the extended item 2 or the extended item 3 gives a candidate that dominates the joined vector. Hence all rooted tree vectors of every order are dominated by this envelope.
+
+For each of the 21 sequences, the coordinate-zero inequality $p_{n,\allowbreak h,\allowbreak 0}\le f_{n}$ propagates from the four seeds $n=31,\allowbreak \cdots ,\allowbreak 34$ because $f$ satisfies the same positive linear recurrence; earlier $n$ were checked directly. Thus $M_{3}(T)\le f_{n}$ for all trees of all finite orders. Equality in the maximum is achieved by the path. This proves the exact original $r=3$ assertion.
+
+\section{Typed Version: Exact Nonpath Competitor and Strict Uniqueness}
+
+We rerun the certificate with three shape classes:
+
+\entry{$E$: path rooted at an endpoint (singleton included);}
+
+\entry{I: path rooted at an internal vertex;}
+
+\entry{$N$: every nonpath, i.e., tree having a vertex of degree $\ge 3$.}
+
+The joined rooted tree belongs to a known output type determined solely by input types and the size of B. If both types $E$, the join is a path, and the root of $B$ stays an endpoint exactly when $B$ was a singleton; otherwise the root becomes internal. If one input is I, its root degree two increases to three; if one input is $N$, its branching vertex persists. Either way the output is N. Thus the exact within-type Pareto recursion consists of the same join products, taking maxima separately by output type. Replacement of a vector by a dominating vector in its own type preserves the output type. This condition is essential.
+
+The typed verifier independently generates the three frontiers through $n=60$. For $n=31,\allowbreak \cdots ,\allowbreak 34$ their sizes are respectively 1,5,31. Define typed candidate lists by the same recurrence $p_{n,\allowbreak h}=p_{n-1,\allowbreak h}+p_{n-4,\allowbreak h}$ separately for each type given its fixed index set. The finite closure checks exactly parallel \S 3, except the candidate witness $t$ is restricted to the required output type. The type is independent of large input sizes: an argument of size $\ge 31$ is never singleton; if one argument is small, its size and direction are fixed in the check. All 49,284 fixed-small/large ordered index choices pass the four common-index comparisons, and all 1369 two-large ordered index/type choices pass the 16 common-index comparisons. The small-small closures and positive vector cone are again verified through $n=60 /$ the finite generated table. Therefore the exact same bilinear extension and induction show that every tree vector is dominated by a candidate of its own type for all orders.
+
+The finite computation gives nonpath maxima $n4,\allowbreak \cdots ,\allowbreak 11$ as listed and checks that every $N$ candidate at $n=6,\allowbreak \cdots ,\allowbreak 34$ has first coordinate $<f_{n}$. Strict inequality for every larger $n$ follows from the positive recurrence and four seeds. Thus the path is unique for $n\ge 6$.
+
+For each $n=12,\allowbreak \cdots ,\allowbreak 34$, the largest $N$ candidate first coordinate equals
+
+\[ g_{n}=9f_{n-9}+6f_{n-10}+4f_{n-11}+4f_{n-12}. \]
+
+For $n\ge 35$ the $g_{n}$ sequence satisfies the same recurrence as all large candidate profiles, because every $f$ index in the recurrence is sufficiently large. Starting from $n31,\allowbreak \cdots ,\allowbreak 34$, each $N$ candidate first coordinate therefore remains $\le g_{n}$. This is an exact all-order nonpath upper bound.
+
+For attainment, take the spider with two arms of length 4 and a third length $l=n-9\ge 3$. The first two arms together with the center form $P_{9}$ rooted at its center, cumulative vector $b=(19,\allowbreak 15,\allowbreak 9,\allowbreak 4)$, directly from the join of two rooted $P_{4}$ onto a singleton. The third arm is a rooted $P_{l}$ at an endpoint, with $a=(f_{l},\allowbreak f_{l-1},\allowbreak f_{l-2},\allowbreak f_{l-3})$; deleting the initial $t$ path vertices is exactly the restriction that no selected edge endpoint is within distance $t$ of the root. The first coordinate $F(a,\allowbreak b)=9 f_{l}+6 f_{l-1}+4 f_{l-2}+4 f_{l-3}=g_{n}$, so the bound is attained. The finite values $n=4,\allowbreak \cdots ,\allowbreak 11$ are attained by the exact attainable Pareto vectors. This completes the stronger second-extremum theorem.
+
+\section{Verification of the Certificates}
+
+\entry{verify.py generates exact Pareto frontiers, prints all four 21-vector seeds, checks finite common-index dominance and path bounds, and independently generates every rooted unlabeled tree shape through order 11 (3047 shapes). For each small shape it calculates all vertex distances by BFS, tests all $2^{n-1}$ edge subsets for the 3-distance condition, and independently constructs the four cumulative counts. It compares actual Pareto vectors and maxima with the recurrence.}
+
+\entry{verify\_typed.py repeats the construction with the three structural types and independently checks each type against those same small rooted shapes. It additionally verifies all finite strict-gap, spider formula and second-extremum data.}
+
+\entry{Both scripts use only exact integers and Python standard library. The mathematical induction is independent of the particular discovered candidate values except for the finite checks. Replaying the finite certificates is enough; no computer enumeration of arbitrarily large $n$ is needed.}
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/1409.7795}{arXiv:1409.7795}.
+\bibitem{ref2} \url{https://www.lirmm.fr/~mrosenfeld/SODA21-120.pdf}.
+\end{thebibliography}
+\end{document}

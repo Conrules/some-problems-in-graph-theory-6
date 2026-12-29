@@ -1,0 +1,177 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Two Exact Coloring Spectra for Regular Tournaments}{Two Exact Coloring Spectra for Regular Tournaments}
+\paperabstract{We prove the regular tournament case of a conjecture of Neumann-Lara. For nontrivial regular tournaments the attainable pairs of dichromatic number and cyclic-triangle-free disconnection are \((2,2)\) and all \((r,s)\) with \(r\ge3\) and \(s\ge2\). Each pair occurs at infinitely many orders, with acyclic disconnection also equal to \(s\).}{regular tournament, coloring spectrum}
+
+\section{Introduction}
+
+Neumann-Lara~\cite{ref1} conjectured that for each \(r\ge s\ge2\) there are infinitely many regular tournaments with dichromatic number \(r\) and cyclic-triangle-free disconnection \(s\). Llano and Olsen~\cite{ref2} stated this formulation in Conjecture 1 and settled the case \((3,2)\). They subsequently disproved the corresponding statement for circulant tournaments~\cite{ref3}. We prove the conjecture for regular tournaments and determine the pairs with \(r<s\) as well.
+
+\textbf{Theorem.} Among regular tournaments of order greater than one, the possible pairs \((\operatorname{dc},\omega_3)\) and the possible pairs \((\operatorname{dc},\omega)\) form the same set
+
+\[
+\{(2,2)\}\cup\{(r,s):r\ge3,\ s\ge2\}.
+\]
+
+For each listed pair there are infinitely many orders for which a single regular tournament satisfies \(\operatorname{dc}=r\) and \(\omega=\omega_3=s\). The one-vertex tournament contributes the additional pair \((1,1)\).
+
+\section{Definitions and Standard Inputs}
+
+A tournament has exactly one directed arc between each pair of distinct vertices. It is regular if every vertex has the same outdegree, necessarily $(n-1)/2$, so $n$ is odd. dc$(T)$ is the minimum number of acyclic induced classes in a partition of $V(T)$. $\omega _{3}(T)$ is the largest number of nonempty classes in a partition having no rainbow directed triangle. $\omega (T)$ is the largest number of nonempty classes in a partition having no properly colored directed cycle (i.e., no directed cycle all of whose consecutive vertices have different colors). Always $\omega \le \omega _{3}$.
+
+The standard carousel $R_{m}$ on $2m+1$ vertices has arcs $i\to j$ if and only if $1\le j-i$ mod $(2m+1)\le m$. For $m\ge 1$, dc$(R_{m})=2$ and $\omega (R_{m})=\omega _{3}(R_{m})=2$, by Llano–Olsen2017 Propositions $5,\allowbreak 6(i)$. Its consecutive intervals of length $\le m+1$ are transitive. By Corollary 10 and Theorem 2 of that paper, for every $r\ge 2$ there are infinitely many circulant (hence regular) tournaments $U$ with dc$(U)=r$ and $\omega _{3}(U)=\omega (U)=2$. Each such family has unboundedly many orders because there are finitely many tournaments on any bounded number of vertices.
+
+\section{Unequal Cyclic Three-Block Composition}
+
+Given nonempty tournaments $X_{1},\allowbreak X_{2},\allowbreak X_{3}$, retain their internal arcs and add all arcs $X_{1}\to X_{2},\allowbreak X_{2}\to X_{3},\allowbreak X_{3}\to X_{1}$. Call the resulting tournament $C(X_{1},\allowbreak X_{2},\allowbreak X_{3})$. If the three are regular and have equal order $n$, this tournament is regular of order $3n$, since every vertex receives $n$ additional outgoing arcs.
+
+Write $p_{i}=$dc$(X_{i})$. Then
+
+\[
+\operatorname{dc}(C(X_1,X_2,X_3))=\max\{p_1,p_2,p_3,\lceil(p_1+p_2+p_3)/2\rceil\}.
+\]
+
+The lower bound follows because a monochromatic class meeting all three blocks contains a directed triangle, while each block needs $p_{i}$ colors. For the upper bound let $K$ be the displayed maximum. The three numbers $K-p_{i}$ are nonnegative, at most $K$, with sum at least K. Choose omission sets of these cardinalities in a $K$-color palette whose union covers the palette: first distribute the $K$ colors among three bins of these capacities, then enlarge each bin arbitrarily to its required size. In block $i$ use the complementary $p_{i}$ colors in an optimal coloring. Every global color meets at most two blocks and all interblock arcs between them go one way, so it is acyclic.
+
+For either disconnection parameter $\sigma \in \{\omega ,\allowbreak \omega _{3}\}$, separately,
+
+\[
+\sigma(C(X_1,X_2,X_3))=1+\max_i\sigma(X_i).
+\]
+
+\emph{Proof.} for $\omega$, color the two nonselected blocks with one common fresh color and the selected block (maximum $\omega (X_{i})$) optimally for $\omega$. Every directed cycle crossing blocks must pass from one to the next cyclically, including an arc between those two blocks, so such a cycle has consecutive vertices with the fresh color. Thus this is valid for $\omega$ and gives the lower bound. For $\omega _{3}$ the analogous coloring of the selected block optimally for $\omega _{3}$ works because any directed triangle crossing blocks meets each of the three, so two vertices receive the fresh color. Conversely let a $\sigma$-valid partition of the whole tournament have $>2$ colors (in particular no rainbow directed triangle), with nonempty color palettes $P_{1},\allowbreak P_{2},\allowbreak P_{3}$ on the blocks. A system of distinct representatives for these three palettes gives a rainbow directed triangle. Hall's theorem says that if the total palette has $\ge 3$ colors but no such representatives, then a pair of palettes has union of size $\le 1$, since each individual palette is nonempty. Those two blocks have the same single color. The remaining block uses $\le$ its own $\sigma$ colors, since we started with a valid $\sigma$-coloring of the whole tournament. This gives the upper bound separately for $\omega$ and $\omega _{3}$. Cases with $\le 2$ total colors obey the same upper bound automatically.
+
+Starting from an infinite tight regular family of dichromatic number $r-s+2\ge 2$, repeatedly take $C(U,\allowbreak U,\allowbreak R)$ with $R$ on exactly $|U|$ vertices. Then dc increases by one, and both $\omega _{3}$ and $\omega$ increase by one. After $s-2$ steps one obtains the requested $(r,\allowbreak s)$ for every $r\ge s\ge 2$, for infinitely many orders. This already proves the original conjecture's regular version by a short proof. Next we extend the spectrum to $r<s$.
+
+\section{\texorpdfstring{Sevenfold enlargement preserving $dc\ge 3$}{Sevenfold enlargement preserving dcge 3}}
+
+Let $O$ be any nontrivial regular tournament of odd order $n$ with dc$(O)=r\ge 3$; its two disconnections need not be equal. Build a tournament $T$ with three portions $L,\allowbreak O,\allowbreak R$:
+
+\entry{$L$ and $R$ are disjoint standard carousels, each of odd order $3n$. Their vertices in carousel cyclic order are grouped into three consecutive $n$-vertex subsets $L_{1},\allowbreak L_{2},\allowbreak L_{3}$ and $R_{1},\allowbreak R_{2},\allowbreak R_{3}$. Each group is transitive.}
+
+\entry{All arcs from $L$ to $O$, and from $O$ to $R$.}
+
+\entry{Between $L$ and $R,\allowbreak L_{i}\to R_{i}$ for each $i$, and $R_{j}\to L_{i}$ whenever $j\ne i$ (all arcs between groups as indicated).}
+
+\entry{Retain all arcs internally.}
+
+Then $T$ has order $7n$ and is regular: each $L$ vertex beats $(3n-1)/2$ inside $L,\allowbreak n$ in $O,\allowbreak n$ in $R$; each $R$ vertex beats $(3n-1)/2$ inside $R$ and $2n$ in $L$; each $O$ vertex beats $(n-1)/2$ inside $O$ and $3n$ in R. The three totals equal $(7n-1)/2$.
+
+\textbf{dc$(T)=r$.} The lower bound follows by the induced O. Label the $r$ colors of an optimal acyclic coloring of $O$ as $1,\allowbreak \cdots ,\allowbreak r$. Color all of $L_{i}$ and all of $R_{i}$ with color $i$ for $i=1,\allowbreak 2,\allowbreak 3$. A class $i\le 3$ is the union of transitive $L_{i}$, the transitive part of $O$ colored $i$, and transitive $R_{i}$, with every arc between these three portions pointing forward in that listed order. All other classes lie within O. Hence every class is acyclic, realizing $r$.
+
+\textbf{For either $\sigma \in \{\omega ,\allowbreak \omega _{3}\}$ separately, $\sigma (T)=\sigma (O)+1$.} For the lower bound for $\omega$ color $X=L\cup R$ with one common new color, and use an optimal $\omega$-coloring of O. Any directed cycle meeting both $O$ and $X$ has to leave $O$ to $R$ and return to $O$ from L. Its segment from $R$ to $L$ avoiding $O$ must use at least one $R\to L$ arc, whose endpoints both have the new color. Cycles entirely inside $X$ are monochromatic; cycles in $O$ satisfy its prior coloring. Thus this valid $\omega$-coloring uses $\omega (O)+1$ colors. For $\omega _{3}$, use an optimal $\omega _{3}$-coloring of $O$ and one fresh color on $X$: a mixed directed triangle has both of its $X$ vertices the same color, since one $X$ vertex alone would be either a source (in $L$) or a sink (in $R$). This gives $\omega _{3}(O)+1$.
+
+For the upper bound let any $\sigma$-valid partition of $T$ be given; it has no rainbow directed triangle in either case. Write P for its palette on O. Let $H$ be the undirected bipartite graph on $L,\allowbreak R$ with edges corresponding to the backward arcs $R_{j}\to L_{i} (j\ne i)$. Every vertex of $H$ has degree $2n$ on an opposite shore of size $3n$. Any two vertices on one shore share a neighbor $(2n+2n>3n)$, and all vertices have neighbors, so $H$ is connected. For an edge xy of $H$, and every $o\in O,\allowbreak x,\allowbreak y,\allowbreak o$ form a directed triangle. Therefore, if $x$ and $y$ have distinct colors, every color in P must belong to this pair.
+
+Consider three cases:
+
+$(a) |$P$|\ge 3$. Each $H$-edge must join vertices of the same color. By connectivity all $X$ is monochromatic. There are at most |P$|+1\le \sigma (O)+1$ colors since the restriction to $O$ is $\sigma$-valid.
+
+$(b) |$P$|=2$. An $H$-edge with differently colored endpoints must have exactly the two P-colors. If any $X$-vertex has a color outside P, every $H$-neighbor must have that same color, and propagation along $H$ makes all $X$ monochromatic. In this case the total is $\le 3$; otherwise all colors are in P, total $\le 2$.
+
+$(c) |$P$|=1$, say $P=\{a\}$. Each of $L$ and $R$ is a tight carousel; their palettes have size at most two each. Suppose total $\ge 4$. If a is absent from $X$, every $H$-edge must have equal-colored endpoints (both endpoints avoid a), so connectedness contradicts $\ge 4$ total. If a appears in $X$, there are exactly four colors on $X$, and the two palettes on $L$ and $R$ must be disjoint two-element sets. On the shore containing a, choose a vertex having its other color. This vertex has an $H$-neighbor on the opposite shore, whose color differs both from a and from its own, an invalid rainbow directed triangle with any $O$ vertex. Thus total $\le 3$.
+
+Since $\sigma (O)\ge 2$, all three cases give at most $\sigma (O)+1$. Together with the corresponding lower bound this proves equality for each parameter independently.
+
+This operation has no vertex-transitivity requirement; regularity of $O$ suffices. The orders multiply by exactly 7, so infinitely many input orders give infinitely many output orders.
+
+\section{Entire Pair Spectrum}
+
+For every $r\ge 3$, the $s=2$ pairs hold by the cited Cor.10/Theorem 2.
+
+For $s=3,\allowbreak r=3$, take the cyclic composition of three identical standard carousels (arbitrary odd order $\ge 3$). The three-block formula gives $dc=3$ and both disconnections$=3$.
+
+For $s=3,\allowbreak r\ge 4$, start with a tight regular tournament $U$ having $dc=r$ and take $C(U,\allowbreak R,\allowbreak R)$, with both $R$ carousels of the same order as U. The formula gives $dc=\max (r,\allowbreak \lceil (r+4)/2\rceil )=r$ and disconnections$=3$.
+
+For every $r\ge 3$ and $s\ge 4$, iterate the sevenfold enlargement $s-3$ times, preserving dc exactly $r$ and increasing both disconnections by exactly 1 per iteration. Alternatively start with the prior tight $r$-dichromatic family and directly apply the sevenfold operation $s-2$ times, since the sharpened palette proof works also for $s=2$. Every pair in the claimed infinite range therefore occurs for infinitely many distinct orders.
+
+For the remaining possibility $dc=2$, we prove a rigidity lemma that does not assume vertex transitivity. Suppose $T$ is regular of order $2m+1,\allowbreak m\ge 1$, and dc$(T)=2$. Any transitive set has at most $m+1$ vertices because its source has outdegree $m$. Thus any partition into two transitive sets has sizes $m+1$ and $m$. Write them as $A=\{a_{0},\allowbreak \cdots ,\allowbreak a_{m}\}$ and $B=\{b_{1},\allowbreak \cdots ,\allowbreak b_{m}\}$, each in its transitive order (earlier beats later). By regularity $a_{i}$ beats exactly $i$ vertices of $B$, and $b_{j}$ beats exactly $j$ vertices of A. Thus the A-to-$B$ incidence matrix has row sums $0,\allowbreak 1,\allowbreak \cdots ,\allowbreak m$ and column sums $m,\allowbreak m-1,\allowbreak \cdots ,\allowbreak 1$. This determines its entries uniquely: column1 must use every row except $a_{0}$, so $a_{1}$ is saturated. Inductively column $j$ must use exactly the $m+1-j$ unsaturated rows $a_{j},\allowbreak \cdots ,\allowbreak a_{m}$, and row $a_{j}$ now is saturated. Hence $a_{i}\to b_{j}$ if and only if $j\le i$. In the cyclic ordering $a_{0},\allowbreak \cdots ,\allowbreak a_{m},\allowbreak b_{1},\allowbreak \cdots ,\allowbreak b_{m}$, every vertex beats the next $m$ vertices—the standard carousel. Its disconnections are both 2, so no other pair with dc2 exists.
+
+Any nontrivial regular tournament has a directed cycle (an acyclic tournament is transitive, with unequal degrees for $n\ge 2$), and thus $dc\ge 2$. It also has $\omega \ge 2$: color exactly one vertex with a new color and every other vertex alike. Every directed cycle has length $\ge 3$ and has some consecutive pair in the large class. Thus no $s=1$ except the singleton. This completes the classification for each of the two disconnection parameters individually; we do not claim the joint spectrum for triples $(dc,\allowbreak \omega ,\allowbreak \omega _{3})$ where disconnections may differ.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/pii/S0012365X99901231}.
+\bibitem{ref2} \url{https://www.dmgt.uz.zgora.pl/publish/pdf.php?doi=1362#page=2}.
+\bibitem{ref3} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v24i4p5/pdf#page=2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,265 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Coupon Threshold for the VC Dimension of Dense Random Graphs}{A Coupon Threshold for the VC Dimension of Dense Random Graphs}
+\paperabstract{Optimizing the expected numbers of missing traces gives a sharp threshold for shattering in the binomial model at every fixed density. We treat two neighborhood conventions.}{VC dimension, random graph}
+
+\section{Introduction}
+
+A set \(D\) of vertices is shattered if every subset of \(D\) occurs as \(N(x)\cap D\) for some vertex \(x\). One can also take closed neighborhoods. Write \(\mathrm{VC}_n\) for the largest size of a shattered set in \(G(n,p)\). Anthony, Brightwell and Cooper studied fixed set sizes and sparse probabilities in 1995. McDonald, Sahay and Wyman~\cite{ref1} asked in Section 5.3 how the dimension behaves at fixed edge density. We answer their question for both neighborhood conventions. For a related result on random Cayley graphs see~\cite{ref2}.
+
+For \(0<p<1\), put \(a=\min(p,1-p)\), \(L=\log(1/a)\) and \(b=(1-a)/a\). A pattern with \(j\) occurrences of the more probable bit has probability \(P_j=a^db^j\). When \(p=1/2\) either bit may be designated. Given a Poisson number of independent witnesses with mean \(n\), the expected number of missing patterns on \(d\) points is
+
+\[
+\mu(n,d)=\sum_{j=0}^d\binom dj e^{-\lambda b^j},\qquad \lambda=na^d.
+\]
+
+We use only outside witnesses for the lower bound. For the upper bound, vertices of \(D\) itself can supply at most \(d\) extra patterns under either convention.
+
+\begin{theorem}
+Fix \(p\in(0,1)\) and a constant \(\varepsilon>0\). For \(p=1/2\) let \(d=(\log n-\log\log n)/\log 2+O(1)\), and otherwise let \(d=(\log n-\log\log\log n)/L+O(1)\). Then
+\[
+\begin{aligned}
+\mu(n,d)\le(1-\varepsilon)d\log n&\quad\Longrightarrow\quad\Pr(\mathrm{VC}_n\ge d)\to1,\\
+\mu(n,d)\ge(1+\varepsilon)d\log n&\quad\Longrightarrow\quad\Pr(\mathrm{VC}_n\ge d)\to0.
+\end{aligned}
+\]
+\end{theorem}
+
+We prove a more precise statement from which both implications follow. For a pattern \(\omega\in\{0,1\}^d\), denote its probability by \(P_\omega\). For \(u>0\) put
+\[
+ P(u)=\prod_\omega(1-e^{-uP_\omega}),\qquad
+ \Gamma(u,d)=-\log P(u).
+\]
+Thus \(P(u)\) is the probability of seeing every pattern in a Poisson number of independent draws of mean \(u\). In fact, the counts of the individual patterns are then independent Poisson variables of means \(uP_\omega\). All logarithms are natural.
+
+\begin{theorem}
+In either range of \(d\) in the preceding theorem, there is a constant \(C\), depending only on \(p\) and the bound on the \(O(1)\) term, such that
+\[
+\begin{aligned}
+ \Gamma(n,d)\le d\log n-Cd\log d&\quad\Longrightarrow\quad\Pr(\mathrm{VC}_n\ge d)\to1,\\
+ \Gamma(n,d)\ge d\log n+Cd\log d&\quad\Longrightarrow\quad\Pr(\mathrm{VC}_n\ge d)\to0.
+\end{aligned}
+\]
+\end{theorem}
+
+Indeed, \(\lambda=na^d\) tends to infinity. It has order \(\log n\) for \(p=1/2\) and order \(\log d\) otherwise. Since \(P_\omega\ge a^d\), the expansion of \(-\log(1-z)\) at zero gives
+\[
+ \Gamma(n,d)=\mu(n,d)(1+O(e^{-\lambda})).
+\]
+As \(\log d=o(\log n)\), the preceding theorem implies the two assertions involving \(\mu\).
+
+\section{Changing the number of draws}
+
+We first estimate the effect of changing the mean of the Poisson variable. Write \(x_\omega=uP_\omega\). Differentiating the product gives
+\[
+ \frac{d\log P(u)}{d\log u}=\sum_\omega\frac{x_\omega}{e^{x_\omega}-1}.
+\]
+In both ranges of \(d\), we have \(2^d\le a^{-d}=n/\lambda\le n\). For \(u\in[n/2,2n]\) the least \(x_\omega\) tends to infinity. The terms with \(x_\omega\le 4\log n\) sum to at most \(8\log n\sum_\omega e^{-x_\omega}\le8\log n\,\Gamma(u,d)\). For the other terms use \(x/(e^x-1)\le 2e^{-x/2}\) for large \(x\), giving total at most \(2/n\). It follows that
+\[
+ \left|\frac{d\log(1+\Gamma(u,d))}{d\log u}\right|=O(\log n).
+\]
+Consequently, uniformly for \(u/n=1+O((\log n)^{-5})\),
+\[
+ \Gamma(u,d)=\Gamma(n,d)+O\big((1+\Gamma(n,d))(\log n)^{-4}\big).
+\]
+In particular, if \(\Gamma(n,d)=O(d\log n)\), then \(P(u)=(1+o(1))P(n)\). The same conclusion holds when each mean \(nP_\omega\) is changed by a different relative error of order \(O((\log n)^{-5})\), since the resulting product lies between the two products with common extremal relative errors.
+
+We shall also use the following comparison for a fixed number of draws. For a success event preserved under further draws, let \(S(m)\) be its probability with \(m\) draws and \(S^*(u)\) its probability with a Poisson number of draws of mean \(u\). Then
+\[
+ S^*(m-m^{3/4})-e^{-c\sqrt m}\le S(m)
+ \le\frac{S^*(m+m^{3/4})}{1-e^{-c\sqrt m}}
+\]
+for all large \(m\) and some absolute \(c>0\). For the lower bound, the probability of more than \(m\) draws in the first experiment is at most \(e^{-c\sqrt m}\) by the Poisson tail bound. For the upper bound, the second experiment has at least \(m\) draws with probability at least \(1-e^{-c\sqrt m}\). Monotonicity gives both inequalities.
+
+\section{An upper bound allowing witnesses in the set}
+
+Fix a \(d\)-set \(D\). The \(n-d\) vertices outside \(D\) give independent patterns, since their edges to \(D\) are disjoint sets of independent trials. If \(D\) is shattered, at most \(d\) patterns are missing among these draws. This condition is preserved under further draws. By the comparison above it suffices to bound its probability in the Poisson experiment of mean \(u=n-d+(n-d)^{3/4}\), up to a factor \(1+o(1)\).
+
+Write \(z_\omega=e^{-uP_\omega}\) and \(\Gamma_u=\Gamma(u,d)\). The events that individual patterns are missing are independent, so the probability of at most \(d\) missing patterns equals
+\[
+ P(u)\sum_{\substack{J\subseteq\{0,1\}^d\\ |J|\le d}}
+ \prod_{\omega\in J}\frac{z_\omega}{1-z_\omega}.
+\]
+As \(\max_\omega z_\omega=o(1)\), we have \(W=\sum_\omega z_\omega/(1-z_\omega)\le2\sum_\omega z_\omega\le2\Gamma_u\). The sum over \(|J|=j\) is at most \(W^j/j!\), by expanding \(W^j\). Thus the probability is at most \(e^{-\Gamma_u}(d+1)(1+2\Gamma_u)^d\).
+
+Put \(\Gamma=\Gamma(n,d)\). For \(\Gamma\le2d\log n\), the estimate on changing the mean gives \(\Gamma_u=\Gamma+o(1)\), so the logarithm of the last bound is at most \(-\Gamma+O(d\log d)\). For \(\Gamma>2d\log n\) we have \(\Gamma_u=(1+o(1))\Gamma\) and \(d\log(1+2\Gamma_u)=o(\Gamma_u)\) uniformly, since \(\log(1+2x)/x\) decreases in \(x>0\). In either case the union bound over at most \(n^d\) candidates tends to zero if \(\Gamma\ge d\log n+Cd\log d\) and \(C\) is sufficiently large. Every subset of a shattered set is shattered, so this proves the upper bound.
+
+\section{A family of candidates with bounded intersections}
+
+Suppose now that \(\Gamma\le d\log n-Cd\log d\). Set
+\[
+ m=\left\lfloor\frac{n}{(\log n)^6}\right\rfloor,\quad
+ g=\left\lceil\frac{32\log\log n}{L}\right\rceil,\quad r_0=d-g.
+\]
+For large \(n\), \(0\le r_0<d\). Choose a set \(A\) of \(m\) vertices for the candidates and use only vertices in \(B=V\setminus A\) as witnesses. Put \(N=|B|\).
+
+Before exposing any edges, choose a family \(\mathcal F\) of \(d\)-subsets of \(A\) with pairwise intersections of size at most \(r_0\). Greedily select a set and discard it and all sets sharing at least \(r_0+1\) of its vertices. Each selection discards at most \(\binom d{r_0+1}\binom{m-r_0-1}{d-r_0-1}\) sets, by first choosing \(r_0+1\) shared vertices. Thus, with \((s)_j=s(s-1)\cdots(s-j+1)\),
+\[
+ |\mathcal F|\ge
+ \frac{(m)_{r_0+1}}{(d)_{r_0+1}\binom d{r_0+1}},
+ \qquad
+ \log|\mathcal F|\ge(r_0+1)(\log(m-d)-\log d)-d\log2.
+\]
+Since \(g=O(\log d)\), \(\log n=\Theta(d)\) and \(\log(m-d)=\log n-6\log\log n+o(1)\), this implies \(\log|\mathcal F|\ge d\log n-C'd\log d\) for some constant \(C'\).
+
+\subsection{Conditioning on the common vertices}
+
+Call a candidate successful if every pattern appears among its witnesses in \(B\). We claim, uniformly for distinct \(D,D'\in\mathcal F\), that
+\[
+ \Pr(D\text{ succeeds})=(1+o(1))P(n),\qquad
+ \Pr(D,D'\text{ both succeed})=(1+o(1))P(n)^2.
+\]
+The relative error is important here, since \(P(n)\) can be as small as \(e^{-O((\log n)^2)}\).
+
+Put \(r=|D\cap D'|\). Expose the edges from \(B\) to \(D\cap D'\). For each pattern \(\alpha\) on these \(r\) vertices, let \(M_\alpha\) count the witnesses having this pattern. If \(P_\alpha\) is its product probability, then
+\[
+ \mathbb E M_\alpha=NP_\alpha\ge Na^r
+ \ge (1-o(1))\lambda a^{-g}\ge(\log n)^{32}
+\]
+for large \(n\). By the Chernoff bound applied with relative error \((\log n)^{-6}\), and a union bound over at most \(2^d\le n\) classes, we have
+\[
+ M_\alpha=NP_\alpha(1+O((\log n)^{-6}))
+\]
+simultaneously, except with probability at most \(n\exp(-\Omega((\log n)^{20}))=o(P(n)^2)\).
+
+Condition on an exposure satisfying these estimates. The remaining edges for \(D\) and \(D'\) are disjoint sets of independent trials, so the two success events are conditionally independent. For either candidate, the classes indexed by \(\alpha\) also use disjoint sets of trials. In the class of size \(M_\alpha\), we must see every pattern \(\beta\) on the other \(d-r\) vertices. The two Poisson experiments in the fixed-draw comparison have probabilities
+\[
+ P_{\alpha,\pm}=\prod_\beta
+ \left(1-\exp\big(-(M_\alpha\pm M_\alpha^{3/4})P_\beta\big)\right).
+\]
+All the means in these products equal \(nP_\alpha P_\beta(1+O((\log n)^{-6}))\), since \(N/n=1-O((\log n)^{-6})\) and \(M_\alpha^{-1/4}=O((\log n)^{-8})\). The full patterns are exactly the pairs \((\alpha,\beta)\). Hence the estimate on changing the means gives
+\[
+ \prod_\alpha P_{\alpha,-}=(1+o(1))P(n),\qquad
+ \prod_\alpha P_{\alpha,+}=(1+o(1))P(n).
+\]
+Every individual factor \(P_{\alpha,-}\) is at least the corresponding full product. The additive error in its fixed-draw lower bound is at most \(\exp(-\Omega((\log n)^{16}))\). Dividing by the full product still gives \(o(1/n)\), since \(-\log P(n)=O((\log n)^2)\). The denominator in the fixed-draw upper bound also differs from one by \(o(1/n)\). Thus multiplication over at most \(n\) classes gives conditional success probability \((1+o(1))P(n)\), uniformly on the stated event. Conditional independence and the exceptional probability \(o(P(n)^2)\) prove the joint estimate. The same calculation with \(r=0\) has one class of size \(N\) and proves the single-candidate estimate.
+
+\subsection{The second moment}
+
+Let \(Z\) count the successful members of \(\mathcal F\). Taking \(C>C'+1\) gives
+\[
+ \log\mathbb E Z=\log|\mathcal F|-\Gamma+o(1)\ge(C-C')d\log d+o(1)\to\infty.
+\]
+By the joint estimate, \(\mathbb E Z^2\le\mathbb E Z+(1+o(1))(\mathbb E Z)^2\). Hence \(\Pr(Z>0)\ge(\mathbb E Z)^2/\mathbb E Z^2\to1\) by Cauchy--Schwarz. Since every successful set is shattered under both conventions, this proves the lower bound.
+
+\section{The threshold constants}
+
+For \(p=1/2\), \(\lambda=n2^{-d}\) and \(\mu=(n/\lambda)e^{-\lambda}\). If \(\lambda=\log n-3\log\log n+c\) for fixed \(c\), then \(\mu/(d\log n)\to(\log2)e^{-c}\). Thus the critical value of \(\lambda\) is
+\[
+ h_n=\log n-3\log\log n+\log\log2.
+\]
+For every fixed \(\varepsilon>0\), the probability of shattering a \(d\)-set tends to one if \(\lambda\ge h_n+\varepsilon\), and to zero if \(\lambda\le h_n-\varepsilon\). Here and below existence is over all \(d\)-sets. In fact, near \(h_n\), \(\Gamma=\mu+o(1)\) since \(\mu e^{-\lambda}=O((\log n)^5/n)\). At \(h_n\) the ratio \(\mu/(d\log n)\) differs from one by \(O(\log\log n/\log n)\), and \(d\log\mu/d\lambda=-1-1/\lambda\) when \(\mu=(n/\lambda)e^{-\lambda}\). Thus the quantitative criterion reduces the uncertainty in \(\lambda\) to \(O(\log\log n/\log n)\).
+
+For \(p\ne1/2\), put
+\[
+ C_b=\max_{j\ge3}\frac{j-2}{b^j},\qquad
+ J_b=\left\{j\ge3:\frac{j-2}{b^j}=C_b\right\}.
+\]
+Writing \(j=t+2\), the ratio of consecutive terms is \((t+1)/(bt)\). Hence \(t=\lceil1/(b-1)\rceil\) maximizes the expression, and the next integer is also a maximizer exactly when \(1/(b-1)\) is an integer. Let \(c_b\) be the unique real solution of
+\[
+ \sum_{j\in J_b}\frac{\exp(-c_b b^j)}{j!}=L.
+\]
+The left side is continuous and strictly decreasing from infinity to zero.
+
+For \(\lambda=C_b\log d+c\) with \(c\) fixed, the contribution to \(\mu/d^2\) from any fixed \(j\) is
+\[
+ d^{-2}\binom dj e^{-\lambda b^j}
+ =(1+o(1))d^{j-2-C_b b^j}\frac{e^{-c b^j}}{j!}.
+\]
+The exponent is negative except when \(j\in J_b\), where it vanishes. Choose \(J\) so large that \((C_b/2)b^j\ge j+4\) for \(j\ge J\). Since \(\lambda\ge(C_b/2)\log d\) eventually, the corresponding terms of \(\mu\) are each at most \(d^{-4}\). Thus \(\mu/d^2\to\sum_{j\in J_b}e^{-c b^j}/j!\), whereas \(d\log n/d^2\to L\). Monotonicity of the sum in \(\lambda\) for fixed \(d\) shows that existence holds with probability tending to one for \(\lambda\ge C_b\log d+c_b+\varepsilon\), and fails with probability tending to one for \(\lambda\le C_b\log d+c_b-\varepsilon\).
+
+In particular, with probability tending to one,
+\[
+ \mathrm{VC}_n=
+ \begin{cases}
+ (\log n-\log\log n)/\log2+O(1),&p=1/2,\\
+ (\log n-\log\log\log n)/L+O(1),&p\ne1/2.
+ \end{cases}
+\]
+Indeed, increasing \(d\) by one multiplies \(\lambda\) by \(a<1\), so integers at opposite ends of a sufficiently wide constant band have the required margins. More precisely, let \(x\) solve \(na^x=h_n\) in the balanced case and \(na^x=C_b\log x+c_b\) otherwise. The absolute derivative of the difference between the two sides near \(x\) has order \(\log n\) and \(\log\log n\), respectively. Unless \(x\) lies within \(O(1/\log n)\) or \(O(1/\log\log n)\), respectively, of an integer, these margins determine the integer cutoff. Within such a window only two adjacent values remain possible with probability tending to one.
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/2210.03789}{arXiv:2210.03789}.
+\bibitem{ref2} \href{https://doi.org/10.1002/rsa.70089}{doi:10.1002/rsa.70089}.
+\end{thebibliography}
+\end{document}

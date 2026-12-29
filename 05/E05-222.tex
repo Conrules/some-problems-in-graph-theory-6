@@ -1,0 +1,173 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Sequential Distance Preservation in Random Graphs}{Sequential Distance Preservation in Random Graphs}
+\paperabstract{Almost all connected graphs admit a deletion order preserving distances at every step. We also prove this for the uniform class of connected regular graphs with all degrees pooled.}{distance preservation, random graph}
+
+\section{Introduction}
+
+A graph \(G\) of order \(n\) is distance-preserving if for each \(1\le k\le n\) it contains an induced subgraph of order \(k\) preserving all distances between its vertices. It is sequentially distance-preserving if these subgraphs can be taken to be the prefixes of a single ordering.
+
+Nussbaum and Esfahanian~\cite{ref1,ref2} conjectured that almost all graphs are distance-preserving. Esfahanian, Nussbaum, Ross and Sagan~\cite{ref3,ref4} raised the corresponding conjecture for connected regular graphs. See also Smith et al.~\cite{ref5}. We prove both conjectures in the following stronger form.
+
+\textbf{Theorem.} Almost all connected graphs are sequentially distance-preserving. The same holds for connected regular graphs with all degrees combined. Both assertions hold in the uniform labeled and uniform unlabeled models.
+
+In the regular case the proof also works uniformly for \(\varepsilon n\le d\le(1-\varepsilon)n\), where \(\varepsilon>0\) is fixed. Some restriction is essential for a result at each individual degree. For instance, a connected 2-regular graph is a cycle and \(C_n\) is not distance-preserving for \(n\ge5\), since deleting one vertex increases the distance between its neighbors.
+
+\section{Deterministic Lemma and Independent-Edge Model}
+
+Suppose $n\ge 3$ and every triple of distinct vertices of $G$ has a common neighbor. Then for any chosen root $x$, the order listing $x$, then its neighbors in arbitrary order, then all remaining vertices in arbitrary order, witnesses sequential $d$p.
+
+Indeed the triple property implies every pair has a common neighbor, hence connectivity and diameter at most two. Any prefix through the first $|N[x]|$ entries contains root $x$ adjacent to all other vertices of the prefix. All subsequent prefixes contain $N[x]$; for a nonadjacent pair $u,\allowbreak v\ne x$ in a prefix, a common neighbor of $x,\allowbreak u,\allowbreak v$ belongs to $N[x]$ and is in the prefix. For $x$ and a nonneighbor $v$ in the prefix, choose any third vertex $w$ distinct from both (it need not be inside the prefix); a common neighbor of $x,\allowbreak v,\allowbreak w$ belongs to $N[x]$. Thus every prefix is induced, connected, and has diameter at most two (singletons trivial); all distances to adjacent vertices are one and to nonadjacent distinct vertices are two, exactly as in G. This proves the lemma. The triple property is sufficient, not necessary; we do not assert that sequential dp is monotone under edge addition.
+
+In $G(n,\allowbreak p)$, for a fixed triple, the probability that it has no common neighbor is ($1-p^{3})^{n-3}$ (all independent incident-edge bits at each exterior vertex). Hence the failure probability for the triple property is at most $\binom{n}{3}(1-p^{3})^{n-3}$. In particular if $np^{3}\gg \ln  n$ this tends to zero, and for fixed $p\in (0,\allowbreak 1)$ it is exponentially small. This proves the labeled version of the first conjecture ($p=\frac{1}{2}$, conditional connectivity automatic since the good event implies connectedness). It also yields an explicit deterministic polynomial procedure to output the whole nested chain on the high-probability event.
+
+For unlabeled graphs at $p=\frac{1}{2}$, Burnside gives the transfer: a permutation moving $r\ge 2$ vertices fixes at most $\binom{n-r}{2}+\frac{r}{2}$ unordered pairs (individually). It moves at least $r(n-2)/2$ pairs, and each nontrivial orbit reduces the free number of edge choices by at least half its length. Thus the relative nonidentity contribution in Burnside is at most $\sum _{r\ge 2} n^{r} 2^{-r(n-2)/4}=o(1)$. For any isomorphism-invariant property, its correction is bounded by the same sum. Therefore labeled probabilities transfer to uniform unlabeled graphs, also conditional connectedness. This proves the first conjecture in both models.
+
+\section{The Only Enumerative Input for Dense Regular Graphs}
+
+We use McKay, \emph{Subgraphs of dense random graphs with specified degrees}, Combinatorics, Probability and Computing 20 (2011), 413–433, Theorem 3 with forbidden-edge graph $X$ empty, primary~\cite{ref6} (p.4). It extends the McKay–Wormald 1990 dense enumeration. For a degree vector $e$ on $m$ vertices of even sum, mean $\bar e$ and $\rho=\bar e/(m-1)$ in a fixed compact subinterval of (0,1), and maximum deviation $O(\log  m)$, Theorem 3 gives
+
+\[ N(m, e)=(\sqrt{2}e^{(\frac{1}{4})}+o(1)) \exp (-M H(\rho )) \prod _{i=1}^{m} \binom{m-1}{e_{i}}, \]
+
+\[ M=\binom m2,\qquad H(\rho)=-\rho\log\rho-(1-\rho)\log(1-\rho). \]
+
+Indeed $R=\sum (e_i-\bar e)^{2}=O(m \log ^{2}m),\allowbreak A=\rho (1-\rho )/2$ bounded away from zero, so the factor $\exp (-R^{2}/(16 A^{2} m^{4})+O(m^{-b}))=1+o(1)$. The remaining hypotheses (deviation $O(m^{(\frac{1}{2}+\varepsilon )})$, density at least $1/(3 a \ln  m)$ from endpoints, no forbidden edges) hold uniformly. For an impossible residual degree vector the probability below is simply zero; the upper bound remains valid.
+
+Multiply this count by $p^{M\rho }(1-p)^{M(1-\rho )}$, the Bernoulli-$p$ probability of each graph of that degree vector. Writing $D(\rho ||p)$ for the nonnegative binary relative entropy,
+
+\[
+ \Pr\big(\deg G(m,p)=e\big)=(\sqrt2 e^{1/4}+o(1))\,e^{-M D(\rho\Vert p)}
+ \prod_{i=1}^m\Pr\big(\operatorname{Bin}(m-1,\rho)=e_i\big).
+\]
+The maximum binomial point mass is $(1+O(1/m))/\sqrt{2\pi (m-1)\rho (1-\rho )}$ uniformly on such compact density intervals, by Stirling at the mode (the mode differs from the mean by $O(1)$). Thus this probability is at most $C[2\pi (m-1)\rho (1-\rho )]^{-\frac{m}{2}}$. In particular if $d/(n-1)=p\in [\varepsilon ,\allowbreak 1-\varepsilon ]$ and nd is even, taking $m=n,\allowbreak e=(d,\allowbreak \ldots ,\allowbreak d)$, Stirling at the mean and the formula give
+
+\[ \Pr(R)=\Pr(G(n,p)\text{ is }d\text{-regular})=\Theta_\varepsilon\big([2\pi(n-1)p(1-p)]^{-n/2}\big). \]
+
+This includes the necessary parity; constants uniform in p.
+
+Now expose all edges incident with a fixed set $S$ of $r\le K \ln  n$ vertices, for fixed K. If some exposed degree of $S$ is not $d$, the regular conditioning fails. Otherwise on $m=n-r$ remaining vertices the required residual degree $e_{i}=d-a_{i}$, where $a_{i}$ is the count of incident edges to S. Thus $|e_{i}-p(m-1)|\le r$ and $|\rho -p|=O_{\varepsilon }(r/n)$. The remaining edge bits are independent $G(m,\allowbreak p)$. The preceding uniform estimates imply
+
+\[ \frac{\Pr(R\mid\text{the exposed edges})}{\Pr(R)}\le\exp(O_{\varepsilon,K}(1+r\log n)). \]
+
+Indeed the quotient of powers of $2\pi (m-1)\rho (1-\rho )$ and $2\pi (n-1)p(1-p)$ has log at most $(\frac{r}{2})\ln  n+O_{\varepsilon }(r+1)$, since the base ratio is $1+O_{\varepsilon }(r/n)$. This uniform estimate also covers inconsistent exposures (zero numerator). No independence of exposed edges under the conditional regular model is assumed.
+
+\section{Triple Property and Labeled Dense Regular Graphs}
+
+Conditional on $R$, the distribution of $G(n,\allowbreak p)$ is uniform labeled $d$-regular (all edge counts nd/2). For a particular triple, its common-neighbor event is determined by edges incident with that triple. Apply the conditional-probability quotient above for $r=3$:
+
+\[ \Pr(\text{no common neighbor}\mid R)\le n^{O_\varepsilon(1)}(1-p^3)^{n-3}\le\exp(-\Omega_\varepsilon(n)). \]
+
+The union over all triples still has probability $\exp (-\Omega _{\varepsilon }(n))$. By \S 2, almost all labeled dense regular graphs are sequentially $d$p. This proves connectivity as well. We next establish unlabeled transfer explicitly; merely asserting that almost all labeled graphs are asymmetric would not suffice.
+
+\section{Burnside for Dense Degree-Conditioned Model}
+
+For a permutation $\sigma$ of $n$ vertices moving $r\ge 2$, if it is an automorphism then its nontrivial orbits on unordered pairs must have constant edge indicators. For an orbit of length $\ell \ge 2$ under independent $G(n,\allowbreak p)$, probability $q^\ell+p^\ell\le (p^{2}+q^{2})^{\ell /2}$ (monotonicity of the $\ell _{p}$ norms, or expand $(1+t)^{\ell /2}\ge 1+t^{\ell /2}$ with $t\ge 0$). Put $\eta =-\ln (p^{2}+q^{2})>0$, lower bounded away from zero uniformly in compact densities.
+
+\textbf{Large $r$.} As in \S 2, at least $r(n-2)/2$ pair bits belong to nontrivial orbits. Thus unconditioned Pr($\sigma$ automorphism$)\le \exp (-\eta  r(n-2)/4$). Dividing by Pr$(R)=\exp (-O_{\varepsilon }(n \ln  n))$ gives conditioned upper bound $\exp (-\Omega _{\varepsilon }(r n))$ for $r\ge K \ln  n$ with $K$ sufficiently large depending only on $\varepsilon$.
+
+\textbf{Small $r$.} Now $r\le K \ln  n$, let $S$ be moved points, all others fixed. For each fixed outside vertex, its edges to $S$ must be constant on each cycle of $\sigma$ on S. The cycle lengths are $\ge 2$ and sum to $r$; independence of the $r(n-r)$ cross-edge bits gives probability $\le \exp (-\eta  r(n-r)/2)$. This invariant-cross-edge event is determined by edges incident with $S$, whether or not the other automorphism conditions hold. The quotient estimate of \S 3 gives
+
+\[ \Pr(\sigma\text{ is an automorphism}\mid R)\le\exp(-\eta r(n-r)/2+O_{\varepsilon,K}(1+r\log n)) \]
+
+\[ \le  \exp (-\Omega _{\varepsilon }(rn)). \]
+
+Combined, the conditional bounds yield uniformly $\sum _{\sigma \ne id}$Pr($\sigma$ automorphism $| R)\le \sum _{r\ge 2}n^{r} \exp (-c_{\varepsilon } r n)=o(1$). Equivalently the expected automorphism group cardinality in the labeled dense regular model is $1+o(1)$.
+
+Burnside applied to all $d$-regular graphs and to any isomorphism-invariant subclass shows that the relative unlabeled correction is $o(1)$, uniformly over these dense degrees. Therefore \S 4 transfers to uniform unlabeled regular graphs of each such $d$, including conditional connected versions.
+
+\section{All Regular Degrees Combined}
+
+Choose allowed $d$ closest to $(n-1)/2$ with nd even (distance $\le 2$). The labeled count at that $d$ is $\exp$ (binomial$(n,\allowbreak 2)$ ln $2-O(n \ln  n)$) by \S 3 and $p=\frac{1}{2}+O(1/n)$; almost all are connected by \S 4. Thus the connected unlabeled regular count is at least that lower bound divided by $n\ne \exp$ (binomial$(n,\allowbreak 2)$ ln $2-O(n \ln  n)$). For degrees with $d/(n-1)$ outside [1/4,3/4], every graph has edge count outside $[\frac{M}{4},\allowbreak 3M/4]$. All labeled graphs (not just regular) in those edge-count ranges number at most $2(M+1)\exp (M H(\frac{1}{4}))$ by the binomial entropy bound, exponentially smaller by an $\Omega (n^{2})$ exponent because $H(\frac14)<\log 2$. The same upper bound applies to unlabeled graphs. Hence in either model these degrees contribute negligible fraction, even after conditioning on connectivity.
+
+In the remaining middle band the uniform failure probability tends to zero by \S\S 4–5, so summing over degrees preserves this conclusion. Thus almost all connected regular graphs, over all degree choices as in Conjecture 1.1, are sequentially distance preserving. The proof uses a classical dense graph enumeration theorem rather than asserting a new counting result.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://cse.msu.edu/~esfahani/Publications/2013/Preliminary_Results_on_distance-Preserving_graphs.pdf}.
+\bibitem{ref2} \url{https://cse.msu.edu/~esfahani/Publications/2013/Clustering_social_networks_using_distance-Preserving%20Subgraphs_book_Chapter.pdf}.
+\bibitem{ref3} \href{https://arxiv.org/abs/1405.1713}{arXiv:1405.1713}.
+\bibitem{ref4} \url{https://users.math.msu.edu/users/bsagan/Papers/Old/crd.pdf}.
+\bibitem{ref5} \url{https://irep.ntu.ac.uk/id/eprint/53057/1/2378021_Smith.pdf}.
+\bibitem{ref6} \href{https://arxiv.org/pdf/1002.3018}{arXiv:1002.3018}.
+\end{thebibliography}
+\end{document}

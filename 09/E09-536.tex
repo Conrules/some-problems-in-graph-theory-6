@@ -1,0 +1,159 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Faster Weighted Coloring on Partial $k$-Trees}{Faster Weighted Coloring on Partial k-Trees}
+\paperabstract{Compact representations of color counts in a decomposition bag yield a smaller exponent in the dependence on the largest vertex weight.}{weighted coloring, partial k-tree}
+
+\section{Introduction}
+
+In a weighted coloring of a graph \(G\) each vertex \(v\) receives a set of \(w(v)\) distinct colors, and adjacent vertices receive disjoint sets. Let \(W=\max_v w(v)\). For partial \(k\)-trees, Ito, Nishizeki and Zhou~\cite{ref3} gave a decision algorithm for a palette of size \(c\) using \(O(n(c+1)^{2^{2k+3}})\) operations, and an optimization algorithm using \(O(nW^{2^{2k+3}}\log W)\) operations. Zhou and Nishizeki~\cite{ref1,ref2} asked whether these bounds could be improved for \(k\ge3\). We refine the counting of color patterns in a bag of a tree decomposition.
+
+\begin{theorem}
+Let \(G\) have order \(n\), treewidth at most a fixed integer \(k\) and positive integral weights at most \(W\). Put \(d=2^{k+1}-k-2\). Feasibility with \(c\) colors can be decided in \(O_k(n(c+1)^d)\) arithmetic operations. The minimum palette size can be computed in \(O_k(n(W+1)^d\log(W+1))\) operations. Given the stored tables, one can recover a coloring represented by a common partition into at most \(1+2^kn\) intervals using \(O_k(n^2)\) further operations, independently of \(W\).
+\end{theorem}
+
+For \(k=3\) the exponent decreases from 512 to 11. These bounds are pseudopolynomial in the binary encoding. Dense arrays indexed by the \(d\) free coordinates give the stated RAM bounds. Alternatively, sorted arrays of keys and binary search give deterministic polylogarithmic overhead, with \(O_k(\log n+\log(W+1))\) bits per index.
+
+\section{Nice Tree Decomposition}
+
+Use a rooted nice tree decomposition of width $k$: bags of size $\le k+1$, empty root and leaves, nodes introduce one vertex, forget one vertex, or join two identical bags. Standard conversion of any width-$k$ tree decomposition with $O(n)$ bags gives $O_{k}(n)$ nodes, preserving width. A width-$k$ decomposition can be found in linear time for fixed $k$, by the usual fixed-treewidth recognition algorithm, and the original paper already assumes such decomposition is given.
+
+For a node $t$ with bag $B_{t}$, let $V_{t}$ be the union of bags in its descendant subtree. The DP considers proper multicolorings of $G[V_{t}]$. Running intersection implies that at an introduce node the introduced vertex is absent from the child subtree; all its neighbors in that subtree are in the child bag. At a join, the two child-subtree vertex sets intersect exactly in their common bag and have no edges between their interiors. Both facts follow because each edge is covered by a bag and bags containing any particular vertex form a connected subtree.
+
+\section{Quotient by Color Permutation and Remove Redundant Coordinates}
+
+Fix the palette $[c]$. For a bag $B$ and a multicoloring on the current subtree, let $a_{S}$ be the number of palette labels assigned to exactly the vertices in subset $S$ of $B$ (possibly assigned to other vertices outside $B$). This includes $S=\varnothing$, i.e. colors unused on the bag. The signature determines the labeled bag palettes up to permutation of all $c$ labels. If two multicolorings have the same signature, choose a bijection separately within each corresponding color-membership cell to align their bag palettes exactly.
+
+The vector satisfies
+
+$\sum _{S\subseteq B} a_{S} = c$,
+
+$\sum _{S\ni v} a_{S} = w(v)$ for every $v\in B$,
+
+$a_{S}\ge 0$ integer,
+
+$a_{S}=0$ whenever $G[S]$ has an edge.
+
+Thus fixing coordinates for subsets $|S|\ge 2$ uniquely determines $a_{\{v\}}=w(v)-\sum _{S\ni v,|S|\ge 2}a_{S}$ and $a_{\varnothing} =c-\sum_{S\ne\varnothing}a_{S}$. Reject negative coordinates or edge violations. At a bag of size $b$, there are at most $2^{b}-b-1$ independent coordinates, each in $[0,\allowbreak c]$. This is at most $d$ for $b\le k+1$. Enumerating all candidates takes $O_{k}((c+1)^{d})$ time and space per bag; the original 2003 algorithm used counts on bags but enumerated much larger pair-count tables between different child bags. The nice decomposition avoids every such cross-product.
+
+Projection from $B$ to $B'\subseteq B$ is a simple linear map:
+
+$a'_{R} = \sum _{S\subseteq B:S\cap B'=R} a_{S}$.
+
+It costs $O_{k}(1)$ arithmetic operations and respects the required weight marginals.
+
+\section{Exact Recurrence in Table-Linear Time}
+
+The table stores exactly which locally admissible signatures are realizable by a multicoloring of $G[V_{t}]$.
+
+\entry{Empty leaf has the unique signature $a_{\varnothing} =c$, hence true.}
+
+\entry{Introduce $v$: the parent bag $B=B'\cup \{v\}$. Enumerate each locally admissible parent signature and look up its projection on $B'$ in the child table. Accept if and only if that is feasible. Necessity follows by restriction. For sufficiency, choose any actual sets for the parent bag respecting its signature (partition $[c]$ into cells of the required sizes). By the child feasibility, a coloring of $G[V_{child}]$ exists with the projected signature. Relabel its colors by a single permutation so that its palettes on $B'$ agree with the chosen bag palettes; assign $v$ its chosen palette. Any new conflict would involve a neighbor from the child subtree but such a neighbor belongs to $B'$, and conflicts are excluded by local admissibility.}
+
+\entry{Forget $v$: parent bag $B'$ subset child bag B. Iterate child feasible signatures and mark their projections. This is exact because $G[V_{t}]=G[V_{child}]$, with only distinguished boundary changing. Preserve one preimage for traceback.}
+
+\entry{Join: bags identical. Intersect the two child Boolean tables. Necessity is restriction. Sufficiency follows because their feasible signatures permit a global palette permutation of one child to align all shared vertex palettes; the interiors are disjoint and there are no cross edges. This takes table-linear time, rather than an enumeration of possible assignments of colors to pairs of cells.}
+
+At every node we enumerate or traverse at most $O_{k}((c+1)^{d})$ entries, with $O_{k}(1)$ work per operation on dense arrays. For smaller bags use their smaller dimension. Empty root is feasible if and only if the graph is. This establishes the decision bound.
+
+A graph of treewidth $k$ is $(k+1)$-colorable, e.g. by the usual degeneracy property. Giving each ordinary color class its own block of $W$ palette labels yields multicoloring with $\le (k+1)W$ colors. Feasibility monotone, so binary search for the minimum $c$ in $[0,(k+1)W]$ gives the stated optimum bound. This uses $O(\log (W+1))$ decision calls. We do not claim that this last algorithm is strongly polynomial in $n$ alone; it is an exponent improvement of the cited pseudopolynomial algorithm, exactly as requested.
+
+\section{Construct Actual Palettes Compactly}
+
+Trace the stored DP states from the empty root. At a join use the same actual palettes on both child bags. On an introduce node traversed downward, remove $v$ from the distinguished bag and use the projected signature. Actual prior assignments are retained globally. On a forget node traversed downward, add $v$ to the distinguished bag and retrieve a stored feasible child signature extending the current projected signature. Partition the palette by memberships on the old bag. In each old cell choose the required number of smallest labels, exactly the count of the extended cell including $v$; their union becomes the palette of $v$. This is possible because the extension projects onto the current signature. The child now has exactly its stored signature. Since the occurrences of every vertex form a connected subtree, every vertex is added exactly once in this downward traversal (the highest bag containing it is unique). At a join no vertex is assigned differently in two branches. All edges occur in at least one bag, so the eventual coloring is proper. All weight marginals are guaranteed by the selected signatures.
+
+Initially the whole palette is one consecutive interval. Maintain a global refinement of $[c]$ into intervals on which every assigned vertex has constant membership. At a downward forget node the old bag has $\le k$ vertices. Each of its $\le 2^{k}$ membership cells is a union of global intervals; taking its smallest required number of labels cuts at most one existing interval. Thus each new vertex introduces at most $2^{k}$ breakpoints. The final common partition has $\le 1+2^{k} n$ intervals; the palette of every vertex is a union of these intervals. For fixed $k$ one can maintain each vertex's palette as an explicit sorted list of $O_{k}(n)$ intervals. The current bag cells are computed by merging the interval endpoints for at most $k$ old palettes. Prefix choices for each cell and merging their union takes $O_{k}(n)$ arithmetic operations per new vertex. Other downward nodes only manipulate fixed-size signatures. Thus actual compact witness construction costs $O_{k}(n^{2})$ additional arithmetic and $O_{k}(n^{2} \log$ (nW$+1)$) output bits. It never constructs $c$ individual labels.
+
+If a literal list of all labels is desired, outputting it takes $\Theta (\sum  w(v))$ just for output; the compact form instead represents all of them exactly. This complements the original paper's interval-output suggestion.
+
+Halldórsson and Kortsarz~\cite{ref4} gave approximation schemes for preemptive makespan and exact algorithms for nonpreemptive makespan. Their exact enumeration for the preemptive sum objective keeps the actual sets of colors, so polynomial running time requires small weights. For lower bounds for uniform \(b\)-fold coloring and for bounds for ordinary coloring in terms of clique-width, see~\cite{ref5} and~\cite{ref6}, respectively.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1007/s00453-003-1060-3}{doi:10.1007/s00453-003-1060-3}.
+\bibitem{ref2} \url{https://www.ecei.tohoku.ac.jp/alg/nishizeki/sub/j/DVD/PDF_J/J155.pdf}.
+\bibitem{ref3} \url{https://www.ecei.tohoku.ac.jp/alg/nishizeki/sub/j/DVD/PDF_J/J144.pdf}.
+\bibitem{ref4} \url{https://www.sciencedirect.com/science/article/pii/S0196677401912106}.
+\bibitem{ref5} \href{https://arxiv.org/abs/1607.03432}{arXiv:1607.03432}.
+\bibitem{ref6} \href{https://arxiv.org/abs/1804.07975}{arXiv:1804.07975}.
+\end{thebibliography}
+\end{document}

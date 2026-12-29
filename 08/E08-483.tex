@@ -1,0 +1,151 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Finite Packing Coloring of the Square Lattice with Three Initial Twos}{A Finite Packing Coloring of the Square Lattice with Three Initial Twos}
+\paperabstract{A partition into residue classes gives a $49$-color packing for the sequence beginning with three twos and continuing with successive integers.}{packing coloring, square lattice}
+
+\section{Introduction}
+
+For a sequence \(S=(s_1,s_2,\ldots)\), an \(S\)-packing coloring assigns positive integers to the vertices so that two distinct vertices of color \(i\) have distance greater than \(s_i\). In the square lattice \(\mathbb Z^2\), adjacent vertices differ by one in a single coordinate, and the graph distance is the taxicab distance.
+
+Let \(S_r\) start with \(r\) copies of 2 followed by \(3,4,5,\ldots\). Goddard and Xu~\cite{ref1,ref2} proved that no finite palette suffices for \(S_2\) and that seven colors suffice for \(S_4\). Their Question 1 singles out \(S_3\), as does Problem $16(i)$ in the survey of Brešar, Ferme, Klavžar and Rall~\cite{ref3,ref4}.
+
+\begin{theorem}
+The square lattice admits an \(S_3\)-packing coloring with 49 colors. Consequently it admits an \(S_r\)-packing coloring with finitely many colors if and only if \(r\ge3\).
+\end{theorem}
+
+Indeed, adding initial copies of 2 can only weaken the distance restrictions at each index. We include the argument excluding \(S_2\) below.
+
+\section{Construction by Finite Recursive Coset Splitting}
+
+Define the injective integer linear map
+
+$F(u,\allowbreak v)=(u+2v,\allowbreak 2u-v)$, and its image Lambda$=F(Z^{2})$.
+
+The determinant is -5, so Lambda has index five in the original grid. Equivalently Lambda is the kernel of $(x,\allowbreak y) \to  2x-y$ mod 5. The five disjoint cosets are $(r,\allowbreak 0)+$Lambda for $r=0,\allowbreak 1,\allowbreak 2,\allowbreak 3,\allowbreak 4$. Every nonzero vector in Lambda has $L_{1}$ norm at least three: among the nonzero grid vectors of norm at most two, none satisfies the above congruence. Assign the three cosets $r=0,\allowbreak 1,\allowbreak 2$ to the three distinct threshold-2 colors. This colors exactly these cosets with no conflict.
+
+The two remaining cosets $r=3,\allowbreak 4$ will be colored with one color for each distance threshold $s=3,\allowbreak 4,\allowbreak \cdots ,\allowbreak 48$. Each of these two cosets is identified bijectively with a copy of domain $Z^{2}$ by $(u,\allowbreak v) \to  (r,\allowbreak 0)+F(u,\allowbreak v)$. In domain coordinates, define a lattice by a Hermite normal form triple
+
+$L(a,\allowbreak b,\allowbreak d) = Z(a,\allowbreak 0)+Z(b,\allowbreak d)$, with $a,\allowbreak d>0$ and $0\le b<a$.
+
+The initial domain lattice is $L(1,\allowbreak 0,\allowbreak 1) = Z^{2}$. Its index in domain $Z^{2}$ is ad. An element $(u,\allowbreak v)$ belongs to $L(a,\allowbreak b,\allowbreak d)$ if and only if $d$ divides $v$ and a divides $u-b(v/d)$. A sublattice $H=L(A,\allowbreak B,\allowbreak D)$ is contained in $L=L(a,\allowbreak b,\allowbreak d)$ if and only if a divides $A,\allowbreak d$ divides $D$, and a divides $B-b(D/d)$. This follows by checking the two generators of $H$ using the membership criterion. The relative index is $q=$AD$/(ad),$ a positive integer.
+
+Each plan row $(s,\allowbreak a,\allowbreak b,\allowbreak d,\allowbreak A,\allowbreak B,\allowbreak D)$ in plan.csv performs the following operation. Select one currently uncolored coset of $L$ (the checker chooses the first in the deterministic queue; any would do). Partition it into its $q$ distinct cosets of H. Give one of those $q$ cosets the single new color with threshold $s$; keep the other $q-1$ as uncolored cosets of H. The two initial roots are separate and cannot intersect. For explicit representatives for $L/H$, take
+
+$(a x+b y,\allowbreak d y),\allowbreak 0\le x<A/a,\allowbreak 0\le y<D/d$.
+
+These are pairwise inequivalent modulo $H$: comparison of second coordinates first forces equal $y$, and comparison of first coordinates then forces equal $x$. Their number equals $q$, so they are a full representative set. For a translated coset, simply add its translation to each representative. Thus the operation preserves disjointness and partitions the selected coset completely, including when $q=1$.
+
+We verify 46 successive plan rows (each threshold from 3 to 48 exactly once). Each selected parent coset exists in the current uncolored family. All sublattice containments and relative indices pass. After the last row the family of uncolored cosets is empty. Therefore the construction is a true partition of $Z^{2}$ into three whole Lambda cosets and 46 smaller cosets (one each for thresholds 3 through 48). No finite-boundary or periodic-seam assumption is needed: these are infinite cosets of exact sublattices.
+
+\subsection{Distance Validity of Every Assigned Coset}
+
+Two distinct vertices in a newly colored coset differ by $F(u,\allowbreak v)$ with $(u,\allowbreak v)$ a nonzero vector of its $H=L(A,\allowbreak B,\allowbreak D)$. Its original-grid distance is
+
+$|u+2v|+|2u-v|$.
+
+Every row has been independently verified to give distance strictly greater than $s$ for every such nonzero vector. The verification is finite and exhaustive: if $F(u,\allowbreak v)=(x,\allowbreak y)$ has $|x|+|y|\le s$ then $u=(x+2y)/5$ and $v=(2x-y)/5$, so $|u|,|v|\le \lfloor 2s/5\rfloor$. Thus it is enough to inspect that bounded square of domain integer vectors, checking lattice membership for each. The Python verifier does this exactly; the JS verifier instead enumerates all original-grid vectors in the diamond of radius $s$ and inverts $F$, independently checking $H$ membership. Every row passes. Distinct assigned cosets belong to distinct colors, so no cross-coset distance restriction is required. The 46 assigned colors and the 3 initial colors total 49; all thresholds required are the first 49 terms of $S$.
+
+This is a finite explicit constructive certificate, not an incomplete bounded search for a periodic pattern. The heuristic choice of a split plan is not part of the proof. The provided plan and its exact checks suffice.
+
+\subsection{Independent Whole-The Partition}
+
+The Python program also constructs concrete representative coordinates for every leaf coset, records them in leaves.csv, and verifies pairwise disjointness by the two-variable congruence test below. For two leaves within the same initial Lambda coset, their domain cosets $(u,\allowbreak v)+L(a,\allowbreak b,\allowbreak d)$ and $(U,\allowbreak V)+L(A,\allowbreak B,\allowbreak D)$ meet if and only if the congruences for the second coordinate $y$ are solvable and the resulting congruences for $x$ are solvable for some allowed $y$. Solve $y=v$ mod $d$ and $y=V$ mod $D$ by standard integer CRT; if possible write $y=y_{0}+\operatorname{lcm}(d,\allowbreak D)*t$. The first-coordinate requirements then become $x=u+b(y-v)/d$ mod a and $x=U+B(y-V)/D$ mod A. They are simultaneously solvable if and only if their difference, a linear integer expression $c+e t$, can vanish modulo $\gcd (a,\allowbreak A)$. This is equivalent to $\gcd (e,\allowbreak \gcd (a,\allowbreak A))$ dividing $c$. All 1035 distinct leaf pairs pass the nonintersection test. The sum of exact relative densities $1/(ad)$ of leaves in each of the two roots is one. Since a finite family of lattice cosets has a common finite-index period lattice, disjointness and density one also imply exact coverage. This supplies an independent check of the constructive partition invariant.
+
+\section{Threshold Number of Leading Copies of 2}
+
+For $r=3$, the construction proves finiteness. More leading $2's$ only weaken the requirements (extra low-threshold color labels can be skipped), so $S_{r}$ is finite for every $r\ge 3$.
+
+For completeness, here is a short proof of the earlier impossibility result for $r\le 2$. A set with pairwise distances greater than $s$ has upper asymptotic density at most the reciprocal of the size of any finite set of diameter $\le s$. Indeed, in each translate of that set there is at most one member of the packing; double-count translates in a large square, then let its size grow. For even $s=2h$, use a diamond (taxicab ball) of radius $h$, of size $2h^{2}+2h+1$. For odd $s=2h+1$, use the union of two diamonds of radius $h$ around adjacent vertices, of size $2(h+1)^{2}$ and diameter at most $2h+1$. In both cases the upper density bound is at most $2/(s+1)^{2}$. For $s=2$ the sharper bound is 1/5. Thus with two initial $2's$ even the sum of upper bounds for all colors in any finite palette is at most
+
+$\frac{2}{5} + \sum _{s=3}^{i}$nfty $2/(s+1)^{2} < \frac{2}{5} + 2(\frac{1}{16}+\frac{1}{25}+\frac{1}{36}+\frac{1}{6}) < 1$.
+
+The strict tail estimate follows from integral comparison for $n\ge 7$. The contradiction applies to any finite $S_{r}$-palette when $r\le 2$. The original explicit finiteness subquestion is thereby closed, and the repeated-leading-2 family also has its exact finiteness threshold. The minimum number of colors for the $r=3$ sequence is not established here.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.dam.2013.09.016}{doi:10.1016/j.dam.2013.09.016}.
+\bibitem{ref2} \url{https://people.computing.clemson.edu/~goddard/papers/latticeColorings/latticesFinal.pdf}.
+\bibitem{ref3} \url{https://bibliotekanauki.pl/articles/31804166.pdf#page=43}.
+\bibitem{ref4} \url{https://users.fmf.uni-lj.si/klavzar/preprints/DMGT-2320.pdf}.
+\end{thebibliography}
+\end{document}

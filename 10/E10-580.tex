@@ -1,0 +1,108 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Nonrepetitive Coloring Game on Shallow Trees}{The Nonrepetitive Coloring Game on Shallow Trees}
+\paperabstract{For every integer \(k\ge2\), we construct a tree of diameter four whose nonrepetitive chromatic number is three and whose game nonrepetitive chromatic number exceeds \(k\). This answers two questions of Grytczuk. We also determine the behavior for smaller diameters.}{nonrepetitive coloring, coloring game, tree}
+
+\section{The Two Parameters}
+
+In {Game nonrepetitive coloring}~\cite{ref1}, REGS 2011, J. Grytczuk asks whether the game parameter is bounded in terms of its static analogue and whether planar graphs admit a uniform bound. A repetition is a simple path whose color sequence is two consecutive copies of the same nonempty word. Alice moves first. Players alternately color an uncolored vertex without creating a fully colored repetition. Alice wins if all vertices receive colors. Write \(\pi_g\) for the smallest winning palette and \(\pi\) for the ordinary nonrepetitive chromatic number.
+
+\begin{theorem}
+Subdivide each edge of a star with \(m\ge2k-1\) leaves once, where \(k\ge2\). The resulting tree \(T\) satisfies \(\pi(T)=3\) and \(\pi_g(T)>k\).
+\end{theorem}
+
+Write the branches \(r,u_i,v_i\) from the common center. Coloring by distance from \(r\) works, since the only four-vertex paths up to reversal have colors \(2,1,0,1\) and no path has six vertices. Two colors force alternation on four vertices.
+
+Fix any palette of size \(2\le t\le k\). If Alice has not colored the center, Bob does so, avoiding the only possible colored neighbor. Write \(a\) for the center color. Whenever the center is colored Bob chooses an untouched branch and colors its leaf \(a\). The uncolored intermediate vertex makes this legal. In any completion the intermediate vertex on such a branch needs a color different from \(a\) and from every other intermediate color. Otherwise \(v_i,u_i,r,u_j\) is a repetition.
+
+Before Bob's \(j\)-th leaf move at most \(j+1\) Alice moves and \(j-1\) earlier leaf moves have touched branches. For \(j\le t-1\) this covers at most \(2t-2<m\) branches. Thus Bob can reserve all \(t-1\) noncentral colors for separate branches while at least one further intermediate vertex still needs a color. Completion is impossible. This proves the claim for every smaller palette as well.
+
+\section{The Diameter Boundary}
+
+Stars have equal parameters, since Alice can color the center first. On a double star of diameter three, Alice colors one center and, if necessary, the other on her second turn. Three colors suffice since at most one leaf has then received a color. Once the centers have different colors the third color is always safe at any remaining leaf, regardless of Bob's legal choices. A four-vertex path forces three colors. This makes diameter four the first unbounded case for trees. The examples even have path decompositions with bags \(\{r,u_i,v_i\}\).
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.dwest.web.illinois.edu/regs/gamenrep.html}.
+\end{thebibliography}
+\end{document}

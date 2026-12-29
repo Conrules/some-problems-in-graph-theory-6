@@ -1,0 +1,144 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Planar Triangulation without an Outerplanar and Linear-Forest Partition}{A Planar Triangulation without an Outerplanar and Linear-Forest Partition}
+\paperabstract{We construct a planar triangulation on 124 vertices whose vertex set cannot be partitioned into an outerplanar graph and a linear forest. The proof uses four local restrictions on the two induced subgraphs.}{planar triangulation, edge partition, linear forest}
+
+\section{Introduction}
+
+Goddard~\cite{ref1} attributes to Cowen, Cowen and Woodall, J. Graph Theory 10 (1986), 187--195, the conjecture that the vertex set of every planar graph can be partitioned into two sets inducing an outerplanar graph and a linear forest. We disprove this conjecture.
+
+\begin{theorem}
+There is a planar triangulation on 124 vertices with no partition \(A,B\) such that \(G[A]\) contains no \(K_4\), the ends of each edge of \(G[A]\) have at most two common neighbors in \(A\), and \(G[B]\) is triangle-free with maximum degree at most two.
+\end{theorem}
+
+An outerplanar graph contains neither \(K_4\) nor \(K_{2,3}\) as a subgraph, so it satisfies the two conditions on \(G[A]\). A linear forest satisfies both conditions on \(G[B]\). Moreover, restricting such a partition to an induced subgraph preserves these conditions. Adding pendant vertices to the triangulation therefore gives counterexamples of every order at least 124.
+
+\section{Construction}
+
+For any triangle abc bounding a triangular face define a depth-$j$ disk $D_{j}$: $D_{0}$ is just abc, and $D_{j}$ is formed by inserting one center $x$ adjacent to $a,\allowbreak b,\allowbreak c$ and recursively placing $D_{j-1}$ inside each of the three faces abx, acx, bcx. The interior vertices of distinct subdisks are disjoint. Starting with a single triangle and using $D_{5}$ inside it gives $3+1+3+9+27+81=124$ vertices and $3(124)-6=366$ edges. Each insertion creates a simple triangulation, so planarity is immediate.
+
+\section{Elementary Proof}
+
+Assume the desired partition and write A for the outerplanar class, $B$ for the linear-forest class.
+
+Only these four necessary conditions are used:
+
+\entry{No all-A $K_{4}$.}
+
+\entry{An AA edge has at most two common A neighbors: otherwise it lies in a $K_{2},\allowbreak 3$ subgraph (not necessarily induced), which an outerplanar graph cannot contain.}
+
+\entry{No all-$B$ triangle.}
+
+\entry{Each $B$ vertex has at most two $B$ neighbors.}
+
+For a disk with a fixed boundary, an \textbf{extra} neighbor means a new neighbor strictly inside the disk, not one of its three boundary vertices. A common A neighbor on an AA boundary edge is similarly extra if in the interior.
+
+\subsection{Lemma 1 (the Shallow Disks)}
+
+(a) An AAB boundary of a depth-1 (or greater) disk must acquire either an extra common A neighbor on its AA edge or an extra $B$ neighbor on its $B$ vertex: its center has one of the two colors.
+
+(b) An AAA boundary of a depth-2 disk must acquire an extra common A neighbor on at least one of its three boundary edges. Its center $x$ must be $B$ (otherwise all-A $K_{4}$). Each child is AAB. If none acquires an extra common A neighbor on its old AA edge, part $(a)$ gives three distinct $B$ neighbors of $x$, violating the degree bound.
+
+(c) An AAB boundary of a depth-3 disk with no extra $B$ neighbor of the $B$ boundary vertex $c$ acquires at least two extra A common neighbors on its AA edge ab. Its center $x$ must be A. The children acx and bcx are AAB, and $(a)$ gives at least one extra common A neighbor on each of ax and bx because no extra $B$-neighbor of $c$ is allowed. These two edges now each have two common A neighbors (one is the third vertex of abx), so neither can acquire another. The child abx has all-A boundary and depth 2; by $(b)$ it acquires an extra common A neighbor on some boundary edge, necessarily ab. This vertex and $x$ are distinct interior common A neighbors of ab.
+
+\subsection{Lemma 2 (Depth Four)}
+
+(d) No AAA boundary of a depth-4 disk is possible. The center $x$ is B. Each of its three AAB children has depth 3 and its AA edge already has the third A boundary vertex as a common neighbor. By $(c)$, that child cannot avoid adding a $B$ neighbor of $x$, since two additional A common neighbors would violate the bound. Three disjoint children therefore give three $B$ neighbors of $x$.
+
+(e) Every AAB boundary of a depth-4 disk must acquire an extra $B$ neighbor on its $B$ boundary vertex $c$. If none, center $x$ is A. Then child acx, of type AAB and depth 3, has no extra $B$ neighbor of $c$. By $(c)$, edge ax gains two extra common A neighbors, in addition to the original A vertex $b$; contradiction.
+
+(f) Every ABB boundary of a depth-4 disk must acquire an extra $B$ neighbor on at least one of its two $B$ boundary vertices $b,\allowbreak c$. If neither gains a $B$ neighbor, the center $x$ is A (indeed $x=B$ would make a $B$ triangle). Both children abx and acx have AAB boundaries and depth 3; $(c)$ forces two extra A common neighbors of ax in each child. These four distinct vertices already violate the bound of two.
+
+\subsection{Depth Five}
+
+The boundary cannot be BBB, and AAA is precluded by $(d)$ applied to its first four rounds.
+
+For AAB, if the center $x$ is A then one child has AAA boundary and depth 4, violating $(d)$. Thus $x$ must be B. The two $B$ vertices $c,\allowbreak x$ are adjacent, so together have room for at most two additional $B$-neighbor incidences. The children acx and bcx, both ABB, each require at least one such incidence by $(f)$. Child abx, of type AAB, requires one more incidence at $x$ by $(e)$. The three sets of interior vertices are disjoint, a contradiction.
+
+For ABB, the center $x$ must be A to avoid a $B$ triangle. The AAB children abx and acx each require a new $B$-neighbor incidence of $b$ and $c$ respectively by $(e)$, and the ABB child bcx requires an additional one at $b$ or $c$ by $(f)$. Again there can be only two because $b,\allowbreak c$ are adjacent, whereas these three incidences come from disjoint child interiors. Contradiction. This exhausts the boundary colors and proves the result.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://people.computing.clemson.edu/~goddard/papers/acyclicPlanar.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,171 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Approximation Barriers for Three Path Problems with Required Pairs}{Approximation Barriers for Three Path Problems with Required Pairs}
+\paperabstract{Reductions from coloring and label cover exclude constant-factor approximations for the three directed path problems under the stated complexity assumptions.}{path problem, approximation hardness}
+
+\section{Introduction}
+
+Let \(D\) be a directed acyclic graph with source \(s\) and sink \(t\), and let \(R\) be a set of pairs of distinct vertices. A directed \(s,t\)-path covers a pair if it contains both vertices of the pair. The required-pair model goes back to Ntafos and Hakimi (1979). Motivated by paired-end sequencing, Beerenwinkel, Beretta, Bonizzoni, Dondi and Pirola~\cite{ref1,ref2} studied the following problems.
+
+\entry{In \textbf{MinRPC}, minimize the number of paths needed to cover every pair.}
+
+\entry{In \textbf{MinPCRP}, require in addition that each vertex lie on at least one chosen path. In both problems the paths may intersect.}
+
+\entry{In \textbf{MaxRPSP}, maximize the number of pairs covered by one path.}
+
+The exact complexity was studied by these authors and by Rizzi, Tomescu and Mäkinen. In Section 6 Beerenwinkel et al. asked whether these problems admit constant-factor approximation algorithms. See also Pirola~\cite{ref3} for the latter two problems.
+
+\begin{theorem}
+Unless \(\mathrm P=\mathrm{NP}\), none of the three problems admits a polynomial-time constant-factor approximation. In all three cases the conclusion holds for simple bipartite subcubic underlying graphs, with a unique source and sink, all \(s,t\)-paths of equal length and \(R\) a matching.
+\end{theorem}
+
+For the two minimization problems the underlying graph is a chain of even cycles joined by bridges and has pathwidth at most two. Two \(s,t\)-paths suffice to cover the vertices, one does not, and the two constrained optima coincide. For MaxRPSP, even an approximation ratio of \(O((\log N)^A)\) is impossible for any fixed \(A\ge0\), where \(N\) is the input size. Here the graph is planar and series-parallel, with treewidth at most two and pathwidth at most three, and each required pair can be covered individually.
+
+\section{Choice Networks with Private Tuple Markers}
+
+First define a common encoding of a finite binary constraint satisfaction instance. Variables are ordered arbitrarily as $v_{1},\allowbreak \cdots ,\allowbreak v_{n}$; each has a finite nonempty label set $A_{v}$. Each constraint $e$ between distinct variables $u,\allowbreak v$ specifies a set $Q_{e} \subseteq  A_{u}$\ensuremath{\times}A$_{v}$ of allowed tuples. Different constraints on the same variables are permitted and counted separately. All constraints are unweighted (one unit each).
+
+A variable network has distinct entrance and exit. For each label $i$ there is one internally disjoint label-specific directed chain of vertices called a rung. Every $s_{v}$–$t_{v}$ path through the gadget chooses exactly one rung and traverses all its vertices, and each rung can be chosen. Different gadgets are disjoint and chained by one directed bridge from an exit to the next entrance. The first entrance is $s$, last exit $t$. Consequently global $s$–$t$ paths are in bijection with assignments of one label per variable.
+
+For every tuple $(a,\allowbreak b)\in Q_{e}$ create two new private marker vertices, one on the rung of label a at $u$, the other on the rung of label $b$ at $v$, and make these two vertices a required pair. Allocate fresh markers for every allowed tuple of every constraint, even if a variable and label occur many times, so no two required pairs share an endpoint. Marker vertices are not additional graph adjacency edges: $R$ is input metadata, not arcs of D. All required pairs are individually coverable (choose their two specified labels and arbitrary labels elsewhere). A particular $s$–$t$ path covers this pair if and only if its assignment has exactly $(a,\allowbreak b)$ at $u,\allowbreak v$. For a given constraint, it cannot cover two distinct allowed tuples, and covers precisely one if that constraint is satisfied. Therefore the number of covered pairs \textbf{equals} the number of satisfied constraints, with no additive or multiplicative error.
+
+\subsection{Concrete Graph Construction and Restrictions}
+
+For a variable with $d$ labels indexed $i=0,\allowbreak \cdots ,\allowbreak d-1$, introduce two disjoint ordered rails $L_{0},\allowbreak \cdots ,\allowbreak L_{d-1}$ and $R_{0},\allowbreak \cdots ,\allowbreak R_{d-1}$. Direct both rails forward: $L_{i}\to L_{i+1}$ and $R_{i}\to R_{i+1}$ for $0\le i<d-1$. Join $L_{i}$ to $R_{i}$ by a directed rung path, with the allocated label-specific markers as internal vertices, additional filler internal vertices as needed, and no shared internal vertices. Entrance $L_{0}$, exit $R_{d-1}$. A directed path starting at entrance must follow the left rail to some $L_{i}$, cross exactly one rung (there is no other connection between rails), then follow the right rail forward to $R_{d-1}$. It cannot return from right to left and cannot leave a rung partway. Conversely each $i$ gives exactly one path, and every vertex of the block lies on at least one entrance–exit path. The block is a DAG, since all left-rail vertices can precede all rung interiors which can precede all right-rail vertices (the rails' own directed orders respected). Its underlying graph is simple, maximum degree $\le 3$. Entrance and exit within the block have degree at most 2, so joining disjoint blocks by a bridge leaves maximum degree $\le 3$. The overall DAG has unique source $s$ and unique sink $t$.
+
+Let $c_{i}$ be the number of private markers required on rung $i$. Choose an odd integer $B\ge \max _{i}(c_{i}+1)$, and make every rung have exactly $B$ edges. Each entrance–exit path has length $i+B+(d-1-i)=B+d-1$. Hence all global $s$–$t$ paths have the same length (sum of block lengths plus connector bridges). Every rung length is odd. Color $L_{i}$ by parity $i,\allowbreak R_{i}$ by opposite parity; the odd-length rung extends this bipartition. Adjacent rails alternate colors, and blocks can be flipped independently across connecting bridges. This proves bipartiteness including subdivision markers.
+
+The underlying unsubdivided ladder has treewidth $\le 2$: a width-2 path decomposition consists of successive bags $\{L_{i},\allowbreak R_{i},\allowbreak L_{i+1}\}$ and $\{R_{i},\allowbreak L_{i+1},\allowbreak R_{i+1}\}$, starting and ending with endpoint-pair bags. For each rung subdivision, attach to a bag containing $L_{i},\allowbreak R_{i}$ a chain of bags $\{L_{i},\allowbreak R_{i},\allowbreak p_{last}\},\allowbreak \{L_{i},\allowbreak p_{last},\allowbreak p_{prev}\},\allowbreak \cdots ,\allowbreak \{L_{i},\allowbreak p_{2},\allowbreak p_{1}\}$, where $p_{1},\allowbreak \cdots ,\allowbreak p_{last}$ are its internal vertices in order. This gives width-2 tree decomposition and covers the subdivided rung while retaining the original rail bags. If no internal vertices keep the old decomposition. A single rung $(d=1)$ is a path. Thus all blocks and their bridge-chain have treewidth $\le 2$, and are series-parallel in the ordinary undirected $K_{4}$-minor-free sense. Planarity is also explicit by drawing the ladder with horizontal rails and vertical rungs and subdividing them. A path decomposition of width $\le 3$ is explicit: process rung $i$ with bags containing $L_{i},\allowbreak R_{i}$ and consecutive rung internal vertices (at most two, endpoints already included), with a bag $\{L_{i},\allowbreak R_{i}\}$ before and after as needed. Transition to $i+1$ using $\{L_{i},\allowbreak R_{i},\allowbreak L_{i+1},\allowbreak R_{i+1}\}$. All rung and rail edges are covered and each vertex has contiguous bag occurrences. Because our two terminals are at opposite ends of the ladder, the decomposition starts at entrance $L_{0}$ and ends at exit $R_{d-1}$; singleton endpoint bags and bridge bags suffice to concatenate all blocks without any increase in width.
+
+The encoding size is polynomial, including padding: if the original explicit data have size $n0,\allowbreak n$ and each alphabet size $d$ are $\le n0$ (for the variable-alphabet hardness used below), and the total number $Q=\sum _{e} |Q_{e}|\le n0^{3}$ even if only projections are input; then each $B\le O(n0+Q)$, and total rung edges $\le O(n0^{2}(n0+Q))=O(n0^{5})$. Each required pair has exactly two distinct private markers. This is a polynomial many-one transformation of optimization instances for the gap reductions; no weighted paths, edge costs or multiplicity of the same pair are needed.
+
+\section{MaxRPSP: Even Polylogarithmic Approximation is Impossible}
+
+Use gap Label Cover with perfect completeness and arbitrarily small soundness. The PCP theorem plus Raz parallel repetition gives NP-hardness for distinguishing instances where all constraints can be simultaneously satisfied and instances where at most $\varepsilon$ fraction can be satisfied, for every fixed $\varepsilon >0$; see Dinur–Steurer, \emph{Analytical approach to parallel repetition}, STOC 2014, \S 6.1 Thm6.2 and references. The constraints are binary projections between distinct variables on opposite sides of a bipartite constraint graph. Under the common encoding, if $m$ is the number of constraints, the optimum MaxRPSP is $m$ in the YES case and at most $\varepsilon m$ in the NO case. A $C$-approximation (value at least optimum$/C$) would decide the gap for $\varepsilon <1/C$; hence none exists unless $P=$NP.
+
+For the stronger quantitative claim use Dinur–Steurer Corollary1.4 and \S 6.1 (~\cite{ref4}; arXiv:1305.1979). For every fixed $c>0$ it is NP-hard to distinguish a Label Cover instance of size $n0$, alphabet size $\le n0$, value 1 versus value $\le$ (log $n0)^{-c}$. The source \S 6.1 notes the resulting instances are regular; this is the standard unweighted fraction-of-constraints formulation from their definition. Parallel constraints, if any, are handled separately with private markers. Our polynomial expansion gives $N\le n0^{O(1)}$ even including binary encoding of graph and R. Suppose a polynomial-time algorithm returns a path of value $\ge$ OPT$/[C(\log (N+2))^{A}]$, with fixed $C$,A. Pick $c>A+1$. For all sufficiently large $n0,$ (log $n0)^{c}>C(\log (N+2))^{A}$. Thus its achieved integer value distinguishes the YES and NO promises; finitely small $n0$ can be solved by exhaustive constant-time search. This contradicts the quoted NP-hardness. All graph and pair restrictions of Section 2 apply, including pathwidth $\le 3$.
+
+\section{MinRPC and MinPCRP: Exact Boolean-Antichain Reduction}
+
+Take any undirected simple graph $H$ with at least one edge and no isolated vertices. Isolated vertices can be deleted without changing its chromatic number when an edge exists, and can later be colored with any existing color. An edgeless graph is handled directly.
+
+Create one variable choice block for each $v\in V(H)$, with exactly the two labels 0 and 1. For each edge uv of $H$ create only the two allowed-tuple demands (0,1) and (1,0), using the private markers described in Section 2. The two opposite tuples are independent required pairs in the DAG instance and each must be covered by at least one path (not merely one tuple per constraint). Regardless of $H$, the underlying directed graph is just a chain of blocks with two possible $s_{v}$–$t_{v}$ paths each. For this construction, replace the two-rail gadget by two internally disjoint directed paths of the same length $B_{v}\ge \operatorname{deg}_{H}(v)+1$ from $a_{v}$ to $b_{v}$. Each branch contains one distinct marker for each incident edge of $H$ (the one private endpoint for its selected label). Since $H$ has no isolates there is at least one marker on each branch; $B_{v}\ge 2$. Every variable block is a simple even cycle (two equal-length internally disjoint paths), and bridges link distinct blocks. The graph is bipartite, subcubic, planar cactus, with unique $s/t$, all global $s$–$t$ paths equal length, and $R$ a matching. All global paths are again in bijection with Boolean assignments. To see the pathwidth $\le 2$ claim, within a block process the first branch from $a_{v}$ to $b_{v}$ with bags $\{a_{v},\allowbreak p_{j},\allowbreak p_{j+1}\}$ of consecutive vertices of that branch (initial/final bags may repeat an endpoint, so sets of size $\le 3$). End with a bag containing $a_{v},\allowbreak b_{v}$. Then process the second branch from $a_{v}$ to $b_{v}$ keeping $b_{v}$ in every bag $\{b_{v},\allowbreak q_{j},\allowbreak q_{j+1}\}$; its initial bag contains $a_{v},\allowbreak b_{v}$, and its final bag contains $b_{v}$. This preserves contiguous vertex occurrence and covers every edge. Include singleton $a_{v}$ and $b_{v}$ bags at ends if needed. Concatenate across bridges using $\{b_{v},\allowbreak a_{next}\}$. Width $\le 2$. Two global paths, one choosing 0 at every variable and one choosing 1 at every variable, cover all host vertices. No single path can do that, since it chooses only one branch of a block with marker$(s)$ on both; hence the ordinary unconstrained minimum $s$–$t$ vertex cover by paths equals 2 exactly.
+
+Given $k s$–$t$ paths $P_{1},\allowbreak \cdots ,\allowbreak P_{k}$, define $S_{v}\subseteq [k]$ as the indices of paths which choose label 1 at variable $v$. The demand (1,0) for edge uv is covered if and only if $S_{u}\setminus S_{v}$ is nonempty; the opposite demand requires $S_{v}\setminus S_{u}$ nonempty. Both hold exactly when the two subsets are incomparable by inclusion. Conversely any collection of such subsets $S_{v}$ defines $k$ Boolean assignments/path choices covering all pairs precisely when adjacent $H$ vertices have incomparable assigned subsets. Thus this is a graph homomorphism \(H\to\operatorname{Inc}(B_k)\), where \(\operatorname{Inc}(B_k)\) joins two subsets of $[k]$ if and only if incomparable under inclusion. This proves the following exact valuation, not only an approximation gap:
+
+\[ \operatorname{OPT}_{\mathrm{MinRPC}}(D,R)=\min\left\{k\ge0:\binom{k}{\lfloor k/2\rfloor}\ge\chi(H)\right\}. \]
+
+Proof of the right-hand formula: the incomparability graph of the Boolean lattice has chromatic number equal to its largest antichain size, $\binom{k}{\lfloor k/2\rfloor}$. For completeness the standard symmetric chain decomposition partitions $B_{k}$ into chains intersecting its middle layer exactly once. Inductively, for a symmetric chain $A_{r}\subset \cdots \subset A_{k-r}$ in $B_{k}$ ordered by successive sizes, add new element $z$. In $B_{k+1}$ its two copies partition into $A_{r}\subset \cdots \subset A_{k-r}\subset (A_{k-r}\cup \{z\})$ and, if nonempty, $(A_{r}\cup \{z\})\subset \cdots \subset (A_{k-r-1}\cup \{z\})$, both symmetric by endpoint ranks. Start at $k=0$. Number of chains is exactly the middle-layer size, so each chain may be one color. Every middle-layer subset is incomparable to all others, giving the lower bound by clique. A homomorphism to this incomparability graph yields a proper coloring of $H$ with at most that many colors. Conversely if $\chi (H)\le \binom{k}{\lfloor k/2\rfloor}$, assign distinct middle-layer subsets to each proper color; adjacent vertices then incomparable. This proves equality.
+
+Furthermore any pair-cover solution covers all host vertices: every vertex of $H$ has a neighbor, and both oppositely oriented tuples are demanded on that edge, so at least one path uses label 0 at that vertex and at least one uses label 1. Each path choosing a label traverses its entire branch. Every bridge and every shared terminal is traversed by every path. Therefore OPT$_{MinPCRP}=$OPT$_{MinRPC}$ exactly on these instances; no extra demand or auxiliary cost is needed.
+
+\section{A Constant-Factor Approximation Would Contradict Chromatic Hardness}
+
+For a graph $H$ on $n$ vertices with $c=\chi (H)\ge 2$, one has
+
+OPT $\le  2 \lceil \log _{2} c\rceil$.
+
+Indeed assign each of the $c$ proper colors a different binary word of length $\lceil \log _{2} c\rceil$, and concatenate that word with its bitwise complement. The resulting words all have equal Hamming weight, so distinct words give incomparable sets. The optimum formula also gives this bound directly.
+
+Suppose either MinRPC or MinPCRP has a polynomial-time $C$-approximation for some fixed constant $C\ge 1$ (output number of paths $\le C$ OPT). Apply its algorithm to the instance of Section 4 and record the Boolean word of each vertex $v$ across its returned $k$ paths. Two adjacent words are incomparable and in particular distinct, so simply identifying equal words gives a valid proper coloring of $H$ with at most $2^{k}$ colors (we only instantiate the words that occur). It has at most
+
+$2^{k} \le  2^{2C \lceil \log _{2} c\rceil } \le  2^{2C} c^{2C}$
+
+colors. We can also color $H$ using $n$ distinct singleton colors, choosing whichever is smaller. Adding isolated input vertices back, if present, costs no extra colors when at least one edge exists.
+
+Setting $d=2C$ and $K=2^{2C}$, the ratio to $\chi$ is bounded by
+
+$\min (n/c,\allowbreak K c^{d-1}) \le  K^{1/d} n^{1-1/d}$.
+
+For $c\le (n/K)^{1/d}$, use the second term; otherwise use the first. Thus we obtain a polynomial-time $O(n^{1-1/(2C)})$ approximation to ordinary chromatic number ($n$ is original graph size, independent of the polynomial DAG expansion). David Zuckerman, \emph{Linear Degree Extractors and the Inapproximability of Max Clique and Chromatic Number}, Theory of Computing 3 (2007), 103–128, DOI 10.4086/toc.2007.v003a006, proves that for each fixed $\varepsilon >0$ approximation of chromatic number within $n^{1-\varepsilon }$ is NP-hard. Choosing $\varepsilon =1/(4C)$ absorbs the constant factor for sufficiently large $n$; small $n$ can be independently exactly colored in constant time. Unless $P=$NP this is impossible. Hence neither MinRPC nor MinPCRP admits any fixed constant-factor approximation, even on the stringent family above.
+
+The proof works for algorithms returning feasible covers, as usual in approximation theory. For value-only approximation (numbers between OPT and $C$ OPT) the same negative conclusion also follows from the gap form in Zuckerman's proof if desired, but our theorem only requires the standard feasible-output approximation notion asked in the paper. No claim of ruling out sublogarithmic or polylogarithmic ratios for the two minimization variants is made.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.research-collection.ethz.ch/server/api/core/bitstreams/eb28b670-255d-48b3-9bc0-5ffb4f80dc42/content}.
+\bibitem{ref2} \url{https://academic.oup.com/comjnl/article-abstract/58/7/1673/303484}.
+\bibitem{ref3} \url{https://grlmc.wdfiles.com/local--files/lata-2014-slides/Day2Session1_01YuriLATA14_talk.pdf}.
+\bibitem{ref4} \url{https://www.dsteurer.org/paper/productgames.pdf}.
+\end{thebibliography}
+\end{document}

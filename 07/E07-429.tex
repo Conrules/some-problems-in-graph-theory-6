@@ -1,0 +1,170 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Linear-Time Layouts of Biconnected Outerplane Graphs}{Linear-Time Layouts of Biconnected Outerplane Graphs}
+\paperabstract{From a prescribed embedding we construct in linear time an ordering whose vertex separation is at most twice the pathwidth minus one.}{outerplane graph, linear layout}
+
+\section{Introduction}
+
+Bodlaender and Fomin~\cite{ref1} gave a linear-time approximation to the pathwidth of an outerplanar graph. They asked whether a compact representation could reduce the running time for constructing the corresponding decomposition from \(O(n\log n)\) to \(O(n)\). For a biconnected outerplane graph, Coudert, Huc and Sereni~\cite{ref2} improved the bound on the width to \(2\operatorname{pw}(G)-1\). They asked before Corollary 4 whether all paths in the recursion of their Algorithm 1 can be precomputed in linear time. We answer the latter question affirmatively.
+
+\begin{theorem}
+Given a simple biconnected outerplane graph \(G\) of order \(n\ge3\), one can construct in deterministic \(O(n)\) time and space a vertex ordering of separation at most \(2\operatorname{pw}(G)-1\) and a path decomposition of the same width, represented by one interval of bag indices per vertex.
+\end{theorem}
+
+Let \(T\) be the weak dual and let \(p=\operatorname{pw}(T)\). The width is at most \(2p+1\) when \(p\ge1\). If \(T\) is a single vertex, then \(G\) is a cycle and width two suffices. We use the last entry of each rooted tree label of Ellis, Sudborough and Turner to construct the recursive family of leaf-to-leaf separators in \(O(|V(T)|)\) time.
+
+\section{Paths in a Tree}
+
+For an ordering of the vertices and a prefix of this ordering, the right frontier consists of the unlisted vertices with a listed neighbor. We bound the largest size of a right frontier. Reversing the order then gives the same bound for the usual vertex separation, which equals the pathwidth by Kinnersley's theorem.
+
+We use the following characterization of Ellis, Sudborough and Turner~\cite{ref3}. For \(k\ge1\), a tree has pathwidth at most \(k\) if and only if the deletion of some path leaves components of pathwidth at most \(k-1\). Equivalently, there is no vertex whose deletion leaves three components of pathwidth at least \(k\). A singleton has pathwidth zero.
+
+Root a tree \(S\), and denote by \(S_v\) the subtree rooted at \(v\). Call \(v\) \(q\)-critical if \(\operatorname{pw}(S_v)=q\) and two of its children have rooted subtrees of pathwidth \(q\). In a tree of pathwidth \(q\) there is at most one such vertex. Indeed, for two incomparable critical vertices the component towards either one gives a third branch at the other. If one is an ancestor of the other, the branch towards the ancestor contains one of its two subtrees of pathwidth \(q\), again giving a third branch at the lower vertex.
+
+Recall the label \((a_1,\ldots,a_s)\) of \(S_v\) from Definition 3.2 of Ellis, Sudborough and Turner~\cite{ref3}. It is strictly decreasing, with \(a_1=\operatorname{pw}(S_v)\). If the current subtree has a critical vertex for its pathwidth different from \(v\), delete the subtree rooted at that vertex and record the pathwidth of the remaining tree as the next entry. Otherwise the label ends. The last entry may be marked according to whether the root itself is critical. We use only its numerical value \(\rho(v)=a_s\). Their algorithm computes the labels from the leaves to the root in linear time using lists of intervals. Before a list is modified in processing its parent, we read the last integer of its last interval in constant time and store it at \(v\). Thus one extra integer per vertex suffices.
+
+\begin{lemma}
+
+Let \(q=\operatorname{pw}(S)\). The maximum value of \(\rho\) is \(q\), and the vertices with value \(q\) induce a path \(Q\). Each component of \(S-Q\) has pathwidth less than \(q\), and its vertices retain their last label entries when the labels are computed within the component.
+
+\end{lemma}
+
+\begin{proof}
+
+The assertion is immediate for \(q=0\). Suppose that \(q\ge1\). The vertices \(v\) with \(\operatorname{pw}(S_v)=q\) form a subtree containing the root, by monotonicity of pathwidth. Each has at most two children in this subtree by the characterization above. At most one has two such children, since it would be \(q\)-critical.
+
+If there is no such vertex, the subtree is a path from the root. No vertex on it has a proper \(q\)-critical descendant, so all its vertices have last entry \(q\). Every other vertex has first entry smaller than \(q\). The remaining components are unchanged rooted subtrees of smaller pathwidth.
+
+Otherwise let \(c\) be the unique \(q\)-critical vertex. The subtree consists of the path from the root to \(c\) and two descending paths from \(c\). Each proper ancestor of \(c\) has first entry \(q\) and a smaller last entry. The last entry is \(q\) at \(c\) and along both descending paths. Thus these paths together with \(c\) form \(Q\). Below \(c\) the remaining components are unchanged rooted subtrees of smaller pathwidth. If \(c\) is not the root, the remaining component above \(c\) is \(S-V(S_c)\). Its pathwidth is smaller than \(q\), since otherwise there would be three branches of pathwidth at least \(q\) at \(c\). At each proper ancestor of \(c\), deleting \(S_c\) removes precisely the first entry of its label. All other labels in this component are unchanged. In particular all remaining vertices retain their last entries.
+
+\end{proof}
+
+For every nonempty connected subtree \(U\) of \(S\), the vertices attaining \(q_U=\max_{v\in V(U)}\rho(v)\) also induce a path. Indeed, apply the lemma recursively. If two such vertices were on different paths of value \(q_U\), the unique path between them would meet an earlier separating path of larger value. This is impossible since \(U\) contains the path between any two of its vertices. Its intersection with their common path is therefore a path. Deleting this intersection leaves components with strictly smaller maximum. The characterization and induction give \(\operatorname{pw}(U)\le q_U\), where \(q_U=0\) implies that \(U\) is a singleton.
+
+\section{Constructing the Paths in Linear Time}
+
+The ordering algorithm of Coudert, Huc and Sereni~\cite{ref2} requires the endpoints of the path to be leaves of the current subtree. Group the vertices by \(\rho\) in an array of \(|V(S)|\) lists and process them in decreasing order, ignoring deleted vertices. When a vertex \(v\) is reached, its value \(q\) is maximum in its current component \(U\). Following neighbors of value \(q\) in both directions gives the whole path of maximum value. Extend its ends along any unused edges until both ends are leaves of \(U\). For a path consisting of \(v\) alone, extend first from \(v\) and then from \(v\) in a second direction if one exists. A singleton component requires no extension. The extensions cannot meet, since \(U\) is a tree. Delete the resulting path and store its ordered vertices, its value \(q\) and its index in the deletion order. Each remaining component has maximum value smaller than \(q\). Every vertex is deleted once and its adjacency list is scanned only a bounded number of times, so the total time is linear.
+
+It remains to recover the recursive calls, since deletions in different components may be interleaved. Contract each deleted path to a vertex of a tree \(D\), retaining the original edge corresponding to each edge of \(D\). Insert the vertices of \(D\) in reverse deletion order. For each component of the inserted vertices store the path of smallest deletion index in it. When a path \(P\) is inserted, its previously inserted neighbors belong to distinct components, since \(D\) is a tree. For each such component record its stored path as a child of \(P\), together with the original edge joining \(P\) to that component. Unite all these components with \(P\) and store \(P\) at the resulting component. This reverses precisely the separation into components when \(P\) was deleted.
+
+These operations take linear time by the static tree set union algorithm of Gabow and Tarjan~\cite{ref4}. Indeed, the tree \(D\) is known in advance. Root it arbitrarily. Each union links the two ends of a specified parent--child edge. As that edge has not previously been used, the child is the highest vertex of its current component. There are only \(O(|V(S)|)\) links and finds.
+
+\section{Ordering the Vertices of an Outerplane Graph}
+
+Enumerate the bounded faces and form the weak dual \(T\) in linear time. The union of the polygons corresponding to any subtree of \(T\) is a biconnected outerplane graph. This follows by successively attaching each leaf polygon along its unique common side. Equivalently, each internal diagonal cuts the outer polygon into two polygons meeting just along that diagonal. Thus a component off a path of faces meets the union of the path faces precisely along its attaching side. Two such components can meet only at a common endpoint of their attaching sides.
+
+Apply the preceding construction to \(T\). For a call with maximum value \(q\), let \(F_1,\ldots,F_t\) be its path of faces. Each child is attached along a side \(xy\) of their union. For a single face, list its boundary in cyclic order, giving separation two. Otherwise choose a vertex \(v\) of \(F_1\) outside the side shared with \(F_2\). Since \(F_1\) is a leaf of the current tree, \(v\) has degree two in the current graph. List \(v\) and mark its two neighbors \(x,x'\) on \(F_1\).
+
+On \(F_i\), advance \(x\) clockwise and then \(x'\) counterclockwise until each is an endpoint of the side shared with \(F_{i+1}\). Continue from these endpoints on \(F_{i+1}\). On the last face advance until the marked vertices coincide, and list their common vertex once. A move from \(x\) to \(y\) lists \(x\) if no child is attached along \(xy\). Otherwise it lists the recursive ordering of the child with \(y\) omitted. In either case \(y\) replaces \(x\). The rule at \(x'\) is symmetric. When \(q=1\), each child is a single polygon. List its boundary path from \(x\) to \(y\) avoiding \(xy\), omitting \(y\).
+
+We prove that the separation is at most \(2q+1\) for \(q\ge1\). Between moves only the marked vertices can belong to the right frontier. Indeed, each completed child meets the unlisted part only at its omitted endpoint, and at a transition between faces the common side has precisely the two marked endpoints. At the start of a move along \(xy\), both \(x\) and \(y\) are unlisted. During the child ordering the only possible frontier vertex outside the child is \(x'\).
+
+For \(q=1\), the child polygon contributes at most \(y\) and the next vertex on its boundary path, giving a total of at most three. Suppose \(q\ge2\). The original child ordering has separation at most \(2q-1\) by induction, as all child values are smaller than \(q\) and a single polygon has separation two. Compare a prefix after omission of \(y\) with the corresponding prefix of the original child ordering. A vertex other than \(x,y\) in the child frontier was also in the original frontier, since it has no neighbor outside the child. If the original prefix contains \(y\) but not \(x\), then \(x\) already belongs to its frontier by the edge \(xy\). If it contains both, only \(y\) can be added. If it does not contain \(y\), the only possible additions are the two previously marked vertices \(x,x'\), including the possibility \(x'=y\). Thus in every case at most two vertices are added to the original frontier. The separation is at most \(2q-1+2=2q+1\), as required.
+
+For the whole tree, the lemma gives \(q=p=\operatorname{pw}(T)\). For \(p\ge1\) the inequality \(\operatorname{pw}(G)\ge p+1\) of Bodlaender and Fomin~\cite{ref1} now gives \(2p+1\le2\operatorname{pw}(G)-1\). When \(p=0\), the graph is a cycle of pathwidth two.
+
+\section{Running Time and the Path Decomposition}
+
+Keep cyclic lists of directed sides at each face, with pointers between opposite copies of a shared side and to the child associated with each attaching side. The two walks on a face advance monotonically along disjoint boundary arcs. Crossing to the next face takes constant time. Each face is processed once, and the sum of its boundary lengths over all faces is \(O(n)\) by Euler's formula.
+
+Use doubly linked lists for the orderings, keeping the first and last node of each list and a pointer to the current node of each vertex. On return from a child, unlink the node of \(y\) and concatenate the remaining list in constant time. Both attaching vertices were unlisted on entry, and no other vertex of the child lies in a previously processed part. Hence a depth-first traversal never requires two simultaneous nodes for the same vertex. Each node created is either a final vertex or one omitted endpoint of a child call, so the lists require \(O(n)\) time and space.
+
+Reverse the order and write \(i(v)\) for the position of \(v\). Assign to \(v\) the interval of bag indices
+
+\[
+\bigl[i(v),\max\{i(u):u\in N[v]\}\bigr].
+\]
+
+One scan of the edges computes all endpoints. Each edge lies in the bag indexed by its later endpoint. Bag \(i\) consists of the vertex at position \(i\) and the left frontier of the preceding cut. The intervals therefore describe a path decomposition of the asserted width in linear space.
+
+See also the discussion of weak-dual approximations in \emph{Pathlength of outerplanar graphs}~\cite{ref5}. Suderman's recursive decomposition for layered drawings of trees also removes connecting paths. In the present application each call removes just one path with both ends leaves of the current tree. The stored label entries allow these paths to be chosen without recomputing the pathwidth of any remaining component.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://fedorvf.github.io/articles/2002/2002b.pdf}.
+\bibitem{ref2} \url{https://irma.math.unistra.fr/~sereni/Articles/CHS07.pdf}.
+\bibitem{ref3} \url{https://www.arl.wustl.edu/~jon.turner/pubs/1994/ic1994ellis.pdf}.
+\bibitem{ref4} \href{https://doi.org/10.1016/0022-0000(85)90014-5}{doi:10.1016/0022-0000(85)90014-5}.
+\bibitem{ref5} \url{https://www.sciencedirect.com/science/article/pii/S0304397526000186}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,148 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The One-Relaxed Broadcast Number on Sixteen Vertices}{The One-Relaxed Broadcast Number on Sixteen Vertices}
+\paperabstract{We prove Shastri’s conjecture that \(B_1(16)=19\). A classification of the possible cores reduces the lower bound to a finite computation. For the upper bound we give a graph with nineteen edges and five-round schedules from every source.}{broadcast graph, relaxed broadcasting}
+
+\section{Introduction}
+
+In the one-port telephone model one vertex is initially informed. In each round a matching joins informed vertices to previously uninformed vertices, who may make calls starting in the next round. The broadcast time is the maximum, over all initial vertices, of the least number of rounds needed. Let \(B_t(n)\) be the minimum number of edges of a graph of order \(n\) with broadcast time at most \(\lceil\log_2 n\rceil+t\).
+
+Shastri~\cite{ref1} conjectured that \(B_1(15)=18\) and \(B_1(16)=19\). Both questions were also recorded by Dinneen, Ventura, Wilson and Zakeri~\cite{ref2,ref3}. Yao, Zhou and Zhou proved in 2004 that \(B_1(15)=17\). For order sixteen, Averbuch, Roditty and Shoham~\cite{ref4} gave the bound \(B_1(16)\le20\). For further bounds on relaxed broadcasting see~\cite{ref5,ref6}~\cite{ref7}. We settle the second conjecture.
+
+\begin{theorem}
+We have \(B_1(16)=19\). Equivalently, nineteen edges are necessary and sufficient for broadcasting from every source in five rounds on sixteen vertices.
+\end{theorem}
+
+\section{Lower Bound: Structural Reduction}
+
+Suppose a $16$-vertex simple graph with at most 18 edges broadcasts in at most five rounds from every origin. It is connected. Add arbitrary distinct missing edges until it has exactly 18; broadcasting is monotone under edge addition. It suffices to exclude connected graphs with $n=16,\allowbreak m=18$, hence cyclomatic number 3.
+
+Take the 2-core, obtained by repeatedly removing vertices of current degree less than two. Since the graph is connected with cyclomatic number 3, this core is nonempty, connected, has minimum degree 2, and has the same cyclomatic number. Its complement consists of trees attached by one edge each to the core.
+
+\textbf{Leaf lemma.} Every vertex outside the 2-core is a leaf adjacent to the core. Otherwise in a rooted attached tree select a deepest internal vertex $x$ outside the core. All of $x$'s children are leaves, and $x$ has one parent. Choose one child as originator. At round 1 the only possible useful call informs $x$. The first message transmitted outside $x$ and its leaf children must use $x$'s parent edge, at round 2 or later, so at most $2^{3}=8$ exterior vertices can be informed by round 5. At most five local vertices can be informed: origin, $x$, and at most three other leaf children because $x$ must use at least one of its four subsequent rounds for the parent. Thus at most 13 total, contradiction. If $x$ never calls its parent no exterior vertex receives anything. The deepest-vertex argument proves the assertion.
+
+At a core vertex $x$ let a be the number of its attached leaves. If $a\ge 4$, choose a leaf as origin. $x$ is first informed at round 1; its other $a-1$ leaves all require calls directly from $x$ during rounds 2–5. Hence if $a=4$ it can inform at most one core neighbor (no earlier than round 2), reaching at most eight vertices outside the star, plus five local vertices, only 13. If $a\ge 5$ there are no available core calls, or not even enough rounds to call all leaves. Thus $a\le 3$. If the core degree of $x$ is 2 and $a=1$ or 2, choose a leaf origin again. All exterior vertices must descend from the at most two core calls of $x$ in rounds $\ge 2$ and $\ge 3$, with respective subtree capacities 8 and 4. Including $x$ and its a leaves gives at most $12+1+a\le 15$. Therefore for core degree 2 necessarily $a\in \{0,\allowbreak 3\}$; for higher core degree $a\in \{0,\allowbreak 1,\allowbreak 2,\allowbreak 3\}$.
+
+Suppress every maximal degree-2 path in the core. Since the core's cyclomatic number is 3 it is not a cycle. The resulting connected multigraph kernel $K$ may have loops and parallel edges; it has $v\ge 1$ vertices of degree at least 3 and $e=v+2$ edges. Hence $3v\le 2e=2v+4,\allowbreak v\le 4$. Each kernel edge is expanded to a path of positive length; loops have length $\ge 3$ (simple graph), and among parallel nonloop paths at most one has length 1. Paths are internally disjoint. Every core arises this way and every graph satisfying the leaf lemma is reconstructed by attaching a permitted number of independent new leaves to each core vertex. No assumption about bridges within the core is made; such bridges occur in the kernel and are included.
+
+\section{Finite Kernel Enumeration and Exact Broadcast Decision}
+
+enumerate.cpp enumerates all edge multisets of size $v+2$ on types $(i,\allowbreak j),\allowbreak 0\le i\le j<v$, for $v=1,\allowbreak 2,\allowbreak 3,\allowbreak 4$. It rejects disconnected or low-degree kernels. Relabeling of kernel vertices is harmless, so only lexicographically least edge-multiset representatives under permutations are retained. There are 1,4,5,5 kernel representatives respectively (15). Multiple indistinguishable kernel edges get lengths in nondecreasing order; their particular order does not affect any simple expanded core presentation because internal subdivision vertices are fresh and subsequently all leaf configurations are enumerated. Loops and repeated edges obey the length constraints above. For any core order $\le 16$, every permissible leaf multiplicity vector attaining order 16 is enumerated. The core itself must have diameter $\le 5$; no external tree gives a shortcut through the core, so it is safe to filter. Full graph diameter $\le 5$ is also necessary and tested. Repeated isomorphic presentations are harmless; these are NOT counts of nonisomorphic simple graphs.
+
+For a fixed graph, informed set $S$ and remaining rounds $t$, let $b(S,\allowbreak t)$ be true if and only if all vertices can be informed in $t$ rounds. The initial conditions are $b(V,t)=1$ and $b(S,0)=0$ for $S\ne V$. Necessarily $|S|\cdot 2^{t}\ge 16$ and every vertex has distance at most $t$ from S. For $t\ge 2$, enumerate matchings between $S$ and $V\setminus S$; the recurrence is $b(S,\allowbreak t)=$OR over their new recipient sets $R$ of $b(S\cup R,\allowbreak t-1)$. A matching can be assumed maximal: augmenting by any unused disjoint call only increases $S\cup R$, and broadcasts remain feasible from a superset (discard transmissions to already-informed vertices). The primary implementation (search.cpp Checker) enumerates this maximal subclass without losing any possible solution. At $t=1$ it exactly tests a matching saturating $V\setminus S$ by augmenting paths. Finite memoized recursion; no time limit, randomized pruning or SAT oracle.
+
+The independent implementation independent.cpp + independent.hpp uses all matchings, including nonmaximal, by recursively considering every edge for each informed vertex plus skip. Final-round feasibility instead checks Hall's condition directly for every subset of the uninformed set; no augmenting-path code. It uses a separate sparse memo and the reverse root order. This verifies the same complete structurally reduced domain via an independent scheduling recurrence implementation. Both implementations use the same elementary kernel enumeration; coverage is by Section 2 and explicit loops, not any external graph library.
+
+Cumulative exact counts (both):
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright\arraybackslash}p{0.1524\linewidth}>{\raggedright\arraybackslash}p{0.1306\linewidth}>{\raggedright\arraybackslash}p{0.1835\linewidth}>{\raggedright\arraybackslash}p{0.1193\linewidth}>{\raggedright\arraybackslash}p{0.1524\linewidth}>{\raggedright\arraybackslash}p{0.1417\linewidth}}\toprule
+maximum kernel order v & core presentations & 16-point graph presentations & diameter rejects & exact-schedule rejects & all-origin successes\\\midrule\endhead
+1 & 24 & 410 & 44 & 366 & 0\\
+2 & 369 & 11,027 & 2,411 & 8,616 & 0\\
+3 & 1,807 & 80,019 & 19,956 & 60,063 & 0\\
+4 & 10,900 & 601,559 & 136,451 & 465,108 & 0\\
+\bottomrule\end{longtable}}
+
+Therefore no connected 16-vertex 18-edge graph has broadcast time $\le 5$, nor does any graph with fewer edges (monotonic augmentation). This proves $B_{1}(16)\ge 19$.
+
+\section{Upper Bound: Exact Witness}
+
+Use vertices 0,...,15 and the 19 edges:
+
+0–1, 0–10, 0–12, 0–15, 2–3, 2–4, 2–8, 2–15, 4–9, 4–12, 4–14, 5–11, 5–13, 6–12, 7–15, 8–13, 9–10, 11–15, 12–13.
+
+witness.json contains 16 explicit five-round schedules. \texttt{verify\_witness.py} uses only literal edges and per-round informed sets: every call goes from previously informed to previously uninformed, no participant is used twice in a round, and all 16 vertices are informed after five rounds. No solver is used in this verification. For any origin the schedule proves $b\le 5$. The lower bound of Section 3 proves exact $B_{1}(16)=19$. The discovery search in search.cpp is not an assumption needed for the proof; only the stored schedules matter. The original asked precisely this finite order, so exhaustive certificate is a complete answer, not an extrapolation.
+
+The supplementary material contains the two enumerations and an independent check of the recorded schedules. Each schedule can be checked directly against the edge list. The program \texttt{witness.py} generates the schedules deterministically.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/pii/S0166218X97001145}.
+\bibitem{ref2} \url{https://www.researchgate.net/publication/37987519_CONSTRUCTION_OF_TIME-RELAXED_MINIMAL_BROADCAST_NETWORKS}.
+\bibitem{ref3} \url{https://www.academia.edu/43649223/Construction_of_Time_Relaxed_Minimal_Broadcast_Networks}.
+\bibitem{ref4} \url{https://combinatorialpress.com/article/jcmcc/Volume%20043/vol-043-paper%208.pdf}.
+\bibitem{ref5} \url{https://www.researchgate.net/publication/263283258_Tight_lower_bounds_on_broadcast_function_for_n24_and_25}.
+\bibitem{ref6} \url{https://www.academia.edu/125788203/Binary_linear_programming_models_for_robust_broadcasting_in_communication_networks_data_}.
+\bibitem{ref7} \href{https://arxiv.org/html/2607.07260v1}{arXiv:2607.07260v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,152 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Domination, Irredundance and Transitive Sets in Tournaments}{Domination, Irredundance and Transitive Sets in Tournaments}
+\paperabstract{We prove NP-completeness for three domination and transitivity parameters of tournaments and characterize the tournaments with lower irredundance number two. We also construct strongly connected tournaments with arbitrarily large gaps between the parameters considered by Reid, McRae, Hedetniemi and Hedetniemi.}{tournament, domination, irredundance}
+
+\section{Introduction}
+
+Reid, McRae, Hedetniemi and Hedetniemi~\cite{ref1} asked several questions about domination, irredundance and transitive subtournaments. Let \(\gamma\) and \(\Gamma\) be the smallest and largest sizes of a minimal dominating set, and let \(\operatorname{tr}\) and \(\operatorname{TR}\) be the smallest and largest orders of a maximal transitive subtournament. We use the closed out-neighborhood \(O[u]\) for domination. A set \(S\) is irredundant if each \(u\in S\) has a private witness in \(O[u]\setminus\bigcup_{v\in S\setminus\{u\}}O[v]\). Write \(\operatorname{ir}\) and \(\operatorname{IR}\) for the smallest and largest sizes of a maximal irredundant set.
+
+We prove NP-completeness of the decision problems for \(\Gamma,\operatorname{IR}\) and \(\operatorname{tr}\) in Problem 2, and characterize the case \(\operatorname{ir}=2\) in Problem 3. For Problems 6 and 7 we show that both \(\operatorname{tr}-\gamma\) and \(\operatorname{TR}-\operatorname{tr}\) can be arbitrarily large even in strongly connected tournaments. For Problem 8 we construct a strongly connected tournament of order 14 with \(\operatorname{TR}<\Gamma\) and then obtain a linear separation.
+
+\section{Upper Domination and Upper Irredundance}
+
+Use maximum induced matching in bipartite graphs of maximum degree 3, known NP-hard by V.V. Lozin, \emph{On maximum induced matchings in bipartite graphs}, Information Processing Letters 81 (2002), 7–11, {DOI/abstract}~\cite{ref2}. A matching is induced if its endpoints induce exactly the matching edges. Let input $X$ have shores $L,\allowbreak R$ and $\nu (X)$ its maximum induced matching size, $d=3$; assume both shores nonempty. Let $M=2|R|+d+6$. Take $M$ disjoint copies of $X$; $L*,\allowbreak R*$ denote unions of their shores. Add filler $f_{r}$ for every $r\in R$. Orient the whole left shore $L*\cup F$ transitively, and $R*$ transitively, any fixed orders. Cross arc $l\to r$ precisely when $l\in L*$ and lr is a copied edge, or $l=f_{j}$ and $r$ is a copy of $j$; all other cross arcs $R*\to$ left. Add $h$ dominating the whole left shore and dominated by all $R*$. This is a polynomial-size tournament.
+
+Take a maximum induced matching of $X$, select its $L$-endpoints in every layer. Every selected original left vertex has its matched right vertex private against other selected original left vertices, also across layers. Each original right vertex $j$ either has all its copies dominated by such selected vertices or none (the selection repeats identically). In the latter case select $f_{j}$, covering all copies of $j$; its copies are private against every other selected left vertex. Add $h$; it dominates every left vertex but no right vertex, so it destroys no private witness and is self-private. Thus the entire set is dominating and all its members have private witnesses: it is minimal dominating. In particular $\Gamma \ge M\nu$.
+
+Conversely let $S$ be any irredundant set, choose one private witness per member. Witnesses all distinct. Charge at most $|R|+1$ centers in $F\cup \{h\}$, and at most $|R|+1$ centers whose witness lies there. Those remaining with a left-original center and right-original witness form an induced matching in the disjoint $M$-layer bipartite graph: the designated arc is a copied edge and every other selected center loses to its witness. This class has $\le M\nu$ centers. Those with right-original center and left-original witness form an induced matching in the bipartite complement; each such left witness is a nonneighbor in $X$ of its own right center and adjacent in $X$ to all other right centers of this class. Its copied degree $\le d$ ensures at most $d+1$ centers. For same-shore original centers/witnesses, at most one per shore: only the first selected vertex in the transitive order could privately dominate a vertex in that shore (including itself). In fact a private witness cannot be another selected vertex, since it dominates itself in the closed neighborhood. Hence
+
+$M\nu  \le  \Gamma  \le$ IR $\le  M\nu +2|R|+d+5 < M(\nu +1)$.
+
+For each integer \(K\), it follows that
+
+\[
+\Gamma\ge MK\quad\Longleftrightarrow\quad \nu\ge K\quad\Longleftrightarrow\quad \operatorname{IR}\ge MK.
+\]
+
+Indeed, \(\lfloor\Gamma/M\rfloor=\lfloor\operatorname{IR}/M\rfloor=\nu\). Minimality of a dominating set can be checked by deleting each of its vertices in turn. For irredundance it suffices to check the private witnesses, since irredundance is hereditary and each irredundant set extends to a maximal one. Thus both decision problems are in NP and hence are NP-complete.
+
+\section{Minimum Maximal Transitive Subtournaments}
+
+TR NP-completeness predates the original question: J. Bang-Jensen and C. Thomassen, \emph{A Polynomial Algorithm for the 2-Path Problem for Semicomplete Digraphs}, SIAM J. Discrete Math. 5 (1992), {DOI 10.1137/0405027}~\cite{ref3}. Finding maximum transitive subtournament is explicitly NP-complete. We reduce it to tr.
+
+Input $T$ on $n\ge 1$ vertices U. For each $u$ add two filler vertices $F_{u}$; orient the union of all fillers transitively. Filler vertices beat all $U$ except their own $u$, which beats both members of $F_{u}$. Add $z$ with $z\to U$ and every filler$\to z$; add $s$ beating $z,\allowbreak U$,fillers. Add transitive module $W$ of size $2n+3$, every $W$ vertex beats everybody outside $W$ except $z$, which beats all $W$.
+
+If a maximal transitive set contains a $W$ vertex it contains all $W$ (the module can be expanded without cycle). If it omits $z$ and $W$, any $W$ vertex can be added universally at the top. Thus any maximal transitive set smaller than $|W|$ contains $z$ and no W. Such a set must contain $s$ (universal over remaining base). Write $S$ for its chosen original $U$ vertices; $S$ is transitive. For $u\in S$, neither filler in $F_{u}$ is compatible because of triangle $z,\allowbreak u,\allowbreak f$. For $u\notin S$, both fillers are compatible: they beat $z$ and all selected originals, are beaten by $s$, and can be inserted in the fixed transitive filler order. Thus both are included. Conversely for every transitive $S\subseteq U$, the set $s,\allowbreak z,\allowbreak S,\allowbreak \bigcup _{u\notin S}F_{u}$ is transitive (order $s$,fillers,$z,\allowbreak S$), maximal (any omitted original/filler forms its own triangle with $z$ and an included counterpart, $W$ is blocked by triangle $z,\allowbreak W,\allowbreak s$). Its size $2+2n-|S|$ is below $|W|$. Therefore exactly $\operatorname{tr}($new$)=2+2n-$TR$(T)$. Membership NP by direct transitivity/maximality check. This proves tr NP-complete. The remaining $P_{2}$ ir branch is NOT solved here; by authors' $ir\le \gamma \le \log _{2} n$, its decision problem has quasipolynomial exhaustive algorithm and NP membership; NP-hardness would imply NP $\subset$ quasipolynomial time, contradict ETH. The latter is conditional, not a proof of non-hardness.
+
+\section{Tournaments with Lower Irredundance Number Two}
+
+Use author Lemma 1 and Proposition $11 (p167)$: a pair is irredundant if and only if its arc lies on a directed triangle; $ir=1$ if and only if some vertex is in no directed triangle (equivalently a singleton SCC). For every arc $a\to b$ partition remaining vertices into four disjoint sectors:
+
+A: $a,\allowbreak b\to x$; $B$: $a\to x\to b$; $C$: $b\to x\to a$; $D$: $x\to a,\allowbreak b$.
+
+For a vertex $c$ and a sector $X$, write $X\to c$ for existence of a member $x\in X$ with $x\to c$; $c\to X$ for existence of $x\in X$ with $c\to x$. These symbols mean existential only in this section. Then $ir=2$ if and only if every vertex lies on a directed triangle and some arc $a\to b$ has $C$ nonempty and simultaneously:
+
+\entry{for every $c\in A\cup B$, NOT($C\to c$ AND $c\to D$);}
+
+\entry{for every $c\in C$, NOT($B\to c$ AND $C\to c$ AND $c\to D$);}
+
+\entry{for every $c\in D$, NOT($B\to c$ AND $C\to c$).}
+
+\emph{Proof.} $C\ne \varnothing$ exactly says the pair is irredundant. In either A or $B,$ a is top of the triple and itself private; $b$ and $c$ need outside private witnesses respectively in $C$ beating $c$ and $D$ beaten by $c$. For $c\in C$ the triple is cyclic; no self witness, and the three required witnesses lie in $B,\allowbreak C,\allowbreak D$ respectively, with the indicated directions. For $c\in D,\allowbreak c$ is top and self-private; $a,\allowbreak b$ require $B,\allowbreak C$ witnesses beating $c$ respectively. Distinct sectors ensure witnesses do not conflict, and $C\to c$ never uses $c$ itself. These cases characterize every possible irredundant extension of the pair, and hereditary irredundance means one-element extension testing is equivalent to inclusion-maximality. The first condition rules out the only smaller possibility. This is an explicit adjacency structural criterion for all $n$, computable in $O(n^{4})$ straightforward time (bitset intersections possible). It also gives a more economical characterization for strongly connected tournaments, which automatically satisfy the first condition.
+
+\section{Gaps in Strongly Connected Tournaments}
+
+For substitution $C_{3}[H]$, replace each vertex of a directed triangle with a copy of $H$ and orient all arcs between modules cyclically. It is strong for nonempty H. A transitive set can use at most two modules, and a maximal transitive set must use exactly two, with maximal transitive subsets in both (otherwise can add). Thus $\operatorname{tr}(C_{3}[H])=2\operatorname{tr}(H)$, TR$(C_{3}[H])=2$TR$(H)$. For $H=TT_{m}$ the transitive tournament on $m$ vertices, choosing the first vertex from two consecutive modules dominates all vertices; no universal vertex exists. Consequently $\gamma =2$ and $\operatorname{tr}=2m$, proving the strengthened $P_{6}$. The author's literal $P_{6}$ already follows from $TT_{m}$.
+
+Let $H$ have $a\to b\to c\to a,\allowbreak v\to a,\allowbreak b$ and $c\to v$. The pair $b,\allowbreak c$ is maximal transitive, since either outside vertex makes a directed triangle with it; no singleton can be maximal transitive in order $\ge 2$. Triple $v,\allowbreak a,\allowbreak b$ is transitive, and the whole $H$ cyclic. So $\operatorname{tr}(H)=2$,TR$(H)=3$. Let $H_{k}$ be the ordinal sum of $k$ copies of $H$ (all interblock arcs from earlier to later); maximal transitive sets consist of independent choices of local maximal transitive sets in every block. Hence $\operatorname{tr}=2k,\allowbreak TR=3k$, and $C_{3}[H_{k}]$ strongly connected gives $\operatorname{tr}=4k,\allowbreak TR=6k$. $P_{7}$ yes, unbounded gap even strong.
+
+\section{Upper Domination and Maximum Transitive Subtournaments}
+
+For integer $m\ge 3$ take two arbitrary $m$-point tournaments $L,\allowbreak R$, indexed $l_{i},\allowbreak r_{i}$. Cross $l_{i}\to r_{i}$ only for equal $i$ and $r_{i}\to l_{j}$ whenever $i\ne j$; this is the cross pattern appearing in the original paper $p169$, but now the internal tournaments need not be transitive. All $L$ is a minimal dominating set: $r_{i}$ is its private witness for $l_{i}$. Thus $\Gamma \ge m$. Any transitive set restricted to each half is transitive, hence \(\mathrm{TR}\le\mathrm{TR}(L)+\mathrm{TR}(R)\). Choose both halves the quadratic residue tournament QRT7, arcs $i\to j$ if and only if $(j-i)$ mod$7\in \{1,\allowbreak 2,\allowbreak 4\}$. It has $TR=3$: the out-neighbors of any vertex induce a directed triangle, excluding a transitive four-set, and there is a transitive triple. Therefore on 14 vertices, $\Gamma \ge 7>6\ge T$R. The tournament is strongly connected: any distinct $l_{i},\allowbreak l_{j}$ linked by $l_{i}\to r_{i}\to l_{j}$, and any $r_{i},\allowbreak r_{j}$ linked by $r_{i}\to l_{j}\to r_{j}$; all matched arcs $l_{i}\to r_{i}$, and from $r_{i}$ to $l_{j} (j\ne i)$ are immediate; the remaining directions follow by these paths.
+
+For general $m$, choose independent uniform random $L$,R. For $k=\lceil 3 \log _{2}m\rceil$, probability either contains a transitive $k$-set at most $2(m)_{k} 2^{-k(k-1)/2}=o(1)$ (when $k\le m$; otherwise automatically none). Thus there are strong $2m$-point tournaments with $\Gamma \ge m$ and TR$<2k=O(\log  m)$. Since $\Gamma \le IR\le \lfloor (2m+1)/2\rfloor =m$ by the elementary private-witness injection (at most one self-witness in a tournament), actually $\Gamma =IR=m$. The gap is asymptotically $(\frac{1}{2}-o(1))$ times order, sharp leading coefficient by the same injection. This proves $P_{8}$ robustly independently of finite computation.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.academia.edu/76737071/Domination_and_irredundance_in_tournaments}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S0020019001001855}.
+\bibitem{ref3} \url{https://epubs.siam.org/doi/10.1137/0405027}.
+\end{thebibliography}
+\end{document}

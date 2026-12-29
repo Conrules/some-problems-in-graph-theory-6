@@ -1,0 +1,156 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Binary Tree without an Orthogonal Compass Embedding}{A Binary Tree without an Orthogonal Compass Embedding}
+\paperabstract{A structural obstruction rules out orthogonal straight-line compass embeddings for an explicit subcubic tree on seventy vertices. We give a full rooted binary variant as well.}{orthogonal drawing, binary tree}
+
+\section{Introduction}
+
+Morin~\cite{ref1} asked in Open Problem 13 of his thesis whether every binary tree admits an orthogonal straight-line embedding supporting COMPASS routing. At a vertex \(x\), the rule selects a neighbor whose direction makes a minimum angle with the direction from \(x\) to the destination.
+
+We give a counterexample on seventy vertices and a full rooted binary example on seventy-one vertices. In fact, we allow crossings between nonincident edges and permit any favourable resolution of ties. We require distinct vertex positions, positive edge lengths and distinct incident compass rays at each vertex. The obstruction uses only the weak angular inequalities forced by the routing rule.
+
+\section{Necessary Condition on a Tree}
+
+In a tree the only path from $x$ to $t$ starts with the unique neighbor $u$ of $x$ in the component of $T-x$ containing $t$. If $u$ is not angle-minimizing, no route whose steps minimize angles can cross the cut edge xu toward $t$ at $x$, even after revisiting $x$. For deterministic memoryless COMPASS, a wrong initial hop necessarily prevents delivery for that pair; the weaker necessary condition that $u$ be \emph{one} minimizer suffices below.
+
+Normalize an orthogonal ray to one of $E=(1,\allowbreak 0),\allowbreak W=(-1,\allowbreak 0),\allowbreak N=(0,\allowbreak 1),\allowbreak S=(0,-1)$. Minimizing the angle to $t-x$ is equivalent to maximizing the dot product of this destination vector with the unit outgoing direction (the common positive normalization does not affect comparisons).
+
+Let $v$ be any degree-three vertex. Three distinct orthogonal rays comprise one opposite pair and one perpendicular ray, called the stem. Translate and rotate/reflect so that $v=(0,\allowbreak 0)$, its stem direction $E$ and others $N$,S. Let A be the component of $T-v$ reached along E. Every $t$ in A must satisfy
+
+\[ x(t)\ge|y(t)|,\qquad x(t)>0.\tag{1} \]
+
+Indeed $E$ must be at least as good as $N$ and $S$ from $v$ to $t$. Distinct coordinates ensure $x>0$ (otherwise $y=0$ and $t=v$).
+
+View the tree as rooted at $v$, and let $w$ be a degree-three vertex in A. The parent direction of $w$ must minimize angle toward $v$; the scores of the rays $E,W,N,S$ are $-x(w),x(w),-y(w),y(w)$, respectively.
+
+\entry{The parent cannot be E. Its score is negative, while among any two other directions at least one has nonnegative score: $W$ positive, or if $W$ absent $N$ and $S$ opposite.}
+
+\entry{If the parent is $W$, no child can have direction $W$ as rays are distinct.}
+
+\entry{If the parent is $S$ and a child has direction $W$, comparison toward $v$ requires $y(w)\ge x(w)$. By (1), equality holds. That western child has smaller $x$-coordinate and the same $y$-coordinate, so it lies outside (1), impossible. With parent $N$, the same argument requires $-y(w)\ge x(w)$, equality and contradiction.}
+
+Consequently every degree-three vertex in A has at most one horizontal child, and at least one vertical child (its two child rays are distinct). More specifically:
+
+\entry{if the parent is $S$ (the edge from parent to $w$ went North), the two child directions must be $E$ and $N$;}
+
+\entry{if the parent is $N$ (the edge from parent to $w$ went South), they must be $E$ and $S$.}
+
+This holds even if the children are leaves and even if the comparisons toward $v$ were ties.
+
+For a degree-three vertex $w$ of the first vertical-parent type, every destination $t$ outside the rooted subtree of $w$ must select the parent ray $S$ rather than E. The corresponding linear inequality is
+
+\[ x(t)+y(t)\le x(w)+y(w).\tag{2+} \]
+
+For the other type, compare $N$ rather than $E$ to obtain
+
+\[ x(t)-y(t)\le x(w)-y(w).\tag{2-} \]
+
+Write $F_+(x,y)=x+y$ and $F_-(x,y)=x-y$. In either type $w$ has a continuation child along the same direction as its incoming vertical edge, and the corresponding $F$ strictly increases at that child.
+
+\textbf{Obstruction lemma.} Inside A there cannot be two incomparable degree-three vertices $w,\allowbreak z$ (in the $v$-rooted tree) having the same vertical-parent type. Their continuation children $w',\allowbreak z$' exist by the two local rules. For the common sign, both $w'$ is outside the subtree of $z$ and $z'$ outside the subtree of $w$. Hence
+
+\[ F(w) < F(w') \le  F(z) < F(z') \le  F(w), \]
+
+a contradiction. No strict assumption on angle minimization was made; only the actual positive lengths of continuation edges make the first and third comparisons strict.
+
+\section{Explicit Finite Counterexample, Arbitrary Geometric Scale}
+
+Build a central degree-three vertex $v$. Attach to it three identical rooted arms (one per incident edge). Each arm is defined as follows:
+
+\entry{arm root $u$ has children $p$ and $r$;}
+
+\entry{$r$ has children $q1$ and $q2$;}
+
+\entry{each of $p,\allowbreak q1,\allowbreak q2$ is the root of a complete binary tree of height 2, consisting of its root, two children, and four leaf grandchildren (7 vertices each).}
+
+Each arm therefore has $2+3*7=23$ vertices, and the entire tree has 70. It is a tree of maximum degree 3 with all internal degrees 3. Root at any leaf to regard it as a binary tree (each vertex has at most two children). If a \emph{full} binary tree with exactly two children per internal vertex is required, subdivide any one leaf edge and root at the new vertex, giving 71. Subdivision is at a leaf edge below the degree-three children of one test parent, preserves all original required local degrees, and does not affect any proof step; a continuation child can still be used at its new nearer coordinate.
+
+Suppose a supporting orthogonal embedding exists. At $v$, one of its three arms must be the stem arm, and hence satisfies (1). In that arm there are three pairwise incomparable test parents $p,\allowbreak q1,\allowbreak q2$, each having exactly two degree-three children. By Section 2, each test parent has at least one vertical child $w$. These three chosen children are pairwise incomparable, each degree three and each having one of the two vertical-parent types. Two must share a type. The obstruction lemma yields a contradiction.
+
+Thus the original universal assertion is false. The construction proves nonexistence for arbitrary real coordinates, not only integer grids, and irrespective of edge lengths. It gives an infinite obstruction family by extending leaves without changing the required local degrees; no claim is made that order 70 or 71 is minimum.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://cglab.ca/~morin/publications/theses/phd/phd.pdf}.
+\end{thebibliography}
+\end{document}

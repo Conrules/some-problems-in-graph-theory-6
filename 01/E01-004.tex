@@ -1,0 +1,160 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Central Limit Theorem for Maximal Independent Sets in Random Graphs}{A Central Limit Theorem for Maximal Independent Sets in Random Graphs}
+\paperabstract{Let \(Y\) count the maximal independent sets of \(G(n,p)\), where \(0<p<1\) is fixed. We prove the central limit conjecture of Clark and Johnson and determine the leading term of \(\operatorname{Var}(Y)\). The projection of \(Y\) onto the edge count accounts for asymptotically all its variance.}{maximal independent set, central limit theorem}
+
+\section{Introduction}
+
+Conjecture 3.1 of Clark and Johnson~\cite{ref1} concerns the number \(Y\) of maximal independent sets, equivalently independent dominating sets, in \(G(n,p)\). Fix \(0<p<1\), put \(q=1-p,\ \lambda=\ln(1/q),\ L=(\ln n)/\lambda\), and let \(M\) count edges, with \(N=\binom n2\). Write \(X_k\) for the number of such sets of size \(k\). By independence of internal edges and the external neighborhood tests,
+
+\[   \mu=\mathbb EY=\sum_k a_k,\qquad  a_k=\mathbb EX_k=\binom nkq^{\binom k2}(1-q^k)^{n-k}.  \]
+
+\begin{theorem}
+For each fixed \(0<p<1\), as \(n\to\infty\), we have
+\[   \mathrm{Var}(Y)\sim\frac{p}{2q}\frac{\mu^2 L^4}{n^2},  \qquad (Y-\mu)/\sqrt{\mathrm{Var}(Y)}\Rightarrow\mathcal N(0,1).  \]
+\end{theorem}
+
+\section{A Window of Sizes}
+
+Let \(Z_k\) count all independent \(k\)-sets, with mean \(z_k\le e^{f(k)}\), where \(f(x)=x\ln(ne/x)-\lambda x(x-1)/2\). Since \(f''\le-\lambda\) and \(f'(L)=-\ln L+\lambda/2\), we have \(f(x)\le f(L)+O(\ln^2L)\), and for \(x\ge L\) eventually \(f(x)\le f(L)-\lambda(x-L)^2/2\). Stirling at \(\lfloor L\rfloor\) gives \(\mu\ge e^{f(L)-O(\ln L)}\), as the domination factor there is bounded away from zero.
+
+Let \(w_{kl}(r)\) be the probability that independent uniform sets of sizes \(k,l\) intersect in \(r\) vertices. A union bound gives \(w_{kl}(r)\le(kl/(n-r+1))^r\). To see this, fix the first set and choose \(r\) of its vertices. The probability that all of them lie in the second set is at most \((l/(n-r+1))^r\), and there are at most \(k^r\) choices. For \(k\le3L/2\),
+
+\[   \mathbb EZ_k^2/z_k^2=\sum_r w_{kk}(r)q^{-\binom r2}=1+o(1)  \]
+
+uniformly, since the positive overlaps are bounded by a geometric sum of ratio \(O(L^2)n^{-1/4}\).
+
+Restrict sizes to \(\mathcal K=\{k:nq^k\le40\ln n,\ k\le L+\sqrt{20\ln n/\lambda}\}\), obtaining \(Y_*\) with mean \(\mu_*\). For excluded small sizes \(\mathbb EX_k^2\le\mathbb EZ_k^2(1-q^k)^{n-2k}\), since vertices outside both sets must reach the first. Thus \(\|X_k\|_2/\mu\le n^{-20+o(1)}\). Above the window up to \(3L/2\) the quadratic bound on \(f\) gives \(n^{-10+o(1)}\). For larger \(k\), counting at most \(2^kn^{2k-r}\) pairs gives a log contribution to \(\mathbb EZ_k^2\) bounded by
+
+\[   (2k-r)\ln n+k\ln2-\lambda k(k-1)+\lambda r(r-1)/2.  \]
+
+The expression is convex in \(r\). At \(r=0\) and \(r=k\) it equals \(2k\ln n+k\ln2-\lambda k(k-1)\) and \(k\ln n+k\ln2-\lambda k(k-1)/2\), respectively. Both decrease for \(k\ge3L/2\) when \(n\) is large. Evaluating at \(3L/2\) gives the common upper bound \(3\lambda L^2/4+O(L)\). As \(f(L)=\lambda L^2/2-O(L\ln L)\), summing the norm bounds yields
+
+\[   \|Y-Y_*\|_2=o(\mu L^2/n),\qquad \mu_*\sim\mu .  \]
+
+For \(K\) sampled with weights \(a_k/\mu_*\) in the window, \(\mathbb E(nq^K)=o(L)\). Indeed \(nq^k=O(L)\), and the \(O(L)\) terms with \(nq^k\ge\sqrt L\) satisfy \(a_k\le e^{f(L)+O(\ln^2 L)-(1-o(1))\sqrt L}\), giving vanishing total weight.
+
+\section{Contributions from Overlaps}
+
+For two given sets of window sizes \(k,l\) intersecting in \(r\), let \(R(r)\) be the ratio of joint maximal independence probability to the product of individual probabilities. Write \(P_{ab}\) for the probability a Bernoulli \(p\) table of dimensions \(a,b\) has no empty rows or columns, with \(P_{00}=1\). Edges within either set must be absent, vertices outside both must reach both, and the two differences must dominate one another. These involve disjoint edge families. Hence with \(h=n-k-l+r\),
+
+\[   R(r)=q^{-\binom r2}  \left(1+\frac{q^{k+l}(q^{-r}-1)}{(1-q^k)(1-q^l)}\right)^h  \frac{P_{k-r,l-r}}{(1-q^k)^{l-r}(1-q^l)^{k-r}} .  \]
+
+The normalized variance \(\mathrm{Var}(Y_*)/\mu_*^2\) is the average of \(\sum_r w_{kl}(r)(R(r)-1)\) for independent weighted sizes as above.
+
+For \(r=0\), inclusion–exclusion on empty rows and columns bounds the absolute difference of numerator and denominator in the last fraction by
+
+\[   \sum_{i,j\ge1}\binom ki\binom lj q^{il+jk}(q^{-ij}-1).  \]
+
+The \(i=j=1\) term is \(O(klq^{k+l})\). For \(i\le k/2,j\le l/2\), \(ij\le(il+jk)/4\), so the terms of total degree at least three sum to \(O((kq^{3l/4}+lq^{3k/4})^3)=n^{-9/4+o(1)}\). Else their sum is at most \(2^{k+l}q^{kl/2}\). Since the denominator is \(1-o(1)\), averaging gives \(o(L^4/n^2)\) by the weighted estimate.
+
+For \(r=1\), the empty-row and empty-column union bound and the middle factor yield
+
+\[   |R(1)-1|=O(nq^{k+l}+L(q^k+q^l)).  \]
+
+Multiplying by \(w_{kl}(1)=O(L^2/n)\) and averaging again gives \(o(L^4/n^2)\). For \(r=2\) the same estimates give \(R(2)=q^{-1}(1+o(1))\). Uniformly \(w_{kl}(2)\sim L^4/(2n^2)\) by the hypergeometric formula and \(k,l\sim L\).
+
+Finally \(R(r)\le2q^{-\binom r2}\exp(O(nq^{k+l-r}))\). For \(3\le r\le L/2\) the exponential factor is bounded and \(q^{-\binom r2}\le n^{r/4}\), giving total \(n^{-9/4+o(1)}\) by the overlap bound. For \(r>L/2\) the factor is polynomial in \(n\), while \(q^{-\binom r2}\le n^{(1/2+o(1))r}\), giving total \(e^{-\Omega(L^2)}\). Thus only intersections of size two contribute to the leading term, and
+\[
+ \frac{\operatorname{Var}(Y_*)}{\mu_*^2}
+ \sim \frac{L^4}{2n^2}\left(\frac1q-1\right)
+ =\frac{pL^4}{2qn^2}.
+\]
+
+\section{Orthogonal Projection}
+
+Differentiate at the given \(p\), keeping the size window fixed. For a graph with \(m\) edges the derivative of its probability is \(p^mq^{N-m}(m-Np)/(pq)\). Summing over graphs gives \(D=(d/dp)\mathbb EY_*=\mathrm{Cov}(Y_*,M)/(pq)\), and
+
+\[   D=\sum_{k\in\mathcal K}a_k  \left[-\binom k2/q+(n-k)kq^{k-1}/(1-q^k)\right]  \sim-\mu_*L^2/(2q),  \]
+
+since the weighted second term is \(O(L\mathbb E(nq^K))=o(L^2)\). The projection \((D/N)(M-Np)\) has variance \(pqD^2/N\sim\mu_*^2pL^4/(2qn^2)\), equal to the leading variance just proved. Indeed, the coefficient of \(M-Np\) in the projection of \(Y_*-\mu_*\) is \(\operatorname{Cov}(Y_*,M)/\operatorname{Var}(M)=D/N\). The variance of the residual is the difference between the variance of \(Y_*\) and that of the projection, hence is \(o(\mu^2L^4/n^2)\). By the truncation bound,
+
+\[   \|Y-\mu-(D/N)(M-Np)\|_2=o(\mu L^2/n).  \]
+
+Taking norms gives the variance formula. After division by the standard deviation of \(Y\), the residual tends to zero in probability and the projected term is \(-(1+o(1))(M-Np)/\sqrt{Npq}\). The binomial central limit theorem and Slutsky's theorem complete the proof.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.7151/dmgt.1533}{doi:10.7151/dmgt.1533}.
+\end{thebibliography}
+\end{document}

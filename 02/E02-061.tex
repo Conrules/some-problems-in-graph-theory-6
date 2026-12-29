@@ -1,0 +1,238 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Four Limit Questions for Random Interval Digraphs}{Four Limit Questions for Random Interval Digraphs}
+\paperabstract{We answer four questions of Reiland on random interval digraphs. With high probability the Type I diameter is four and the Type II independence number is \(n/16+o(n)\). In Type II we also determine both limiting diameter probabilities and prove that the probability of a vertex of outdegree \(n\) tends to \(2/3\).}{interval digraph, limit distribution}
+
+\section{Introduction}
+
+In Section 5.1 of her dissertation, Reiland~\cite{ref1} posed four questions about the random interval representations of two classes of digraphs. The probabilities below refer to the sampling of interval endpoints. We prove both conjectures in that section and answer Open Problems 3 and 4.
+
+\textbf{Theorem.} A random Type I interval digraph has diameter four with high probability. The independence number of a random Type II interval digraph is \(n/16+o(n)\) with high probability. In Type II the probability that some vertex has outdegree \(n\) tends to \(2/3\), and the same holds for indegree. The limiting probability of diameter two is the integral evaluated below, approximately \(0.56522\), and the limiting probability of diameter three is its complement.
+
+\section{Definitions}
+
+Intervals are closed, their two endpoints sampled independently uniformly in [0,1] and sorted. Endpoints distinct almost surely; strict comparisons below may ignore null ties.
+
+Type I: each vertex has one interval. Disjoint intervals give no arcs; containment (either direction) gives both arcs; crossing overlap $(l_{i}<l_{j}<r_{i}<r_{j})$ gives only $i\to j$. No loops are required.
+
+Type II: each vertex $i$ independently receives send interval $S_{i}$ and receive interval $R_{i}$, all $4n$ raw endpoints independent uniform. Arc $i\to j$ if and only if $S_{i}$ intersects $R_{j}$. For the degree-$n$ question include loops, as explicitly in source Proposition 4.13. For diameter and independent-set questions arcs between distinct vertices are relevant; the proof works with loops included or ignored for diameter, and bounds the independence number even under the convention that loops do not exclude a vertex from an independent set.
+
+\section{Conjecture 1: Type I Diameter 4}
+
+We use the prior source Theorem 4.23 (printed $p87$–90) that its diameter is 3 or 4 whp. We prove the missing lower bound 4 whp.
+
+Deterministic observation. Fix $0<u<v<\frac{1}{2}$. Suppose the sample has a vertex $U$ with $I_{U}\subseteq [1-v,\allowbreak 1]$ and right endpoint $\ge 1-u$, and $V$ with $I_{V}\subseteq [0,\allowbreak v]$ and left endpoint $\le u$. Suppose no sampled interval satisfies either:
+
+$(C_{L})$ left $\le u$ and right $\ge 1-v$;
+
+$(C_{R})$ left $\le v$ and right $\ge 1-u$.
+
+Then $d(U,\allowbreak V)>3$. Indeed $U$ and $V$ are disjoint. Any out-neighbor a of $U$ intersects $U$ (so $r_{a}\ge 1-v$). If $l_{a}\le v$, then $l_{a}<l_{U}$ and $U\to a$ can only occur by containment $a\supseteq U$, which forces $r_{a}\ge 1-u$, forbidden by $C_{R}$. Thus $l_{a}>v$. Any in-neighbor $b$ of $V$ intersects $V$ (so $l_{b}\le v$); if $r_{b}\ge 1-v>r_{V}$ then $b\to V$ requires $b\supseteq V$, forcing $l_{b}\le u$, forbidden by $C_{L}$. Thus $r_{b}<1-v$. In particular the sets of 1-neighbors so defined are disjoint (no length-2 path). For any such $a,\allowbreak b,\allowbreak l_{b}<l_{a}$ and $r_{b}<r_{a}$; there is neither a containment nor an allowed left-to-right crossing arc $a\to b$. No length-3 path is possible either. This proves the observation.
+
+For integers $j=0,\allowbreak \cdots ,\allowbreak J$ where $J=\lfloor (\log _{2} n)/8\rfloor$, put $u_{j}=2^{j} n^{-3}/4,\allowbreak v_{j}=(n u_{j})^{-1}$. Thus $u_{j}\le n^{-5}/8,\allowbreak v_{j}\ge n^{-3}/8,\allowbreak v_{j}\le n^{-1}/4,\allowbreak u_{j} v_{j}=1/n$. Let $E_{j}$ be the deterministic witness event just described. The sorted interval sample space has constant density 2 on the triangle $0<l<r<1$. For each $j$ the two corner witness regions (one near 0, one near 1) are disjoint from each other and the two bridge-forbidden regions. Each corner region has measure $2u{_{jv}}_{j}-u_{j}^{2}=(2+o(1))/n$ uniformly. Bridge-forbidden regions each have measure $2/n$, and their union measure ($4+o(1))/n$ (overlap measure $2u_{j}^{2}=o(1/n)$). In a Poisson process of intensity $n$ times the interval law, the event $E_{j}$ therefore has probability tending uniformly to $c_{*}=(1-e^{-2})^{2} e^{-4}>0$.
+
+The binomial model has the same conclusion: the restriction of $n$ iid samples to the union of these regions, of measure $p=O(1/n)$, has a Bin$(n,\allowbreak p)$ count and iid conditional positions. Replacing this count by Pois$(np)$ changes law in total variation by $\le np^{2}=O(1/n)$, using the classical Poisson approximation for sums of independent indicators. The same bound holds for the union of the regions for any two scales.
+
+Let $A_{j}$ denote the union of the four regions defining $E_{j}$. For $j\ne k$, the overlap has measure
+
+P$(A_{j}\cap A_{k})\le C(2^{-|j-k|}/n+n^{-5}/4)$.
+
+Indeed corresponding corner or corresponding bridge rectangles have common widths at most $\min (u_{j},\allowbreak u_{k})$ and $\min (v_{j},\allowbreak v_{k})$, hence product $2^{-|j-k|}/n$; crossed bridge rectangles have widths $u_{j},\allowbreak u_{k}$ (all $u$ much smaller than all $v$), so product $\le n^{-5}/4$. The corner types do not meet any cross-bridge type, nor each other, since the boundary strips are disjoint. For the Poisson process, ignoring points in $A_{j}\cap A_{k}$ changes the indicators with probability at most nP$(A_{j}\cap A_{k})$, and makes the modified indicators independent. Hence covariance is bounded in absolute value by $O(2^{-|j-k|}+n^{-1}/4)$. Transfer back to the binomial model incurs another $O(1/n)$ by the preceding total variation estimate. The $\sum  N_{success}=\sum 1_{E_{j}}$ has expectation $\Theta (\log  n)$ and variance $O(\log  n+(\log  n)^{2}n^{-1}/4)$, so by Chebyshev P$(N_{success}=0)\to 0$. With high probability some scale witnesses diameter at least 4. Combine with the source Theorem 4.23 to resolve Conjecture 1.
+
+\section{Conjecture 2: Type II Independence Number}
+
+The source Proposition 4.31 lower bound follows from all vertices with both send endpoints left of 1/2 and both receive endpoints right of 1/2. They form an independent set, of binomial size with mean $\frac{n}{16}$ and relative concentration. We supply the matching upper.
+
+Take any independent set $T$ in the sense that $S_{i}\cap R_{j}$ is empty for distinct $i,\allowbreak j\in T$. This is the weaker convention that does not prohibit a loop at a member. For each member $i$, the self-intersection $J_{i}=S_{i}\cap R_{i}$, if nonempty, is an interval. The positive-length $J_{i}'s$ for different members are disjoint, since otherwise $S_{i}\cap R_{j}\ne$ empty. Fix $\delta >0$. At most $1/\delta$ members have $|J_{i}|\ge \delta$. The number among the entire sample with $0<|J_{i}|<\delta$ is $\le (p_{\delta }+o_{P}(1))n$, where $p_{\delta }\to 0$ as $\delta \downarrow 0$ by continuity from above of probability. Zero-length nonempty intersections are null events under continuous independent endpoints. Remove these two groups and all vertices of $T$ with a send or receive interval shorter than $\delta$; the last group has size $\le (4\delta +o_{P}(1))n$ because the probability of either length below $\delta$ is at most $4\delta$. The loss is uniform over $T$.
+
+For the remaining members, put $A=$union of their send intervals and $B=$union of their receive intervals. A and $B$ are disjoint (including within the same vertex). Each union has at most $1/\delta$ connected components, because all constituent intervals have length at least $\delta$. Enlarge each component to the nearest grid endpoints of mesh $1/m$, obtaining grid unions $A',\allowbreak B$'. Then $|A'|+|B'|\le 1+4/(m\delta )$. Both endpoints of each survivor's send interval lie in A' and both receive endpoints in $B'$. For any fixed grid unions, the probability of this four-endpoint event is $|A'|^{2}|B'|^{2}$, which is at most $((1+4/(m\delta ))/2)^{4}$ by the arithmetic-geometric mean inequality. There are finitely many grid unions ($\le 2^{m}$ per set), so simultaneously their empirical frequencies differ from their probabilities by $o_{P}(1)$ as $n\to \infty$, for fixed $\delta ,\allowbreak m ($e.g. Hoeffding and union bound). Thus for any independent $T$,
+
+$|T|/n \le  p_{\delta }+4\delta +((1+4/(m\delta ))/2)^{4}+o_{P}(1)$.
+
+Choose $\delta$ small, then $m$ large, then $n\to \infty$. This proves $\alpha /n\le \frac{1}{16}+o_{P}(1)$; combined with the prior lower bound it resolves Conjecture 2. If loops are forbidden for independent-set membership, the same upper applies and the same lower set has no loops.
+
+\section{Open Problem 4: Maximum Out-/in-Degree n}
+
+Let $x_{n}$ be the minimum right endpoint of the $n$ receive intervals and $y_{n}$ be 1 minus the maximum left endpoint. For fixed $x,\allowbreak y\ge 0$, the joint survival probability of $(\sqrt{n}x_{n},\allowbreak \sqrt{n}y_{n})$ at $(x,\allowbreak y)$ is $(1-(x^{2}+y^{2})/n)^{n}$ for $n$ large, since the two forbidden events (an entire interval in the left/right boundary segment) are disjoint. Hence the pair converges in law to independent Rayleigh variables $X,\allowbreak Y$ with survival \(e^{-t^2}\) for $t\ge 0$. In particular $x_{n}+y_{n}<1$ whp.
+
+On this event, a send interval intersects every receive interval precisely when its left endpoint is at most \(x_n\) and its right endpoint is at least \(1-y_n\). Given the receive intervals, the \(n\) send intervals are independent, and each has probability \(2x_ny_n\) of satisfying the condition. Since \(x_n+y_n<1\) with high probability, the probability that no send interval meets every receive interval is
+\[
+ \mathbb E\left[(1-2x_ny_n)^n\mathbf1_{\{x_n+y_n<1\}}\right]+o(1)
+ \longrightarrow\mathbb E e^{-2XY}.
+\]
+Here we used tightness of the two scaled endpoints and uniform convergence of \((1-2xy/n)^n\) on compact subsets of the positive quadrant. Substituting \(x=st,\ y=s(1-t)\) gives
+\[
+ \mathbb E e^{-2XY}=\int_0^\infty\!\!\int_0^\infty4xy e^{-(x+y)^2}\,dx\,dy
+ =4\int_0^\infty s^3 e^{-s^2}\,ds\int_0^1 t(1-t)\,dt=\frac13.
+\]
+Thus the desired probability tends to \(2/3\). Interchanging send and receive intervals gives the same limit for the in-degree. The degree-$n$ formulation includes all $n$ receive intervals, including its own vertex's interval. No directed loops are needed for the diameter result below.
+
+\section{Open Problem 3: Exact Type II Diameter Probabilities}
+
+The source Theorem 4.24 (printed pp90–92) proves diameter 2 or 3 whp. We compute probability of diameter $\le 2$ (the possibility 1 is negligible by that prior theorem).
+
+\subsection{Only Extreme Intervals Can Obstruct a 2-Step Path}
+
+For $I=[l,\allowbreak r]$ define $a(I)=\min (r,\allowbreak 1-l)$. It is the distance of its inner endpoint from the nearer boundary if the interval is entirely near one boundary. Its overlap probability with an independent random interval is $p(I)=1-l^{2}-(1-r)^{2}\ge a(I)$: if $a\le \frac{1}{2},\allowbreak I$ lies at/near a boundary and $p\ge 2a(1-a)\ge a$; if $a\ge \frac{1}{2},\allowbreak l\le 1-a,\allowbreak r\ge a$ so $p\ge 1-2(1-a)^{2}\ge a$.
+
+Let $h=1/(\sqrt{n} \ln  n)$ and $K=20 \ln ^{2}n,\allowbreak H=K/\sqrt{n}$. Probability any of the $2n$ send/receive intervals has $a<h$ is $O(nh^{2})=o(1)$, using P$(a<h)\le 2h^{2}$.
+
+For any ordered distinct pair $i,\allowbreak j$, conditional on $S_{i},\allowbreak R_{j}$, all intermediate vertices $w\notin \{i,\allowbreak j\}$ yield independent two-step trials $R_{w}\cap S_{i}\ne$ empty and $S_{w}\cap R_{j}\ne$ empty, each of probability $p(S_{i})p(R_{j})$. If both $a\ge h$ and at least one $a\ge H$, the product $\ge 20 \ln  n/n$. The chance no such path exists is $\le \exp (-(n-2)20 \ln  n/n)$, uniformly over those endpoint configurations. Union bound over $n(n-1)$ pairs, and the min-a event, imply with probability $1-o(1)$ all such pairs have distance $\le 2$. Thus only pairs with $S_{i},\allowbreak R_{j}$ both lying wholly in one of the left/right boundary strips of width $H$ can obstruct. Direct arcs still count for these. This argument conditions only on a pair's own two intervals, not on the global min-a event.
+
+\subsection{The Eight Limiting Independent Poisson Processes}
+
+Reflect right-side intervals so near-end coordinates are measured inward from the boundary, then scale by $\sqrt{n}$. Define four processes of extreme intervals: for each side $L$ or $R$, the send intervals wholly within that strip and receive intervals wholly within it, with rescaled $(l,\allowbreak r)$ in triangle $0<l<r<K$.
+
+For every ordered choice of source side $i$, target side $j$ (four types), consider potential intermediate vertex $w$ whose receive interval has at least one endpoint within source-side strip $i$ and whose send interval has at least one endpoint within target-side strip $j$. Record its two nearest-boundary endpoints (scaled), a point in $[0,\allowbreak K]^{2}$. Call this the bridge process $B_{ij}$.
+
+We detail why these eight processes can be replaced jointly by independent homogeneous ones on these domains, with intensities 2 for each interval triangle and 4 for each bridge square. Each type event for any single label requires at least two of the four raw endpoints in designated strips, hence probability $O(H^{2})$. Satisfying two different types requires at least three raw endpoints in boundary strips (or is impossible); e.g. near-send interval plus a bridge requires its two send endpoints and one receive endpoint, and two differing bridge sides require both endpoints of at least one of its intervals in the boundary strips. Thus probability of any overlap label is $O($nH$^{3})=o(1$); also no label has both an extreme send and an extreme receive interval on this event. Delete overlap labels by any precedence convention, partitioning the union of the eight rare regions into disjoint categories. Its total probability is $O(H^{2})$. Replacing the total Bin$(n,\allowbreak p)$ count with Pois$(np)$ has TV error $\le np^{2}=O(K^{4}/n)=o(1)$, conditional positions unchanged. In this Poisson model the restrictions to disjoint categories are independent Poisson processes; mapping each label to its pair of scaled coordinates preserves the Poisson process law with the pushforward intensity. The effect of deleting overlap regions from the individual category intensities has total mass $O($nH$^{3})=o(1$), so they can be restored independently at TV cost at most that mass (couple via independent additional Poisson points). For an interval triangle, the full scaled intensity is exactly density 2. For a bridge, the minima of the two reflected endpoint pairs are independent with density $2(1-s)$ on [0,1]; after scaling and multiplying by $n$ the joint density is $4(1-x/\sqrt{n})(1-y/\sqrt{n})$. Its integrated difference from 4 on $[0,\allowbreak K]^{2}$ is $O(K^{3}/\sqrt{n})=o(1)$, another negligible TV cost. This proves the claimed joint replacement, valid even for the growing cutoff $K=20 \ln ^{2}n$.
+
+On the no-overlap-label event, every bridge point has its other endpoint of each respective interval outside that boundary strip; otherwise its label would simultaneously have an extreme interval and a bridge type. Hence its actual receive interval intersects any extreme send interval on that source side exactly when the recorded receive coordinate $x$ is less than that extreme interval's rescaled right endpoint; similarly its send intersects an extreme receive interval on the target side if and only if $y$ is below that interval's rescaled right endpoint. Any actual intermediate for such a pair must belong to that bridge type (intersecting an interval wholly in a boundary strip requires some endpoint in the strip). Further, no bridge label is itself any of the extreme endpoint labels by the same no-overlap event, and no label has both extreme send and receive intervals, so there are no diagonal or self-loop path artifacts. Thus in the coupling the actual near-end pair has a two-step route if and only if its threshold rectangle $[0,\allowbreak r_{S}]\times [0,\allowbreak r_{R}]$ contains a point of the corresponding bridge process. Opposite sides are disjoint; same-side intervals that intersect already give a direct arc.
+
+\subsection{Reduction of All Near-End Pair Conditions to Six Rectangles}
+
+Work with the eight independent processes on full unbounded triangles/quadrants, restricted to cutoff $K$ as needed. For each boundary side $i$, define
+
+$X_{i} =$ minimum right endpoint of the extreme send-interval process,
+
+$Y_{i} =$ minimum right endpoint of the extreme receive-interval process,
+
+$X_{i}' =$ minimum right endpoint of a send interval whose left endpoint $>Y_{i}$,
+
+$Y_{i}' =$ minimum right endpoint of a receive interval whose left endpoint $>X_{i}$.
+
+These quantities are almost surely finite and positive. For example, any region $0<l<r<t$ has intensity mass $t^{2}$, so the minimum right has survival \(e^{-t^2}\). Conditional on finite minima, regions of arbitrarily large right endpoint with left beyond that cutoff have unbounded intensity. Hence all eight quantities lie below $K$ with probability$\to 1$ as $K\to \infty$.
+
+For opposite sides $i\ne j$, the least possible right-endpoint pair is $(X_{i},\allowbreak Y_{j})$; these two intervals are disjoint (in the original coordinates). A bridge in rectangle $[0,\allowbreak X_{i}]\times [0,\allowbreak Y_{j}]$ is necessary for that pair and sufficient for every extreme pair across those opposite sides.
+
+For same side $i$, two intervals are disjoint if and only if the sender is strictly before the receiver, or vice versa, in reflected coordinates. For the former, if send right $r_{s} <$ receive left $l_{r}$, both $r_{s}\ge X_{i}$ and $l_{r}>X_{i}$, so $r_{r}\ge Y_{i}$'. The (min-send, min-eligible-receive) pair actually is disjoint and attains endpoints $(X_{i},\allowbreak Y_{i}')$. Thus bridge rectangle $[0,\allowbreak X_{i}]\times [0,\allowbreak Y_{i}']$ is necessary and sufficient for all such ordered pairs. In the latter orientation similarly $[0,\allowbreak X_{i}']\times [0,\allowbreak Y_{i}]$ is necessary and sufficient. These two rectangles intersect exactly in $[0,\allowbreak X_{i}]\times [0,\allowbreak Y_{i}]$ because $X_{i}'\ge X_{i},\allowbreak Y_{i}'\ge Y_{i}$. This proves the six-rectangle criterion, also on every finite sample meeting the strip-shortness and existence assumptions above. It handles direct overlap, not merely nearest-end pairs. Since every required extremum lies below $K$ with probability$\to 1$, the coupled diameter-$\le 2$ event agrees, apart from $o(1)$, with the six-rectangle condition in the unrestricted Poisson processes.
+
+\subsection{Exact Limit and Explicit Integral}
+
+Conditional on the four interval processes, the four bridge processes are independent Poisson processes of intensity four. The opposite-side conditions have probabilities \(1-e^{-4X_LY_R}\) and \(1-e^{-4X_RY_L}\). On side \(i\), the two required rectangles have areas \(X_iY_i'\) and \(X_i'Y_i\), and their intersection has area \(X_iY_i\). Thus by inclusion-exclusion their joint success probability is
+\[
+ Q_i=1-e^{-4X_iY_i'}-e^{-4X_i'Y_i}+e^{-4(X_iY_i'+X_i'Y_i-X_iY_i)}.
+\]
+Consequently the limiting probability of diameter two is
+\[
+ P_2=\mathbb E\!\left[Q_LQ_R(1-e^{-4X_LY_R})(1-e^{-4X_RY_L})\right].
+\]
+Every factor is strictly between zero and one almost surely, since the rectangle areas are finite and the overlap on each side has positive area. Hence \(0<P_2<1\). The diameter bounds quoted above give \(P_3=1-P_2\).
+
+We evaluate the conditional expectation of \(Q_i\) given \(X_i=x,Y_i=y\), suppressing the subscript \(i\). Write
+\[
+ \operatorname{erfcx}(t)=e^{t^2}\operatorname{erfc}(t),\qquad
+ \operatorname{erfc}(t)=\frac2{\sqrt\pi}\int_t^\infty e^{-s^2}\,ds.
+\]
+For \(a=\min\{x,y\}\) and \(b=\max\{x,y\}\), put
+\[
+ C(a,b)=1-\frac{2a^2\sqrt\pi}{b}\operatorname{erfcx}(a+b),\qquad
+ T(b)=e^{-4b^2}\left(1-2b\sqrt\pi\,\operatorname{erfcx}(2b)\right).
+\]
+
+Suppose first that \(x\le y\). Conditional on the first right endpoint \(x\) of the interval process, its left endpoint is uniform on \([0,x]\), and the remaining points with right endpoints greater than \(x\) form an independent Poisson process. It follows that \(X'=y+Z\), where \(\Pr(Z>t)=e^{-t^2}\) for \(t\ge0\). Also \(Y'=y\) with probability \(1-x/y\). Otherwise \(Y'\) is the minimum remaining right endpoint among points with left endpoint greater than \(x\) and right endpoint greater than \(y\). Its conditional survival probability at \(s\ge y\) is \(\exp(-[(s-x)^2-(y-x)^2])\), obtained from the intensity of the corresponding triangle difference.
+
+For a nonnegative variable \(W\) and \(u>0\), integration gives
+\(\mathbb E e^{-uW}=1-u\int_0^\infty e^{-ut}\Pr(W>t)\,dt\).
+Apply this identity to \(X'-y\) and \(Y'-y\) under the above conditioning. Their survival functions are \(e^{-t^2}\) and \((x/y)e^{-t^2-2(y-x)t}\). Completing the square gives
+\[
+ \mathbb E(e^{-4yX'}\mid x,y)=T(y),\qquad
+ \mathbb E(e^{-4xY'}\mid x,y)=e^{-4xy}C(x,y).
+\]
+The variables \(X'\) and \(Y'\) are conditionally independent since the send and receive processes are independent. Substitution in the formula for \(Q_i\), and symmetry in the case \(y<x\), give
+\[
+ q(x,y):=\mathbb E(Q_i\mid X_i=x,Y_i=y)=1-e^{-4ab}C(a,b)-(1-C(a,b))T(b).
+\]
+The four minima are independent with density \(\rho(t)=2te^{-t^2}\) on \(t>0\). Hence
+\[
+ P_2=\int_{(0,\infty)^4}
+ q(x,y)q(u,v)(1-e^{-4xv})(1-e^{-4uy})
+ \rho(x)\rho(y)\rho(u)\rho(v)\,dx\,dy\,du\,dv.
+\]
+For comparison, midpoint quadrature on \([0,6]^4\) with \(80,160,320,640,1280\) subdivisions per coordinate gives \(0.5653164469,0.5652460957,0.5652252885,0.5652198800,0.5652185149\), respectively. The discarded tail is at most \(4e^{-36}\) by the union bound. These computations give the approximations \(P_2\approx0.56522\) and \(P_3\approx0.43478\).
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://jscholarship.library.jhu.edu/bitstream/handle/1774.2/61488/REILAND-DISSERTATION-2019.pdf?sequence=1#page=117}.
+\end{thebibliography}
+\end{document}

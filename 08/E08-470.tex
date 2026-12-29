@@ -1,0 +1,185 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Parallel Greedy Independent Sets on Planar Bipartite Graphs}{Parallel Greedy Independent Sets on Planar Bipartite Graphs}
+\paperabstract{We give a deterministic NC algorithm for the lexicographically first maximal independent set problem on the prescribed class, without bounding the degrees.}{parallel complexity, independent set}
+
+\section{Introduction}
+
+Given a total order on the vertices of a graph, scan them in order and select a vertex precisely when none of its earlier neighbors has been selected. This gives the lexicographically first maximal independent set. Miyano’s question, recorded by Greenlaw, Hoover and Ruzzo~\cite{ref1,ref2} as Problem $B$.1.7, concerns computing this specific set on planar bipartite graphs. The problem is P-complete on bipartite graphs and also on planar graphs of maximum degree three taken separately.
+
+\textbf{Theorem.} There is a deterministic uniform NC algorithm to compute the lexicographically first maximal independent set of any numbered planar bipartite graph. No embedding or degree bound is required.
+
+The reduction to a planar monotone circuit may produce gates of unbounded fan-in. The algorithms of Ramachandran and Yang~\cite{ref3} and Limaye, Mahajan and Sarma~\cite{ref4} use fan-in at most two. As Datta and Gupta~\cite{ref5} observed, input and output edges can alternate around a gate, so a local binary expansion need not preserve planarity. We adapt the partial evaluation and component separation of Algorithms 3 and 4 of Ramachandran and Yang. We shall apply their bounded-fan-in algorithm only to single-output circuits for which the required embedding has been constructed.
+
+\section{The Greedy Reduction and Computational Primitives}
+
+Orient every edge towards its later endpoint. The greedy characteristic bits satisfy
+
+$x(v)=AND_{u\to v} (1-x(u))$, with the empty AND equal to 1.
+
+This follows directly from choosing $v$ exactly when no previously chosen neighbor exists; this greedy procedure is the required lexicographically first maximal independent set.
+
+Choose a bipartition $A,\allowbreak B$, independently in each component. Let $y(v)=x(v)$ for $v$ in A and $y(v)=1-x(v)$ for $v$ in B. Then
+
+\entry{for $v$ in $A,\allowbreak y(v)=AND_{u\to v} y(u)$;}
+
+\entry{for $v$ in $B,\allowbreak y(v)=OR_{u\to v} y(u)$.}
+
+The second identity is De Morgan's law. Empty $OR=0$. Thus all gates are monotone, the directed graph is acyclic and its underlying undirected graph is planar. Fan-in and fan-out may be large. Invert $y$ back on $B$.
+
+Bipartition and connected components are NC computations (e.g. use undirected reachability in the parity double cover). Directed reachability and ordinary connectivity are NC by repeated squaring of Boolean adjacency matrices. The transitive closure also computes a topological order: sort by number of ancestors with labels as tie breakers, since each directed edge strictly increases the count. Sorting, summing, comparisons and selecting indices belong to uniform NC. A planar embedding can be found in deterministic logspace, by Allender–Mahajan, \emph{The Complexity of Planarity Testing}, Inf. Comput. 189 (2004), together with Reingold's undirected connectivity theorem; see also Datta–Prakriya, \emph{Planarity Testing Revisited}, ECCC TR11-009,~\cite{ref6}. A rotation system suffices. Faces are computed as orbits of the standard dart permutation, by list/cycle ranking or matrix closure. We will use polynomially many independent parallel copies of these operations.
+
+\section{Arbitrary Fan-in with All Input Nodes on a Single Face}
+
+A monotone circuit is a DAG with source nodes assigned Boolean values and all other vertices AND/OR gates of positive finite fan-in. Degree counts and arc sets are explicit. Multiple sinks allowed. Fixed inputs may be 0 or 1. We claim a uniform NC algorithm when all source nodes are on a single face of an embedding.
+
+For each queried output gate $t$, in parallel prune every vertex that is not an ancestor of $t$ (paths of length zero included). This preserves $t$'s function, since the ancestor set is predecessor-closed. All original sources that survive are cofacial; deleting arcs/vertices only merges faces. The surviving nonempty circuit is connected, has unique sink $t$, and every vertex reachable from at least one source.
+
+Add one \emph{structural} super-source $s$ in the common source face, with one outgoing edge to each surviving original source. These embedded spokes can be drawn pairwise disjoint except at $s$. For a connected plane graph a face can be represented by its boundary walk with duplicated corner occurrences; pick one occurrence of each required vertex and draw disjoint spokes in the face disk. Repeated boundary vertices do not obstruct the construction. This adds no directed cycle. Now $s$ is the unique source and every vertex reaches $t$. If $t$ was an original input, return its value immediately.
+
+\textbf{Bimodality lemma.} In a plane DAG with unique source $s$ and unique sink $t$, every internal vertex $v$ has its incoming arcs consecutive in the cyclic rotation, and its outgoing arcs consecutive. Indeed, if two incoming arcs separate two outgoing arcs in alternation, extend each incoming arc backwards to $s$ (every vertex is reachable from $s$). The two paths to $v$ have a last common vertex before $v$; their tails from that vertex to $v$ are internally disjoint, and the union is a simple undirected cycle (or a two-edge multicycle with separate embedded arcs if parallel arcs are permitted). The two designated outgoing arcs leave $v$ into different sides of this Jordan curve. Continue each as a directed $v-t$ path. Neither continuation can meet any vertex of the cycle other than $v$: every such vertex is an ancestor of $v$, so a directed cycle would result. They cannot cross its edges in the planar embedding. Hence $t$ would lie on both sides, impossible. If no outgoing or incoming arcs, the lemma is trivial. No assumption that $s$ and $t$ are on the same face is needed.
+
+At each AND/OR gate, replace its consecutive incoming block by a binary tree or a chain of gates of the same type, with its root in the original place, and retain all outgoing arcs there. Embed this tree in the gate disk with its leaves in their incoming order; because the block is consecutive, it has no conflict with outgoing arcs. The grouping exactly preserves OR or AND, including fan-in-one identity gates. The original input sources remain untouched. Remove $s$ and its structural arcs, leaving the original source values/roles. The resulting circuit is planar with fan-in at most two, unique sink $t$, and size $O($vertices+arcs). No outgoing-degree bound is needed: Ramachandran–Yang Definition 2.2 allows arbitrary fan-out. Apply their Theorem 5.1 (NC, given embedding) to evaluate $t$. If desired choose a plane embedding afresh by the logspace procedure. Since there is just one output, its cofacial condition is automatic. All $t$ can be evaluated simultaneously with polynomial overhead.
+
+The transformation is uniform NC: ancestor sets by matrix squaring, face rotation by given or computed embedding, virtual spokes and sequential chain of binary gates by parallel indexing the cyclic block cut at its first incoming arc. The chain may have linear directed depth; it is an \emph{input} to the planar bounded-fanin evaluator, not a sequential computation of its value. The original circuit need not be upward planar, and adding an st edge is not invoked.
+
+Partial input values are also allowed in this one-face problem. For unknown inputs, evaluate two complete assignments in parallel, all unknowns zero and all unknowns one. Every output is monotone in inputs; therefore it is fixed if and only if these evaluations agree, with the common value; otherwise its possible values are exactly $\{0,\allowbreak 1\}$. Moreover all unknown outputs simultaneously attain 0 in the first evaluation and 1 in the second.
+
+\section{Focused Partial Evaluation at Unrestricted Fan-in}
+
+The following precise subroutine is the heart of the extension. In a planar embedded monotone DAG, designate a set $S$ of source gates incident with one common face (the special face). All non-source gates are reachable by directed paths from S. The remaining source gates have known fixed values. Sources in $S$ may be fixed or unknown. We must determine for \emph{every} gate whether it is forced to 0, forced to 1, or unknown under arbitrary assignments to the unknown sources. There is no requirement on output locations. At entry, split weakly disconnected components and solve them independently in parallel, restricting $S$ to each component and recording isolated known sources directly. Every nontrivial component contains a special source by the reachability promise. Thus the virtual-source spokes used in the connected parent embedding below always lie in a face with a single boundary walk (with possibly repeated corners). When a known non-special source has several outputs, replace it by separate equal-valued leaves at the heads of its outgoing arcs. Deleting the original source and keeping the terminal segment of each arc with a new source at its end preserves planarity and the cofacial property of S. This replacement preserves the property that all internal gates are reachable from S. Independent copies of known values cause no loss of correlation. This leaf replacement may disconnect the circuit; again split components independently before the topological division. A nontrivial component still contains a special source, since paths from $S$ were unchanged. This connectivity preprocessing is performed in parallel as part of the call and does not add an internal-gate recursion level. Sources of outdegree zero may be recorded and removed, unless special sources are retained for convenience.
+
+\subsection{Split and Parallel Recursive Calls}
+
+Let $q$ be the number of non-source (internal) gates. If $q\le 1$, evaluate directly by AND/OR of the known and unknown inputs, taking both extremes. This takes NC even with arbitrary degree. Otherwise order the internal gates topologically, put the first $\lfloor \frac{q}{2}\rfloor$ in $L$ and all the rest in U. Put every special source in L. Every known nonspecial input leaf follows its unique target into $L$ or U. There is no arc from $U$ to L. For every cut arc from $L$ to $U$, place a fresh special unknown input leaf at its head in $U$, retaining the end segment of the arc. Store the original predecessor's identity for later use. In the $L$ subproblem merely remove all outgoing cut arcs; we will evaluate every gate in $L$.
+
+\entry{$L$ is focused on its old $S$: every internal gate in $L$ has a predecessor path from $S$ entirely in $L$, by the topological initial segment. The common special input face survives deletions. $L$ may be disconnected; restrict each component separately (or retain the whole graph).}
+
+\entry{$U$ is focused on its new cut leaves. To see the cofacial claim, add a virtual vertex $s$ in the old special face joined to every source in $S$ by a spoke. Every internal vertex in $L$ is reachable from $S$ inside $L$, so the union of $s$ and those sources and internal lower gates is connected (known nonspecial leaves in $L$ are pendant and do not change this). Contract a spanning tree of this connected subgraph to a point, retaining all arcs from it to U. Deleting this point and retaining the ends of its outgoing cut arcs as new leaves puts all such leaves on one common face in the remaining embedding, in each component of U. Equivalently retain their positions in the original small terminal edge neighborhoods. No arc from $U$ to the contracted portion is needed. Every $U$ internal gate is reachable from a new special leaf, by the suffix in $U$ of its original $S$-path. Nonspecial known leaves in $U$ stay known. Disconnected $U$ components inherit cofaciality.}
+
+Thus both subproblems satisfy exactly the same promise, with at most $\lceil \frac{q}{2}\rceil$ internal gates, allowing partial evaluation of $L$ and $U$ (all new cut leaves in $U$ initially unknown) by two recursive calls \emph{in parallel}.
+
+\subsection{Combining Their Answers without Sequential Recursion}
+
+Record the forced values found for $U$; they are valid for every assignment to $L$'s outputs. Remove every forced gate in $U$, including the known nonspecial input leaves. Remove their incident arcs; they cannot have an absorbing value on an arc entering an unresolved gate (an AND gate with a forced 0 input or OR with forced 1 input would itself be forced). Thus every deleted incoming arc to an unresolved gate carries a neutral value, and deleting it preserves that gate's function. Every unresolved internal gate has at least one unresolved predecessor: otherwise all inputs were forced, and it would be forced too. In this residual DAG all source gates are therefore among the cut leaves; every residual internal gate is reachable from one of these leaves. Those leaves remain cofacial, since removal of vertices and arcs never separates the old common face. If no residual gate exists, nothing remains to evaluate.
+
+Replace each residual cut leaf's unknown value by the corresponding lower gate's partial result (known 0/1 or unknown). Apply the one-input-face algorithm of Section 3 to these residual components, with two extreme assignments to the remaining unknown cut leaves. This determines all forced values in $U$.
+
+\textbf{Why no erroneous independence assumption about boundary values?} Let a and $b$ be the all-zero and all-one completions of the originally unknown special inputs of the parent subproblem. By monotonicity, evaluating $L$ on a gives every unresolved lower output value 0, and on $b$ gives every unresolved lower output value 1, simultaneously. Forced lower output values are the same on both. $U$'s only unknown inputs after the preliminarily recursive partial evaluation are cut leaves; all original $S$ are in L. Thus the two extreme assignments used in the combine step are both realized by actual assignments $a,\allowbreak b$ to the parent inputs. All originally fixed upper values are independent of cut assignment and valid on those two realizations. Every other possible assignment gives outputs between the two extremes. Even when many leaves represent the same lower output, or lower outputs are correlated, the forced/unforced classification is exactly correct. This also proves the promise of monotone simultaneous extrema recursively.
+
+\subsection{Complexity}
+
+A call's two recursive calls run simultaneously, not in sequence. After both return, there is only a single nonrecursive NC combine using Section 3. A split adds at most one new leaf per cut edge. Each original internal gate belongs to one descendant subproblem at a given recursion level. Each original input arc may be represented by its original arc or by an arc from a boundary/source leaf, and no duplications of the internal graph occur in the recursion. Original special leaves follow $L$, with outgoing edges into $U$ replaced by unique new cut leaves. Thus each subproblem has $O(N+M)$ size, where $N,\allowbreak M$ refer to the original call, and the total at any level is polynomial (in fact $O(N+M)$ with appropriate indexing). Even using separate copies per component and per output for the black box, all sizes and processor counts are polynomial. There are at most \(\lceil\log_2 q\rceil\) recursive levels. The Boolean data subset masks, graph reachability, connected components, order, virtual contractions as justified above, source/leaf indexing and partial-value operations are uniform \(\mathrm{NC}\). Contractions are needed only in the \emph{proof} of cofaciality; the surviving rotation systems can simply be inherited or a witnessing common face recovered by orbit computation after deleting arcs. We do not require an algorithm choosing a geometric drawing. Total parallel time is polylogarithmic and total processor count polynomial. For example, take any fixed uniform polylog exponent adequate for the primitives and bounded-fanin black box; the depth increases by one power of log at this recursion, and by at most one further power below. No claim of optimized exponent or linear processor count.
+
+\section{Arbitrary Planar Monotone DAG Evaluation}
+
+Now every input is known, but there may be many input faces. Run independently on weakly connected components; consider one connected circuit $C$ with $n$ vertices (including sources). The one-vertex case is immediate. Enumerate its original source vertices $i1,\allowbreak \cdots$,im in label order. Reach$(X)$ includes $X$ and all directed descendants. Choose the least $h\ge 1$ such that every component of the underlying undirected graph of $C$ minus Reach($\{i1,\allowbreak \cdots$,ih\}) has at most $\frac{n}{2}$ vertices. Such $h$ exists (all vertices are reachable from some source). Immediately before $h$, there is a unique component P of size $>\frac{n}{2}$ (since at most one disjoint component can have this size); $h=1$ simply gives $P=C$.
+
+The complement of a forward-closed reachability set is predecessor-closed; each of its weak components is predecessor-closed in C. Hence P is predecessor-closed in $C$, and $i=$ih lies in P: a source outside P cannot reach P, so deleting its descendants could not have destroyed the large component. Write $R=$Reach(P). It is connected in the underlying undirected graph since P is connected and every descendant is reached by a path from P. The sets
+
+$X=C$ minus $R$, and $Y=$P minus Reach$(i)$
+
+are disjoint and predecessor-closed. $X$ has fewer than $\frac{n}{2}$ vertices since P$\subseteq R$. Every component of $Y$ has size $\le \frac{n}{2}$ because $Y$ is exactly the part of the old component P remaining after deletion of Reach$(i)$; it cannot join other old components through deleted vertices. This is precisely the threshold property defining $h$.
+
+1. Evaluate every component of $X$ and $Y$ recursively, in parallel. These are complete-input instances with no unknown external predecessors; every surviving non-source gate retains all its original inputs. Each component size $\le \frac{n}{2}$.
+
+2. Evaluate $P\cap$ Reach$(i)$ as a focused circuit: keep the source $i$ as the sole special source, and replace every entering arc from $Y$ by a known input leaf at its head, using the computed value. There are no entering arcs from $C\setminus P$ by predecessor closure. Every internal gate is reachable from $i$ within this subgraph (paths cannot leave P and return, and all along the path are descendants of $i$). A single special source is trivially cofacial. Run Section 4 (all its actual inputs known), completing P.
+
+3. Evaluate $R\setminus P$. Every entering arc from P is replaced by a special now-known leaf at its head, and every entering arc from $X$ by a nonspecial fixed leaf. There are no other external predecessors. Because P is connected, the special leaves are cofacial by contracting P to a vertex and deleting it, exactly as in \S 4.1 (restrict to each resulting component). Every vertex of $R\setminus P$ has a path from P, whose final suffix after last leaving P lies in $R\setminus P$: $R$ is forward-closed, and P predecessor-closed. Hence every internal gate reachable from a special leaf. Run Section 4, completing C. If a part is empty, omit that call.
+
+All computations preserve the original gate values: each forward subcircuit uses the actual previously evaluated values of its external predecessor gates. Replacing edges by leaves is a local planar operation; no added crossing is needed. Non-source vertices in the split regions cannot have lost all predecessors without receiving replacement leaves. The only original source in $P\cap$ Reach$(i)$ is $i$, and no original source lies in $R\setminus P$. Thus the focused hypotheses hold without special handling of an additional unknown internal source.
+
+Implementation: choose $h$ using all prefix reachability sets and connected component sizes in parallel, using NC matrix operations; uniqueness identifies P. These operations are on explicit induced subgraphs, not computationally difficult circuit evaluation. The only recursive general-evaluation calls are those in step 1, with size halved, and they are independent and on disjoint vertex sets. Step 2 and step 3 are two \emph{nonrecursive} invocations of the already-established focused algorithm. At most $\log  n$ general recursion levels, total work polynomial (even crude polynomial upper bound per call and $O(n)$ calls per level suffice). Each local stage has polylog depth; therefore the entire algorithm is uniform deterministic \(\mathrm{NC}\). This is an extension of Ramachandran–Yang's Algorithm 4 to arbitrary fan-in, using the generalized focused procedure; it does not introduce sequential evaluation of two recursively dependent halves.
+
+The circuit evaluation applies to arbitrary planar monotone directed acyclic graphs, with no bound on the fan-in or fan-out. Applied to the circuit for the greedy choices, it computes all bits of the required vector in parallel. This places RLFMIS in \(\mathrm{NC}\).
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://yancouto.github.io/p-completeness-compendium/problems/rlfmis/}.
+\bibitem{ref2} \url{https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf}.
+\bibitem{ref3} \url{https://www.cs.utexas.edu/~vlr/papers/gpmc.pdf}.
+\bibitem{ref4} \url{https://www.imsc.res.in/~meena/papers/mpcvp-jl.pdf}.
+\bibitem{ref5} \url{https://eccc.weizmann.ac.il/report/2022/147/download/}.
+\bibitem{ref6} \url{https://eccc.weizmann.ac.il/report/2011/009/}.
+\end{thebibliography}
+\end{document}

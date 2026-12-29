@@ -1,0 +1,145 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Probabilistic Independent Sets and Vertex Covers in Bipartite Graphs}{Probabilistic Independent Sets and Vertex Covers in Bipartite Graphs}
+\paperabstract{We prove that exact evaluation of three independent set policies is \#P-complete after scaling, even for connected bipartite graphs with survival probability one half. Complementation gives the same result for the third vertex-cover policy. We also prove that optimizing the initial cover for this policy is NP-hard on bipartite graphs.}{independent set, probabilistic optimization, vertex cover}
+
+\section{Introduction}
+
+Murat and Paschos, {A priori optimization for the probabilistic maximum independent set problem}~\cite{ref1}, Table 1, and {Probabilistic Combinatorial Optimization on Graphs}~\cite{ref2}, Table 2.2, ask about exact evaluation. Each vertex \(v\) survives independently with probability \(p_v\). Keep surviving members of an initial independent set $S$ and remove them and their neighbors from the surviving graph. On the remainder use minimum-degree greedy selection with recomputation $(M2)$, greedy selection in a fixed order of initial degrees $(M3)$, or selection only of isolated vertices $(M4)$. Let \(F_j\) denote expected final size. Use any fixed polynomial tie rule.
+
+The same calculation applies to the third vertex-cover policy of Murat and Paschos~\cite{ref3}. Start with the surviving part of a cover \(C\), remove isolates and scan in nondecreasing degree, deleting a vertex whenever its deletion leaves a cover. Taking complements in the surviving vertex set, we start with the surviving part of \(S=V\setminus C\), add isolates and then append compatible vertices in the same order. Indeed, a vertex may be deleted from a cover precisely when it has no neighbor in the current independent set. Isolates can be added first without affecting any other choice. Consequently, if \(I\) is the resulting independent set, the expected size of the final cover is
+
+\[ \sum_{v\in V}p_v-\mathbb E|I|. \]
+
+This identity lets us use a single counting reduction for both problems. For the cover policy we consider degree order in the original or the surviving graph. We then give a separate reduction for optimizing the choice of \(C\).
+
+\section{Exact Evaluation}
+
+Suppose \(p_v=1/2\) for every vertex. We reduce from counting independent sets.
+
+Take a simple graph $H$ with a vertices and $m$ edges, removing isolated vertices and accounting for their independent choices separately. Assume \(m>0\). On one side place \(A=V(H)\) and $v$. On the other place $s$ adjacent only to $v$ and $r$ vertices per edge of $H$, each adjacent to $v$ and both endpoints of that edge. The graph is connected and bipartite, and \(S=A\cup\{s\}\) is maximal independent.
+
+Let \(U\) be the absent vertices of \(A\). Conditional on \(U\), the number \(L\) of remaining edge copies has distribution \(\operatorname{Bin}(r e(H[U]),1/2)\), since a copy remains precisely when it survives and both its endpoints are absent. Hence \(\mathbb E L=rm/8\). The center \(v\) remains exactly when it survives and \(s\) does not, independently of \(L\), with probability \(1/4\).
+
+Without \(v\) all \(L\) copies are isolated. With \(v\) present, the remainder is a star. If \(L\ge2\), each leaf precedes its center in the greedy orders on the remainder. For the cover policy take \(r=a+1\). Each remaining copy has surviving degree one and original degree three, whereas \(v\) has surviving degree at least two and original degree \(rm+1>3\). For \(L=1\) either choice contributes one, and for \(L=0\) the remaining center is isolated. Thus each greedy rule contributes \(L\) plus the indicator that \(v\) remains and \(L=0\). The isolate rule contributes \(L\) when the center is absent and otherwise contributes only the indicator of \(L=0\).
+
+Put \(P(t)=\sum_{U\subseteq A}t^{e(H[U])}\). Since \(\Pr(L=0)=2^{-a}P(2^{-r})\) and the initial set contributes \((a+1)/2\) in expectation, we obtain
+
+\[  F_2=F_3=(a+1)/2+rm/8+2^{-a-2}P(2^{-r}),  \]
+\[  F_4=(a+1)/2+3rm/32+2^{-a-2}P(2^{-r}).  \]
+
+The constant coefficient of \(P\) is the number of independent sets of \(H\). At \(r=a+1\) the nonconstant terms contribute at most \(2^a2^{-r}=1/2\). Taking the integer part of \(P(2^{-r})\) therefore recovers the count from one evaluation, including that of the cover policy by the complement identity. Conversely, each expectation multiplied by \(2^{|V|}\) belongs to \#P. Guess the surviving set and a vertex, and accept exactly when the vertex lies in the deterministic output. This proves \#P-completeness under polynomial-time Turing reductions.
+
+\section{Failure of the Product Formula}
+
+Equation (15) of Proposition 3 in the independent set article and (2.18) of Proposition 2.3 in the book multiply marginal probabilities that neighbors fail to survive in the remainder. Different neighbors can be removed by the same initial vertex. For a single edge $H$ and $r=2$ the two copies each remain with probability \(1/8\). The formula assigns $v$ contribution \((1/4)(1-1/8)^2=49/256\). In fact \(P(1/4)=13/4\), giving \(52/256\). Each copy has only one neighbor outside $S,\allowbreak v$, which remains independently, so the other terms are correct. The expected size is \(484/256\), whereas the product gives \(481/256\). Conditioning on all surviving members of $S$ before multiplying removes this dependence.
+
+\section{Optimizing the Initial Cover}
+
+We now allow different survival probabilities and reduce from Maximum Cut. By the complement identity it suffices to maximize the expected size of the independent set.
+
+Start with a graph $H$ on $n$ nonisolated vertices, $m$ edges and maximum degree D. Introduce opposite adjacent vertices \(u_i,v_i\) for each variable $i$. For every edge ij build two gadgets. One has a connector $w$ adjacent to \(u_i,u_j\) and two centers $x$. The other mirrors it with \(v_i,v_j\) instead. Give each $w L$ private leaves of attendance one half and each $x$ two private leaves of attendance one tenth. All other vertices attend surely.
+
+A padding vertex is joined to its designated vertex and $J$ new private leaves. Add one at each \(v_i\), \(P=D+3\) at each $w$ and \(P+L+5\) at each $x$. Choose
+
+\[  T=2n+14m,\quad L=2T+4,\quad J=T+2.  \]
+
+This bipartite graph has polynomial size. Private leaves precede their centers. Variables precede connectors, which precede the $x$ vertices. Each \(u_i\) precedes \(v_i\).
+
+Whenever a center is absent from $S$ all its attending leaves are selected before it, so preselecting these leaves changes no final choice. An initially selected $w$ can be replaced by its leaves, gaining \(L/2>T\) in expectation against at most $T$ other affected core and light-leaf vertices. Other heavy leaves and padding groups retain their outputs determined by their own initial center choices. Similarly replacing a padding vertex gives gain \(J-1>T\) before other losses. Hence both are excluded in an optimum. An unselected variable pair now always selects \(u_i\) first, so we may preselect exactly one per pair.
+
+If $x$ is preselected, replace it by its two light leaves. When a heavy leaf of its connector attends, the connector is blocked and the expected local gain is \(2/10+(9/10)^2-1=1/100\). Otherwise the loss is at most three from the gadget core, with no outside change since variable choices are fixed. The exceptional probability \(\beta=2^{-L}\) makes the net gain positive. Thus one may preselect all leaves and one variable per pair, and nothing else.
+
+In such a solution let $h$ indicate that neither variable neighbor of $w$ was selected. The connector is added with probability \(\beta h\). Each $x$ is then blocked, and otherwise is added if both light leaves are absent, with probability \(\alpha=81/100\). The gadget contribution apart from heavy leaves is
+
+\[  4/10+2\alpha+(1-2\alpha)\beta h.  \]
+
+For a cut edge both indicators are zero. For an uncut edge they sum to one. Since the coefficient is negative and all remaining terms constant, optimization is exactly maximum cut. The gap has polynomial bit length, so the corresponding decision problem is NP-hard as well.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/S0304-3975(01)00005-6}{doi:10.1016/S0304-3975(01)00005-6}.
+\bibitem{ref2} \href{https://doi.org/10.1002/9780470612507}{doi:10.1002/9780470612507}.
+\bibitem{ref3} \url{https://www.academia.edu/14114973/The_Probabilistic_Minimum_Vertex_covering_Problem}.
+\end{thebibliography}
+\end{document}

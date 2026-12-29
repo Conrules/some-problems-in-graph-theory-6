@@ -1,0 +1,129 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Synchronous Rounds of Random Deferred Acceptance}{Synchronous Rounds of Random Deferred Acceptance}
+\paperabstract{For \(n\) proposers and \(n+a\) receivers with independent uniform preferences, we prove that the number of synchronous deferred-acceptance rounds divided by \(n\) converges in distribution and in all positive moments to a sum of independent exponential variables of rates \(k(k+a)\), \(k\ge1\). In particular, for equal market sizes the expected number of rounds is asymptotic to \(\pi^2 n/6\).}{deferred acceptance, random preference}
+
+\section{Introduction}
+
+{Frieze and McDiarmid, Research Problem 13}~\cite{ref1}, ask for the expected number of rounds of deferred acceptance. Take \(n\) proposers and \(N=n+a\) receivers for fixed integer \(a\ge0\), with all preferences independent uniform permutations. Each proposer free at the start of a round proposes once. At its end each receiver keeps the preferred proposal among new arrivals and any incumbent. Let \(T\) count nonempty rounds until all proposers are held.
+
+\begin{theorem}
+For independent exponentials \(X_k\) of rates \(k(k+a)\),
+\[   T/N\ \Rightarrow\ Z_a=\sum_{k\ge1}X_k  \]
+with convergence of every positive moment. By independence, \(\mathbb E Z_a=\sum_{k\ge1}1/(k(k+a))\) and \(\operatorname{Var}(Z_a)=\sum_{k\ge1}1/(k^2(k+a)^2)\). Thus \(\mathbb ET\sim n\pi^2/6\) and \(\mathrm{Var}(T)\sim n^2\pi^4/90\) for \(a=0\). For fixed \(a>0\), the identity \(1/(k(k+a))=(1/k-1/(k+a))/a\) gives \(\mathbb ET\sim nH_a/a\) with \(H_a=\sum_{i=1}^a1/i\).
+\end{theorem}
+
+\section{Drift and Tails}
+
+Expose only proposal prefixes and receiver comparisons. Given such a history, if \(k\) proposers are free, exactly \(k+a\) receivers have never received a proposal. Each free proposer \(i\) who has made \(r_i\) proposals chooses independently and uniformly among \(N-r_i\) remaining receivers, including all vacancies. The decrease \(D=k-k'\) equals the number of distinct vacancies hit. Consequently
+
+\[   \Pr(D=0\mid\mathcal H)=\prod_i(1-(k+a)/(N-r_i)),\]\[ \mathbb E(D\mid\mathcal H)=(k+a)\left(1-\prod_i(1-1/(N-r_i))\right)  \ge k(1-e^{-k/N})\ge k^2/(2N).  \]
+
+Products range over free proposers. The total decrease while \(L\le k<2L\) is at most \(2L\), giving at most \(4N/L\) rounds there in expectation. Summing dyadic bands above \(K\) yields an upper bound \(8N/(K+1)\) from any history. For \(K=0\), conditional Markov bounds in successive blocks of \(16N\) rounds give \(\Pr(T>16mN)\le2^{-m}\). All powers of \(T/N\) are uniformly integrable.
+
+\section{Visiting the Small States}
+
+By {Pittel's maximum-rank theorem}~\cite{ref2} in the balanced market and proposer optimality, all final proposal counts are \(O(\log^2 n)\) with high probability. Restrict first to \(n\) designated receivers. Adding the others cannot worsen any proposer's partner in the original ordering. Otherwise consider the first rejection by an original partner. The preferred rival must rank their own original partner higher by stability, so must already have experienced such a rejection. Inserting new receivers increases original partner ranks by at most \(a\). Thus with high probability no \(r_i\) ever exceeds \(M=\lceil\log^3 n\rceil+a\).
+
+Apply the next estimates only to current histories within this bound. For fixed \(K\) and \(k\ge A\log n\),
+
+\[   \mathbb E(k'+a\mid\mathcal H)\ge(k+a)(1-1/(N-M))^n\ge(k+a)/3 .  \]
+
+Changing one independent proposal changes \(k'\) by at most one. Bounded differences give \(\Pr(k'\le K\mid\mathcal H)\le e^{-k/18}\) for large \(n\). A union bound over at most \(nN\) rounds suffices for \(A>100\). Below \(A\log n\), the chance of two or more vacancies hit in one round is at most \(\binom k2((k+a)/(N-M))^2=O(\log^4 n/N^2)\). Summing up to the first violation using \(\mathbb ET\le8N\) gives \(o(1)\). Thus with high probability each state \(K,K-1,\ldots,1\) is visited.
+
+\section{Coupled Holding Times}
+
+Give each \(k\) an independent stream of uniform variables. At each visit use the next one to decide whether \(D>0\) by its conditional probability, then sample the remaining transition conditionally using fresh randomness. For \(k\le K\) and histories within the bound, this probability lies between
+
+\[   h_k^-=1-(1-(k+a)/N)^k,\qquad h_k^+=1-(1-(k+a)/(N-M))^k.  \]
+
+Let \(G_k^\pm\) be the first stream index at most the indicated threshold in value. These waiting times are geometric, independent across \(k\), and \(Nh_k^\pm\to k(k+a)\). On the high-probability event above, the actual number \(W_k\) of rounds at \(k\) satisfies \(G_k^+\le W_k\le G_k^-\). The normalized expected difference of the bounds tends to zero. Hence \(\sum_{k\le K}W_k/N\Rightarrow\sum_{k\le K}X_k\).
+
+The omitted normalized time has expectation at most \(8/(K+1)\). The limiting tail has mean at most \(\sum_{k>K}k^{-2}\). Letting \(K\) grow proves convergence, and the earlier exponential tail gives convergence of moments. Summing the means and variances now yields the stated constants.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.math.cmu.edu/users/af1p/Texfiles/ATRG.pdf#page=10}.
+\bibitem{ref2} \href{https://doi.org/10.1214/aoap/1177005708}{doi:10.1214/aoap/1177005708}.
+\end{thebibliography}
+\end{document}

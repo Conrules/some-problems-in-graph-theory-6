@@ -1,0 +1,137 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Cluster Deletion on $P_4$-Sparse Graphs}{Cluster Deletion on P 4-Sparse Graphs}
+\paperabstract{We prove that unweighted Cluster Deletion is NP-complete on \(P_4\)-sparse graphs. We use the correspondence between partitions into cliques and colorings of the complement to encode independent sets in graphs of maximum degree three.}{cluster deletion, graph modification}
+
+\section{Introduction}
+
+The Cluster Deletion problem asks for the minimum number of edges whose removal leaves a disjoint union of cliques. Bonomo, Durán, Napoli and Valencia-Pabon~\cite{ref2} gave a polynomial algorithm for \(P_4\)-sparse graphs excluding headless thin spiders with at least three body vertices. Their algorithm on the full class has exponential dependence on the number of such spiders. Thus the polynomial bound in Theorems 3.10 and 3.11 of their manuscript does not extend to all \(P_4\)-sparse graphs as stated in the introduction of Garvardt, Komusiewicz and Morawietz~\cite{ref1}.
+
+\begin{theorem}
+The unweighted Cluster Deletion decision problem is NP-complete on \(P_4\)-sparse graphs.
+\end{theorem}
+
+We use the correspondence between partitions into cliques and proper colorings of the complement. Here the aim is to maximize the number of edges retained within the cliques.
+
+\section{Source Order with at Most Two Earlier Neighbors}
+
+From simple cubic MIS $H_{0}$, subdivide each edge twice, producing H. $H$ is 2-degenerate (any nonempty induced subgraph containing a subdivision vertex has one of degree $\le 2$; if all vertices old, independent). Thus there exists order 1..$n$ with each vertex at most two earlier neighbors (reverse the usual degree $\le 2$ vertex deletion list). Also $\alpha (H)=\alpha (H_{0})+|E(H_{0})|$: for any selected set $S$ of old vertices, each length-3 path between old endpoints contributes maximum one internal vertex, except when both endpoints selected (zero). Consequently $\alpha (H)=|E(H_{0})|+\max _{S}(|S|-e_{H}0(S))=|E(H_{0})|+\alpha (H_{0})$, since deleting a vertex of an internal edge cannot lower $|S|-e(S)$. Hence MIS NP-hard on these subcubic 2-degenerate graphs (source Alimonti–Petrank TCS237 (2000), DOI10.1016/S0304-3975(98)00158-3).
+
+Orient every edge from its later endpoint to its earlier endpoint. Each vertex outdegree $\le 2$ and indegree $\le 3$. Assign its incoming edges to distinct slots among 0,1,2, private to that recipient vertex.
+
+\section{Position Design}
+
+We design, for each $i$, distinct positive positions $h_{i}1<h_{i}2<M_{i}$ and $P_{i}>M_{i}+2$, with negative block $M_{i},\allowbreak M_{i}+1,\allowbreak M_{i}+2$. Each directed edge $i\to j$ gets a positive position of $i$ equal to the assigned negative slot $M_{j}+s$ at $j$. The two earlier-positive positions $(h_{i}1,\allowbreak h_{i}2)$ encode the outgoing edges of $i$; if fewer than two edges, unused positive positions are private. Final positive $P_{i}$ is ALWAYS private. We require $P_{i}=3M_{i}+3-h_{i}1-h_{i}2$. The negative block must be disjoint from all other blocks, and we must avoid all accidental collisions except specified source edge pair.
+
+Construct greedily in source order. Maintain all allocated positions (all chosen $\pm$ positions, including private final $P_{j}$, for $j<i$), and choose $M_{i}> M_{i-1}+10$ (for $i=1$ start $\ge 10$). Any outgoing-edge positive positions of $i$ are already assigned in earlier blocks, distinct and $<M_{i}-2$. If there is one free earlier position choose $M_{i}-1$; if two free choose $M_{i}-2,\allowbreak M_{i}-1$. Sort the two positives. By formula $P_{i}$ grows linearly in $M_{i}$ with slope 3,2, or 1 according to the number of free positives; always $P_{i}\ge M_{i}+6$ because $h1,\allowbreak h2$ distinct and $<M_{i}$. Avoid collisions with all previously allocated positions for the 3 negative positions, free positives, and $P_{i}$. Each forbidden previous position excludes at most six values of $M_{i}$ (all relevant functions of $M_{i}$ have nonzero positive slope), so there are at most $36n$ forbidden $M_{i}$. At each step choose a valid $M_{i}$ in a range of $36n+1$ consecutive integers starting after $M_{i-1}+10$. Thus $M_{i}$ and all positions are polynomial $O(n^{2})$. No collision occurs inside gadget except intended across directed edge pairs. Future choices avoid every allocated private position, so $P_{i}$ remains private. For each vertex define integers
+
+$a_{i}=h_{i}1-1,\allowbreak b_{i}=h_{i}2-h_{i}1,\allowbreak c_{i}=M_{i}-h_{i}2-1,\allowbreak d_{i}=P_{i}-M_{i}-3$,
+
+all nonnegative, $b_{i}\ge 1$. Note $d_{i}$ here is a multiplicity, not the difference vector below.
+
+\section{Motif Gadget}
+
+We work on complement graph of cluster deletion input. Take headless thick spider4 with maximal motifs $A=(4,\allowbreak 1,\allowbreak 1,\allowbreak 1,\allowbreak 1),\allowbreak B=(2,\allowbreak 2,\allowbreak 2,\allowbreak 2)$ (Bonomo–Valencia-Pabon Lemma 13). Join it to a complete multipartite cograph whose independent part sizes are $a_{i}$ copies of size $4,\allowbreak b_{i}$ copies size $3,\allowbreak c_{i}$ copies size $2,\allowbreak d_{i}$ copies size 1. This realizes a unique fixed motif $q_{i}$, and the join has motifs $A_{i} =$ sorted concatenation $q_{i}$ and $A,\allowbreak B_{i} =$ sorted concatenation $q_{i}$ and B. These suffice for any majorization-monotone objective. The difference vector $\Delta _{i}=A_{i}-B_{i}$ is $+1$ at $h_{i}1=a_{i}+1,\allowbreak h_{i}2=a_{i}+b_{i}+1, -1$ at $M_{i}=a_{i}+b_{i}+c_{i}+2,\allowbreak M_{i}+1,\allowbreak M_{i}+2, +1$ at $P_{i}=a_{i}+b_{i}+c_{i}+d_{i}+5$, and zero elsewhere. Verify directly: first extra size 4 displaces a $3$; the next displaced 3 meets 2; then A has one extra early class but $B$ four extra $2's$, so last three $B$ size 2 meet A size 1; A has exactly one extra last size 1. Because $b_{i}\ge 1$ the first two shifts are distinct. Thus sum $\Delta _{i}=0$ and $\sum  h \Delta _{i}(h)=0$ by choice of $P_{i}$. For distinct vertices $\Delta _{i}\cdot \Delta _{j}=-1$ if source edge, 0 otherwise (one encoded opposite-sign crossing, no accidental shared positions).
+
+Let $F$ be disjoint union of these $n$ gadgets. Any maximal motif computed by componentwise addition of choices $B_{i}$ or $A_{i}$ (Bonomo–Valencia-Pabon Lemma 7). Denote $p^{0}=\sum  B_{i}$, and for bit $x_{i},\allowbreak p=p^{0}+\sum  x_{i} \Delta _{i}$, each sequence nonincreasing. All choices realized by actual colorings. For cluster deletion on complement graph, maximize retained edges $\sum _{h} \binom{p[h]}{2}$. This is monotone under majorization (strict if $p\ne q$ and $p$ dominates $q$, by convexity; Gao et al2013 theorem cited as 2015 Lemma 2.3). So sufficient to maximize over these motifs. Expand:
+
+objective $C+\sum _{i} \lambda _{i} x_{i} + \sum _{i<j} (\Delta _{i}\cdot \Delta _{j})x_{i} x_{j}$
+
+with $\lambda _{i}=\sum _{h}(p^{0}[h] \Delta _{i}(h)+(\Delta _{i}(h)^{2}-\Delta _{i}(h))/2)$.
+
+Integer $\lambda _{i}=O(n)$, since $p^{0}[h]\le 4n$, and each $\Delta _{i}$ has six nonzero entries.
+
+\section{Exact Affine-Null Padding}
+
+Let $L=\max  P_{i}$ and set $u_{h}=1-\lambda _{i}$ if $h=P_{i}$ (unique private final position), else $u_{h}=0$. Let $K=2\max _{h}|u_{h}|+1,\allowbreak q_{h}=K(L-h+1)+u_{h},\allowbreak 1\le h\le L$. $q$ is positive nonincreasing (difference $\ge 1$ by $K$). Construct complete multipartite graph of part sizes $q_{1},\allowbreak \cdots ,\allowbreak q_{L}$ and take disjoint union with F. This graph has unique maximal motif $q$; its addition shifts $\lambda _{i}$ by $q\cdot \Delta _{i}$. Affine base $K(L+1)-$Kh contributes zero because both total and first moment of $\Delta _{i}$ are zero. Only $u$ at $P_{i}$ intersects the support of $\Delta _{i}$, giving $q\cdot \Delta _{i}=1-\lambda _{i}$. Pair coefficients unchanged. $q$ sizes $O($nL), number $L=O(n^{2})$, graph polynomial size $O($nL$^{2}$). All graph operations preserve $P_{4}$-sparsity; its complement $G$ also $P_{4}$-sparse, and is the actual cluster deletion instance. Each induced $P_{4}$ appears within one child on join/union because $P_{4}$ and complement both connected; no 5-set can create two from different children.
+
+Now max retained edge count is exactly $C'+\max _{S}(|S|-e_{H}(S))=C'+\alpha (H)$, with $C'$ explicitly computed baseline all $B$ plus padding. Thus input $H_{0}$ independent set threshold $K_{0}$ corresponds to cluster deletion budget $|E(G)|-C'-|E(H_{0})|-K_{0}$. If this bound is negative, answer NO; in such case can map to fixed impossible instance. NP membership by certificate clique partition and deletion count. No weights, even restricted to this $P_{4}$-sparse subclass.
+
+This establishes NP-completeness for unweighted cluster deletion on full $P_{4}$-sparse, clarifying misleading broad paraphrase in 2024 cited above. Does not refute established polynomial theorem on subclass avoiding headless thin spiders. It is a distinct objective from MSC; both same structural motif machinery, separate reductions, not conflated.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.4230/LIPIcs.ISAAC.2024.32}{doi:10.4230/LIPIcs.ISAAC.2024.32}.
+\bibitem{ref2} \href{https://doi.org/10.1016/j.ipl.2015.02.007}{doi:10.1016/j.ipl.2015.02.007}.
+\end{thebibliography}
+\end{document}

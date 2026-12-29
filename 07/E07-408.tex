@@ -1,0 +1,104 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Order of Graphs with Prescribed Chromatic Strength}{The Order of Graphs with Prescribed Chromatic Strength}
+\paperabstract{A sum over the last color classes for an optimal coloring yields an asymptotic equivalent for the minimum order at fixed chromatic number and increasing excess strength.}{chromatic strength, graph order}
+
+\section{The Ratio Conjecture}
+
+Following Hajiabolhassan, Mehrabadi and Tusserkani, {Tabular graphs and chromatic sum}~\cite{ref1}, let the chromatic sum be the least sum of positive integer colors over proper colorings. The strength is the least number of colors attaining that sum. Write \(P_t=P(k,t)\) for the minimum order among graphs of chromatic number $k$ and strength at least \(k+t\), where \(k\ge2\) is fixed. Put \(R=(k+1)/(k-1)\). Their Theorems 1, 4 and 5 give \(P_t=O_k(R^t)\). We prove that \(P_t\sim C_kR^t\) for some \(C_k>0\). In particular, \(P_{t+1}/P_t\to R\), as asserted in their Conjecture 1.
+
+\section{A Sum over Suffixes}
+
+Take an optimal coloring using the least possible number $s$ of colors. They are consecutive. The final $r$ classes induce a graph of strength $r$, since a better coloring there, shifted by \(s-r\), would improve the full coloring in sum or number of colors. Moreover adding missing edges between classes preserves both optima as the chosen coloring remains feasible. Completing all such edges ends at chromatic number $s$ and each single addition raises it by at most one. Hence every intermediate chromatic number is attainable without changing order or strength.
+
+For a witness of order \(P_t\) we must have \(s=k+t\), or the last \(k+t\) classes could be adjusted to chromatic number $k$ on fewer vertices. Likewise the last \(k+j\) classes have at least \(P_j\) vertices. The chromatic sum is the sum of all suffix orders, since a vertex of color $i$ occurs in $i$ suffixes. Averaging all permutations of a $k$-coloring and using strict suboptimality for \(t>0\) yields
+
+\[  \binom{k}{2}+\sum_{j=0}^tP_j\le\Sigma(G)\le (k+1)P_t/2-1.  \]
+
+Thus \(S_t=\sum_{j=0}^tP_j\) satisfies \(S_t\ge R S_{t-1}+k+2/(k-1)\). The normalized sums \(S_t/R^t\) increase and are bounded above by the cited estimate. Write \(L\) for their limit. Since \(S_0>0\), we have \(L>0\). Now \(P_t/R^t=S_t/R^t-R^{-1}S_{t-1}/R^{t-1}\to (1-R^{-1})L\), as required.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.disc.2005.04.022}{doi:10.1016/j.disc.2005.04.022}.
+\end{thebibliography}
+\end{document}

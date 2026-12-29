@@ -1,0 +1,124 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Orthogonal Edges and Pentagons in Cubic Graphs}{Orthogonal Edges and Pentagons in Cubic Graphs}
+\paperabstract{We answer two questions of Bradley concerning Condition $K$ in cubic graphs. Four edges satisfying the condition need not force a snark. In contrast, if all five edges of a pentagon satisfy the condition, then the graph is a snark under the same hypotheses.}{snark, cubic graph, orthogonal edges}
+
+\section{Two Variants of Condition K}
+
+R. C. Bradley, {Snarks from a Kászonyi perspective}~\cite{ref1}, \S 7.1, asks two questions following Problem 10. In a simple cubic graph of girth at least five and cyclic edge connectivity at least four, delete the ends of an edge \(e\) and join the two remaining neighbors of each deleted end. Condition $K$ requires that the reduced graph admit a proper three-edge-coloring and that the two new edges be orthogonal. In every such coloring they must lie on no common bicolored cycle.
+
+\section{Four Qualifying Edges in a Colorable Graph}
+
+Use the cycle on \(0,\ldots,23\) in order and the matching
+
+\displaylineitem{\(\{0,15\},\{1,13\},\{2,7\},\{3,9\},\{4,21\},\{5,19\},\{6,16\},\{8,18\},\{10,20\},\{11,17\},\{12,23\},\{14,22\}\).}
+
+Alternate two colors on the cycle and use the third on the matching. The following exhaustive counts give the total number of labeled colorings after reduction, the number giving both new edges the same color, and the number violating orthogonality.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright\arraybackslash}p{0.1422\linewidth}>{\raggedright\arraybackslash}p{0.2425\linewidth}>{\raggedright\arraybackslash}p{0.1422\linewidth}>{\raggedright\arraybackslash}p{0.1422\linewidth}>{\raggedright\arraybackslash}p{0.2108\linewidth}}\toprule
+Edge & New edges & Total & Equal & Violations\\\midrule\endhead
+1–2 & 0–13, 3–7 & 216 & 72 & 0\\
+11–12 & 10–17, 13–23 & 108 & 36 & 0\\
+15–16 & 0–14, 6–17 & 108 & 36 & 0\\
+21–22 & 4–20, 14–23 & 216 & 72 & 0\\
+\bottomrule\end{longtable}}
+
+These small counts can be reproduced by the following recursion. Pair the least unpaired vertex with each available neighbor in turn. At completion give the matching color one. Reject odd complementary cycles, then try both alternations independently on every remaining cycle. Each coloring occurs once. For each color pair test connectivity of the two new edges in the subgraph of those colors.
+
+There are no triangles or quadrangles and \(0,1,13,12,23\) is a pentagon. To verify cyclic connectivity one may delete every triple of edges and check that at most one component has at least as many edges as vertices. Equivalently, enumerate subsets avoiding 23 with both shores of size at least five, counting crossing edges. The only cut of size at most four has shore
+
+\listingline{2 3 4 5 6 7 8 9 10 11 16 17 18 19 20 21.}
+
+Its edges are the four displayed in the table. The shores induce 22 and 10 edges respectively, so both contain cycles. In particular requiring two qualifying edges does not force a snark.
+
+\section{The Pentagon Condition}
+
+Suppose a proper three-edge-coloring gives \(uv\) color \(c\) and puts \(u,v\) on one alternating cycle in the remaining colors \(a,b\). Interchange \(a,b\) along just one of the two arcs between these vertices. The two cycle edges at each end now agree in color, while every other vertex remains properly colored. Delete the ends and replace each equal-color pair by an edge of that color. Girth guarantees that the operation is simple. The shortened alternating cycle contains both new edges, contradicting orthogonality.
+
+On a pentagon the color multiplicities must be \(2,2,1\), since each color class is a matching. The four edges other than the singleton-color edge form an alternating path, so its ends lie on the same bicolored cycle. That edge fails Condition K. Consequently a pentagon all of whose edges meet the condition forces a snark under Bradley's hypotheses.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/1302.2655\#page=37}{arXiv:1302.2655}.
+\end{thebibliography}
+\end{document}

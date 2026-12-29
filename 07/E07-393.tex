@@ -1,0 +1,133 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Mixed Ramsey Number for Arboricity and Edge Coloring}{A Mixed Ramsey Number for Arboricity and Edge Coloring}
+\paperabstract{We prove the conjecture of Lesniak-Foster and Roberts that \(R(m,n)=2m+n-2\) for \(m,n\ge2\). More generally, we determine the largest order of a complete graph whose edges can be partitioned into prescribed numbers of forests and matchings.}{Ramsey number, arboricity}
+
+\section{Introduction}
+
+Let \(a_1(G)\) and \(\chi_1(G)\) denote the edge arboricity and the chromatic index of \(G\), respectively. Thus they are the least numbers of forests and matchings into which \(E(G)\) can be partitioned. Lesniak-Foster and Roberts~\cite{ref1} defined \(R(m,n)\) as the least \(p\) such that every partition of \(E(K_p)\) into two spanning subgraphs \(G_1,G_2\) satisfies \(a_1(G_1)\ge m\) or \(\chi_1(G_2)\ge n\). They proved \(R(m,n)\le2m+n-2\), obtained equality for odd \(n\), and conjectured equality for all \(m,n\ge2\).
+
+\textbf{Theorem.} For integers \(A\ge1\) and \(B\ge0\), the largest order of a complete graph whose edge set can be partitioned into \(A\) forests and \(B\) matchings, allowing empty parts, is \(2A+B\).
+
+Taking \(A=m-1\) and \(B=n-1\) gives \(R(m,n)=2m+n-2\). Indeed, the union of the forests and the union of the matchings give exactly the two factors avoiding the prescribed bounds. Restricting a partition to a smaller vertex set preserves both bounds.
+
+\section{A Decomposition of the Complete Graph}
+
+Put \(p=2A+B\) and \(P=p+1\). On \(P\) vertices the forests and matchings together contain at most \(A(P-1)+B\lfloor P/2\rfloor\) edges. Substituting \(B=P-1-2A\), the difference between \(\binom P2\) and this upper bound is \(A\) for even \(P\) and \((P-1)/2\) for odd \(P\). Both are positive.
+
+For the lower bound, apply Walecki’s decomposition to \(K_{p+1}\). It gives \(A+\lfloor B/2\rfloor\) Hamilton cycles together with one perfect matching if \(B\) is odd. Fix a vertex \(v\). Deleting \(v\) from any \(A\) of the cycles gives the required spanning paths. Each remaining cycle gives two matchings. If its length is even, split it alternately before deleting \(v\). If its length is odd, delete \(v\) first and then split the resulting path alternately. Restrict the extra perfect matching, when present, to the remaining vertices. This gives \(2\lfloor B/2\rfloor+(B\bmod 2)=B\) matchings and partitions all edges of \(K_p\).
+
+\section{Walecki’s Decomposition}
+
+On \(\{\infty\}\cup\mathbb Z_{2s}\), take for \(0\le i<s\) the cycle
+
+\[ \infty,\ i,\ i-1,\ i+1,\ i-2,\ i+2,\ \ldots,\ i-(s-1),\ i+(s-1),\ i-s,\ \infty. \]
+
+For finite edges the endpoint sums modulo $2s$ alternate $2i-1$ and $2i$. There are $s$ edges of the first sum and $s-1$ of the second; these are exactly all distinct unordered non-loop pairs with those sums. The sums for different $i$ are disjoint, and cover all residues. The two infinity-neighbors $i$ and $i-s$ also run over all finite vertices exactly once. Hence these cycles partition $K_{2s+1}$.
+
+On \(\{\infty\}\cup\mathbb Z_{2s-1}\), take for \(0\le i\le s-2\) the cycle
+
+\[ \infty,\ i,\ i-1,\ i+1,\ i-2,\ i+2,\ \ldots,\ i-(s-1),\ i+(s-1),\ \infty. \]
+
+Again each of the sums $2i-1$ and $2i$ occurs on $s-1$ edges, exactly all distinct non-loop pairs with that sum modulo the odd modulus. All sums except $2s-3$ occur. The infinity-neighbors cover all residues except $2s-2$. Unused finite edges have endpoint sum $2s-3$, which pairs all residues except $2s-2$ (its unique self-pair). Together with $\infty$ joined to $2s-2$ these form the remaining perfect matching. This proves the required decomposition of $K_{2s}$; for $s=1$ there are zero cycles and the single edge is the perfect matching.
+
+The script implements these explicit formulas and independently checks the full edge partition, spanning tree connectivity, matching capacities, and counting impossibility at the next order, rather than merely evaluating the closed expression.
+
+\section{General Mixed Ramsey Formula}
+
+For any number of factors measured by edge arboricity $a_{1}$ at thresholds $m_{i}$ and proper edge chromatic number $\chi _{1}$ at thresholds $n_{j}$, let $A=\sum _{i}(m_{i}-1)$ and $B=\sum _{j}(n_{j}-1)$, all thresholds positive. If $A\ge 1$ the preceding result gives exact mixed threshold $2A+B+1$: an obstruction is exactly a partition into at most A forests and $B$ matchings, obtained by subdividing each factor into its constituent forests/matchings or reassembling them according to the prescribed budgets. (Any zero-budget factor is empty.) If $A=0$, the largest possible order is $B+1$ when $B$ is odd, $B$ when $B$ is positive even, and 1 when $B=0$, by the ordinary chromatic index of complete graphs; this latter result is classical and is part of the 1977 paper.
+
+There is also a direct combination with the 1977 paper's vertex-partition parameters. Suppose there are ordinary vertex chromatic number factors with thresholds $h_{i}\ge 2$ and vertex arboricity factors with thresholds $j_{l}\ge 2$. Let $D=\Pi _{i}(h_{i}-1)\Pi _{l}(j_{l}-1)$, and let $t$ denote the number of vertex arboricity factors. Write $A'=A+t$. In the formula above let $M(A',\allowbreak B)$ be the largest possible order ($2A'+B$ if $A'\ge 1$, and the matching-only order otherwise). Then the combined mixed Ramsey threshold is $D M(A',\allowbreak B)+1$.
+
+To see the upper bound, in an obstructing factorization intersect all the vertex-factor partitions, whose classes number at most their respective thresholds minus one. There are at most $D$ intersection cells. Within any cell, the ordinary vertex-color factors have no edges, and each vertex-arboricity factor is a forest; the edge-parameter factors contribute at most A forests and $B$ matchings after restriction. Therefore every cell has order at most $M(A',\allowbreak B)$, giving the stated maximum order.
+
+For the lower bound, create $D$ disjoint cells of order $M(A',\allowbreak B)$, indexed by tuples of the coordinate color-class labels. Within each cell use a decomposition achieving the edge capacities above, allocating one forest to each vertex-arboricity factor, none to ordinary vertex-color factors, A forests to the edge-arboricity factors according to their budgets, and $B$ matchings to the edge-chromatic factors. Between any two different cells assign every cross edge to the vertex factor of their first differing coordinate. Then partition the vertices of each vertex factor by that coordinate. Within a class, any edges of this factor lie only inside individual tuple cells. The induced graph is therefore edgeless if ordinary vertex chromatic number is measured, or a disjoint union of forests if vertex arboricity is measured. The respective bounds on all vertex and edge factors follow, and this is an extremal obstruction. If there are no vertex factors $D=1$ and no cross edges. A threshold 1 in a vertex parameter is trivially achieved on any nonempty graph; edge thresholds 1 are handled as zero budgets. This is a formula for these four parameter types, not a claim for arbitrary co-hereditary properties; the general intersection method is already in the original Theorem 4.
+
+The conjecture appears on page 113 of the 1977 paper. For earlier results on special cases, see Si~\cite{ref2}.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://msp.org/pjm/1977/68-1/pjm-v68-n1-p13-s.pdf}.
+\bibitem{ref2} \url{https://ijmaa.in/index.php/ijmaa/article/view/887}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,203 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Exactly Balanced Partitions of Binomial Random Graphs}{Exactly Balanced Partitions of Binomial Random Graphs}
+\paperabstract{For fixed \(k\ge2\) and \(0<p<1\), we prove that with high probability \(G(n,p)\) has an equitable partition into \(k\) classes with exactly the same number of internal edges. We also give a sufficient condition for prescribing all within-class and between-class edge counts simultaneously in \(G(n,m)\).}{balanced partition, binomial random graph}
+
+\section{Introduction}
+
+A graph is \(k\)-balanced if it admits a partition into \(k\) classes whose orders differ by at most one and whose numbers of internal edges also differ by at most one. In Remark 1.7, Akhmedov and Shreve~\cite{ref1,ref2,ref3} asked whether a uniform random graph is \(k\)-balanced with high probability for each fixed \(k\ge3\). The case \(k=2\) follows from Ben-Eliezer and Krivelevich~\cite{ref4}. See also Axenovich and Martin~\cite{ref5} and Caro and Yuster~\cite{ref6} for related questions on two induced subgraphs. We prove that the internal edge counts can all be equal.
+
+\textbf{Theorem A.} For every fixed integer \(k\ge2\) and fixed \(0<p<1\), with probability tending to one \(G(n,p)\) has a partition into \(k\) classes of orders differing by at most one and having exactly equal numbers of internal edges. This holds whether or not \(k\) divides \(n\).
+
+\entry{The same holds for every varying $p(n)$ bounded away from 1, and for every $p(n)\in [0,\allowbreak 1]$ along orders divisible by $k$.}
+
+\entry{If $p\to 1,\allowbreak k$ does not divide $n$ and $(1-p)n\to 0$, even differences of internal edge counts at most one are impossible whp.}
+
+\entry{For fixed $p,\allowbreak k$, the fraction of equitable partitions having exactly equal internal edge counts is $(1+o_{P}(1))$ times its one-partition expectation $\Theta (n^{-(k-1)})$; the argument using contrasts below gives a randomized polynomial-time construction on random input. The fixed-$m$ claim for the full target is separately proved in Theorem $B$.}
+
+The core proof is a more general prescribed edge-count theorem.
+
+\textbf{Theorem $B$.} Let $k\ge 2$ be fixed, let $s_{i}(n)$ be prescribed positive part sizes summing $n$ with $s_{i}/n\to 1/k$, and set $N=\binom{n}{2},\allowbreak p=m/N,\allowbreak \sigma=\sqrt{Np(1-p)}$. Assume $\sigma \to \infty$. For each category $a=(i,\allowbreak j),\allowbreak 1\le i\le j\le k$, put $M_{a}=\binom{s_{i}}{2}$ if $i=j,\allowbreak M_{a}=s_{i} s_{j}$ otherwise. Fix any nonnegative integer targets $b_{a}$ summing to $m$, such that
+
+$|b_{a}-p M_{a}| \le  C \sigma$
+
+for some fixed $C$ and all $a,\allowbreak n$. With probability tending to one, the uniform $G(n,\allowbreak m)$ has an ordered partition into the $s_{i}$ sizes with exactly $b_{a}$ edges in every category, i.e. all within-class and between-class counts prescribed simultaneously. The fraction of partitions with this target is asymptotically equal in probability to the probability for any one fixed partition. The assertions are uniform over all target sequences satisfying the fixed bound $C$ and over $p$ with $\sigma \to \infty$, but we do \emph{not} claim that a single random graph works simultaneously for all targets in the entire window.
+
+For $G(n,\allowbreak p_{0})$ with random $m$, one may choose the target as any deterministic function of $m$ satisfying the constraints with common $C$ and $\sigma \to \infty$ in probability, by conditioning uniformly on $m$.
+
+\section{A Self-Contained Lattice Local Limit Lemma}
+
+Let \(V\) be a fixed finite subset of \(\mathbb Z^d\). Assign a vector in \(V\) to each of \(N\) independent Bernoulli trials with success probability \(p=p_N\in(0,1)\). Let \(n_v\) denote the multiplicity of \(v\) and let \(W\) be the sum of the vectors assigned to successful trials. Suppose \(V\) contains a fixed unimodular basis of \(\mathbb Z^d\), each of whose vectors occurs at least \(cN\) times for some \(c>0\). Assume that \(\sigma^2=Np(1-p)\to\infty\) and
+\[
+ \Sigma_N=\frac1N\sum_{v\in V} n_v\,v v^{\mathsf T}\longrightarrow \Sigma,
+\]
+where \(\Sigma\) is positive definite. Put \(\mu=\mathbb EW\). Uniformly over integer vectors \(z\) for which \((z-\mu)/\sigma\) is bounded,
+\[
+ \Pr(W=z)=\sigma^{-d}\left[\varphi_\Sigma\left(\frac{z-\mu}{\sigma}\right)+o(1)\right],
+\]
+where \(\varphi_\Sigma\) is the centered normal density with covariance matrix \(\Sigma\).
+
+We prove this estimate by Fourier inversion. For a Bernoulli variable $B$, its centered characteristic factor is
+
+$E \exp (i u(B-p)) = 1-p(1-p)u^{2}/2 + O(p(1-p)|u|^{3})$
+
+as $u\to 0$, uniformly in p. Indeed the centered third absolute moment is $p(1-p)[p^{2}+(1-p)^{2}]\le p(1-p)$, and Taylor's real-variable remainder bounds the complex exponential. Taking the logarithm for sufficiently small $|u|$ gives the same leading quadratic with error $O(p(1-p)|u|^{3})$, because the square of the $O(p(1-p)u^{2})$ term is no larger. Thus for each fixed $t\in R^{d}$,
+
+$E \exp (i t\cdot (W-\mu )/\sigma ) \to  \exp (-t^{T} \Sigma  \frac{t}{2})$
+
+using the expansion summed over $N$ edge events, total error $O(|t|^{3}/\sigma )$.
+
+For all real $\theta ,$ a Bernoulli factor has modulus squared $1-4p(1-p) \sin ^{2}(\theta \cdot \frac{v}{2})$. Therefore the modulus of the product is at most
+
+$\exp (-2p(1-p) \sum _{v} n_{v} \sin ^{2}(\theta \cdot \frac{v}{2}))$.
+
+The basis vectors imply that the sum of their squared sines vanishes only at $\theta \in 2\pi  Z^{d}$. On the torus this has one zero; near zero its quadratic term is positive definite because the basis is nonsingular. By compactness, on the cube $[-\pi ,\allowbreak \pi ]^{d}$ the sine sum is at least $c' ||\theta ||^{2}$ for a fixed $c'>0$ (at cube boundaries no other zero occurs). The product is hence bounded by $\exp (-c'' \sigma ^{2} ||\theta ||^{2})$. Fourier inversion for integer random vectors, with change $\theta =t/\sigma$, now yields convergence to the Gaussian Fourier integral by dominated convergence on expanding cubes. More precisely, the scaled characteristic integrands with support in the expanding cube converge in $L^{1}(R^{d})$ to $\exp (-t^{T}\Sigma  \frac{t}{2})$; the error is uniform in $z$ because the additional phase has modulus1. This proves the displayed LLT. The argument also gives uniformity under a uniform lower bound on basis multiplicities and uniform convergence of $\sum _{N}$; alternatively take a contradictory subsequence, then apply the same proof. \hfill\(\square\)
+
+\section{Uniform Vertex Overlaps and Independent Edge Categories in the Limit}
+
+Let $\wp$ be the set of ordered partitions with prescribed sizes $s_{1}$,..,$s_{k}$. Let P,$Q$ be independent uniform members. The k\ensuremath{\times}k overlap matrix $L_{ij}=|P_{i}\cap Q_{j}|$ is typical if every entry differs from $s_{i} s_{j}/n$ by at most $n^{\frac{2}{3}}$. The probability of atypical overlap is $\exp (-\Omega (n^{\frac{1}{3}}))$ up to a fixed polynomial factor. To verify this, fix P and generate labels for $Q$ independently with probabilities $s_{j}/n$, then condition on the label counts being exactly $s_{j}$. Stirling's formula gives the conditioning probability $\Theta (n^{-(k-1)/2})$, since $s_{j}/n$ bounded away zero. Before conditioning each overlap entry is binomial, with Hoeffding tail $\le 2 \exp (-2 n^{\frac{4}{3}}/s_{i})$, and sum over $k^{2}$ entries then divide by conditioning probability. The conditioned assignment is precisely uniform Q. The constants depend only on fixed $k$.
+
+Index the edge categories $1,\allowbreak \cdots ,\allowbreak r$, where $r=k(k+1)/2$, in any fixed order. For any P let $E_{a}($P) be the set of possible unordered edges of category a; $|E_{a}($P$)|=M_{a}$, independent of P. The category proportions converge to
+
+$\alpha _{ii}=1/k^{2},\allowbreak \alpha _{ij}=2/k^{2}$ when $i<j$,
+
+and sum to 1. For typical pair P,$Q$, let $C_{ab}=|E_{a}($P$)\cap E_{b}(Q)|$. Then uniformly over such pairs
+
+$C_{ab}/N \to  \alpha _{a} \alpha _{b}$.
+
+Indeed a uniformly chosen vertex has joint (P,$Q$) labels with empirical distribution $L_{ij}/n=1/k^{2}+O(n^{-\frac{1}{3}})+o(1)$. Two independent uniformly chosen vertices with replacement therefore have four asymptotically independent uniform labels. Sampling two distinct vertices changes the distribution by $O(1/n)$, and the unordered category only depends on the unordered endpoint color labels in its respective partition. This proves product. In particular every category-pair cell has multiplicity $\Omega (N)$ uniformly over typical P,$Q$.
+
+\section{Conditional Local Limit and Exact Second Moment}
+
+Work first in $G(n,\allowbreak p)$ with $p=m/$N. Let $M$ denote total edge count. For a fixed ordered partition P, let $X=(X_{1},\allowbreak \cdots ,\allowbreak X_{r-1})$ denote the counts in all but the last category (the omitted count determined by $M$). The vector $(M,\allowbreak X)$ is a sum of independent vectors attached to potential edge events: an edge in category $i<r$ has vector $(1,\allowbreak e_{i})$ and in category $r$ vector (1,0). Every type occurs $\Omega (N)$. These vectors are a unimodular basis (subtract the last vector from the others). The limiting covariance scaled by $\sigma ^{2}$ has entries
+
+Var$(M)=1$, Cov$(M,\allowbreak X_{i})=\alpha _{i}$, Cov$(X_{i},\allowbreak X_{j})=\delta _{ij}\alpha _{i}$.
+
+Here and below the displayed entries refer to the normalized covariance limit, not the unscaled covariance of integer counts. Write $a=(\alpha _{1},\allowbreak \cdots ,\allowbreak \alpha _{r-1})$ and $C=\operatorname{diag}(a)-aa^{T}$. The latter is positive definite: for any vector $w$, append the value0 at category $r$ and regard $w$ as a nonconstant random variable over the positive $\alpha 's$ unless $w=0$; its variance is $w^{T} C w$.
+
+For a typical P,$Q$ define $Y$ similarly for the second partition. The joint vector $(M,\allowbreak X,\allowbreak Y)$ has types $(1,\allowbreak u_{i},\allowbreak u_{j})$, with $u_{r}=0$ and $u_{i}=e_{i}$ for $i<r$, of multiplicities $C_{ij}$. In particular the types $(1,\allowbreak 0,\allowbreak 0), (1,\allowbreak e_{i},\allowbreak 0), (1,\allowbreak 0,\allowbreak e_{j})$ have $\Omega (N)$ copies and form a unimodular basis by subtraction of the first type. The covariance limit satisfies the previous formulas for both $X$ and $Y$, with Cov$(X_{i},\allowbreak Y_{j})=\alpha _{i} \alpha _{j}$ by the overlap product. Under the invertible change of coordinates ($M,\allowbreak X,\allowbreak Y)\to (M,\allowbreak X-$aM,$Y-$aM) (applied to centered/scaled variables), covariance becomes block diagonal $(1,\allowbreak C,\allowbreak C)$, since Cov($X-$aM,$Y-$aM$)=0$. For $(M,\allowbreak X)$ the analogous limit is block diagonal $(1,\allowbreak C)$. Both transformations have determinant1.
+
+Let $b=(b_{1},\allowbreak \cdots ,\allowbreak b_{r-1}),\allowbreak u=(b_{i}-$pM$_{i})_{i<r}/\sigma$, bounded by hypothesis. The standardized target for $M$ is zero because pN$=m$. Apply the lattice local limit lemma with vector dimensions $1,\allowbreak r$, and $2r-1$ respectively. Write $\varphi _{1}$ for unit normal density. Uniformly over typical P,$Q$ and the target range,
+
+P$(M=m) = \sigma ^{-1}(\varphi _{1}(0)+o(1))$,
+
+P$(M=m,\allowbreak X=b) = \sigma ^{-r}(\varphi _{1}(0)\varphi _{C}(u)+o(1))$,
+
+P$(M=m,\allowbreak X=b,\allowbreak Y=b) = \sigma ^{-(2r-1)}(\varphi _{1}(0)\varphi _{C}(u)^{2}+o(1))$.
+
+The determinants above justify the density product at the given target. Because $u$ lies in a compact box, $\varphi _{C}(u)$ is bounded below by a positive constant; hence the errors can be treated as relative $o(1)$.
+
+Conditioning on $M=m$ yields exactly the uniform $G(n,\allowbreak m)$. Let $P_{1}$ be the target probability for a fixed partition in this model, and $P_{2}($P,$Q$) the simultaneous probability. Thus
+
+$P_{1}=(1+o(1))\sigma ^{-(r-1)}\varphi _{C}(u)$,
+
+$P_{2}($P,$Q)=(1+o(1))P_{1}^{2}$
+
+uniformly on typical pairs. For atypical pairs use the trivial $P_{2}\le 1$. Since $\sigma \le \sqrt{N}\le n,\allowbreak P_{1}^{2}\ge c n^{-2(r-1)}$, the exponentially small atypical fraction contributes $o(P_{1}^{2})$.
+
+Now let $Z$ count successful partitions among $\wp$ in $G(n,\allowbreak m)$. Its expectation is $|\wp |P_{1}$, and the second moment divided by $(|\wp |P_{1})^{2}$ is exactly $E_{P,\allowbreak Q} P_{2}($P,$Q)/P_{1}^{2}$, tending to 1 by the previous bounds, including the diagonal pairs. Consequently Var($Z)/($EZ$)^{2}\to 0$ and $Z/$EZ$\to 1$ in probability. This proves Theorem $B$, including the fraction and the uniformity. For fixed $k$, any bounded target with these constraints has fraction $\Omega (n^{-(r-1)})$ whp. Testing independent uniform partitions $O(n^{r})$ times therefore finds one whp and each test is polynomial, for fixed $k$. This is a randomized average-case construction; no efficient sampler for every exceptional graph is implied.
+
+\section{Balanced Application and Density Boundaries}
+
+Fix $s_{i}=\lfloor n/k\rfloor$ or $\lceil n/k\rceil$ in the prescribed order; they differ by at most one. Write $p=m/$N. If $\sigma \to \infty$ and $p\le 1-\eta$, choose common internal count $t$ to be the closest integer to $p \binom{s_{1}}{2}$. Each internal target differs from its own pM$_{ii}$ by at most $O_{k}(pn+1)$, since a unit size change alters the binomial coefficient by $O(n)$. Round target cross counts to their nearest expectations and adjust one cross count to make the total exactly $m$. The adjustment is also $O_{k}(pn+1)$. Since $\sigma$ is of order $n \sqrt{p(1-p)}$, the ratio $(pn+1)/\sigma$ is bounded for $p\le 1-\eta$ and $\sigma \to \infty$. Every category mean and remaining capacity are $\Omega _{k}($Np) and $\Omega _{k}(N(1-p))$, respectively, both growing at least as fast as $\sigma ^{2}$. Thus the targets within $O(\sigma )$ are feasible (nonnegative and no larger than capacities) for all sufficiently large $n$. Theorem $B$ applies.
+
+If $k$ divides $n$, all internal capacities equal, and the same construction rounds all internal and cross targets with total adjustment $O_{k}(1)$; no restriction near1 is needed if $\sigma \to \infty$. To pass from fixed $m$ to $G(n,\allowbreak p_{0})$, conditional on its number $m$ of edges the graph is uniform, and if Np$_{0}(1-p_{0})\to \infty$ the realized $m/N$ has $\sigma \to \infty$ in probability by binomial concentration (both $m$ and $N-m$ tend to infinity in probability). If $p_{0}\le 1-\eta$ then $m/N\le 1-\eta /2$ whp. The uniform conclusion above therefore applies. When the sparse side has bounded expected count, the corresponding graph (either $G$ or its complement) is a matching plus isolates whp: expected paths of length $2 \le n^{3} u^{2}/2=o(1)$ when Nu bounded and $u$ is that side's edge probability. Such a matching admits an equitable proper $k$-coloring for all $k\ge 2$: assign endpoints in pairs of consecutive cyclic colors $1,\allowbreak 2,\allowbreak \cdots ,\allowbreak k$ repeated over the vertices, ordering each edge's endpoints consecutively before isolated vertices. Adjacent endpoints then get distinct colors, and class sizes differ at most 1. In the sparse $G$ case internal counts all zero; in sparse complement case and $k|n$ original internal counts all $\binom{n/k}{2}$. These cases, via subsequences, cover all varying densities asserted in Theorem A.
+
+For completeness, very dense nondivisible orders can give the opposite result. If $n=ks+r$ with $0<r<k$, every equitable partition has at least one part of size $s+1$ and one of size $s$. The difference of their complete-graph internal counts is $s$. Removing fewer than $s-1$ edges total cannot make that difference $\le 1$. When $(1-p_{0})n\to 0$ the complement has $o_{P}(n)$ edges by Markov; this is fewer than $s-1$ whp. Thus the original property itself fails in this range. We do not determine the entire transition for dense nondivisible orders at $(1-p_{0})n$ bounded positive or growing slowly; the stated original fixed-$p$ case is fully settled.
+
+\section{Faster Sampling for the Original Fixed-p Property}
+
+For the original requirement only, use difference vector $D=(e(P_{i})-e(P_{k}))_{1\le i<k}$. In the independent $G(n,\allowbreak p)$ model, attach to each potential edge the vector $f_{a}$ equal to $e_{i}$ if its category is internal $i<k$, the all-minus-one vector if internal $k$, and 0 if crossing. This has mean scaled by $\sigma$ bounded for fixed $p$, and limiting normalized covariance $k^{-2}(I+J)$, where $J$ is the all-ones matrix of order $k-1$. Among the edge types are every standard unit vector, each of multiplicity $\Omega (N)$, establishing the LLT lattice. The normalized target $D=0$ therefore has probability $\Theta (n^{-(k-1)})$.
+
+For typical P,$Q$, edge categories jointly have product limiting proportions, and the average vector per edge under each limiting category distribution is zero (all internal categories have identical proportion). Thus the cross covariance limit $\sum _{a,\allowbreak b} \alpha _{a} \alpha _{b} f_{a} f_{b}^{T}$ is zero; the joint covariance is block diagonal with two copies of the preceding nonsingular matrix. Types $(e_{i},\allowbreak 0)$ and $(0,\allowbreak e_{j})$ occur $\Omega (N)$ because crossing categories have positive total limiting proportion, and again these are a full integer basis. The same local limit and second moment arguments, now without conditioning on $M$, show that the fraction of equitable partitions with exactly equal internal counts is $(1+o_{P}(1))$ times its $\Theta (n^{-(k-1)})$ one-partition expectation. Sampling $n^{k}$ independent partitions and checking equal internal counts succeeds whp on random input, in polynomial time with this smaller exponent for the number of samples. This separate direct proof gives the original statement without needing the strengthened prescribed-table machinery.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.4236/ojdm.2014.44013}{doi:10.4236/ojdm.2014.44013}.
+\bibitem{ref2} \url{https://content.scirp.org/pdf/ojdm_2014100615312786.pdf#page=2}.
+\bibitem{ref3} \href{https://arxiv.org/pdf/1404.1153}{arXiv:1404.1153}.
+\bibitem{ref4} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v16i1n14}.
+\bibitem{ref5} \href{https://arxiv.org/pdf/1303.5626}{arXiv:1303.5626}.
+\bibitem{ref6} \url{https://people.maths.ox.ac.uk/scott/Papers/disjoint.pdf}.
+\end{thebibliography}
+\end{document}

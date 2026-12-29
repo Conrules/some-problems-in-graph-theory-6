@@ -1,0 +1,138 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Forbidden Induced Trees and the Coloring Number}{Forbidden Induced Trees and the Coloring Number}
+\paperabstract{Among trees, precisely the stars force a chromatic lower bound diverging with the coloring number. We give the sharp linear inequality for stars.}{induced tree, coloring number}
+
+\section{Introduction}
+
+For a nonempty graph \(G\), let \(\operatorname{col}(G)=1+\max_{H}\delta(H)\), where \(H\) ranges over the nonempty induced subgraphs of \(G\). In 1993 Mihók asked for which trees \(T\) there is a function \(f\) tending to infinity such that \(\chi(G)\ge f(\operatorname{col}(G))\) whenever \(G\) has no induced copy of \(T\). This question appears in Section 4.3 of Jensen and Toft~\cite{ref1}. They noted the positive cases for trees on fewer than four vertices and some negative examples for disconnected or cyclic forbidden graphs.
+
+\textbf{Theorem.} Among trees with an edge, precisely the stars have this property. For \(t\ge2\), the largest coloring number of an induced-\(K_{1,t}\)-free graph of chromatic number \(q\) is \(1+(t-1)(q-1)\).
+
+\textit{Proof.} In a proper \(q\)-coloring, each vertex has at most \(t-1\) neighbors of any other color. Otherwise \(t\) such neighbors together with that vertex induce \(K_{1,t}\). Thus
+
+\[ \operatorname{col}(G)\le 1+\Delta(G)\le1+(t-1)(q-1). \]
+
+The complete \(q\)-partite graph with all parts of size \(t-1\) attains equality. It is regular of degree \((q-1)(t-1)\), contains a \(q\)-clique and has no independent \(t\)-set in any neighborhood. For \(t=1\), all permitted graphs are edgeless, so both parameters are one. Excluding the one-vertex tree leaves no nonempty graph.
+
+Conversely, every connected induced subgraph of \(K_{m,m}\) with an edge is complete bipartite. Such a graph is a tree only when one part is a singleton, since two vertices from each part give a four-cycle. Thus for a nonstar tree \(T\), the graphs \(K_{m,m}\) avoid \(T\) as an induced subgraph but have chromatic number two and coloring number \(m+1\). Letting \(m\) tend to infinity proves the assertion.
+
+\section{All Single Forbidden Induced Subgraphs}
+
+For any fixed nonempty simple graph $H$ (not necessarily a tree), a diverging lower bound on $\chi$ in terms of col exists for all induced-$H$-free graphs exactly when $H$ is a star or an edgeless graph.
+
+For a star this is \S 1. For $H$ edgeless on $t\ge 2$ vertices, every independent color class in any proper coloring has at most $t-1$ vertices; hence $|V(G)|\le (t-1)\chi (G)$, and col$(G)\le (t-1)\chi (G)$. Equality at every $q$ is attained by the complete $q$-partite graph with all parts of size $t-1$. The degenerate $H=K_{1}$ was covered above.
+
+If \(H\) has an edge and is not complete bipartite, the same example \(K_{m,m}\) suffices. It remains to exclude \(H=K_{s,t}\) for \(s,t\ge2\). As observed by Jensen and Toft, bipartite graphs of large girth and minimum degree suffice. We give a direct construction which we shall also use for finite families.
+
+Start with \(K_{m,m}\) for \(m\ge2\). Given a finite bipartite \(m\)-regular graph \(B\) of girth \(g\), form a graph with vertices \((v,x)\), where \(v\in V(B)\) and \(x\in\mathbb F_2^{E(B)}\). For every edge \(e=uv\) of \(B\) and every \(x\), join \((u,x)\) to \((v,x+\mathbf e_e)\), where \(\mathbf e_e\) is the unit vector at \(e\). The new graph is bipartite and \(m\)-regular. Each cycle projects to a closed walk without immediate reversal since at any vertex there is exactly one incident edge over each incident edge of \(B\). Such a walk contains a cycle and therefore has length at least \(g\). If its length were \(g\), the projection would itself be a cycle. Its distinct edges would then each change one coordinate exactly once, making a return to the initial vector impossible. Hence the girth increases strictly. Iteration gives arbitrary girth with degree \(m\) unchanged. In particular, girth greater than four excludes \(K_{s,t}\), and \(m\) is arbitrary.
+
+\section{Hereditary Classes}
+
+Let \(\mathcal C\) be a class closed under taking induced subgraphs. The desired function exists on \(\mathcal C\) if and only if the bipartite members have bounded degeneracy. Necessity follows from \(\chi\le2\) on bipartite graphs. Conversely, let \(D\) be a common upper bound on their degeneracy. Restrict an optimal coloring of \(G\in\mathcal C\) to a nonempty induced subgraph \(H\), retaining \(q'\le\chi(G)\) nonempty color classes \(V_i\). Each \(H[V_i\cup V_j]\) is bipartite and belongs to \(\mathcal C\), so a degeneracy ordering bounds its size by \(D(|V_i|+|V_j|)\). Every edge occurs in exactly one such subgraph and each vertex in \(q'-1\) of them. Thus
+
+\[ |E(H)|\le D(q'-1)|V(H)|,\qquad
+\delta(H)\le2D(\chi(G)-1). \]
+
+Taking the maximum over \(H\) gives \(\operatorname{col}(G)\le1+2D(\chi(G)-1)\). If \(D>0\) this gives a linear lower bound on \(\chi(G)\), and if \(D=0\) the class contains only edgeless graphs.
+
+\section{Finite Families of Forbidden Induced Subgraphs}
+
+Let $F$ be a finite list of nonempty simple forbidden induced graphs. Then the preceding condition holds in Forb$(F)$ if and only if either
+
+1. $F$ contains an edgeless graph; or
+
+2. $F$ contains a forest and also a nonempty-edge complete bipartite graph $K_{s,\allowbreak t}$ (the same forbidden graph can serve both roles).
+
+Necessity: if every forbidden graph contains a cycle, the high-girth examples above, with $g$ at least the largest forbidden graph order, avoid all of them and give unbounded bipartite degeneracy. Thus some forbidden graph must be a forest. If $F$ contains neither an edgeless graph nor a complete bipartite graph with an edge, all $K_{m,\allowbreak m}$ avoid every forbidden graph and again contradict the desired bound.
+
+Sufficiency: an edgeless forbidden graph was treated in \S 2. Otherwise fix a forbidden forest $T$ and a forbidden $K_{s,\allowbreak t}$. We invoke the known theorem of Kierstead and Penrice (1994), reported as Theorem 3.15 in X. Du and R. McCarty, \emph{A survey of degree-boundedness}, European J. Combin. 129 (2025) 104092,~\cite{ref2}: the class of induced-$T$-free graphs is degree-bounded, meaning its minimum degree is bounded in terms of the largest balanced complete bipartite graph occurring as an ordinary subgraph. For bipartite members of Forb$(F)$, an ordinary $K_{s,\allowbreak t}$ subgraph is automatically induced, because its two parts are aligned with the host bipartition (the subgraph is connected) and no within-part edges exist. Consequently no ordinary $K_{m,\allowbreak m}$ with $m\ge \max (s,\allowbreak t)$ can occur. The known theorem gives a uniform minimum-degree bound on all bipartite members and on their induced subgraphs (which also belong to the class), hence uniform degeneracy. Apply \S 3.
+
+Thus the original one-tree classification extends to arbitrary finite forbidden families using established structure theory. This extension is explicitly a prior-theorem corollary, not an additional novelty count. The finiteness assumption is essential to the stated necessity argument (an infinite list, e.g. all cycles, may exclude high-girth graphs as well).
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://djvu.online/file/sNID8jjCqAw5z}.
+\bibitem{ref2} \href{https://arxiv.org/html/2403.05737v2\#S3.SS7}{arXiv:2403.05737v2}.
+\end{thebibliography}
+\end{document}

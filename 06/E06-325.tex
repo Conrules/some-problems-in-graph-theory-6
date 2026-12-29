@@ -1,0 +1,165 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Two Extremal Bounds for Distance Representations of Graphs}{Two Extremal Bounds for Distance Representations of Graphs}
+\paperabstract{For spacings of graphs on \(n\) vertices we prove that \(\binom n2-D(n)=\Theta(n\log n)\) and \(\mu(n)=\Theta(\log n)\). The same construction gives an upper bound on the number of distinct edge distances.}{distance representation, extremal graph}
+
+\section{Introduction}
+
+A spacing of \(G\) is an injection \(\varphi:V(G)\to\mathbb Z_{>0}\) such that adjacency is determined by the distance \(|\varphi(u)-\varphi(v)|\). Let \(D(G)\) and \(D_e(G)\) be the minimum numbers of distinct distances on all unordered pairs and on edges, respectively, over all spacings. Let \(\mu(G)\) be the maximum possible multiplicity of a distance in a spacing. Define \(D(n),D_e(n)\) by taking maxima and \(\mu(n)\) by taking the minimum over graphs of order \(n\).
+
+Ferrara, Kohayakawa and Rödl~\cite{ref1} asked in Section 6 for matching bounds on the first two parameters and for a nontrivial lower bound on the third. They proved \(\mu(n)<2+8\log_2 n\) for large \(n\) and \(D(n)>\binom n2-4n\log_2 n+O(n)\). We prove
+
+\[
+\binom n2-D(n)\ge\left(\frac14-o(1)\right)n\log_2 n,\qquad
+\mu(n)\ge\left(\frac12-o(1)\right)\log_2 n.
+\]
+
+These inequalities determine the order of both quantities. The same method gives \(\binom n2-D_e(n)\ge n^{3/2}/\sqrt3-2n\). Here a logarithmic gap remains relative to their Theorem 9.
+
+\section{Arithmetic-Progression Block Lemma}
+
+Partition $V(G)$ into nonempty homogeneous blocks $B_{i}$ of sizes $b_{i},\allowbreak i=0,\allowbreak \cdots ,\allowbreak h-1$ (each induces a complete or empty graph). The singleton is homogeneous. Independently order the vertices of $B_{i}$ as $v_{i,\allowbreak 0},\allowbreak \cdots ,\allowbreak v_{i,\allowbreak b_{i}-1}$. Fix an integer base $B>4n$; set
+
+$\varphi (v_{i,\allowbreak j})=B^{2i}+$jB$^{2i+1}$.
+
+We show that all positive distances between blocks are unique and do not equal any within-block distance; within block $i$, the only repetitions are the $b_{i}-1$ ordinary progression lengths dB$^{2i+1},\allowbreak 1\le d<b_{i}$. This also establishes injectivity.
+
+Indeed use formal coefficient vectors in coordinates $0,\allowbreak \cdots ,\allowbreak 2h-1$: $L_{i,\allowbreak j}=e_{2i}+j e_{2i+1}$. Equality of numerical absolute differences means that for some sign $\pm$, the integer combination of four label vectors evaluates to zero. Each coefficient has magnitude at most $2n$. If a nonzero highest coefficient has index $k$, its contribution has absolute value at least $B^{k}$, whereas the sum of magnitudes of all lower contributions is at most $2n(B^{k}-1)/(B-1)<B^{k}$. Thus the corresponding signed vector equality holds. For a cross-block difference, the even coordinates specify the two distinct blocks and the orientation, and the odd coordinates then specify the two positions. An intra-block difference has all even coordinates zero and exactly one nonzero odd coordinate. Two such differences can have equal absolute values only in the same block with the same positional gap. Distinct labels are similarly distinguished by their formal coordinates.
+
+The only repeated distance classes are therefore homogeneous because every pair in a given block has the same adjacency status. Defining the allowed distances by edge distances gives a valid spacing, and exact counts for this particular construction:
+
+|Dist$(\varphi )|=C(n,\allowbreak 2)-\sum _{i} C(b_{i}-1,\allowbreak 2)$;
+
+$|D_{\varphi }|=e(G)-\sum _{i:B_{i} clique} C(b_{i}-1,\allowbreak 2)$.
+
+The repeated distance of step $B^{2i+1}$ occurs $b_{i}-1$ times. (The case $b_{i}=1$ contributes zero.)
+
+\section{\texorpdfstring{Ramsey peeling: answers for $D(n)$ and $\mu (n)$}{Ramsey peeling: answers for D(n) and mu (n)}}
+
+The standard elementary Ramsey bound $R(k,\allowbreak k)\le C(2k-2,\allowbreak k-1)\le 4^{k-1}$ follows by the usual recurrence $R(a,\allowbreak b)\le R(a-1,\allowbreak b)+R(a,\allowbreak b-1)$. Alternatively, a greedy constructive argument repeatedly selects one pivot and retains the larger of remaining neighbors/nonneighbors, recording its color; with at least $4^{k}$ vertices it supplies $2k-1$ pivots and at least $k$ of one recorded color. Earlier pivots see every later pivot in their recorded color, so these $k$ form a homogeneous set. Terminate before the residual pool is empty; starting with $4^{k}$ suffices because each operation leaves $\ge (r-1)/2$ remaining vertices.
+
+For the multiplicity problem take $k=\lfloor (\log _{2}n)/2\rfloor \ge 1$. Any graph has a homogeneous $k$-set. Place that block and all other vertices as singleton blocks by \S 2. Its step distance occurs $k-1$ times, so $\mu (G)\ge k-1$. With the published Theorem 6 this yields
+
+$(\frac{1}{2}-o(1))\log _{2}n\le \mu (n)<2+8\log _{2}n$.
+
+For the $D(n)$ question put $k=\lfloor (\log _{2}n-2\log _{2}\log _{2}n)/2\rfloor$ for sufficiently large $n$. While the remaining graph has $\ge 4^{k}$ vertices, peel off one homogeneous $k$-set; put the residual $(<4^{k}\le n/(\log _{2} n)^{2})$ in singleton blocks. Thus the total number of vertices in size-$k$ blocks is $n-o(n)$. By \S 2 the reduction in distinct distances is
+
+$\Sigma  C(k-1,\allowbreak 2) = (n-o(n)) (k-1)(k-2)/(2k)$
+
+$= (\frac{1}{4}-o(1)) n \log _{2}n$.
+
+Hence for every $G$ of order $n$,
+
+$D(G)\le\binom n2-(\frac14-o(1))n\log_2n$.
+
+Taking max over $G$ and combining with the published Theorem 7 yields the required matching order. The construction is deterministic polynomial time in $n$ and label bitlength $O(n \log  n)$, using the pivot algorithm. It imposes no demand that the labels stay in a polynomial numerical interval; that is a different parameter.
+
+\section{\texorpdfstring{Partial result for $D_{e}(n)$}{Partial result for D e(n)}}
+
+Let $t=C(n,\allowbreak 2)-e(G)$ be the number of nonedges. At each stage of a greedy clique partition of $G$, if $r$ vertices remain, the complement of the remaining induced graph has at most $t$ edges. Caro–Wei or the greedy minimum-degree deletion algorithm supplies an independent set in that complement of size $b\ge r^{2}/(2t+r)$. Here is the deterministic argument: in any graph $H$ select a minimum-degree vertex $x$ and discard $N[x]$; the contribution to $\sum _{v} 1/(d_{H}(v)+1)$ of the discarded set is at most $|N[x]|/(d_{H}(x)+1)=1$. In the remaining graph all reciprocal terms are nondecreasing. Induction proves that the number selected is at least the original reciprocal sum; Cauchy–Schwarz gives $\ge r^{2}/(2e(H)+r)$. Its independent set is a clique in $G$.
+
+Continue until no vertices remain. Let $r_{i}$ be the number remaining before peeling the clique of size $b_{i}$; then $\sum_i b_i=n$ and $r_{i+1}=r_{i}-b_{i}$. For each $i$,
+
+$b_{i}^{2}\ge b_{i} r_{i}^{2}/(2t+n)$.
+
+Since $r^{2}$ is increasing on the nonnegative reals, $b_i r_i^2\ge\int_{r_i-b_i}^{r_i}x^2\,dx$. Summation gives
+
+$\sum_i b_i^{2}\ge n^{3}/[3(2t+n)]$.
+
+Represent the clique blocks by \S 2. The difference between the number of possible pairs and the number of used edge distances is exactly
+
+\[
+ \binom n2-|D_\varphi|
+ =t+\sum_i\binom{b_i-1}2
+ =t+\frac12\sum_i b_i^2-\frac{3n}2+h
+ \ge t+\frac{n^3}{6(2t+n)}-\frac{3n}2.
+\]
+Let $y=t+\frac{n}{2}>0$. The right side is $y+n^{3}/(12y)-2n\ge n^{\frac{3}{2}}/\sqrt{3}-2n$ by the arithmetic--geometric mean inequality. Since this applies to every $n$-vertex $G$,
+
+$D_{e}(n)\le C(n,\allowbreak 2)-n^{\frac{3}{2}}/\sqrt{3}+2n$.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://users.ime.usp.br/~yoshi/MSs/Distance/distance.pdf}.
+\end{thebibliography}
+\end{document}

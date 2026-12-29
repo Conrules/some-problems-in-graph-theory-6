@@ -1,0 +1,129 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Bundle Sum Coloring with Few Missing Bundles}{Bundle Sum Coloring with Few Missing Bundles}
+\paperabstract{For a tree of order \(n\) whose vertices are partitioned into \(b\) bundles, we prove that minimum sum coloring with bundles is fixed-parameter tractable with parameter \(n-b\). This answers a question of Ito, Kakimura, Kamiyama, Kobayashi and Okamoto. We also obtain an algorithm parameterized by \(n-b\) and the treewidth.}{bundle coloring, sum coloring}
+
+\section{Introduction}
+
+Let \(\mathcal B\) be a partition of \(V(G)\) into bundles with nonnegative integer weights \(w(B)\). We seek a proper coloring \(c\) by positive integers minimizing
+
+\[
+\sum_{B\in\mathcal B} w(B)\max_{v\in B}c(v).
+\]
+
+Put \(k=|V(G)|-|\mathcal B|\). In Lemma 6 and Theorem 7, Ito, Kakimura, Kamiyama, Kobayashi and Okamoto~\cite{ref1} used the fact that at most \(k\) bundles are nonsingletons. On trees they enumerated upper bounds on the maxima of these bundles and solved each resulting instance by dynamic programming. Their palette has \(2|\mathcal B|\) colors, giving an XP algorithm. They asked in Section 5 for a fixed-parameter algorithm. For related parameterizations of ordinary sum coloring and an exponential-time algorithm for the weighted bundle problem, see \emph{Minimum Sum Coloring Revisited}~\cite{ref2}. We prove that one can use a logarithmic palette instead, and we extend the algorithm to graphs of bounded treewidth.
+
+\section{Palette Compression}
+
+Any finite graph and any monotone coordinatewise objective on proper positive-integer colorings that attains its minimum have an optimal coloring minimizing the secondary sum of colors. For the bundle objective an optimum exists: compressing the used distinct colors in increasing order to $1,\allowbreak \cdots ,\allowbreak r$ never increases cost, and $r\le n$, so finitely many candidates suffice. The secondary minimum exists too.
+
+In such a coloring, if vertex $v$ is colored $j$, each color $i<j$ occurs on some neighbor. Otherwise recolor $v$ to $i$: properness is preserved, every bundle maximum is nonincreasing, and the secondary sum strictly decreases. This is a Grundy-saturated coloring.
+
+For a tree or forest, if some vertex has color $j$, root its tree component there. A colored vertex $x$ of color $h$, whose parent (if present) has larger color, has distinct children of colors $1,\allowbreak \cdots ,\allowbreak h-1$. Recursively choose witnesses under each of these children. Induction shows at least $2^{h-1}$ vertices in the rooted subtree: base $h=1$, and $1+\sum _{i=1}^{h-1}2^{i-1}=2^{h-1}$; witnesses live in disjoint child subtrees. For the original root the parent condition is vacuous. Thus $j\le L=1+\lfloor \log _{2} n\rfloor$. We only need existence of one optimal coloring using that palette, not that every optimum does.
+
+\section{Algorithm}
+
+Let $B_{1},\allowbreak \cdots ,\allowbreak B_{b}$ be nonsingleton bundles, $b\le k$ by summing $(|B|-1)$ over bundles. For each tuple $M\in \{1,\allowbreak \cdots ,\allowbreak L\}^{b}$, prescribe allowed colors $[M_{i}]$ at vertices of $B_{i}$ and $[L]$ at singleton vertices. Assign additive vertex cost $a_{v} j$, where $a_{v}$ is its singleton bundle weight if it has one and zero otherwise.
+
+Compute the minimum additive cost $F(M)$ of a proper allowed coloring, or infinity if none exists. Root the tree arbitrarily, and for each subtree rooted at $v$ set $D_{v}(j)=$infinity if $j$ is disallowed, otherwise
+
+$D_{v}(j)=a_{v} j + \sum _{u child of v} \min _{h\ne j} D_{u}(h)$.
+
+The subtrees have no cross edges, so this recurrence is exact. For each child compute the minimum and second minimum over distinct color indices (ties allowed), with minimizer index, in $O(L)$ time. Every exclusion of one color is then $O(1)$. Leaves are immediate. Thus $F(M)=\min _{j} D_{root}(j)$ in $O($nL) operations, and a corresponding coloring is recovered by backtracking. Forests use independent roots. Arithmetic with infinity and nonnegative integers is exact.
+
+Return $\min _{M} (F(M)+\sum _{i} w(B_{i}) M_{i})$. For every feasible tuple and its additive optimizer, the actual bundle cost is at most this value, hence no reported finite candidate lies below the true optimum. Conversely choose an optimal Grundy-saturated coloring obtained above and its exact nonsingleton maxima. Its tuple is enumerated, and the additive DP value is no larger than that coloring's singleton contribution. Therefore the returned value equals the global optimum. The recovered coloring attains it.
+
+There are $L^{b}$ tuples. Total time $O(n L^{b+1})$. For $n\ge 2,\allowbreak L\le C \ln  n$ for a fixed numerical $C$; for integer $r\ge 1$ and $x\ge 0,\allowbreak x^{r} e^{-x}\le (r/e)^{r}$. With $r=b+1$, obtain $L^{r}\le n$ (Cr$/e)^{r}$. Hence the bound is $f(k)n^{2}$ arithmetic operations, with $f(k)=(O(k+1))^{k+1}$. $n\le 1$ is trivial. All DP costs have $O(\log (\sum  w)+\log  L)$ bits; input binary weights cause only polynomial overhead. Output also includes the optimal coloring. This proves FPT with parameter \(k\).
+
+\section{Strengthening: Arbitrary Graphs of Bounded Treewidth}
+
+For graph of treewidth $t$, show Grundy palette length $\le (t+1)(1+\lfloor \log _{2} n\rfloor )$ by induction. Use a balanced separator $S$ of size $\le t+1$, whose removal leaves each component of order $\le \frac{n}{2}$, obtainable as a bag of a tree decomposition (assign each vertex to one containing bag and take weighted centroid of decomposition tree). Remove \emph{all vertices globally} whose colors appear on $S$, not just $S$ itself, and compress retained colors in increasing order. Every retained vertex still has a retained neighbor of each smaller retained color, so the remaining coloring is Grundy-saturated. Its components are within components of $G-S$; their treewidth $\le t$. A Grundy coloring using $q$ retained colors has a vertex of maximal compressed color $q$; such vertex's component itself uses all $q$ colors. Hence induction bounds $q$ by $(t+1)(1+\lfloor \log _{2}(\frac{n}{2})\rfloor )$. At most $t+1$ colors disappeared; $n=1$ trivial. This proves the logarithmic bound even for disconnected graphs.
+
+Obtain a width-$t$ tree decomposition by a fixed-parameter treewidth algorithm, convert to nice form. Given each tuple $M$, retain exactly the same allowed colors/additive weights; standard bag DP enumerates legal partial bag colorings, rejects monochromatic edges and disallowed colors, accounts for a vertex cost exactly when forgotten, and adds matching states at joins. Empty root, empty leaves. There are at most $L^{t+1}$ bag assignments, and $O(\operatorname{poly}(t)n)$ bags/transitions with direct table indexing (or an extra polynomial power of $L$ in $t$ if desired). Total $L^{(b+O(t))} \operatorname{poly}(n,\allowbreak t)$, with $L\le (t+1)C \ln  n$; elementary absorption as in \S 3 yields $f(k,\allowbreak t)\operatorname{poly}(n)$. Thus FPT in combined treewidth and $k$, not in $k$ alone for arbitrary graphs ($k=0$ includes ordinary sum coloring). This supplement additionally works for families of overlapping bundles when the number of nonsingleton bundles, rather than $n-|B|$, is the parameter: use a vertex's minimum allowed cap and sum of singleton weights, with the same monotone objective.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/2509.15080v1}{arXiv:2509.15080v1}.
+\bibitem{ref2} \url{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSTTCS.2026.42}.
+\end{thebibliography}
+\end{document}

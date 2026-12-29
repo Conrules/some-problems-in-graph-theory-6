@@ -1,0 +1,370 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Perfect Fractional Tilings in Digraphs and Rainbow Triangle Factors}{Perfect Fractional Tilings in Digraphs and Rainbow Triangle Factors}
+\paperabstract{Let \(D\) be a digraph of order \(n\) with minimum out-degree at least \(\frac34n\). We prove that \(D\) has a perfect fractional tiling by triples whose underlying graph is complete and in which every vertex has positive out-degree. Consequently, for every \(\eta>0\) and every sufficiently large \(n\) divisible by three, every edge-colored graph of order \(n\) with minimum color degree at least \((\frac34+\eta)n\) has a rainbow triangle factor. This improves the sufficient condition given by Lo and Williams for the triangle case of their conjecture.}{rainbow triangle factor, color degree, fractional tiling, minimum out-degree}
+
+\section{Introduction}
+
+Let \(G\) be an edge-colored simple graph. The \emph{color degree} of a vertex \(v\) is the number of distinct colors on the edges incident with \(v\). We denote the minimum color degree of \(G\) by \(\delta^c(G)\). A triangle is \emph{rainbow} if its edges have distinct colors. A rainbow triangle factor is a collection of vertex-disjoint rainbow triangles covering \(V(G)\). Different triangles may use the same color.
+
+In their work on an edge-colored version of the Corr\'adi--Hajnal theorem, Lo and Williams~\cite{LW} proposed a minimum color degree condition for a perfect tiling by rainbow cliques. For triangles, their Conjecture~8.1 asserts that \(\delta^c(G)\ge\frac57n\) suffices whenever \(n\) is sufficiently large and divisible by three. They observed in Section~8 that their proof gives the sufficient condition \(\delta^c(G)\ge(0.8305+\eta)n\) for any fixed \(\eta>0\). They also pointed out that it suffices to find a perfect fractional tiling in an associated digraph.
+
+Throughout this paper, a digraph may contain both \(uv\) and \(vu\) but has no loops. We write \(u\to v\) if \(uv\) is an arc and \(u\leftrightarrow v\) if both arcs are present. Following Lo and Williams, let \(\mathcal K_{3,1}\) be the family of digraphs on three vertices with complete underlying graph and minimum out-degree at least one. A \emph{tile} in \(D\) is a triple inducing a member of \(\mathcal K_{3,1}\). In particular, a directed triangle is a tile, as is a triple \(a,b,c\) with \(a\to b\), \(a\to c\) and \(b\leftrightarrow c\). A perfect fractional \(\mathcal K_{3,1}\)-tiling is a function \(f\) from the tiles to the nonnegative reals such that \(\sum_{T\ni v} f(T)=1\) for every vertex \(v\).
+
+\begin{theorem}\label{thm:frac}
+Every digraph \(D\) of order \(n\) with \(\delta^+(D)\ge\frac34n\) has a perfect fractional \(\mathcal K_{3,1}\)-tiling.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+Let \(\eta>0\) and let \(n\) be sufficiently large and divisible by three.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item Every digraph \(D\) of order \(n\) with \(\delta^+(D)\ge(\frac34+\eta)n\) has a perfect \(\mathcal K_{3,1}\)-tiling.
+\item Every edge-colored graph \(G\) of order \(n\) with \(\delta^c(G)\ge(\frac34+\eta)n\) has a rainbow triangle factor.
+\end{enumerate}
+\end{corollary}
+
+Part~(i) gives an upper bound for the case \((r,s)=(3,1)\) of Question~8.2 of Lo and Williams~\cite{LW}. Their construction in Proposition~1.3 gives a lower bound of \(\frac57\) in both parts. We give the two versions of this construction at the end of the paper.
+
+To prove Theorem~\ref{thm:frac}, we consider a vertex weighting for which the sum on each tile is nonnegative. If one vertex has weight less than \(-s\), then every tile containing it has a vertex of weight at least \(s/2\). Counting the vertices in these two sets gives the desired inequality for large \(s\). For small \(s\) we count the missing arcs between the sets corresponding to two values \(s\) and \(t\). We then pair the two inequalities by taking \(t=1-3s\). For Corollary~\ref{cor:main}, we give a common proof for the two assertions using sampling and absorption.
+
+\section{Sets containing no tile meeting a given subset}\label{sec:sets}
+
+Throughout this section and the proof of Theorem~\ref{thm:frac}, give each vertex mass \(4/n\), and write \(|S|\) for the mass of \(S\). Thus \(|V(D)|=4\). Write \(N_S^+(v)\) and \(N_S^-(v)\) for the out-neighbors and in-neighbors of \(v\) in \(S\), respectively, and put \(d_S^\pm(v)=|N_S^\pm(v)|\). An integral over a vertex set denotes a sum weighted by the vertex masses. We count an arc with the product of the masses of its ends. The same convention applies to missing arcs, including the pairs \((v,v)\). Since \(\delta^+(D)\ge\frac34n\) in the usual notation, each vertex misses out-neighbors of total mass at most one. Put \(z_+=\max\{z,0\}\).
+
+\begin{lemma}\label{lem:free}
+If \(D[L]\) contains no tile, then \(\int_L d_L^+(v)\,dv\le |L|^2/2\). Consequently, \(|L|\le2\).
+\end{lemma}
+\begin{proof}
+Put \(l=|L|\). Temporarily allow the masses on \(L\) to vary with sum \(l\). If two vertices of positive mass are nonadjacent, the total mass of the arcs is linear in the mass of either vertex when their combined mass is fixed. Thus we can move their combined mass to one of them without decreasing the total mass of the arcs. Repeating this operation, we may assume that the vertices of positive mass induce a complete underlying graph.
+
+If \(a\leftrightarrow b\), no third vertex of positive mass can send an arc to \(a\) or \(b\), since otherwise the three vertices form a tile. Hence there is at most one such pair. Writing \(b_v\) for the final masses, we obtain the upper bound
+\[
+ \frac12\Bigl(l^2-\sum_v b_v^2\Bigr)+b_a b_b\le\frac{l^2}{2},
+\]
+where the last product is omitted if no such pair exists. With the original masses the arcs in \(L\) have total mass at least \(l(l-1)\). This proves the second assertion.
+\end{proof}
+
+Suppose that \(\varnothing\ne X\subseteq U\) and that \(D[U]\) contains no tile meeting \(X\). Put \(x=|X|\) and \(u=|U|=2+h\). If \(v\to a\) in \(U\) and \(\{v,a\}\) meets \(X\), then \(a\) misses every vertex in \(N_U^-(v)\), since a directed triangle through \(v,a\) is forbidden. Hence \(d_U^-(v)\le1\).
+
+\begin{lemma}\label{lem:incoming}
+Under the above assumptions, if \(h>0\), then \(d_U^-(a)\le1-h\) for each \(a\in X\).
+Suppose further that \(x\le1\), put \(d=1-x\), and let \(R\subseteq U\setminus X\) send no arc to \(X\). For \(v\in R\) let \(k_v=d_X^-(v)\), and put \(R_0=\{v\in R:k_v=0\}\). For either sign of \(h\), we have
+\begin{equation}\label{eq:inc}
+ |R_0|\le\frac{1+d}{2},\qquad \int_R k_v\,dv\le2xd,\qquad
+ d_U^-(v)\le
+ \begin{cases}
+ 1+d+k_v/2,&k_v>0,\\
+ 1+d+h,&k_v=0.
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(a\in X\), put \(P=N_U^+(a)\), \(B=N_U^-(a)\), \(p=|P|\) and \(b=|B|\). No pair in \(P\) supports both arcs, and there is no arc from \(P\) to \(B\), since either would give a tile through \(a\). If \(h>0\), then \(p\ge1+h>1\), so \(b\le1\) and \(P\setminus B\ne\varnothing\). Each vertex of \(P\setminus B\) misses \(B\). At least half the ordered pairs in \(P\setminus B\) are missing arcs. Hence
+\[
+ 1+h-b\le p-b\le |P\setminus B|\le2(1-b),
+\]
+which gives \(b\le1-h\).
+
+Now let \(R\) be as in the statement. Each vertex of \(R\) misses out-neighbors of mass at most \(d\) in \(U\setminus X\), since it misses all of \(X\). As \(P\cap R\) contains no pair supporting both arcs, we have \(|P\cap R|\le2d\). Integrating over \(a\in X\) gives the second inequality in~\eqref{eq:inc}. By Lemma~\ref{lem:free}, some \(a\in X\) misses at least \(x/2\) in \(X\). It also misses all of \(R_0\), proving the first inequality. In particular,
+\begin{equation}\label{eq:rsize}
+ |R|\le1-x/2+2d,
+\end{equation}
+since this same vertex sends arcs to at most \(2d\) in \(R\).
+
+If \(k_v=0\), then \(d_U^-(v)\le u-x=1+h+d\). Otherwise, apply Lemma~\ref{lem:free} to \(S=N_X^-(v)\) and choose \(a\in S\) with \(d_S^+(a)\le k_v/2\). Thus \(d_X^+(a)\le x-k_v/2\). For this choice of \(a\) we have \(v\in P\). None of the out-neighbors of \(v\) in \(P\setminus X\) can send an arc to \(v\). Their mass is at least
+\[
+ |P\setminus X|-d\ge1+h-x+k_v/2-d=h+k_v/2.
+\]
+It follows that \(d_U^-(v)\le u-x-(h+k_v/2)+k_v=1+d+k_v/2\), as desired.
+\end{proof}
+
+\begin{lemma}\label{lem:avoid}
+If \(\varnothing\ne X\subseteq U\) and \(D[U]\) contains no tile meeting \(X\), then \(|U|\le2+(1-|X|)_+\).
+\end{lemma}
+\begin{proof}
+We may assume \(u=2+h>2\). Let \(R=\{v\in U:d_U^-(v)>1\}\). The average in-degree in \(U\) is at least \(1+h\), so \(R\ne\varnothing\). Lemma~\ref{lem:incoming} and the observation preceding it imply that \(R\) is disjoint from \(X\) and sends no arc to \(X\). In particular, \(x\le1\). We show that \(h\le d=1-x\).
+
+Suppose first that \(h\ge\frac12\). Choose \(a\in X\) minimizing \(q=d_X^+(a)\). The total mass of the arcs from \(U\setminus X\) to \(X\) is at most \(x(1-h-q)\), since the in-degrees in \(X\) from \(U\) are at most \(1-h\) and the arcs within \(X\) have mass at least \(xq\). In particular, \(q\le1-h\). Put \(P'=N_U^+(a)\setminus X\) and \(p'=|P'|\). Then \(p'\ge1+h-q\ge2h\). Counting the arcs missing from \(P'\) to \(P'\) and to \(X\), we get
+\[
+ p'\ge\frac{(p')^2}{2}+x(p'-1+h+q)\ge\frac{(p')^2}{2}+2hx.
+\]
+Since \(p'\ge2h\ge1\), it follows that \(2hx\le2h(1-h)\).
+
+Suppose now that \(0<h\le\frac12\). Sum the in-degrees in \(U\), using \(1-h\) on \(X\), \eqref{eq:inc} on \(R\) and one elsewhere. By~\eqref{eq:rsize},
+\[
+ h(3+h-d)=h(u+x)\le |R|d+|R_0|h+xd
+ \le\frac32d+\frac32d^2+\frac12(1+d)h.
+\]
+If \(d<h\), then the left side is greater than \(3h\), whereas the right side is less than \(2h+2h^2\le3h\). This contradiction completes the proof.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:frac}}
+
+Suppose that \(D\) has no perfect fractional \(\mathcal K_{3,1}\)-tiling. Then the all-one vector does not belong to the cone generated by the incidence vectors of the tiles. By Farkas' lemma there are real weights \(w_v\) such that \(\sum_v w_v<0\) and the weight of each tile is nonnegative. Multiplying all weights by a positive constant, we may assume that \(\min_v w_v=-1\).
+
+For \(s\ge0\), put
+\[
+ X_s=\{v:w_v<-s\},\qquad Y_s=\{v:w_v\ge s\},\qquad
+ x(s)=|X_s|,\quad y(s)=|Y_s|,\quad U_s=V(D)\setminus Y_{s/2}.
+\]
+For \(0<s<1\), the set \(X_s\) is nonempty. Since \(D[X_0]\) contains no tile, Lemma~\ref{lem:free} gives \(x(s)\le2\). Moreover, \(D[U_s]\) contains no tile meeting \(X_s\), since its weight would be less than \(-s+2(s/2)=0\).
+
+Let \(c\) be the length of the interval in \((0,1)\) on which \(x(s)>1\), and put \(F(s)=x(s)-y(s/2)/2\). If \(c<s<1\), Lemma~\ref{lem:avoid} gives \(|U_s|\le3-x(s)\), and hence \(F(s)\le-(1-x(s))/2\). It remains to bound the contribution from \(0<s<c\).
+
+\subsection{Counting the missing arcs}
+
+Fix \(0<s<c\) and \(s\le t<1\). Write
+\[
+ L=X_s,\quad |L|=1+e,\qquad U=U_s,\quad u=|U|=2-2q,\qquad
+ T=X_t,\quad x=|T|,\quad H=U_t,\quad |H|=2+h.
+\]
+Then \(T\subseteq L\subseteq U\subseteq H\). By Lemma~\ref{lem:avoid}, \(u\le2\). Thus \(0<e\le1\), \(0\le q\le(1-e)/2\) and \(F(s)=e-q\). Let \(d=(1-x)_+\) and \(Y=y(s+t)\). Partition \(L\setminus T\) into the set \(W\) of vertices sending no arc to \(T\) and the remaining set \(C\). Put \(g=|W|\). By Lemma~\ref{lem:free}, the missing arcs within \(W\) have mass at least \(g^2/2\). Adding the missing arcs to \(T\) gives \(g^2/2+gx\le g\), so \(g\le2d\).
+
+If \(v\to a\) and \(w_v+w_a+w_b<0\) for all \(b\in B\), then \(d_B^-(v)\le1\). Indeed, \(a\) misses every in-neighbor of \(v\) in \(B\), since otherwise we obtain a directed triangle of negative weight. Every \(v\in U\) sends an arc to \(L\), as \(|L|>1\). Thus \(d_U^-(v)\le1\). For \(v\in T\) choose an out-neighbor in \(L\), and for \(v\in C\) choose one in \(T\). In both cases we have
+\begin{equation}\label{eq:strong}
+ d_{V(D)\setminus Y_{s+t}}^-(v)\le1.
+\end{equation}
+
+Let \(Z=V(D)\setminus(U\cup Y_{s+t})\). Denote by \(I\) the mass of the arcs from \(Z\) to \(C\cup T\), and by \(M\) the mass of the missing arcs from \(U\) to \(Z\). By~\eqref{eq:strong}, the total mass of the arcs in \(U\) is at most \(u-I\). Counting the missing arcs from \(U\) gives the lower bound \(u^2-u+M\). Hence
+\begin{equation}\label{eq:low}
+ 2uq=u(2-u)\ge I+M.
+\end{equation}
+
+Each \(z\in Z\) sends arcs to at least \(e\) in \(L\), and hence to at least \((e-g)_+\) in \(C\cup T\). If \(z\to a\) for some \(a\in T\), none of the out-neighbors of \(a\) in \(L\) can send an arc to \(z\), since the resulting directed triangle would have weight less than \((s+t)-t-s=0\). Thus at least \(e\) in \(U\) misses \(z\).
+
+Otherwise \(S=N_L^+(z)\subseteq L\setminus T\). By Lemma~\ref{lem:free}, some \(a\in S\) misses at least \(|S|/2\ge e/2\) in \(S\). Since \(S\cap T=\varnothing\), this vertex sends arcs to at least \((e/2-d)_+\) in \(T\). Again, none of these out-neighbors can send an arc to \(z\).
+
+If \(x>1\), then \(g=0\) and each \(z\) sends an arc to \(T\). The sum of the two contributions per unit mass of \(Z\) is at least \(2e\). If \(g\le d\), it is at least \((3e/2-2d)_+\), and in general it is at least \(3(e-2d)_+/2\). For any of these lower bounds \(B\), \eqref{eq:low} and \(|Z|=4-u-Y\ge u-Y\) give \(q\ge B/2-BY/(2u)\). Since \(e/u\le1/2\), we obtain
+\begin{align}
+ q&\ge e-Y/2 &&\text{if }x>1,\label{eq:q1}\\
+ q&\ge 3e/4-d-3Y/8 &&\text{if }g\le d,\label{eq:q2}\\
+ q&\ge 3(e-2d)/4-3Y/8 &&\text{in all cases}.\label{eq:q3}
+\end{align}
+
+\subsection{An inequality for two levels}
+
+\begin{lemma}\label{lem:levels}
+If \(0<s<c\), \(s\le t<1\) and \(x(t)\le1\), then \(F(s)+3F(t)\le y(s+t)\).
+\end{lemma}
+\begin{proof}
+We use the notation above. Now \(x=1-d\), \(h\le d\) by Lemma~\ref{lem:avoid}, and \(F(t)=h/2-d\). Suppose to the contrary that
+\begin{equation}\label{eq:contra}
+ e>3d-\frac32h+q+Y\ge\frac32d+q+Y.
+\end{equation}
+Since \(e+2q\le1\), we have \(d<2/3\) and \(q\le1/3-d+h/2\). Put \(Z'=V(D)\setminus(H\cup Y_{s+t})\). We have \(|Z'|=2-h-Y>1\), since \(Y<1-3d+3h/2\) and \(h\le d\).
+
+Let \(R\) be the set of vertices in \(H\setminus T\) sending no arc to \(T\). Thus \(W\subseteq R\) and \(|R|\le1+h+d\). Apply Lemma~\ref{lem:incoming} with \(T,H\) in place of \(X,U\). The total in-degree from \(H\) on \(R\) exceeds \(|R|\) by at most
+\[
+ |R|d+\frac{1+d}{2}h_++xd\le(2+h)d+\frac{1+d}{2}h_+.
+\]
+Each vertex of \(T\) has in-degree from \(H\) at most \(1-h\), by Lemma~\ref{lem:incoming} when \(h>0\) and by~\eqref{eq:strong} otherwise. Every vertex of \(H\setminus(T\cup R)\) sends an arc to \(T\), so its in-degree from \(H\) is at most one.
+
+For \(z\in Z'\), let \(i_z=d_C^+(z)\) and \(m_z=|H|-d_H^-(z)\). Put \(K=\int_{Z'}(i_z+m_z)\,dz\). By~\eqref{eq:strong}, we may subtract \(\int_{Z'}i_z\,dz\) from the upper bound on the total in-degree in \(H\). On the other hand, the mass of the arcs within \(H\) is at least \(|H|(|H|-1)+\int_{Z'}m_z\,dz\). Combining these bounds, we obtain
+\begin{equation}\label{eq:high}
+ h(2+h)+xh+K\le (2+h)d+\frac{1+d}{2}h_+.
+\end{equation}
+
+\medskip\noindent\textbf{Case 1.} \(g\le d\).
+
+Use~\eqref{eq:strong} also on \(T\), replacing \(xh+K\) in~\eqref{eq:high} by \(K'=\int_{Z'}(d_{C\cup T}^+(z)+m_z)\,dz\). As \(Z'\subseteq Z\) and \(U\subseteq H\), the count giving~\eqref{eq:q2} shows that \(K'\ge3e/2-2d\), where we used \(|Z'|>1\) and~\eqref{eq:contra}. Substituting~\eqref{eq:contra} gives
+\[
+ 0>h^2-hd-\frac h4+\frac d2+\frac{3q}{2}-\frac{1+d}{2}h_+.
+\]
+By~\eqref{eq:q2} and~\eqref{eq:contra}, \(q>5d-9h/2\ge d/2\). Since \(h^2-hd\ge-d^2/4\) and \(h\le h_+\le d\), the right side is at least \(d(2-3d)/4\ge0\), a contradiction.
+
+\medskip\noindent\textbf{Case 2.} \(g>d\).
+
+Let \(p\) be the mass of the arcs from \(T\) to \(W\). Each \(v\in W\) sends an arc to some \(a\in W\), since \(g+x>1\) and \(v\) misses \(T\). The vertex \(a\) also misses \(T\), so it misses at most \(d\) in \(U\setminus T\). Every in-neighbor of \(v\) in \(U\setminus T\) is missed by \(a\), since otherwise we obtain a directed triangle of negative weight. As \(|H\setminus U|=h+2q\), it follows that
+\[
+ \int_W d_H^-(v)\,dv\le g(d+h+2q)+p.
+\]
+Use this estimate on \(W\) and~\eqref{eq:inc} on \(R\setminus W\). In the calculation giving~\eqref{eq:high}, the term \(g(1+d)\) is replaced by \(g(d+h+2q)+p\), and the other upper bounds are still valid. Hence
+\begin{equation}\label{eq:high2}
+ h(2+h)+xh+K\le(2+h)d+\frac{1+d}{2}h_++g(h+2q-1)+p.
+\end{equation}
+
+We claim that \(p\le x(g-e)+K\). In fact, for each \(z\in Z'\) we show that \(p\le x(g-e)+i_z+m_z\). If \(z\) sends an arc to \(T\), then \(m_z\ge e\) by the previous count, so \(p\le xg\le x(g-e)+m_z\). Otherwise let \(m_T,m_W\) be the masses of the vertices in \(T,W\), respectively, missing \(z\). Then \(m_T+m_W\le m_z\). At least \(e-i_z-m_W\) in \(W\) is joined to \(z\) in both directions. A vertex of \(T\) sending an arc to \(z\) cannot send an arc to any of these vertices, since the three vertices would form a tile of negative weight. Thus
+\[
+ p\le xg-(x-m_T)(e-i_z-m_W)
+ \le x(g-e)+x(i_z+m_W)+em_T\le x(g-e)+i_z+m_z.
+\]
+The first inequality also holds when \(e-i_z-m_W<0\), by \(p\le xg\). Averaging over \(Z'\) and using \(|Z'|>1\) proves the claim.
+
+Substituting this bound into~\eqref{eq:high2} and using \(g\le2d\), we obtain
+\[
+ h(2+h)+xh\le(2+h)d+\frac{1+d}{2}h_+-xe+2d(h+2q-d)_+.
+\]
+Since \(x=1-d>0\), \eqref{eq:contra} now gives
+\begin{equation}\label{eq:G}
+ G:=h^2+\frac{3-d}{2}h-\frac{1+d}{2}h_++d-3d^2+(1-d)q
+ <2d(h+2q-d)_+\le4dq.
+\end{equation}
+
+To see that this is impossible, put \(a=d-h\), \(b=2/3-d-a-2q\) and \(h_-=\max\{-h,0\}\). Both \(a\) and \(b\) are nonnegative by \(h\le d\) and \(q\le1/3-d+h/2\). Equations~\eqref{eq:q3} and~\eqref{eq:contra} give \(q>3d-9h/2\), whence \(a\le d/3+2q/9\) and \(h_-\le2q/9\). Using \(h_+=h+h_-\) and \(d+a+b+2q=2/3\), we have
+\[
+ G-4dq=\frac{ah}{2}+\frac{3(d+h)b}{2}+(1+d-3a)q-\frac{1+d}{2}h_-.
+\]
+Since \(q\le1/3\), we have \(1+d-3a\ge1-2q/3\ge7/9\). Also \(a+3b+1+d\le3\). Consequently,
+\[
+ G-4dq\ge\frac{3db}{2}+\frac{7q}{9}-\frac32 h_-
+ \ge\frac{3db}{2}+\frac{4q}{9}\ge0,
+\]
+contrary to~\eqref{eq:G}.
+\end{proof}
+
+\subsection{Completing the proof}
+
+Put \(a=\min\{c,(1-c)/3\}\). Then \(a\le1/4\) and \(1-3a\ge c\). For \(0<s<a\), take \(t=1-3s\) in Lemma~\ref{lem:levels}. We have \(t>s\) and \(t>c\). Integration gives
+\[
+ \int_0^a F(s)\,ds+\int_{1-3a}^1 F(t)\,dt
+ \le\int_0^a y(1-2s)\,ds
+ \le\frac12\int_{1/2}^\infty y(t)\,dt.
+\]
+If \(a<c\), then \(a+c\ge1/2\). For \(a<s<c\), let \(t\) tend to \(c\) from below in~\eqref{eq:q1}. Since \(y\) is left-continuous, \(F(s)\le y(s+c)/2\). Hence the integral over \((a,c)\) is also at most \(\frac12\int_{1/2}^\infty y(t)\,dt\). On the remaining interval \((c,1-3a)\), we have \(F\le0\). As \(\int_0^1 y(s/2)/2\,ds=\int_0^{1/2}y(t)\,dt\), adding these inequalities gives
+\[
+ \int_0^1 x(s)\,ds\le\int_0^\infty y(t)\,dt.
+\]
+The two integrals are the sums of the negative and positive parts of the weights, respectively, each multiplied by \(4/n\). Thus \(\sum_v w_v\ge0\), contradicting our choice of the weights. This proves Theorem~\ref{thm:frac}.\qed
+
+\section{From fractional tilings to perfect tilings}
+
+In this section, all set sizes and degrees are ordinary integers. We prove the following proposition, which together with Theorem~\ref{thm:frac} gives Corollary~\ref{cor:main}.
+
+\begin{proposition}\label{prop:transfer}
+Let \(\frac34\le d<1\). Suppose that every sufficiently large digraph \(D\) with \(\delta^+(D)\ge d|V(D)|\) has a perfect fractional \(\mathcal K_{3,1}\)-tiling. Then both assertions of Corollary~\ref{cor:main} hold with \(d\) in place of \(\frac34\).
+\end{proposition}
+\begin{proof}
+We may assume \(0<\eta<1-d\). In part~(i) we use \(D\) itself. In part~(ii), for each vertex \(v\) and each color appearing at \(v\), choose one incident edge of this color and put an arc from \(v\) to its other end. In either case \(\delta^+(D)\ge(d+\eta)n\). In part~(i) we allow every tile of \(D\), and in part~(ii) we allow a tile only if its edges form a rainbow triangle in \(G\).
+
+In each induced subdigraph of order \(m\), at most \(m^2\) tiles are excluded. Indeed, if \(va\) and \(vb\) have the same color, exactly one of them, say \(va\), gives an arc from \(v\) in the tile. This follows from \(v\) having positive out-degree in the tile and our choice of the arcs. Hence \(b\to v\). Given this arc, the color of \(bv\) determines \(v\to a\), and thus the whole triple.
+
+\medskip\noindent\textbf{An absorbing set.}
+For distinct vertices \(x,y\), let \(P=N_D^+(x)\cap N_D^+(y)\). Then \(p=|P|\ge(\frac12+2\eta)n\). Each vertex in \(P\) has at least \(p-(1-d-\eta)n\) out-neighbors in \(P\). Subtracting one arc for each unordered pair, we see that at least
+\[
+ p\bigl(p-(1-d-\eta)n\bigr)-\binom p2\ge\eta n^2
+\]
+pairs \(a,b\in P\) satisfy \(a\leftrightarrow b\). Each such pair forms a tile with either \(x\) or \(y\). In part~(ii) the edges \(xa,xb\) have distinct colors. If \(xab\) is not rainbow, then \(ab\) has the color of \(xa\) or \(xb\). For each \(a\), at most one arc from \(a\) has the color of \(xa\). Counting at both ends excludes at most \(2p\) pairs for \(x\), and likewise for \(y\). Thus for some \(\gamma>0\) depending only on \(\eta\), at least \(\gamma n^2\) pairs form allowed tiles with both vertices.
+
+Fix distinct \(x_1,x_2,x_3\). Choose an allowed tile \(\{a_1,a_2,a_3\}\) disjoint from them. For each \(i\), choose a pair \(P_i\) forming an allowed tile with either \(a_i\) or \(x_i\), requiring all twelve vertices to be distinct. There are at least \(\gamma n^3/3\) allowed tiles, since each vertex belongs to at least \(\gamma n^2\) of them. Avoiding a fixed number of vertices excludes only \(O(n^2)\) tiles or \(O(n)\) pairs at each choice. Hence there are at least \(\kappa n^9\) ordered nine-tuples of the chosen vertices for some \(\kappa>0\). Their vertices are tiled by the triples \(\{a_i\}\cup P_i\). After adjoining the \(x_i\), we use the triples \(\{x_i\}\cup P_i\) and the tile \(\{a_1,a_2,a_3\}\) instead.
+
+Choose \(\alpha>0\) so that \(324\alpha\le\kappa/4\) and \(36\alpha\le\eta/4\). From all ordered nine-tuples of distinct vertices admitting a tiling by allowed tiles, select each independently with probability \(\alpha n^{-8}\). For each triple the expected number of selected tuples of the above form is at least \(\kappa\alpha n\). By the Chernoff bound and a union bound over the triples, with probability tending to one every triple has at least \(\kappa\alpha n/2\) such tuples. The expected number of selected tuples is at most \(\alpha n\), and the expected number of intersecting pairs of distinct selected tuples is at most \(81\alpha^2 n\), since there are at most \(9^2n^{17}\) pairs sharing a coordinate value. By Markov's inequality we can satisfy the preceding lower bounds while keeping these two numbers at most \(4\alpha n\) and \(324\alpha^2 n\), respectively.
+
+Delete one tuple from each remaining intersecting pair until the tuples are disjoint. Each triple still has at least \(\kappa\alpha n/4\) choices. Let \(W\) be the union of the remaining tuples. Then \(3\mid |W|\) and \(|W|\le36\alpha n\le\eta n/4\). Fix \(0<\rho<\kappa\alpha/4\). For any \(B\subseteq V(D)\setminus W\) with \(|B|\le\rho n\) and \(3\mid |B|\), partition \(B\) into triples and assign to each triple an unused tuple of the required form. Tile all other tuples separately. This gives a tiling of \(B\cup W\) by allowed tiles.
+
+\medskip\noindent\textbf{Choosing a tile.}
+Starting with \(S_0=V(D)\setminus W\), we successively remove disjoint allowed tiles. Suppose that the current set \(S\) has \(m>\rho n\) vertices and \(\delta^+(D[S])\ge(d+\eta/2)m\). Choose \(0<\xi<1/2\) with \(12\xi/\rho<\eta/8\), and then a sufficiently large fixed integer \(q\) for which the fractional tiling hypothesis holds.
+
+Choose a uniform \(q\)-subset \(Q\) of \(S\). Conditional on \(v\in Q\), its out-degree in \(Q\) is hypergeometric with mean at least \((q-1)(d+\eta/2)\). For \(q\) large this exceeds \(dq\) by at least \(\eta q/4\). Hoeffding's inequality for sampling without replacement bounds the probability of an out-degree below \(dq\) by \(\exp(-c_\eta q)\) for some \(c_\eta>0\). Taking a union bound over the \(q\) sampled positions makes the probability that \(\delta^+(D[Q])<dq\) at most \(\xi/2\). The probability that \(Q\) contains an excluded tile is at most \(m^2(q/m)^3=q^3/m<\xi/2\) for \(n\) sufficiently large.
+
+Condition on neither event occurring. Take a perfect fractional tiling \(f\) of \(D[Q]\) and choose a tile \(T\) with probability \(3f(T)/q\). This is a probability distribution because \(\sum_T f(T)=q/3\). Each vertex of \(Q\) lies in the chosen tile with probability \(3/q\). Consequently, conditional on the entire history before this choice, the probability that any given \(v\in S\) is removed is at most
+\[
+ \frac{q/m}{1-\xi}\cdot\frac3q=\frac{3}{(1-\xi)m}.
+\]
+
+\medskip\noindent\textbf{The remaining out-degrees.}
+Stop when \(|S_i|\le\rho n\), or earlier if \(\delta^+(D[S_i])<(d+\eta/2)|S_i|\). For each original vertex \(v\), including vertices already removed, put \(Z_i(v)=|N_D^+(v)\cap S_i|/|S_i|\), keeping this variable fixed after stopping. Since \(|W|\le\eta n/4\), we have \(Z_0(v)\ge d+3\eta/4\). Write \(Z_i=Z_i(v)\) and let \(\mathbb E_i\) denote conditional expectation given the history up to time \(i\). If \(L\) out-neighbors of \(v\) are removed when \(|S_i|=m\), then
+\[
+ Z_{i+1}-Z_i=\frac{3Z_i-L}{m-3},\qquad \mathbb E_i L\le\frac{3Z_i}{1-\xi}.
+\]
+Thus the absolute change is at most \(6/(\rho n)\), and its conditional expectation is at least \(-12\xi/(\rho n)\). Over at most \(n\) choices the sum of these conditional expectations is at least \(-\eta/8\). Subtracting the conditional expectation of each change gives martingale differences bounded in absolute value by \(12/(\rho n)\). By Azuma's inequality, for each \(i\le n\) the probability that \(Z_i\le Z_0-\eta/4\) is at most \(\exp(-c_{\eta,\rho}n)\) for some \(c_{\eta,\rho}>0\). Summing over the vertices and times shows that with positive probability the process does not stop early.
+
+The remaining set has at most \(\rho n\) vertices and its order is divisible by three. The choice of \(W\) gives a tiling of its union with \(W\), completing the proof.
+\end{proof}
+
+\section{The lower bound}
+
+We recall the construction of Lo and Williams~\cite[Proposition~1.3]{LW} for \(n=21m\). Partition the vertices into sets \(X,Y,Z\) of orders \(6m,12m-1,3m+1\), respectively. Put a complete bipartite graph with equal parts on \(X\), a complete graph on \(Y\cup Z\), and all edges between \(X\) and \(Y\). There are no edges between \(X\) and \(Z\).
+
+Direct the edges between \(X\) and \(Y\) from \(X\) to \(Y\) and replace every other edge by both arcs. Each vertex has out-degree \(15m-1\). A tile meeting \(X\) must have two vertices in \(Y\), since \(X\) is triangle-free and a vertex of \(Y\) sends no arc to \(X\). A perfect fractional tiling would therefore use total weight \(6m\) on tiles meeting \(X\) and contribute \(12m>|Y|\) to the sum of the weights at vertices of \(Y\), a contradiction.
+
+For the edge-colored version give each \(y\in Y\) a distinct color and use it on every edge from \(y\) to \(X\). Give each remaining edge a different new color. The color degrees are \(15m-1\) on \(X\cup Z\) and \(15m\) on \(Y\). Again every rainbow triangle meeting \(X\) uses two vertices of \(Y\). Hence there is no rainbow triangle factor.
+
+As \((15m-1)/(21m)\to5/7\), the gap between this lower bound and the coefficient in Corollary~\ref{cor:main} is \(1/28\). It remains open whether \(5/7\) suffices. The construction uses the complete underlying graph condition on each tile. Indeed, a triple meeting all three parts has positive minimum out-degree and would be allowed in the \(\mathcal K^*_{3,1}\) version of Question~8.2.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+
+\begin{thebibliography}{9}
+\bibitem{LW}
+A. Lo and E. Williams, Towards an edge-coloured Corr\'adi--Hajnal theorem, \href{https://arxiv.org/abs/2408.10651v2}{arXiv:2408.10651v2} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,111 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Long Augmenting Paths at the Critical Density of a Sparse Random Graph}{Long Augmenting Paths at the Critical Density of a Sparse Random Graph}
+\paperabstract{At mean degree $e$ a near-maximum matching may require a polynomially long shortest augmenting path. A chain in the leaf-removal core supplies the obstruction.}{augmenting path, sparse random graph}
+
+\section{The Critical Parameter}
+
+Bast, Mehlhorn, Schäfer and Tamaki~\cite{ref1} conjectured the short augmenting path property for every fixed mean degree. At \(c=e\) we show that, for every fixed \(0<\varepsilon<1/5\), with probability tending to one \(G(n,e/(n-1))\) has a matching of size \(\nu(G)-1\) all of whose augmenting paths have at least \(n^{1/5-\varepsilon}\) edges. Here \(\nu\) denotes maximum matching size. This concerns arbitrary matchings in the general graph model. It leaves open the performance of algorithms from prescribed initial states and the corresponding bipartite question.
+
+\section{A Deterministic Obstruction}
+
+Suppose a graph contains a path of \(L\) vertices all of degree two, with the remaining neighbor of each end outside the path. A maximum matching \(M_0\) leaves at most one path vertex free. Otherwise two consecutive free vertices in path order would enclose only matched vertices, necessarily paired within the intervening interval. This gives an augmenting path.
+
+Removing the possible free vertex leaves at most two intervals of matched vertices with at least \(L-1\) vertices in total. Take one of length at least \((L-1)/2\). In its middle half discard at most one vertex at each end so that the resulting segment \(x_1,\ldots,x_{2t}\) consists of whole matching edges. For all sufficiently large \(L\) its length in vertices and both its buffers within the interval are at least \(L/16\). Replace the pairs \(x_{2i-1}x_{2i}\) by \(x_{2i}x_{2i+1}\) for \(1\le i<t\), losing one edge. The new free vertices are \(x_1,x_{2t}\). Any augmenting path joining two old free vertices must use the changed segment by maximality of the original size. To enter it from outside requires passing through a new free vertex, impossible internally on an augmenting path. Hence at least one endpoint is new. Travelling to the other new endpoint along the segment, or reaching any old free vertex or leaving the degree-two chain, costs at least \(L/32\) edges.
+
+Now repeatedly delete isolated vertices and pairs consisting of a leaf and its neighbor. Let \(R\) be the recorded leaf edges and \(H\) the residual Karp–Sipser core. The leaf exchange argument gives \(\nu(G)=|R|+\nu(H)\), since some maximum matching uses each chosen leaf edge in the current graph. For any matching \(M\) of \(H\), every augmenting path for \(M\cup R\) avoids the deleted vertices. Consider the earliest deletion meeting the path. An isolate has no available path neighbor. A leaf in a recorded pair could only be an endpoint but is matched, and its matched neighbor could be internal only by using the leaf edge. Each case is impossible. The obstruction therefore lifts unchanged from the core.
+
+\section{A Long Chain in the Core}
+
+By {Budzinski and Contat, Theorem 1}~\cite{ref2}, in \(G(n,e/n)\) the number \(D\) of degree-two core vertices and the number \(S\) of half-edges incident to vertices of degree at least three have \(D/n^{3/5}\) and \(S/n^{2/5}\) tight and bounded away from zero in probability. The maximum core degree is at most five with high probability, and conditional on the degree counts the core has the configuration law conditioned on simplicity, up to relabeling.
+
+Restrict to a compact positive range for both scaled counts, losing arbitrarily little probability. In the unconditioned pairing start at a fixed half-edge at a high-degree vertex and continue through each encountered degree-two vertex via its other half-edge. A previously traversed degree-two vertex cannot reappear because both half-edges have been used. The chance of stopping during the first \(L=\lfloor n^{1/5}/\log n\rfloor\) steps is at most \(LS/(2D-2L)=o(1)\) by the union bound. On success there is a chain as required, trimming an end if necessary. For bounded degrees with growing total degree the probability of simplicity is uniformly bounded below by the configuration-model simplicity theorem of Janson. Thus the conclusion persists on conditioning and then removing the compact restriction. The matching construction gives the claimed exponent since \(L/32>n^{1/5-\varepsilon}\) eventually.
+
+Finally the relative entropy between the two product Bernoulli edge laws at \(e/n\) and \(e/(n-1)\) is \(O(n^{-1})\), by summing the squared parameter difference divided by the second Bernoulli variance. Their total variation tends to zero, which transfers the conclusion.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1007/s00224-005-1254-y}{doi:10.1007/s00224-005-1254-y}.
+\bibitem{ref2} \href{https://arxiv.org/abs/2412.04328}{arXiv:2412.04328}.
+\end{thebibliography}
+\end{document}

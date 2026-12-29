@@ -1,0 +1,131 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Acyclic Colorings of Bipartite Double Covers}{Acyclic Colorings of Bipartite Double Covers}
+\paperabstract{We construct graphs \(G\) for which the ratio of the star chromatic number of \(G\times K_2\) to the acyclic chromatic number of \(G\) is arbitrarily small. Since every star coloring is acyclic, this answers a question of Špacapan and Tepeh Horvat.}{acyclic coloring, bipartite double cover}
+
+\section{Introduction}
+
+An acyclic coloring is a proper vertex coloring in which every pair of colors induces a forest. Špacapan and Tepeh Horvat, {On acyclic colorings of direct products}~\cite{ref1}, Question 2.9, ask whether the acyclic chromatic number of the bipartite double cover is at least a fixed positive fraction of that of the graph.
+
+\textbf{Theorem.} For every integer \(s\ge40\), put \(L=\lceil\log_2 s\rceil\), \(r=2^{30}s^3L\) and \(n=rs\). Some graph \(G\) of order \(n\) satisfies
+
+\[  \chi_a(G)>n/4,\qquad \chi_s(G\times K_2)\le 2r,  \]
+
+where the second parameter requires bichromatic star forests. In particular the proposed fraction can be smaller than \(8/s\).
+
+\section{A Deterministic Coloring of the Cover}
+
+Use vertices \((i,i+d)\) modulo \(r\), with \(0\le d<s\). Each coordinate \(a,b\) has fibres of size \(s\). Start with independent random edges of probability \(p=1/s\) in \(H\). An edge \(uv\) is exclusive for coordinate \(t\) if \(v\) is the only neighbor of \(u\) with coordinate \(t(v)\), and conversely. Retain edges exclusive for at least one coordinate.
+
+Color the left copy by \(a\) and the right by \(b\), with disjoint palettes. In a fixed pair of colors any edge has its left end of degree one if exclusive for \(b\), and its right end of degree one if exclusive for \(a\). Hence every component is a star or an isolated vertex.
+
+\section{Obstructions to a Fixed Partition}
+
+Refining a coloring with at most \(n/4\) colors into classes of size at most four gives at most \(n/2\) classes and preserves acyclicity. Fix such a partition. It has at least \(n/2\) same-class pairs, by summing class sizes minus one. In at least \(M\ge n/4\) such pairs the ends differ in one common choice of coordinate \(t\). Each vertex occurs in at most three pairs.
+
+For two disjoint chosen pairs require all four crossing edges and forbid each of the four vertices from having other neighbors in the two opposite coordinate fibres. The four edges survive, producing a bichromatic cycle or a monochromatic edge. Write \(I_i\) for these events' indicators indexed by unordered pairs of pairs. Each event fixes four positive and at most \(8s\) negative edge variables. Thus \(2^{-16}p^4\le E I_i\le p^4\), since \((1-1/s)^s\ge1/4\). A pair intersects at most four others. There are at least \(M(M-5)/2\ge n^2/64\) events. Therefore \(X=\sum I_i\) has mean \(\mu\ge n^2/(2^{22}s^4)\).
+
+\section{Accounting for Absent Edges}
+
+Join events querying a common edge variable. This is a dependency graph, even for these nonmonotone events. Each event queries edges covered by eight specifications \((x,l)\), meaning edges from \(x\) to fibre \(l\). For the same specification in another event there are at most \(3s\cdot3\) choices of partners and opposite vertex. For reversed use of an edge \(xy\), first choose \(y\) in fibre \(l\) and then the opposite vertex in the fibre of \(x\). There are at most \(9s^2\) choices including partners. Consequently the degree is at most \(144s^2\) and \(\delta=\max_i\sum_{j\sim i} E I_j\le144/s^2\).
+
+Given event \(i\), a compatible neighbor sharing \(q\) required positive edges has conditional probability at most \(p^{4-q}\). At most \(4\cdot3^2\) neighbors share any positive edge. Distinct four-cycles cannot share three edges, and a cycle determines its opposite pairs. Thus \(q\le2\) and
+
+\[  \sum_{j\sim i}\Pr(I_j=1\mid I_i=1)\le144s^2p^4+36p^2=180/s^2.  \]
+
+Put \(D=\frac12\sum_i\sum_{j\sim i}E(I_i I_j)\le90\mu/s^2\). The Suen inequality in {Frieze and Karoński, Theorem 30.15}~\cite{ref2} yields
+
+\[  \Pr(X=0)\le\exp[-\min\{\mu^2/(8D),\mu/(6\delta),\mu/2\}]\le e^{-\mu/2}.  \]
+
+The last inequality uses \(s\ge40\), with zero denominators interpreted by limits. There are at most \(n^n\) partitions. Their total failure probability is bounded by
+
+\[  \exp[n(\log n-r/(2^{23}s^3))]<1,  \]
+
+since \(\log n\le30+5L<128L\). This proves the theorem. Taking a component with maximum acyclic chromatic number preserves the separation. Such a component cannot be bipartite since its double cover would consist of two copies.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.7151/dmgt.1408}{doi:10.7151/dmgt.1408}.
+\bibitem{ref2} \url{https://www.math.cmu.edu/~af1p/BOOK.pdf#page=639}.
+\end{thebibliography}
+\end{document}

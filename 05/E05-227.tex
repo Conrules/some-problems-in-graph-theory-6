@@ -1,0 +1,142 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Expected Number of Faces in a Random Embedding of a Complete Graph}{The Expected Number of Faces in a Random Embedding of a Complete Graph}
+\paperabstract{For a uniform rotation system on \(K_n\), we prove that the expected number of faces is \(2\log n+O(1)\). The proof expresses this expectation in terms of the length of the face containing a fixed dart.}{graph embedding, random surface}
+
+\section{Rotation Systems and the Question}
+
+Let each vertex \(y\) of \(K_n\) carry a uniform cyclic permutation \(\rho_y\) of its neighbors, independently across vertices. A face is an orbit of the permutation \(\Phi(x,y)=(y,\rho_y(x))\) on the \(N=n(n-1)\) darts. Let \(F\) count the faces.
+
+\begin{theorem}
+In this model \(\mathbb E F=2\log n+O(1)\), using natural logarithms.
+\end{theorem}
+
+The question appears in C. Mauk and S. Stahl, \emph{Cubic graphs whose average number of regions is small} (1996), {p. 289}~\cite{ref1}, and in J. Campion Loth, K. Halasz, T. Masařík, B. Mohar and $R$. Šámal, \emph{Random Embeddings of Graphs}, {Conjecture 9.4}~\cite{ref2}. A {manuscript}~\cite{ref3} concerning their neighboring Conjecture 9.3 also gives an upper estimate of order \((2+o(1))\log n\) for the complete graph. An error of order \(o(\log n)\) does not imply the bounded additive error asserted here.
+
+\section{Tracing One Face}
+
+Fix \(D_0=(u,v)\), put \(D_i=\Phi^i(D_0)\), and let \(T\) be the first positive return time. Each face contributes one to the sum, over its darts, of the reciprocal of its length. By symmetry \(\mathbb E F=N\mathbb E(1/T)\). For large \(n\), \(T\ge3\).
+
+Reveal only the permutation entries needed along the face. Conditional on the past the local permutations are independent uniform single-cycle completions. With \(q<n-2\) images exposed at a vertex they form directed paths, including singleton paths. A new input is a terminal of one path. Its image can be any other path's initial element, each with probability \(1/(n-2-q)\), by counting cyclic orders of the contracted paths. Every visited dart except the first already has an exposed predecessor. Since \(\Phi\) is a permutation, the only visited dart still available as a target is \(D_0\).
+
+Let \(h=\lfloor n^2/1024\rfloor\). Stop at closure or when any vertex has occurred as head \(n/8\) times, rounding $u$p. For counting only, continue after stopping with independent uniform heads. Before stopping each prescribed next head has conditional probability at most \(4/n\), by the path rule. The exponential moment at parameter one of any vertex count through time \(j\), including the fixed initial head, is at most \(\exp(1+4(e-1)j/n)\) by iteration. Thus, with failure probability \(O(n^{-13})\), all counts through every \(j\le h\) are at most
+
+\[   M(j)=\lceil32j/n+16\log n\rceil+3  \]
+
+by Markov's inequality and a union bound. As \(M(h)<n/8-3\) for large \(n\), this controls the actual trajectory up to return or time \(h\). All conditional arguments below use only past counts.
+
+\section{The Last Three Transitions}
+
+Fix \(3\le i\le h\), let \(j=i-3\), and consider a history with \(T>j\) and counts bounded by \(M(j)\). Write \(D_j=(z,y)\). Return at time \(i\) requires
+
+\[   (z,y)\longmapsto(y,x)\longmapsto(x,u)\longmapsto(u,v).  \]
+
+During these steps any uniform choice has at least \(L_i=n-5-M(i)>n/2\) possibilities. After the first step there are two prescribed targets. Each succeeds with conditional probability at most \(1/L_i\), with impossible continuations contributing zero. Consequently
+
+\[   \Pr(T=i)\le L_i^{-2}+O(n^{-13})  =n^{-2}\big[1+O(i/n^2+\log n/n)\big].  \]
+
+Suppose now \(y\ne u\). Among the possible first choices exclude \(x=u,y\). At most \(M(j)\) more choices have already used the target \(u\) of \(\rho_x\), since each corresponds to a previous arrival at \(u\). If \(u\) is unused but forbidden as the start of the local path ending at \(y\), that path is nonempty since \(y\ne u\). Then \(\rho_x(u)\) has already been exposed, so the dart \((u,x)\) has been processed. There are at most \(M(j)+1\) departures from \(u\), counting the initial dart. Finally, at \(u\) the target \(v\) is unused and exactly one input is excluded by the path starting at \(v\). Exclude this input as well.
+
+At most \(2M(j)+4\) choices have been lost. For any remaining first choice the three vertices \(y,x,u\) are distinct, so exposures at the first two do not alter the later local restrictions. Both intermediate darts are new since neither can be \(D_0\). Each of the two specified legal targets has conditional probability at least \(1/(n-1)\). The conditional return probability is therefore at least
+
+\[   (n-1)^{-2}\left(1-\frac{2M(j)+4}{L_i}\right).  \]
+
+The previous upper bound gives \(\Pr(T\le j)=O(j/n^2)\). On a surviving history the probability mass where the head at step \(j\) is \(u\) is \(O(1/n)+O(n^{-13})\), by the one-step bound at time \(j-1\) and the exceptional probability. At \(j=0\) that head is \(v\). Averaging the lower bound now yields, uniformly,
+
+\[   N\Pr(T=i)=1+O(i/n^2+\log n/n).  \]
+
+\section{Summation}
+
+The expected number of faces of length at most \(h\) equals
+
+\[   \sum_{i=3}^h\frac{N\Pr(T=i)}i  =\sum_{i=3}^h\frac1i+O(h/n^2+(\log n)^2/n)  =2\log n+O(1).  \]
+
+Longer faces are disjoint as sets of darts, so there are at most \(N/(h+1)=O(1)\) of them in every realization. This proves the theorem.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/0012-365X(95)00089-F}{doi:10.1016/0012-365X(95)00089-F}.
+\bibitem{ref2} \href{https://arxiv.org/html/2211.01032v3\#S9}{arXiv:2211.01032v3}.
+\bibitem{ref3} \url{https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/346c3b2a7166fac13e12bda4bea4f7588f4ec9f7/to_review/src/2211.01032__02/note.tex}.
+\end{thebibliography}
+\end{document}

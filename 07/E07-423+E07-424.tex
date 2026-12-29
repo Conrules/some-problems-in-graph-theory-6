@@ -1,0 +1,195 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Counting Permutation Graphs and Line Graphs of Bipartite Graphs}{Counting Permutation Graphs and Line Graphs of Bipartite Graphs}
+\paperabstract{We determine asymptotic equivalents for the numbers of labeled and unlabeled graphs in two classes proposed by Cameron. Both classes admit representations by ordered pairs of combinatorial objects. We count the representations and determine the effect of their multiplicities and the automorphisms of the represented graphs.}{permutation graph, asymptotic enumeration, line graph, bipartite graph}
+
+\section{Introduction}
+
+In Problems $15.18(b)$ and $(c)$ of the British Combinatorial Conference~\cite{ref1}, Cameron asked for the asymptotic numbers of line graphs of bipartite graphs and permutation graphs. For either class let \(L_n\) count graphs on \([n]\), and let \(U_n\) count isomorphism classes. Write \(B_n\) for the Bell number and let \(\rho>0\) satisfy \(\rho e^\rho=n\). We prove the following estimates.
+
+\[ \begin{array}{lcc}
+& L_n & U_n\\
+\text{Permutation graphs} & \displaystyle\sim\frac{(n!)^2}{4e} & \displaystyle\sim\frac{n!}{4}\\
+\text{Line graphs of bipartite graphs} & \displaystyle\sim\frac{B_n^2}{2}e^{-\rho^2/2} & \displaystyle\sim\frac{B_n^2}{2n!}e^{-\rho^2/2}
+\end{array} \]
+
+We use a common counting observation. Suppose every labeled graph in the class is represented at least once, and choose uniformly among the \(N\) representations. Let \(G\) be the resulting graph and \(R(G)\) its number of representations. Then
+
+\[ \frac{L_n}{N}=\mathbb E\frac1{R(G)},\qquad
+\frac{n!U_n}{N}=\mathbb E\frac{|\operatorname{Aut}G|}{R(G)}. \]
+
+Indeed, a given labeled graph has probability \(R(G)/N\), and the sum of \(|\operatorname{Aut}G|\) over all distinct labelings of a fixed unlabeled graph is \(n!\). In the first class only a bounded reciprocal is needed. In the second class we shall also estimate the contribution of nontrivial automorphisms.
+
+\section{Permutation Graphs}
+
+For earlier exact enumeration see {Bayoumi, El-Zahar and Khamis}~\cite{ref2}. A representation is an ordered pair of total orders whose disagreements are the edges. Reversing one order converts the agreement convention into ours.
+
+\subsection{Typical Intervals}
+
+Read a uniform permutation in the first order, listing the ranks in the second. An interval has consecutive positions and consecutive values. The expected number of intervals of length \(j\) is \((n-j+1)^2/\binom nj\). Summing over \(3\le j<n\) gives \(O(1/n)\), by treating \(3,n-3,n-2,n-1\) separately and using \(\binom n4\) as a lower bound on the remaining denominators. Thus with probability tending to one all proper intervals of size at least two are bonds, meaning intervals of length two. They are disjoint since overlapping bonds force an interval of length three.
+
+Let \(B\) count bonds. For \(r\) prescribed positional adjacencies in \(c\) runs, the probability that all are bonds is \(2^c(n-r)!/n!\). Each run must be monotone, and collapsing each such run leaves \(n-r\) units to be ordered by value. For fixed \(r\), there are \(n^r/r!+O(n^{r-1})\) disjoint choices and \(O(n^{r-1})\) others. Hence the factorial moments converge to \(2^r\), giving \(B\Rightarrow\operatorname{Poisson}(2)\).
+
+\subsection{The Representation Count}
+
+Assume now that no proper interval has length at least three and that \(n\ge 6\). Both the graph and its complement are connected. Indeed, every component is consecutive in position since an intervening outside point would separate earlier from later members by their values and prevent a connecting edge. The same holds in value by interchanging the orders. If disconnected, all components would have size at most two and would occur in the same block order in both coordinates. Joining consecutive components until there were three or four points would give a forbidden interval. Reversing the second order gives the complement case.
+
+A module is a set to which each outside vertex is either completely joined or completely nonadjacent. Its positional hull and value hull contain exactly the same points. Any outside point lying positionally between two members must lie between their values by uniform adjacency, and the converse follows by symmetry. A proper module cannot span all positions. If it included the first and last points, their relative order in value would force all outside points to avoid the module or all to join it, contradicting one of the two connectivity assertions. Consequently every proper nontrivial module is a bond. Conversely each bond is a module. In any representation each such pair must remain consecutive in both orders, since its hull is again a proper module and no proper module has more than two vertices.
+
+Contracting the bonds gives a prime graph \(H\), since any proper nontrivial quotient module would lift to a larger proper module. The number \(R(G)\) of ordered representations of a labeled graph is the product of the numbers of transitive orientations of the graph and its complement. The union of the two orientations is a transitive tournament as a cyclic triangle would have two consecutive arcs of one color, contradicting transitivity in that color. Reversing the graph arcs gives the other order, and restriction recovers both orientations. By Gallai's theorem each prime quotient and its complement has two such orientations, as discussed in {Bassino et al., \S\S 4.2–4.3}~\cite{ref3}. The first order within each bond is arbitrary and the second is then forced. Thus \(R(G)=4\cdot 2^B\) on the event under consideration. Sampling two uniform labeled orders gives
+
+\[   L_n/(n!)^2=\mathbb E[1/R(G)]\longrightarrow \tfrac14\mathbb E[2^{-\operatorname{Poisson}(2)}]=1/(4e),  \]
+
+since the reciprocal is bounded even off this event.
+
+\subsection{Forgetting Labels}
+
+The number of permutation strings representing an unlabeled graph is \(R(G)/|\operatorname{Aut}G|\). Indeed, the free action of the automorphism group on ordered representations has the strings as its orbits. Write \(\tau\) for the contracted permutation of size \(m=n-B\) and \(r\) for reversal on \([m]\). The four quotient representations give strings \(\tau,\tau^{-1},r\tau r,r\tau^{-1}r\) by exchanging or simultaneously reversing the orders. A coincidence forces \(\tau\) or \(r\tau\) to be an involution or \(\tau\) to commute with \(r\). There are at most \(\exp(O(m))m^{m/2}\) exceptional strings. For involutions choose the fixed set and pair the remaining points, and for the centralizer there are \(2^{\lfloor m/2\rfloor}\lfloor m/2\rfloor!\) possibilities. For fixed \(B=b\) each exceptional string can inflate in at most \(\binom mb 2^b\) ways. Dividing by \(n!\) gives a vanishing probability, and tightness of \(B\) removes the fixed bound on \(b\).
+
+With probability tending to one the quotient thus has trivial automorphism group, so the only automorphisms are the independent bond swaps. There are then exactly four strings per class. The expected reciprocal of the number of strings representing the class of a uniform permutation equals \(U_n/n!\), and boundedness gives its limit \(1/4\).
+
+\section{Line Graphs of Bipartite Graphs}
+
+We now use ordered pairs of partitions in place of ordered pairs of linear orders. In the remainder of the proof \(L_n\) and \(U_n\) refer to line graphs of bipartite graphs.
+
+This treats {Cameron's BCC $15.18(b)$}~\cite{ref1}. We always delete isolated vertices of the root graph. With the two shores distinguished, an edge-labeled root is exactly an ordered pair of partitions of \([n]\) with discrete meet. The blocks give the endpoint stars and the discrete meet excludes parallel edges. By {Pittel, Theorems 1–3}~\cite{ref4}, the number \(N_n\) of such pairs satisfies \(N_n\sim B_n^2 e^{-\rho^2/2}\).
+
+The root is recoverable without its shores. In a triangle-free root the maximal cliques of size at least two in the line graph are precisely the stars of vertices of degree at least two. Supply a private leaf for an edge belonging to just one such clique and an isolated edge for an isolated line vertex. Hence a connected line graph on at least two labeled vertices has exactly two ordered partition representations, corresponding to the two shore assignments.
+
+\subsection{Connectivity under the Discrete Meet Condition}
+
+Independently choose \(M,N\) with probabilities \(\Pr(M=j)=e^{-1}j^n/(j!B_n)\), and distribute the \(n\) labels independently and uniformly among the \(MN\) cells. Each marginal induces a uniform partition since a partition into \(b\) blocks receives weight \(e^{-1}\sum_{j\ge b}1/((j-b)!B_n)=1/B_n\). Conditioning on distinct cells gives the uniform discrete-meet pair. At fixed \(M,N\) the occupied cells then form a uniform \(n\)-edge subgraph of \(K_{M,N}\).
+
+Write \(h=e^\rho\). Outside the window \(|M-h|,|N-h|\le \sqrt n\log n\) the probability is \(\exp(-\Omega(\log^4 n))\), also after conditioning since the event has probability asymptotic to \(e^{-\rho^2/2}\). Indeed the adjacent weight ratio \((1+1/j)^n/(j+1)\) decreases through one at \(h+O(1)\). Its logarithm has derivative of order \(-n/h^2\) throughout \([h/2,2h]\), giving the bound by summing log ratios to each window endpoint and using geometric tails beyond. Within the window both sizes are \(h(1+o(\rho^{-2}))\).
+
+If there are two nonempty edge components, one has \(s=a+b\le (M+N)/2\) vertices, with \(a,b\ge1\) on the respective shores. Put \(Q=MN\), \(C=a(N-b)+b(M-a)\). For any given vertex set the component probability is at most
+
+\[   \binom{ab}{s-1}(n/Q)^{s-1}  \exp(-(n-s+1)C/(Q-s+1)).  \]
+
+Indeed, at least \(s-1\) internal cells must be present and, given a witness of that size, all \(C\) crossing cells must be absent. For \(2\le s\le h/\rho^2\) the exponent is at most \(-\rho s+O(s/\rho)\) by the window estimates and \(2ab\le s^2/2\). The number of candidate sets is at most \((3eh/s)^s\), and the binomial factor at most \((C_0s)^{s-1}\) for an absolute constant \(C_0\). Since \(he^{-\rho}=1\), the bound summed over sets of size \(s\) is at most \(C_1^s(\rho/h)^{s-1}/s\), summable to \(o(1)\). For larger \(s\), \(C/Q\ge s/(3h)\). Absence of crossing cells alone costs at most \(e^{-\rho s/3}\), against at most \((3e\rho^2)^s\) sets. This also sums to \(o(1)\). Thus \(R(G)=2\) with probability tending to one. Since \(1/R(G)\le1\), the first identity in the introduction gives \(L_n\sim N_n/2\).
+
+\subsection{The Cost of Nonidentity Symmetries}
+
+Write \(A_m=N_m/m!\) and let \(V_m\) count unlabeled roots with distinguished shores. This is the incidence matrix count \(F_{0101}\) of {Cameron, Prellberg and Stark}~\cite{ref5}. Apply Burnside's lemma to binary matrices with \(n\) ones and no empty rows or columns, summing over dimensions. The identity term is \(A_n\), since edge labels destroy all shore-preserving automorphisms. Allowing empty rows and columns gives
+
+\[   \sum_{u,v\ge0}\binom{uv}{m}/(u!v!)=e^2 A_m  \]
+
+by summing the extra empty indices with factorial weights.
+
+For a nonidentity pair of permutations fixing \(u,v\) indices and moving \(s,t\) respectively, let \(k\) be the number of occupied cells moved. Every moved index must be used, so \(2\le k\le n\), \(s,t\le k\). After the Burnside divisors the weight of the permutation choices for given sizes is at most \(1/(u!v!)\). There are \(\binom{uv}{n-k}\) choices on fixed cells. The remaining cells form orbits of size at least two among \(D=sv+tu+st\le k(u+v+k)\) cells, and at most \(\lfloor k/2\rfloor\) orbits are chosen. By \(\binom ab\le(ea/b)^b\), their number is at most \(C^k(1+u+v+k)^{k/2}\), allowing also the sum over \(s,t\) by enlarging \(C\). Thus with \(m=n-k\) the nonidentity term at \(k\) is bounded by
+
+\[   S_{n,k}=C^k\sum_{u,v\ge0}  \frac{\binom{uv}{m}(1+u+v+k)^{k/2}}{u!v!}.  \]
+
+We use \(B_{j+1}/B_j\le j+1\) by insertion and \(B_{j+1}/B_j\ge c(j+1)/\log(j+2)\) from the mean of the box variable at size \(j\) and its concentration above. Multiplication yields \(B_m/B_n\le(C\log(n+1)/n)^k\) since the geometric mean of the largest \(k\) integers up to \(n\) is at least \(n/e\).
+
+For \(k\le8\log n\), Pittel's equivalent gives \(A_m/A_n\le C(C\log^2(n+1)/n)^k\), as \(W(n)^2-W(m)^2=o(1)\). On \(u,v\le2n\) the extra power is at most \((Cn)^{k/2}\). On \(u\ge v,\ u>2n\) use \(r=\lceil k/2\rceil\), bound the power by \(C^k u^r\) and replace the binomial by \((uv)^m/m!\). The resulting tail before the constant factors is at most \(e^2 B_{m+r}B_m\Pr(M_{m+r}>2n)/m!\), where the subscript denotes sample size. Dividing by \(A_m\) gives \(\exp(O(\log^2 n)-\Omega(\log^4 n))\) by concentration. The other tail is symmetric. Hence the sum of \(S_{n,k}/A_n\) over this range tends to zero by a geometric bound with ratio \(C\log^2(n+1)/\sqrt n\).
+
+For larger \(k\) use the same binomial substitution everywhere. Summing the power via \(u^r+v^r+(k+1)^r\) up to a factor \(C^k\) gives
+
+\[   S_{n,k}\le \frac{C^k}{m!}(B_{m+r}B_m+(k+1)^r B_m^2).  \]
+
+Since \(B_{m+r}\le n^r B_m\), the ratio to \(A_n\) is at most
+
+\(C e^{\rho^2/2}\sqrt n(C\log^2(n+1)/\sqrt n)^k\).
+
+The sum from \(8\log n\) is \(o(1)\). Thus \(V_n\sim A_n\).
+
+\subsection{Shore Reversal}
+
+Under uniform ordered pairs the induced weight of each unlabeled shore-preserving class is proportional to \(1/|\operatorname{Aut}_+|\), where the subscript denotes preservation of both shores. The expectation of the group order is \(V_n/A_n\to1\). As it is at least one, reweighting by this order divided by its mean changes probabilities by \(o(1)\) in total variation. In particular connectivity transfers to the uniform class model.
+
+The distinct-cell probability at fixed box counts in the window is
+
+\[   (MN)_n/(MN)^n=\exp(-n(n-1)/(2MN)+O(n^3/(MN)^2))=\exp(-\rho^2/2+o(1))  \]
+
+uniformly, with a falling factorial. Thus conditioning changes the joint box-count law by \(o(1)\) in total variation. The maximum box-count atom tends to zero, since any fixed number of consecutive weights around the mode have ratios tending to one. Consequently \(\Pr(|M-N|\le K)\to0\) for every fixed \(K\). The expected number of empty rows in the window is at most \(M e^{-n/M}=1+o(1)\) under the conditional cell law, and likewise for columns. The deletions are therefore tight and the actual shores have unequal sizes with probability tending to one. This excludes a shore reversal with the same probability in either model. Almost every connected unlabeled root therefore contributes two distinguished-shore classes to one line graph, while the number of disconnected images is at most \(o(V_n)\). This proves \(U_n\sim V_n/2\) as claimed.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf#page=28}.
+\bibitem{ref2} \url{https://research.asu.edu.eg/handle/123456789/1142}.
+\bibitem{ref3} \url{https://www-lipn.univ-paris13.fr/~bassino/publications/IntersectionGraphs.pdf}.
+\bibitem{ref4} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v7i1r5}.
+\bibitem{ref5} \href{https://doi.org/10.37236/1111}{doi:10.37236/1111}.
+\end{thebibliography}
+\end{document}

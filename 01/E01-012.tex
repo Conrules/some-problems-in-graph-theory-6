@@ -1,0 +1,227 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Perfect Near-Domination in Random Graphs and Trees}{Perfect Near-Domination in Random Graphs and Trees}
+\paperabstract{We study the maximum order of an induced subgraph having a perfect dominating set. For \(G(n,p)\) with \(np\to\infty\), its proportion of the vertices is \(\max_{s\ge1}sp(1-p)^{s-1}+o_{\mathbb P}(1)\). We also determine the limiting proportion for uniform labeled trees and for binomial random graphs with \(np\to c\le1\).}{near-domination, random graph, tree}
+
+\section{Introduction}
+
+Let \(S\subseteq T\subseteq V(G)\). We say that \(S\) perfectly dominates \(T\) if \(|N[v]\cap S|=1\) for every \(v\in T\). In particular \(S\) is independent. Let \(\epsilon(G)\) be the largest order of a set \(T\) admitting such an \(S\).
+
+Clark~\cite{ref1} studied this parameter for random graphs and trees. His Theorems 1 and 3 bound the probability that all vertices are perfectly dominated. On p. 182 he asked for the order of \(\epsilon(G(n,p))\) when \(p\) varies with \(n\) and of \(\epsilon(T_n)\) for a uniform labeled tree \(T_n\). We determine the order in both models. We also give limiting coefficients for diverging expected degree, for the critical and subcritical binomial models, and for uniform trees.
+
+\section{Statements}
+
+Write $q=1-p,\allowbreak d=np,\allowbreak D(G)=n-\varepsilon (G)$, and let $G=G(n,\allowbreak p)$ on $[n]$. All limits are as $n\to \infty$; whp means probability tending to one. Define
+
+$M(p)=\max _{s\ge 1} s p q^{s-1}  (0<p\le 1)$,
+
+with $s=1$ at $p=1$. The maximizer $s=\lfloor 1/p\rfloor$, with a possible tie at $s-1$.
+
+\textbf{Theorem 1.} If np$\to \infty$, then $\varepsilon (G)/n=M(p)+o_{P}(1)$. If additionally $p\to 0$, the limit is $1/e$. If $p\ge \frac{1}{2}+\eta$ for fixed $\eta >0$, whp $\varepsilon (G)=1+\Delta (G)$. For arbitrary $p(n)\in [0,\allowbreak 1],\allowbreak \varepsilon (G)=\Theta (n)$ whp with absolute constants.
+
+\textbf{Theorem 2.} For $d\to c\in [0,\allowbreak 1],\allowbreak \varepsilon (G)/n$ converges in probability to $E[\varepsilon (Z_{c})/|Z_{c}|]$, where $Z_{c}$ is a rooted Poisson(c) Galton–Watson tree (a.$s$. finite). This is an explicitly computable constant with convergent finite-tree sum. For $c$ fixed in (0,1], the constant is strictly less than one. For $d$ bounded away from both zero and infinity the deficit $D(G)=\Theta (n)$ whp.
+
+\textbf{Theorem 3.} For a uniform tree $T_{n}$ among the $n^{n-2}$ labeled trees,
+
+$\varepsilon (T_{n})/n \to  \kappa  = E[t(Z_{1})]$ in probability,
+
+where $t(R)=\varepsilon (R)-\sum _{children u of root} \varepsilon (R_{u})$. Here $R_{u}$ is the rooted descendant subtree. The exact convergent series and finite-tree DP below compute $\kappa$; rigorous rational checks give $0.8673<\kappa <0.9603$. Thus $D(T_{n})=\Theta (n)$ whp, much stronger than just absence of perfect domination.
+
+\textbf{Theorem 4.} The following cover all $p$ regimes by subsequences.
+
+(a) If $d\to 0$, put $A=n^{5}p^{4}$. If $A\to a\in [0,\allowbreak \infty$), then $D(G)$ converges in distribution to Poisson$(\frac{a}{2})$; if $A\to \infty$ then $D(G)=(1+o_{P}(1))\frac{A}{2}$.
+
+(b) If $d$ is bounded away from zero and bounded above, perfect domination has probability $o(1)$. The same holds if $d\to \infty$ and $p$ stays bounded away from 1.
+
+(c) If $p\to 1$ and $x=nq-\log  n\to x_{0}\in R$, the probability of a perfect dominating set converges to $1-\exp (-\exp (-x_{0}))$. Limits $x\to -\infty$ and $x\to \infty$ give 1 and 0.
+
+In particular the ultra-sparse transition is precisely $p\sim n^{-\frac{5}{4}}$, not the connectivity threshold.
+
+\section{Binomial Graph Sharp High-Average-Degree Coefficient}
+
+For fixed independent $S$ of size $s$, the number of exactly covered vertices is
+
+$s+X_{S},\allowbreak X_{S} \sim$ Bin$(n-s,\allowbreak f_{s}),\allowbreak f_{s}=s p q^{s-1}$.
+
+The law is conditional on $S$ independent because its internal edges are disjoint from all $S$-to-outside edges, and the outside rows use distinct Bernoulli variables. For $s=0$ the score is zero. The ratio $f_{s+1}/f_{s}=(s+1)q/s$ gives the maximizing integer above; $p\to 0$ implies $M(p)\to 1/e$.
+
+If np$\to \infty$, for every fixed $\eta >0$, the probability of an independent set of size $\lceil \eta  n\rceil$ is at most $2^{n} \exp (-p \lceil \eta n\rceil (\lceil \eta n\rceil -1)/2)\to 0$. Hence $\alpha (G)=o_{P}(n)$. For any deterministic sequence $\delta _{n}\to 0$ sufficiently slowly, whp $\alpha \le \delta _{n} n$, and the number of sets of size $\le \delta _{n} n$ is $\exp (o(n))$. For any fixed $\varepsilon >0$, Hoeffding's elementary binomial tail (or the exponential moment bound) gives probability $\exp (-\Omega _{\varepsilon }(n))$ that a given such independent $S$ scores above $n(M(p)+\varepsilon )$, since its mean is at most $n M(p)+\delta _{n} n$. Multiplying by the number of candidate subsets proves the upper. This reasoning does not condition on the entire graph having small independence number: bound each $S$'s event by its own conditional law, then add the probability $\alpha >\delta _{n} n$.
+
+For the lower suppose $p\le \frac{1}{2}$ and choose $s=\lfloor 1/p\rfloor ,\allowbreak t=\lceil n/\sqrt{np}\rceil =o(n)$, so $s=o(t)$. In the first $t$ vertices, greedily choose one survivor, discard it and all its neighbors, and repeat $s$ times. At each step the unseen graph among survivors is still binomial with edge probability p. If $R_{i}$ is the number of survivors, while positive its new value is distributed as Bin$(R_{i}-1,\allowbreak q)$, by exposing just the chosen vertex's incident edges. Couple this chain to $Y_{0}=t,\allowbreak Y_{i+1}$ distributed as Bin$(Y_{i},\allowbreak q)$ using the same Bernoulli sequence arranged to retain at least $Y_{i+1}-i-1$ when $R_{i}\ge Y_{i}-i$. In particular, if $Y_{s}>s$, then the greedy process never runs out before $s$ choices (the $Y_{i}$ are nonincreasing). The random thinning $Y_{s}$ is Bin$(t,\allowbreak q^{s})$, and $q^{s}\ge \exp (-2)$ since $\log (1-p)\ge -p/(1-p)\ge -2$p. Thus $Y_{s}>s$ whp by concentration. This gives an independent $S$ entirely inside the first $t$ vertices without exposing edges to the remaining $n-t$ vertices. Their independent exactly-one indicators have mean $f_{s}=M(p)$; Hoeffding gives score at least $(n-t) M(p)-o_{P}(n)$. For $p>\frac{1}{2}$, choose $s=1$ deterministically; the same lower follows directly from its outside adjacencies.
+
+When $p\ge \frac{1}{2}+\eta ,\allowbreak f_{s}\le f_{2}=2$pq for $s\ge 2$, and $f_{1}-f_{2}=p(2p-1)\ge \eta$. The same union-bound upper argument, restricted to $|S|\ge 2$, gives a uniform positive linear gap to the score of a fixed vertex whp. Consequently every optimal $S$ is a singleton and $\varepsilon =\Delta +1$ exactly. This includes $p\to 1$.
+
+For the global order statement, fixed bounded np yields $|E|\le$ Cn whp for some C. The Caro–Wei bound, by choosing vertices that precede every neighbor in a uniform random ordering and Jensen, gives $\alpha \ge$ sum $1/(1+$deg$)\ge n/(1+2|E|/n$). Since $\varepsilon \ge \alpha$, this gives linear order. For an absolute uniform lower, split $d\le 100$ from $d>100$. In the first case $|E|\le 100n$ whp, say, giving $\varepsilon \ge \frac{n}{201}$. In the second, along any subsequence $d\to \infty$ the coefficient is $\ge$ fixed positive constant ($M(p)\ge e^{-2}/2$ for $p\le \frac{1}{2},\allowbreak p>\frac{1}{2}$ obvious). If $d$ stays bounded along a subsequence above100, the same greedy argument works with $t=\lceil n/\sqrt{d}\rceil \le \frac{n}{9},\allowbreak s\le n/d,\allowbreak q^{s}\ge e^{-2}$, hence $s/t\le 1/\sqrt{d}\le \frac{1}{10}<e^{-2}$; $t$ is linear and thinning succeeds whp; external score exceeds $\frac{n}{201}$. Every remaining sequence has a subsequence in one of these cases, so the absolute lower holds. The upper is $n$. (At $n$ small where $t>n$ cap $t$ at $n$; asymptotic cases above have $d\ge 100$.)
+
+\section{The Fork: Sharp Sparse Deficit and Threshold}
+
+Let $F$ be the tree of order 5 with center $v$, leaves $a,\allowbreak b$, and arm $v-r-z$. Its unique nontrivial automorphism exchanges $a,\allowbreak b$, so aut$(F)=2$. It has no perfect dominating set: if all vertices are exactly covered, leaf $z$ implies $x_{r}+x_{z}=1$. At $r$ this forces $x_{v}=0$. Leaves $a,\allowbreak b$ then must both be selected, contradicting the equation at $v$. The same reasoning works if $F$ is a pendant rooted fringe tree attached to the outside by one extra edge at $r$, whose outside parent contributes $p_{0}\in \{0,\allowbreak 1\}$ in the $r$ equation: $x_{v}+p_{0}=0$, still $x_{v}=0$. Therefore any such fringe occurrence contains an uncovered vertex even allowing arbitrary outside choices. On $F$ the one-vertex set $\{v\}$ covers $v,\allowbreak a,\allowbreak b,\allowbreak r$, so $\varepsilon (F)=4$.
+
+Each tree of orders1,2,3,4 has a perfect dominating set ($P_{4}$ uses both ends). At order 5 the only three trees are $P_{5},\allowbreak K_{1},\allowbreak 4$ (both have perfect domination) and $F$: max degree 4 gives star; max degree 2 path; max degree 3 forces degree sequence 3,2,1,1,1 and the fork. The parameter $\varepsilon$ is exactly additive over graph components.
+
+Let $X$ count isolated components isomorphic to F. Then
+
+$EX=(n)_{5} p^{4} q^{5(n-5)+6}/2$.
+
+For each fixed $j$ the $j$-th factorial moment equals $(n)_{5j}(p^{4}/2)^{j}$ times $q$ raised to the absent edges: $6j$ inside the $F$ blocks, $25 \binom{j}{2}$ between blocks and $5j(n-5j)$ to the rest. This follows because distinct isolated components cannot overlap. In particular if $d\to 0$ and $A=n^{5}p^{4}\to a<\infty$, the factorial moments tend to $(\frac{a}{2})^{j}$ and $X\to$ Poisson($\frac{a}{2})$ (at $a=0$ first moment suffices). If $d$ is bounded and EX$\to \infty$, then the second factorial moment divided by (EX$)^{2}$ tends to 1: the falling-factorial ratio tends to 1 and the $q$ correction is $q^{-25}\to 1$. Thus $X/$EX$\to 1$ in probability.
+
+Every connected component of size $\ge 6$ contains a connected vertex set of order 6 through each given vertex (grow a tree from that vertex). By Cayley's tree count, the expected number of vertices in such components is at most $n \binom{n-1}{5} 6^{4} p^{5}=O(n^{6}p^{5})$. A cyclic component of order $\le 5$ requires a cycle of length 3..5; the expected number of such vertices is $O(d^{3}+d^{4}+d^{5})=o(1)$ if $d\to 0$. Consequently $D(G)$ differs from $X$ by at most the number of these exceptional vertices. For $d\to 0$ and bounded A, its expectation tends to 0; for $A\to \infty$ it is $o(A)$. This proves Theorem $4(a)$.
+
+If $d$ stays in $[a,\allowbreak b]$ with $a>0,\allowbreak EX=\Theta (n)$ and concentration above implies $D(G)\ge X=\Omega (n)$ whp; upper $D\le n$ is trivial. With $d\to \infty ,\allowbreak p$ bounded away from 1, the leading coefficient of Theorem 1 is uniformly bounded below1: for any $p\le 1-\eta ,\allowbreak s=1$ yields $p\le 1-\eta$; for $s\ge 2,\allowbreak f_{s}$ maximal over $p$ at $p=1/s$, with value $(1-1/s)^{s-1}\le \frac{1}{2}$. Thus no perfect domination whp. If $p\to 1$, Theorem 1 proves $\varepsilon =\Delta +1$ whp, so a perfect dominating set exists if and only if $G$ has a universal vertex, up to probability $o(1)$. In its complement $H\sim G(n,\allowbreak q)$ count isolates I. For fixed $j,\allowbreak E(I)_{j}=(n)_{j}(1-q)^{j(n-j)+\binom{j}{2}}$. At $nq=\log  n+x$ with $x$ bounded, $q=o(1),\allowbreak nq^{2}\to 0$, giving Poisson$(e^{-x})$. If $x\to +\infty$ expected $I\le n \exp (-q(n-1))\to 0$; if $x\to -\infty ,\allowbreak q\le \log  n/n$ eventually and EI$\to \infty$, while $E(I)_{2}/($EI$)^{2}\to 1$, so $I>0$ whp. This completes the thresholds.
+
+\section{Constant-Average-Degree at and Below Transition}
+
+Suppose $d\to c\in [0,\allowbreak 1]$. For a fixed finite rooted tree $R$ of order $k$ and rooted automorphism count $a_{R}$, the probability that the component of a specified vertex equals $R$ as a rooted tree tends to
+
+$e^{-ck} c^{k-1}/a_{R}$.
+
+Indeed the number of choices of other $k-1$ labels and assignments to $R$ is $(n-1)_{k-1}/a_{R}$; then require the $k-1$ edges, all other interior edges absent and $k(n-k)$ exterior edges absent. The displayed limit at $c=0$ is interpreted in the usual way ($k=1$ probability1, otherwise0). This is also the probability of $R$ in Poisson(c) Galton–Watson, as can be seen by multiplying the offspring probabilities and accounting for permutation of equal children. Joint probabilities for two fixed vertices in bounded tree components factor asymptotically: chance the two roots are in the same fixed-size tree is $O(1/n)$, and for disjoint fixed components the same counting gives product (cross absent edge probabilities double-counted a bounded number of times, correction tends to 1). Thus empirical fractions of roots with each fixed rooted component type converge in probability to those probabilities. Since a Poisson$(c)$ branching process is a.$s$. finite for $c\le 1$ (extinction root of $s=\exp (c(s-1))$ is 1), the fraction in large or cyclic components is arbitrarily small in probability as the size cutoff grows. As $\varepsilon$ is additive and bounded by order, $\varepsilon (G)/n$ equals the empirical average of $\varepsilon$ (component)/size(component), so the asserted bounded convergence via truncation follows. This explicitly computes the coefficient via summation over all finite rooted trees and gives a strict gap for every $c>0$, since $F$ has positive probability.
+
+\section{Uniform Labeled Trees: Limiting Coefficient from Fringe Trees}
+
+Root $T_{n}$ at label1. Let $F(T)=\varepsilon (T)$ (optimum constrained independent set, parent outside not selected). Put $t(T)=F(T)-\sum  F(T_{i})$, over immediate rooted subtrees. Then
+
+$F(T_{n})=\sum _{v\in V(T_{n})} t((T_{n})_{v})$.
+
+If root is not selected, optimize independently in children, then aggregate their scores and possibly gain one at the root. Hence $t\ge 0$. If root selected, each child is forced unselected and its parent's selection changes only that child's root contribution by at most one from the equivalent optimization with absent/unselected parent; the score is at most $\sum  F(T_{i})+1+$number of children. Thus $0\le t\le 1+d^{+}($root).
+
+For fixed rooted shape $R$ of $k$ vertices and rooted automorphism count $a_{R}$, the expected number $X_{R}$ of proper fringe occurrences in the uniform Cayley tree equals
+
+$\binom{n-1}{k} (k!/a_{R}) (n-k)^{n-k-1} / n^{n-2}$.
+
+Choose its labels excluding1, rooted internal tree, a complementary tree, and its attachment vertex in the complementary tree. This counts each occurrence once. The normalized expectation tends to $e^{-k}/a_{R}$. For the second factorial moment choose two disjoint sets of $k$ labels excluding1, independently fill both rooted shapes, choose complementary tree (on $b=n-2k$ labels) and two attachment vertices (both outside the two sets, since equal-size proper fringe trees are disjoint and cannot nest). The complementary contribution is $b^{b}$. It follows $E(X_{R})_{2}/n^{2}\to (e^{-k}/a_{R})^{2}$. Therefore empirical frequency of each fixed rooted $R$ converges in probability to the Poisson(1) GW probability $e^{-k}/a_{R}$. The whole-tree occurrence at root changes none of the fixed-$k$ limits.
+
+To pass to $t$, truncate to shapes of size $\le L$, of which finitely many exist. For others use Cauchy–Schwarz:
+
+\[
+ \frac1n\sum_{v:|T_v|>L} t(T_v)
+ \le \left(\frac1n\sum_v(1+d(v))^2\right)^{1/2}
+ \left(\frac{|\{v:|T_v|>L\}|}{n}\right)^{1/2}.
+\]
+The first factor is tight uniformly in \(n\). Indeed, the Prüfer code gives \(d(v)\overset{\rm d}=1+\operatorname{Bin}(n-2,1/n)\), so \(\mathbb E(1+d(v))^2\le10\) and Markov's inequality applies. The second factor converges in probability to \(\sqrt{\Pr(|Z_1|>L)}\), which tends to zero as \(L\to\infty\). At the limit the number of children of the root has mean one, giving the same integrability. Thus the empirical mean of \(t\) converges to \(\kappa\).
+
+For an independent structural gap bound, the rooted fork above attached at $r$ has automorphism count2 and thus occurs as a proper fringe tree at asymptotic frequency $e^{-5}/2$. Such occurrences are disjoint, and each must have an uncovered vertex. This proves $\kappa \le 1-e^{-5}/2$. Also $\varepsilon (T)\ge \alpha (T)\ge |T|/2$ for bipartite trees. The next section improves the coefficient interval considerably.
+
+\section{Explicit Exact Tree-DP Series and Rational Enclosure}
+
+$A,\allowbreak B,\allowbreak C$ are optimum scores in a rooted tree with (root, parent) selection bits respectively (0,0),(1,0),(0,1). Score counts exactly-covered vertices within this tree only; chosen vertices must be independent including parent adjacency. $F=\max (A,\allowbreak B)$. Let child (status, $\delta$) encode forced root0 (-1) when $A>B$, both possible (0) when tied, forced root$1 (+1)$ when $B>A$, and $\delta =C-$F. Let $m$ be number of forced1 child roots, saturated at 2, and $o$ indicate at least one flexible child. Write $S=$sum child $\delta$, and $B_{0}=$sum child $F$.
+
+When current root unselected, child parent0 and independent choices possible. To attain score $B_{0}+1$ rather than just $B_{0}$, child states maximizing their own scores must permit the required number of selected child roots (exactly 1 for A, exactly 0 for $C$). If not, any sacrifice of a child score loses an integer $\ge 1$ so cannot improve $B_{0}$. Thus
+
+$A=B_{0}+a,\allowbreak a=1[m=1$ or ($m=0$ and $o)]$,
+
+$C=B_{0}+c,\allowbreak c=1[m=0]$.
+
+When selected, all child roots unselected with parent1 and root itself exactly covered; $B=B_{0}+1+$S. Consequently $t=\max (a,\allowbreak 1+S),\allowbreak \delta =c-t$, and current status is sign$(1+S-a)$. This yields exact linear-time DP on each tree and finite-state-in-each-size counting ($\delta$ may be unbounded with size, not a constant-size alphabet).
+
+For $k\ge 1$ let $h_{k}=k^{k-2} (h_{1}=1)$, number of labeled trees with specified root label. Let $M_{k}$ be the integer sum of their $t$ values and $Z_{k}$ the count with $\delta =1$. Since the GW tree shape probability $e^{-k}/a_{R}$ and root-fixed labeled count $(k-1)!/a_{R}$,
+
+\[\kappa=\sum_{k\ge1}\frac{M_ke^{-k}}{(k-1)!}.\]
+
+The partial sum is a lower bound. The $h_{k}$ terms give the size distribution, and the conditional root degree of a uniform tree on $k\ge 2$ labels is $1+$Bin$(k-2,\allowbreak 1/k)$, with mean $\le 2$; hence the tail is at most 3 P$(|Z_{1}|>L)$. The size probabilities satisfy the Borel formula \(h_ke^{-k}/(k-1)!\) and sum to 1. Thus arbitrary precision is attainable by increasing $L$, independently of any Monte Carlo simulation.
+
+For a sharper upper bound, put \(\delta_+=\max(\delta,0)\). Since \(\delta=c-t\le1\) is an integer, \(\delta_+\in\{0,1\}\). Denote the values at the children by \(\delta_i\) and put
+\[
+ t'=t+\delta_+-\sum_i(\delta_i)_+.
+\]
+If \(\delta_+=1\), then \(t=0\). Otherwise \(t=\max(a,1+S)\le1+\sum_i(\delta_i)_+\). In either case \(t'\le1\). By independence of the child subtrees and the mean-one offspring law, \(\mathbb E\sum_i(\delta_i)_+=\mathbb E\delta_+\), whence \(\mathbb E t'=\kappa\). Bounding \(t'\) by one on trees of order larger than \(L\) gives
+\[
+ \kappa\le1+\sum_{k=1}^L\frac{e^{-k}}{(k-1)!}
+ \left(M_k+Z_k-h_k-\sum_{1\le j<k}(k-1)\binom{k-2}{j-1}Z_jh_{k-j}\right).
+\]
+
+The inner convolution counts a distinguished child with $\delta =1$ and the remaining rooted tree. Choose its $j$ labels among $k-1$ nonroot labels, choose one of $j$ root labels, then fill rooted child and rooted rest: $j \binom{k-1}{j}=(k-1)\binom{k-2}{j-1}$, exactly the displayed coefficient. This bound uses $t'\le 1$ on all tail trees, not any estimate of a negative toll.
+
+The accompanying independent Python script evaluates $M_{k},\allowbreak Z_{k}$ by exact rooted forest recurrence: partition the $m$ nonroot labels by first choosing the subtree containing their least label; a $j$-subset is chosen in $\binom{m-1}{j-1}$ ways and its root in $j$ ways, with rooted-state counts already known by induction. Remaining forest states add $\delta$, combine flexibility by OR, and sum forced1 saturated at 2. For each $k$, total rooted counts are checked against $h_{k}$. All Prüfer trees up to order 7 (18,249) are additionally checked by enumerating every independent set with all three boundary conditions, directly evaluating exactly-covered vertices. Rational bounds enclose $e$ between its 24th Taylor partial and that plus $1/(24\cdot 24!)$, and use monotonicity in $e$ separately for positive and negative coefficients. At $L=80$ the code proves
+
+$\frac{8673}{10000} < \kappa  < \frac{9603}{10000}$.
+
+Displayed decimals (not proof values) are 0.8673415899351217 for the lower prefix and 0.9602336462053803 for the upper. This is a rigorous, improvable interval; no numerical optimization approximations enter the theorem.
+
+For fixed \(c>1\), it remains to determine the first-order coefficient of \(\varepsilon(G(n,c/n))\).
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/jcmcc/Volume%2014/vol-14-paper%2013.pdf}.
+\end{thebibliography}
+\end{document}

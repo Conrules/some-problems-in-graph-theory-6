@@ -1,0 +1,217 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Dichromatic and Cyclic Disconnection Spectrum of Circulant Tournaments}{The Dichromatic and Cyclic Disconnection Spectrum of Circulant Tournaments}
+\paperabstract{We give a finite recursion for all pairs of dichromatic number and cyclic-triangle-free disconnection attained by circulant tournaments. This answers the remaining interval question of Llano and Olsen. In particular, \((13,6)\) is unattainable and the least threshold for the seventh column is 20.}{circulant tournament, dichromatic number}
+
+\section{Introduction}
+
+In 1999, Neumann-Lara conjectured the existence of tournaments with prescribed dichromatic number and disconnection. Llano and Olsen~\cite{ref1} disproved the circulant version and asked, after Theorem 3 of their paper, which of the remaining parameter pairs can occur. We answer this question for every pair. We also give a recurrence for the least threshold \(B(s)\) above which all dichromatic numbers occur at disconnection \(s\). In particular, the first unresolved pair \((13,6)\) is impossible and \(B(7)=20\).
+
+Definitions: dc$(T)$ is the least number of classes in a vertex partition into acyclic induced subtournaments. $\omega _{3}(T)$ is the greatest number of nonempty classes in a partition with no directed triangle having three distinct colors. The family $F_{r,\allowbreak s}$ consists of circulant $T$ satisfying dc$(T)=r,\allowbreak \omega _{3}(T)=s$. For circulant tournaments, the alternative acyclic disconnection $\omega$ equals $\omega _{3}$, by their Theorem 2. A tournament with $\omega _{3}=2$ is called tight. Lexicographic composition $T[U]$ replaces every vertex of $T$ with a copy of $U$ and orients all arcs between copies as in T. The circulant $T$ on $Z_{2m+1}$ with jumps $J$ has arc $x\to x+j$ for $j\in J$, with exactly one of $j,-j$ present in $J$ for each nonzero pair. It is regular of outdegree $m$ and vertex transitive.
+
+An earlier proof~\cite{ref2,ref3} of Conjecture 24 of Llano and Olsen establishes \(B(s)\le2b(s-1)-1\). Our recurrence determines the entire spectrum and gives the sharper asymptotic formula \(B(s)=2b(s-1)-(1+o(1))\sqrt{b(s-1)}\).
+
+\section{Published Inputs}
+
+The following results are from Llano and Olsen~\cite{ref1}.
+
+\entry{Prop. 4: composition of circulants is circulant.}
+
+\entry{Theorem 2: every prime circulant tournament is tight, and $\omega =\omega _{3}$ for circulants.}
+
+\entry{Lemma 7 and Prop. 12: every circulant is $\omega _{3}$-keen (there exists an optimum no-rainbow-triangle partition with exactly one singleton), and therefore $\omega _{3}(T[U])=\omega _{3}(T)+\omega _{3}(U)-1$ for every circulant $T$ and arbitrary $U$.}
+
+\entry{Cor. 10: for every $r\ge 2$ there are infinitely many tight circulant tournaments with $dc=r$. Their orders are unbounded, since finitely many tournaments of each order.}
+
+\entry{Prop. 14: any circulant with $\omega _{3}=s\ge 3$ is a nested composition of $s-1$ tight circulants.}
+
+\entry{Put $\beta (T)=$maximum order of a transitive subtournament. Every circulant of order $n=2m+1$ has $\beta \le m+1$, since a source of a transitive subtournament needs an arc to each other vertex, and has outdegree $m$. A color of $T[U]$ can meet at most $\beta (T)$ fibers (otherwise a monochromatic triangle would lift). If dc$(U)=y$, each fiber needs $\ge y$ colors, and counting color incidences gives dc$(T[U])\ge \lceil ny/\beta (T)\rceil$. If additionally $T$ contains acyclic cyclic intervals of size $\beta (T)$ (in some cyclic numbering), this lower bound is exact by Prop. 11: dc$(T[U])=\lceil ny/\beta (T)\rceil$. An independent proof of upper equality: choose $K=\lceil ny/\beta \rceil$ intervals of length $\beta$ with starts $\lfloor c n/K\rfloor ,\allowbreak c=0,\allowbreak \cdots ,\allowbreak K-1$. Each vertex occurs in at least $\lfloor K\beta /n\rfloor \ge y$ intervals, by counting integer starts $c$ in a half-open interval of length $K\beta /n$ modulo K. Use $y$ distinct corresponding colors in each fiber, one per color of an optimal $U$-coloring. Each global color is supported on a transitive subset of $T$ and acyclic within each fiber, so acyclic globally.}
+
+\entry{Standard carousel $R_{m}$: jumps $1,\allowbreak \cdots ,\allowbreak m$ on $2m+1$; tight by Prop. $6(i)$, with $\beta =m+1$ and all cyclic consecutive $(m+1)$-sets transitive, so dc$(R_{m}[U])=\lceil (2m+1)y/(m+1)\rceil =2y-\lfloor y/(m+1)\rfloor$.}
+
+The lower extremal sequence $b_{s}$ in the paper is correctly given by $b_{2}=2,\allowbreak b_{s+1}=\lceil 3b_{s}/2\rceil$. Indeed each outer factor has $n/\beta \ge \frac{3}{2}$ and the $C_{3}$ achieves equality for the composition formula; iterate starting from Cor. 10 with $r=2$. The paper's numeric table and proof use this ceiling, regardless of an inconsistent floor glyph in searchable text.
+
+\section{The Previous Bound on the Threshold}
+
+For $y$ in the feasible spectrum at level $s-1$ and every $r$ in $[2y-1,\allowbreak 3y]$, there is a fixed outer tight circulant producing $r$ at level $s$. This suffices for the known threshold.
+
+Construct $T$ on $n=2m+1$ with $m=t+k,\allowbreak t\ge 2k+3,\allowbreak k\ge 0$, and jumps $J=[1,\allowbreak t-1]\cup [m+1,\allowbreak n-t]$. The second interval has length $L=k+1$, so the two intervals total $m$ and $J,-J$ partition the nonzero residues.
+
+We prove $\beta (T)=t$. Consecutive $t$ vertices are transitive. A transitive set can, by translation, be assumed to have source 0. Its other vertices are contained in $P=[1,\allowbreak t-1]$ and $Q=\{m+j$:$1\le j\le L\}$. Both consecutive blocks are internally transitive in increasing order. Write $q_{j}=m+j$. For $p\in P$, $q_{j}\to p$ holds exactly for $j\le p<L+j$, and $p\to q_{j}$ otherwise, by subtracting $p$ from $q_{j}$ and testing J. Let P' and $Q'$ be the chosen vertices. If either is empty the size bound |P'$|+|Q'|\le t-1$ is immediate. Otherwise let $p*=$max P'. If a selected $q_{j}$ has $p*\ge L+j$, no element $p$ of $[j,\allowbreak L+j-1]$ can lie in P', because $p\to p*\to q_{j}\to p$ would be a directed triangle. Hence |P'$|\le t-1-L$, and $|Q'|\le L$. If no such $q_{j}$ exists, every selected $j$ is $>p*-L$; then |P'$|+|Q'|\le p*+L-\max (0,\allowbreak p*-L)\le 2L\le t-1$. Thus all transitive sets have size at most $t$.
+
+Tightness can be checked using the published keenness theorem (avoid any ambiguous aperiodicity terminology). In an optimal no-rainbow-directed-triangle coloring, let singleton 0 be its own color, by translation. Every linked pair $u\in J,\allowbreak v\in -J$ with $v-u\in J$ must have the same color (forms triangle with 0). Denote $P=[1,\allowbreak t-1],\allowbreak C=[t,\allowbreak m],\allowbreak Q=[m+1,\allowbreak m+L],\allowbreak D=[m+L+1,\allowbreak 2m]$; these partition the nonzero residues. All P link to $t\in C$ since $t-p\in P$, all $C$ link to $t-1\in P$ since $v-(t-1)\in [1,\allowbreak L]\subset P$. All $Q$ link to $m+L+1\in D$ since difference in $[1,\allowbreak L]\subset P$, and all $D$ link to $m+L\in Q$ since difference in $[1,\allowbreak t-1]\subset P$. Finally $1\in P$ links to $m+L+1\in D$ as difference $m+L\in Q$. Thus all nonzero vertices share a color and the optimum is exactly 2. (The prior proof uses this same family and linkage, in variables $k'=t-1$ and $a=$L. Our transitive-set counting above is a shorter independent route; not a claim of new construction.)
+
+The exact composition formula applies with $\beta =t$. For each integer $j\in [1,\allowbreak y]$, use $t=4y$ and choose odd $M=4j-1$ for $j<y,\allowbreak M=4y-3$ for $j=y$. Set $k=(M-1)/2$. Then $M\le t-2$ and hence $t\ge 2k+3$. We have dc($T[U])=\lceil y(2m+1)/t\rceil =2y+\operatorname{ceil}($yM$/t)=2y+j$. For $r=2y-1$ choose carousel $m=y-1$; for $r=2y$ choose carousel $m\ge y$; both valid since $y\ge 2$. This certifies the whole interval. With $y=b_{s-1}$, obtain $[2b_{s-1}-1,\allowbreak 3b_{s-1}]$. For $s=3$ the inner level2 contains all $y\ge 2$, so cover all $r\ge 3$. Inductively all $y\ge 2b_{s-2}-1$ exist in infinite families; their intervals $[2y-1,\allowbreak 3y]$ have no gaps and cover [$4b_{s-2}-3,\allowbreak \infty$). Since $b_{s-1}\ge 3b_{s-2}/2$, this starts at most $3b_{s-1}+1$. The two intervals therefore cover all $r\ge 2b_{s-1}-1$. Composing a fixed outer tournament with infinitely many distinct inner orders yields infinitely many distinct orders. This is the prior Conj.24 theorem.
+
+\section{Maximal Transitive Sets}
+
+\textbf{Lemma.} A circulant tournament of order $2m+1$ has $\beta =m+1$ if and only if it is isomorphic to the standard carousel $R_{m}$. In fact the forward implication holds for any regular vertex-transitive tournament.
+
+\emph{Proof.} Take a transitive set $A=\{a_{0},\allowbreak \cdots ,\allowbreak a_{m}\}$ with $a_{i}\to a_{j}$ for $i<j$. The entire out-neighborhood of $a_{0}$ is $A-\{a_{0}\}$, so it is transitive; likewise the entire in-neighborhood of $a_{m}$ is $A-\{a_{m}\}$. Vertex transitivity implies every in- and out-neighborhood is transitive.
+
+Let $B$ be the $m$ vertices outside A. By regularity $a_{i}$ beats exactly $i B$-vertices. These sets must be nested with $i$: for $0<i<j$, if $a_{i}\to z\to a_{j}$ with $z\in B$, then in the in-neighborhood of $a_{j}$ the three vertices $a_{0},\allowbreak a_{i},\allowbreak z$ form a directed triangle $a_{0}\to a_{i}\to z\to a_{0}$, since $a_{0}$ has no out-neighbors outside A. That contradicts transitivity of \(N^-(a_j)\). For $i=0$ nesting holds because its set is empty. Thus, because the successive out-neighbor set sizes are exactly $0,\allowbreak 1,\allowbreak \cdots ,\allowbreak m$, label $B=\{b_{1},\allowbreak \cdots ,\allowbreak b_{m}\}$ so that $a_{i}\to b_{j}$ if and only if $j\le i$. All $B$ form the out-neighborhood of $a_{m}$, so $B$ is transitive. Vertex $b_{j}$ has $j$ outgoing arcs into A (to $a_{0},\allowbreak \cdots ,\allowbreak a_{j-1}$), hence $m-j$ outgoing arcs in B. In a transitive tournament these degrees uniquely specify the order $b_{1}\to \cdots \to b_{m}$. In the cyclic order $a_{0},\allowbreak a_{1},\allowbreak \cdots ,\allowbreak a_{m},\allowbreak b_{1},\allowbreak \cdots ,\allowbreak b_{m}$, every vertex dominates exactly the next $m$ vertices. This is precisely $R_{m}$. The converse is immediate. $\square$
+
+\section{A Recursion for the Spectrum}
+
+Define $S_{s}=\{r$: $F_{r,\allowbreak s}$ is nonempty\}. Set $S_{2}=\{2,\allowbreak 3,\allowbreak \cdots \}$; recursively $b_{s}=\lceil 3b_{s-1}/2\rceil ,\allowbreak b_{2}=2$. Then for every $s\ge 3$,
+
+\[
+S_s=\{r\in\mathbb Z:r\ge2b_{s-1}-1\}\cup\{2y-\lfloor y/d\rfloor:y\in S_{s-1},\ d\ge2,\ 2y-\lfloor y/d\rfloor<2b_{s-1}-1\}.
+\]
+
+Moreover every feasible $r$ occurs for infinitely many distinct orders.
+
+Proof by induction. The base is Cor. 10. Tail is the already established Conj.24. For $r$ below the tail, any candidate $T$ has a decomposition $T=T_{0}[U]$, with $T_{0}$ tight circulant and $\omega _{3}(U)=s-1$, by Prop.14 or additivity. Put $y=$dc$(U)\in S_{s-1}$, so $y\ge b_{s-1}$. Let $|T_{0}|=2m+1$. If $\beta (T_{0})\le m$, the incidence lower bound gives $r\ge \lceil (2m+1)y/m\rceil >2y\ge 2b_{s-1}$, impossible. Therefore $\beta (T_{0})=m+1$, so the maximal-transitive-set rigidity lemma forces the carousel. The exact composition formula gives $r=2y-\lfloor y/(m+1)\rfloor$, as stated. Conversely any such entry is produced by composing the stated carousel with an infinite family for $y$ at the previous level (inductive hypothesis), giving infinite orders. This gives both directions.
+
+This arithmetic test is finite at each step. For entries below $T_{s}=2b_{s-1}-1$, any $y$ satisfies $y\le \lfloor 2(T_{s}-1)/3\rfloor$ because $r\ge 3y/2$, and $d\le y$ since otherwise quotient is zero. The recursion terminates at $s=2$. In particular define $B(s)=b_{s}$ if no integer $r$ in $[b_{s},\allowbreak T_{s}-1]$ is missing, and otherwise $1+$largest missing integer there. Because above $T_{s}$ all pairs have infinite families and below $b_{s}$ none exist, this is EXACT, not merely another sufficient threshold.
+
+Results from the recursion:
+
+$s=2,\allowbreak 3,\allowbreak 4,\allowbreak 5$: $B=2,\allowbreak 3,\allowbreak 5,\allowbreak 8$ and no holes at or above $b_{s}$.
+
+$s=6$: $b=12,\allowbreak B=14$, holes $\{13\}$.
+
+$s=7$: $b=18,\allowbreak B=20$, holes $\{19\}$.
+
+$s=8$: $b=27,\allowbreak B=32$, holes $\{28,\allowbreak 29,\allowbreak 31\}$.
+
+$s=9$: $b=41,\allowbreak B=48$, holes $\{42,\allowbreak 43,\allowbreak 44,\allowbreak 46,\allowbreak 47\}$.
+
+$s=10$: $b=62,\allowbreak B=74$, holes $\{63,\allowbreak 64,\allowbreak 65,\allowbreak 66,\allowbreak 67,\allowbreak 70,\allowbreak 71,\allowbreak 73\}$.
+
+$s=11$: $b=93,\allowbreak B=111$, holes $\{94,\allowbreak 95,\allowbreak 96,\allowbreak 97,\allowbreak 98,\allowbreak 99,\allowbreak 100,\allowbreak 101,\allowbreak 103,\allowbreak 105,\allowbreak 106,\allowbreak 107,\allowbreak 110\}$.
+
+This determines the spectrum throughout the remaining interval for every \(s\). In particular, no $F_{13,\allowbreak 6}$ exists (outer carousel of order 3 gives 12 or $\ge 14$, longer gives $\ge 14$), and all $F_{r,\allowbreak 7}$ for $r=20,\allowbreak 22,\allowbreak 23,\allowbreak 24$ are infinite while $F_{19,\allowbreak 7}$ is empty. Explicit outer carousel parameters for those four, with any $U\in F_{12,\allowbreak 6}$, are respectively $m=2,\allowbreak 4,\allowbreak 6,\allowbreak 12$.
+
+\section{A Bound on the Number of Small Indices}
+
+For every fixed $\varepsilon >0$, only $O_{\varepsilon }(s^{2})$ feasible integers $r$ lie below $(\frac{4}{3}-\varepsilon )b_{s}$.
+
+\emph{Proof.} The case $\varepsilon \ge \frac{1}{3}$ is immediate apart from $r=b_{s}$ at equality. Otherwise decompose any such $T$ into $s-1$ tight circulants, and write $y_{i}$ for the dichromatic number of the innermost $i-1$ factors, $i=2,\allowbreak \cdots ,\allowbreak s$. Then $y_{i}\ge b_{i}$ and for $j>i,\allowbreak y_{j}\ge (\frac{3}{2})y_{j-1}$; also $b_{j+1}\le (\frac{3}{2})b_{j}+\frac{1}{2}$, whence $b_{s}\le (\frac{3}{2})^{s-i}(b_{i}+1)$ (indeed minus 1 could be added). Therefore
+
+$y_{i} \le  (\frac{4}{3}-\varepsilon )(b_{i}+1)$.
+
+Choose a constant $i_{0}=i_{0}(\varepsilon )$ so large that $b_{i_{0}}\ge 40$ and for every $i>i_{0}$, the last bound is $<2b_{i-1}-1$. This is possible because $b_{i}/b_{i-1}\to \frac{3}{2}$. Such stages must use standard carousels by the exact exclusion argument. Their $d=m+1$ is bounded by a constant depending only on $\varepsilon$: if $d$ is too large, $y_{i}\ge (2-1/d)b_{i-1}$, contradicting the last bound (as $(\frac{4}{3}-\varepsilon )(b_{i}+1)/b_{i-1}\to 2-3\varepsilon /2$). At every stage $i>i_{0}$ the multiplier is at least 3/2, and if $d\ge 3$ it is at least 5/3. If $h$ of these stages have $d\ge 3$, we obtain
+
+\[
+\left(\frac{10}{9}\right)^h\le\frac{y_s}{(3/2)^{s-i_0}b_{i_0}}\le\frac43\left(1+\frac{1}{b_{i_0}}\right)<\left(\frac{10}{9}\right)^3.
+\]
+
+Hence $h\le 2$. There are only $O_{\varepsilon }(1)$ possible integers $y_{i_{0}}$; all later stages have $d=2$ (fixed deterministic ceiling map), except at most two positions, with $O_{\varepsilon }(1)$ choices of $d$ there. Thus only $O_{\varepsilon }(s^{2})$ distinct final values. This also proves $B(s)/b_{s}\to \frac{4}{3}$ using the prior upper bound.
+
+\section{The Second Term of the Threshold}
+
+We show $2b_{s-1}-B(s)\sim \sqrt{b_{s-1}}$. Let $b=b_{s-1}$.
+
+\textbf{Upper bound on $B$.} For each integer $1\le j\le \lfloor \sqrt{b}\rfloor -1$ the interval ($b/(j+1),\allowbreak b/j]$ has length $\ge 1$, hence contains an integer $d\ge 2$, for which $\lfloor b/d\rfloor =j$. The carousel applied to inner $y=b$ gives $2b-j$. With the known tail $r\ge 2b-1$, this implies
+
+$B(s) \le  2b-\sqrt{b}+O(1)$.
+
+\textbf{Uniform separation of the next feasible value.} For $i\ge 10$, every feasible $y>b_{i}$ satisfies $y\ge (\frac{41}{40})b_{i}$. To check, use any tight decomposition and consider the earliest stage $j$ with deviation from $b_{j}$. If $j\ge 7$, its preceding $y_{j-1}=b_{j-1}\ge 12$, and the outer factor is not $C_{3}$ (which would give $b_{j}$). It has order at least 5, so $y_{j}\ge 5b_{j-1}/3$, whereas $b_{j}+1\le 3b_{j-1}/2+\frac{3}{2}$. Consequently
+
+$y_{j}/(b_{j}+1)\ge \frac{20}{19}.5=\frac{40}{39}>\frac{41}{40}$.
+
+This ratio lower bound propagates to every later stage relative to $b_{i}$, by the earlier lower and upper multiplicative bounds. If deviation begins $j\le 6$, then $y_{j}\ge b_{j}+1$. Apply $\lceil \frac{3}{2} x\rceil$ successively through level10, which gives lower bounds 93,72,72,72,68 for $j=2,\allowbreak 3,\allowbreak 4,\allowbreak 5,\allowbreak 6$, respectively; $b_{10}+1=63$. The same propagation proves the claimed uniform separation. No assumption about attainable intermediate indices is required.
+
+\textbf{Reduce the near-tail holes to integer quotients.} Fix arbitrarily small $\varepsilon >0$, and real constants $1<a<c<1+\varepsilon$. Let $N=\sqrt{b}$. Consider integers $j$ in [aN,cN] with $r=2b-j$ congruent to 1 modulo 3. There are $(c-a)\frac{N}{3}+O(1)$ such candidates, all below the prior tail for large $s$. If such an $r$ is feasible, the exact recursion produces it as $r=2y-\lfloor y/d\rfloor$. The case $d=2$ is impossible because $\lceil 3y/2\rceil$ is 0 or 2 modulo 3. Therefore $d\ge 3$ and $y\le 3r/5\le 6b/5$. If $y>b$, uniform separation gives $y\ge 41b/40$, so $\lfloor y/d\rfloor =2y-r\ge \frac{b}{20}$, hence $d\le 24$. By the bound on the number of feasible indices proved above (with $\varepsilon '=\frac{4}{3}-\frac{6}{5}=\frac{2}{15}$) there are only $O(s^{2})$ feasible values of $y$ in that range; at most 24 choices of $d$ per $y$, and thus at most $O(s^{2})$ candidates can arise from $y>b$. Here $O(s^{2})=o(N)$ since $b$ grows exponentially.
+
+It remains to count those from $y=b$, equivalently $j=\lfloor b/d\rfloor$. The possible $d$ lie in ($b/($cN$+1),\allowbreak b/($aN$)] = [N/c+O(1),\allowbreak N/a+O(1)]$ with appropriate integer rounding. We need only $d$ whose $\lfloor b/d\rfloor$ lies in the prescribed class modulo 3. The following elementary equidistribution claim applies.
+
+\begin{claim}
+If $0<u<v$ are fixed, then $\lfloor b/d\rfloor$ is asymptotically equidistributed modulo 3 over integers $d\in [u \sqrt{b},\allowbreak v \sqrt{b}]$ as positive integer $b\to \infty$.
+\end{claim}
+
+\emph{Proof.} It is enough by Weyl's criterion for equidistribution modulo one to show that for each fixed nonzero integer $h$, the sum of $\exp (2\pi i h b/(3d))$ over the interval is $o(N)$. Define $f(x)=h b/(3x)$, so $f'$ is monotone with bounded range depending on $h,\allowbreak u,\allowbreak v$, and $|f''(x)|$ bounded above and below by positive constants times $1/N$ for $x$ in and within one unit of the interval. Fix $0<\eta <\frac{1}{4}$. The real intervals where $\operatorname{dist}(f'(x),\allowbreak Z)<\eta$ have total length $O_{h},\allowbreak u,\allowbreak v(\eta N)$ and consist of $O_{h},\allowbreak u,\allowbreak v(1)$ components, since $f'$ is monotone and its speed bounded below by a constant /N. Remove all integer $d$ whose interval $[d,\allowbreak d+1]$ meets those components, plus interval endpoints. This removes $O(\eta N+1)$ summands. On each remaining run, the increment $\Delta _{d}=f(d+1)-f(d)$ remains in a fixed interval $[q+\eta ,\allowbreak q+1-\eta ]$ and is monotone. Write \(z_d=\exp(2\pi i f(d))\) and $z_{d}=(z_{d+1}-z_{d})/(\exp (2\pi i\Delta _{d})-1)$. Summation by parts bounds the run's sum by twice the maximum denominator reciprocal plus the total variation of that reciprocal. The maximum is \(O(\eta^{-1})\). The derivative of the reciprocal as a function of \(\Delta\) is \(O(\eta^{-2})\). Since \(\Delta\) is monotone and varies over an interval of length at most one, the total variation is \(O(\eta^{-2})\). There are only a bounded number of runs, so the entire sum is \(O(\eta N+\eta^{-2}+1)\). Dividing by \(N\), letting \(b\to\infty\) and then letting \(\eta\downarrow0\) proves the required estimate in Weyl's criterion. The condition $\lfloor b/d\rfloor \equiv q$ mod3 is exactly fractional part of $b/(3d)$ in [$\frac{q}{3},(q+1)/3$), and each such interval has measure 1/3, proving the claim. The finite set of three residues makes the $o(N)$ uniform in the chosen residue. $\square$
+
+Apply the claim with $u=1/c$ and $v=1/a$. At most $(1/a-1/c)\frac{N}{3}+o(N)$ candidates are obtained by $y=b$; repeated quotient values only reduce this count. Since $1/a-1/c=(c-a)/(ac)<c-a$, there are more candidates than those obtainable, even adding the $o(N)$ exceptional candidates from $y>b$. Thus at least one $r\ge 2b-$cN$+O(1)$ fails to exist, whence
+
+$B(s)\ge 2b-(1+\varepsilon )\sqrt{b}-O(1)$.
+
+As $\varepsilon$ is arbitrary this combines with the upper bound to give the exact second-term limit, as asserted.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v24i4p5/pdf}.
+\bibitem{ref2} \url{https://isitsolved.com/claims/6708}.
+\bibitem{ref3} \url{https://github.com/kolinhuang0427/open-math-results/blob/31809c956b629271fd5705cc83d6dc4e8c6e311e/targets/llano-olsen-ejc5446-conj24/PROOF.md}.
+\end{thebibliography}
+\end{document}

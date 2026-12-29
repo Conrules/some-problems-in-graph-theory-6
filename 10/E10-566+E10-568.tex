@@ -1,0 +1,226 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Maximum Tutte Sets in Planar Graphs and in Graphs of Prescribed Toughness}{Maximum Tutte Sets in Planar Graphs and in Graphs of Prescribed Toughness}
+\paperabstract{Bauer et al. asked whether a maximum Tutte set can be found in polynomial time in three-connected planar graphs or in planar graphs of toughness close to one. We prove that for each fixed \(0\le t<1\), the decision problem is NP-complete even for three-connected triangle-free planar graphs with a perfect matching and toughness at least \(t\). We also obtain order-dependent toughness bounds for planar and general graphs. Both reductions use the same formula for the maximum size of a Tutte set.}{Tutte set, toughness, perfect matching, planar graph, NP-completeness}
+
+\section{Introduction}
+
+For a graph \(G\), let \(c(G)\), \(o(G)\) and \(\nu(G)\) denote the number of components, the number of odd components and the matching number, respectively. A set \(X\subseteq V(G)\) is a \emph{Tutte set} of \(G\) if \(o(G-X)-|X|=|V(G)|-2\nu(G)\). Let \(b(G)\) be the maximum size of a Tutte set. Given \(G\) and an integer \(s\), we ask whether \(b(G)\ge s\). A Tutte set of size at least \(s\) can be verified in polynomial time by computing a maximum matching and counting odd components.
+
+The \emph{toughness} of a connected noncomplete graph \(G\) is \(\tau(G)=\min\{|X|/c(G-X):c(G-X)\ge2\}\). We put \(\tau(G)=\infty\) for a complete graph. Bauer et al.~\cite{ref1} proved that the above problem is NP-complete on two-connected planar graphs and polynomial-time solvable on four-connected planar graphs and on graphs of toughness at least one. In Problems 2 and 3 they asked about three-connected planar graphs and planar graphs of toughness at least \(1-\varepsilon\), respectively. They also conjectured NP-completeness for general graphs under the latter restriction.
+
+\begin{theorem}
+
+Let \(0\le t<1\) be fixed. Deciding whether \(b(F)\ge s\) is NP-complete on each of the following classes of graphs of order \(N\) having a perfect matching and satisfying \(t\le\tau(F)<1\).
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+
+\item Graphs of diameter two and vertex connectivity at least \(N/3\).
+
+\item Three-connected triangle-free planar graphs.
+
+\end{enumerate}
+
+In \textup{(i)} and \textup{(ii)} one may further require \(\tau(F)\ge1-N^{-a}\) for any fixed \(0<a<1\) and \(0<a<\frac{1}{2}\), respectively.
+
+\end{theorem}
+
+The restrictions on the input are promises. In both constructions we add two sets of vertices of the same size. All neighbors of the second set lie in the first, and a matching saturates both sets. This gives the same change in \(b(G)\) for the two constructions, although their connectivities and toughness bounds require different arguments.
+
+\section{Extending a Tutte Set}
+
+\begin{lemma}\label{attach}
+
+Let \(G\) be an induced subgraph of \(F\) with a perfect matching. Suppose that \(V(F)\setminus V(G)=U\cup Z\), where \(U\cap Z=\varnothing\), \(N_F(z)\subseteq U\) for every \(z\in Z\), and a matching between \(U\) and \(Z\) saturates \(U\cup Z\). Then \(b(F)=b(G)+|U|\). Moreover, the intersection of any Tutte set of \(F\) with \(V(G)\) is a Tutte set of \(G\).
+
+\end{lemma}
+
+\begin{proof}
+
+Write \(q=|U|=|Z|\). The two matchings together give a perfect matching of \(F\). If \(X\) is a Tutte set of \(G\), then \(F-(X\cup U)\) consists of \(G-X\) and \(q\) isolated vertices. Thus \(X\cup U\) is a Tutte set of \(F\).
+
+Conversely, let \(X\cup Y\) be a Tutte set of \(F\), where \(X\subseteq V(G)\) and \(Y\subseteq U\cup Z\). Deleting \(Y\) leaves at most \(\min\{|Y|,2q-|Y|\}\) unmatched vertices of the matching between \(U\) and \(Z\). Each odd component of \(F[U\cup Z]-Y\) contains at least one of these vertices. Adding edges between two graphs cannot increase the number of odd components, since merging two components never increases this number. Consequently,
+
+\[
+|X|+|Y|=o(F-X-Y)\le o(G-X)+\min\{|Y|,2q-|Y|\}\le |X|+|Y|.
+\]
+
+The last inequality follows from Tutte's theorem applied to \(G\). Equality gives \(o(G-X)=|X|\) and \(|Y|\le q\), as desired.
+
+\end{proof}
+
+\section{Graphs of Diameter Two}
+
+Take an instance \((G,s)\) of order \(n\ge2\) with a perfect matching. The problem remains NP-hard on these instances by Theorem 2.1 of~\cite{ref1}. For \(k\ge2\), add an independent set \(Z\) of size \(k\) and a clique \(U\) of size \(k\). Join every vertex of \(U\) to every vertex of \(G\) and \(Z\), and add no edge between \(G\) and \(Z\). By Lemma~\ref{attach}, \(b(F)=k+b(G)\). In fact every maximum Tutte set contains \(U\), since leaving a universal vertex gives at most one odd component. If we delete \(U\cup X\cup W\), with \(X\subseteq V(G)\) and \(W\subseteq Z\), the number of odd components minus the size of the deleted set is \(o(G-X)-|X|-2|W|\). Hence the maximum Tutte sets are precisely \(U\cup X\) with \(X\) maximum in \(G\).
+
+For a graph \(J\) with a perfect matching, let \(D(J)\) join two vertices if their deletion leaves a perfect matching. In the present construction \(D(F)[V(G)]=D(G)\), since all of \(Z\) must be matched into \(U\). Deleting a vertex of \(U\) without deleting a vertex of \(Z\) makes this impossible. Deleting one vertex of each set leaves a perfect matching. Deleting a vertex of \(Z\) and a vertex of \(G\) frees a vertex of \(U\) for the latter's partner. Deleting two vertices of \(Z\) frees two vertices of \(U\) for the ends of an edge of a fixed perfect matching in \(G\). This also proves \(\alpha(D(F))=k+\alpha(D(G))\).
+
+Every cut contains \(U\). For fixed \(X\), deleting vertices of \(Z\) in addition to \(U\cup X\) increases the numerator and decreases the denominator in the definition of toughness. Since \(k\ge2\), \(U\cup X\) is itself a cut. It follows that
+
+\[
+\tau(F)=\min_{X\subseteq V(G)}\frac{k+|X|}{k+c(G-X)},\qquad
+\frac{k}{k+n/2}\le\tau(F)\le\frac{k}{k+c(G)}<1.
+\]
+
+Indeed, \(2c(G-X)\le n-|X|+o(G-X)\le n\). The lower bound is attained when \(G\) consists of disjoint edges. Also, \(F\) has diameter two and vertex connectivity \(k\), since deleting \(U\) separates \(Z\) from \(G\).
+
+Choose an integer \(C\ge1\) with \(2C/(2C+1)\ge t\) and put \(k=Cn\). The required instance is \((F,k+s)\), with \(N=n+2k\) and \(k\ge N/3\). For the stronger bound take \(k=Cn^r\), where \(r\) is a fixed integer greater than \(1/(1-a)\). Then \(1-\tau(F)\le n/N\le N^{-a}\), since \(N^{1-a}\ge n\). Both reductions are polynomial.
+
+\section{A Triangle-Free Planar Starting Graph}
+
+We first show that the problem remains NP-hard on two-connected triangle-free planar graphs with a perfect matching. Start with an instance \(H\) of \textsc{Independent Set} on two-connected planar graphs with a perfect matching, as in the reduction in Theorem 2.3 of~\cite{ref1}. Replace each edge \(uv\) by a path \(ua_{uv}b_{uv}v\), with distinct new internal vertices. The resulting graph \(J\) is triangle-free and planar. It is two-connected, since deleting a subdivision vertex only breaks a path corresponding to a nonbridge of \(H\). A perfect matching of \(H\) extends by using the two end edges of each corresponding path and the middle edge of every other path.
+
+Fix a set \(S\) of old vertices. Each path supplies one internal vertex to an independent set extending \(S\), except that it supplies none when both ends lie in \(S\). The choices are independent on different paths. Thus
+
+\[
+\alpha(J)=|E(H)|+\max_{S\subseteq V(H)}\bigl(|S|-|E(H[S])|\bigr)=|E(H)|+\alpha(H).
+\]
+
+For the second equality, delete one endpoint of each edge of \(H[S]\) and use a maximum independent set for the reverse inequality.
+
+Apply the construction in Figure 1 of~\cite{ref1} with parameter one to \(J\). Each vertex is replaced by the cycle \(va_1a_2a_3a_4xya_5v\) together with the path \(a_1a_6a_7a_3\). Between copies, join the vertices corresponding to \(v\) along the edges of \(J\), and those corresponding to \(a_4\) along a fixed perfect matching of \(J\). Each copy is triangle-free. A vertex outside a copy has at most one neighbor in it. A triangle meeting three copies would give a triangle in \(J\) or in its perfect matching. Hence the resulting graph \(G\) is triangle-free. Theorem 2.3 of~\cite{ref1} gives a two-connected planar graph with a perfect matching and \(b(G)=3|V(J)|+2\alpha(J)\), which proves the assertion.
+
+\section{Components After Deleting Old Vertices}
+
+Fix an embedding of \(G\) on the sphere. Each face boundary is a cycle because \(G\) is two-connected. Add a vertex in each face and join it to all vertices on its boundary. Let \(R\) be the resulting triangulation. For \(X\subseteq V(G)\), let \(f(G[X])\) denote the number of regions of the inherited embedding, with \(f(\varnothing)=1\).
+
+\begin{lemma}\label{faces}
+
+For every \(X\subseteq V(G)\) we have \(c(R-X)=f(G[X])\). In particular, \(c(R-X)\le |X|\) if \(X\ne\varnothing\).
+
+\end{lemma}
+
+\begin{proof}
+
+Every component of \(R-X\) lies in a single region of the complement of \(G[X]\). Each triangle of \(R\) contains a face center, and all its surviving vertices are adjacent to this center or equal to it. Join interior points of two triangles in the same region by a curve within the region, avoiding vertices and crossing edges transversally. Each crossed edge has a surviving endpoint, since otherwise it belongs to \(G[X]\). Thus the surviving vertices of consecutive triangles belong to the same component. Every region contains the interior of a triangle, so this proves the equality.
+
+For \(X\ne\varnothing\), every component of \(G[X]\) of order \(v\) has at most \(2v-2\) edges by the triangle-free planar bound for \(v\ge3\) and direct inspection for \(v\le2\). Euler's formula gives
+
+\[
+f(G[X])=|E(G[X])|-|X|+c(G[X])+1\le |X|-c(G[X])+1\le |X|.\qedhere
+\]
+
+\end{proof}
+
+\section{The Planar Construction}
+
+Fix an integer \(k\ge1\). In face \(i\) of length \(m_i\), put \(L_i=km_i\) and insert the cylinder \(B_i=C_{2m_iL_i}\square P_{L_i}\). Draw its rings concentrically and join corresponding vertices on consecutive rings. Write \(U_i,Z_i\) for its bipartition, with \(|U_i|=|Z_i|=q_i=m_iL_i^2\). In cyclic order partition the outer vertices of \(U_i\) into \(m_i\) consecutive groups of size \(L_i\). Join each old boundary vertex to all vertices of its corresponding group. The groups occur in the order of the boundary vertices, so these edges can be drawn without crossings. No triangle meets both old and new vertices, since the neighbors of any old vertex in a cylinder are independent and every outer vertex has at most one old neighbor.
+
+Every cylinder has a Hamiltonian cycle. Traverse successive columns alternately downwards and upwards, joining consecutive columns at the end of each traversal. The number of columns is even, so the last column can be joined to the first. In particular each cylinder has a perfect matching. Lemma~\ref{attach} applied to the unions of the two shores gives \(b(F)=b(G)+\sum_i q_i\).
+
+We claim that \(F\) is three-connected. First consider a cylinder with at most two vertices deleted. If some ring is intact, every ring with at most one deletion has connected remainder and an intact column joining it to that ring. If both deletions lie on one ring, each survivor there has a neighbor on an intact adjacent ring. If no ring is intact, there are two rings with one deletion each, and an intact column joins their remainders. This proves the claim for the cylinders, including the thinner case \(C_{2m_i}\square K_2\).
+
+If at most one old vertex is deleted, the old graph remains connected, and every cylinder retains a spoke since each has at least three disjoint spokes. Suppose instead that two old vertices \(u,v\) are deleted. Every component of \(G-\{u,v\}\) contains a neighbor of \(u\), since \(G-v\) is connected. List the neighbors of \(u\) in cyclic order, breaking the list at \(v\) if \(uv\in E(G)\). Consecutive surviving neighbors in the resulting list share a face, and hence are joined through its intact cylinder. This connects all components, and each cylinder still has a surviving boundary vertex. This proves the claim. In particular, one spoke per boundary vertex and the thinner cylinders already suffice for three-connectivity.
+
+\par\medskip\noindent\emph{The toughness bound.}
+
+Take a nonempty \(S\subseteq V(F)\), put \(X=S\cap V(G)\) and \(s_i=|S\cap V(B_i)|\). Let \(B\) be the set of centers in \(R\) for which \(s_i\ge L_i\). If \(i\notin B\), some ring is intact. Every surviving boundary vertex has \(L_i\) internally disjoint paths to this ring along its assigned columns, so it is joined to the component of the cylinder containing the ring. After contracting each such component, the surviving old vertices and these components contain \(R-X-B\).
+
+For \(s_i>0\), the Hamiltonian cycle shows that the surviving part of \(B_i\) has at most \(s_i\) components. If \(g\) counts the indices outside \(B\) with \(s_i>0\), we have already counted one component for each such index. Thus
+
+\[
+c(F-S)\le c(R-X-B)+\sum_i s_i-g.
+\]
+
+If \(X\ne\varnothing\), deleting center \(i\) increases the component count by at most \(m_i-1\). By Lemma~\ref{faces},
+
+\[
+c(F-S)\le |X|+\sum_{i\in B}(m_i-1)+\sum_i s_i-g
+\le |S|+\frac{1}{k}\sum_{i\in B}s_i\le (1+1/k)|S|.
+\]
+
+If \(X=\varnothing\), then \(R-B\) is connected because it contains \(G\) and each remaining center has a neighbor in \(G\). This gives \(c(F-S)\le1+|S|-g\). For \(g\ge1\) this is at most \(|S|\). Otherwise all deletions occur in cylinders indexed by \(B\), so \(|S|\ge k\) and the same bound \((1+1/k)|S|\) follows.
+
+Deleting \(U_i\) isolates all \(q_i\) vertices of \(Z_i\) while leaving \(G\) intact. Therefore
+
+\[
+\frac{k}{k+1}\le\tau(F)\le\frac{q_i}{q_i+1}<1.
+\]
+
+Given \((G,s)\), choose \(k\) with \(k/(k+1)\ge t\) and output \((F,s+\sum_i q_i)\). The order is \(N=n+2k^2\sum_i m_i^3=O(n+k^2n^3)\), where \(n=|V(G)|\), since \(\sum_i m_i=2|E(G)|\). A plane embedding can be found in polynomial time. Finally, for \(0<a<1/2\), take \(k=n^r\) with \(r>a(2r+3)\). For all sufficiently large \(n\) we have \(N^a\le k+1\), so \(\tau(F)\ge1-N^{-a}\). Increasing \(k\) by a fixed factor handles the finitely many smaller orders. This completes the proof.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} D. Bauer, H. J. Broersma, N. Kahl, A. Morgana, E. Schmeichel and T. Surowiec, \emph{Tutte sets in graphs II: The complexity of finding maximum Tutte sets}, Discrete Appl. Math. \textbf{155} (2007), 1336--1343. \url{https://ris.utwente.nl/ws/portalfiles/portal/6873528/BauerBroersma-etc.pdf}.
+\end{thebibliography}
+\end{document}

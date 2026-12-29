@@ -1,0 +1,158 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Nongreat Cores at Large Two-Sided Mean Degree}{Nongreat Cores at Large Two-Sided Mean Degree}
+\paperabstract{Let \(H=G(n,p)\) and suppose that \(n\min\{p,1-p\}/\log n\to\infty\). With high probability the identity is the only homomorphism of \(H-e\) to \(H\) for every \(e\in E(H)\). An estimate for the probability of failure proves a conjecture of Bonato and Prałat.}{random graph, endomorphism, rigidity}
+
+\section{Introduction}
+
+A graph \(H\) is a core if every endomorphism is an automorphism. It is a great core if, in addition, for each edge \(e\) there is a nonsurjective homomorphism from \(H-e\) to \(H\). Bonato and Prałat~\cite{ref1} conjectured that if \(G(n,p)\) has minimum degree at least two and maximum degree at most \(n-3\) with extreme probability, then it is a core but not a great core with extreme probability. Here an event holds with extreme probability if its failure probability is at most \(\exp(-\Omega((\log n)^2))\). We prove a stronger assertion about all single-edge deletions simultaneously.
+
+
+\begin{theorem}\label{t:almost}
+Let \(H=G(n,p)\), \(q=1-p\) and \(d=n\min\{p,q\}\). If \(d/\log n\to\infty\), then with probability tending to one the identity is the only map from \(V(H)\) to itself preserving all but at most one edge. If \(d\ge c(\log n)^2\) for some fixed \(c>0\), then this holds with extreme probability.
+\end{theorem}
+
+An edge is preserved if its ends have distinct adjacent images. In particular, under the conclusion of Theorem~\ref{t:almost} the only homomorphism from \(H-e\) to \(H\) is the identity for every edge \(e\). For results on ordinary endomorphisms see Bonato and Prałat~\cite{ref1,ref2,ref3}, Zhao and Zhao~\cite{ref4} and Wang~\cite{ref5}. We use the method of exposing the subgraph on the image and applying Turán's theorem as in~\cite[Lemma~3.3]{ref4}. To treat maps which need not be retractions, we first count the pairs moved by a transversal of the fibers.
+
+\begin{proof}[Proof of the conjecture assuming Theorem~\ref{t:almost}]
+If \(p\le1/2\), then a fixed vertex is isolated with probability \(q^{n-1}\ge\exp(-2np)\). Thus the minimum degree assumption with extreme probability implies \(np=\Omega((\log n)^2)\). The same estimate is immediate if \(p>1/2\). Applying this argument to the complement, whose minimum degree is at least two whenever \(\Delta(H)\le n-3\), gives \(nq=\Omega((\log n)^2)\). Theorem~\ref{t:almost} now implies that \(H\) is a core and that no deletion of a single edge admits a nonsurjective homomorphism to \(H\). Since the minimum degree assumption also ensures the presence of an edge, \(H\) is not a great core.
+\end{proof}
+
+\section{Counting pairs under a map}
+
+Fix a nonidentity map \(f\) on \([n]\). Let \(t\) be the number of moved points, \(S=f([n])\), \(r=|S|\), \(m=n-r\), and \(U\) the set of fixed points. Thus \(u=|U|=n-t\), \(U\subseteq S\) and \(m\le t\). Write \(E_f\) for the event that \(f\) preserves all but at most one edge. There are at most \(\binom nt n^t\le n^{2t}\) maps moving \(t\) points.
+
+Write \(X_A\) for the edge indicator of a pair \(A\). If \(A\) has distinct images forming a different pair \(B\), we require \(X_A\le X_B\), with at most one exception. Choose one representative of every fiber of \(f\), always choosing a fixed point when available. The resulting set of \(r\) representatives contains \(t-m\) moved points. Each moved representative belongs to at least \(r-2\) pairs whose images differ from themselves, since only a transposition can preserve a pair containing a moved point. Thus at least \((t-m)(r-2)/2\) pairs give such inequalities.
+
+The map on pairs of representatives is injective. Hence in the directed graph with arcs \(A\to B\) each in-degree and out-degree is at most one. Greedily taking arcs with disjoint ends retains at least a sixth of the arcs, since each choice removes at most four arcs including itself. For \(M\) inequalities involving disjoint sets of indicators, the failures are independent with probability \(pq\). We obtain
+\begin{equation}\label{imply}
+ \Pr(E_f)\le(M+1)(1-pq)^{M-1}\le(n^2+1)\exp(-pq(M-1)).
+\end{equation}
+
+If \(K\) distinct pairs have coincident images, at most one of them can be an edge on \(E_f\). Thus
+\begin{equation}\label{equal}
+ \Pr(E_f)\le(K+1)q^{K-1}.
+\end{equation}
+This bound also applies conditionally when the \(K\) pairs are unexposed and their images are known to be nonedges. For \(a\) vertices with \(b\) distinct images and fiber sizes \(s_1,\ldots,s_b\), the number of pairs with equal images is at least
+\begin{equation}\label{fibers}
+ \sum_{i=1}^b\binom{s_i}{2}\ge\frac{a^2}{2b}-\frac a2
+\end{equation}
+by the Cauchy--Schwarz inequality.
+
+\section{Proof of Theorem~\ref{t:almost}}
+
+Put \(L_0=\log n\). In both probability ranges it suffices to bound the probability for each map moving \(t\) points by \((n^2+1)\exp(-\Omega(td))\), or by a bound with the same summability. Indeed, the sum of these bounds multiplied by \(n^{2t}\) is \(\exp(-\Omega(d))\), since \(d/L_0\to\infty\).
+
+\subsection{The sparse range}
+
+Suppose \(p\le n^{-1/8}\). Let \(w=18\) for the first assertion of the theorem and \(w=\lceil20\sqrt{L_0}\rceil\) for the second. We may exclude the event that \(H\) has a clique of order \(w\) or maximum degree greater than \(n/6\). The first probability is at most \(n^wp^{\binom w2}\), which is at most \(n^{-9/8}\) for \(w=18\) and \(\exp(-\Omega(L_0^2))\) for the second choice. The second probability is exponentially small by the binomial tail bound and a union bound over the vertices.
+
+If \(t>4m\), then \(r>3n/4\) and \(t-m>3t/4\). The transversal gives \(M=\Omega(nt)\) independent inequalities, so~\eqref{imply} suffices. Suppose \(t\le4m\) and expose only \(H[S]\). We bound the probability of \(E_f\) together with the required degree and clique bounds, so it suffices to consider realizations of \(H[S]\) satisfying these bounds. Edges outside \(\binom S2\) remain independent.
+
+If \(m<n/4\), then \(f(S)\) has at least \(n-2m>n/2\) elements, as removing \(m\) vertices from the domain loses at most \(m\) images. For each \(x\notin S\), at least \(n/3\) elements of \(f(S)\) are nonadjacent to \(f(x)\), counting \(f(x)\) itself if present. Choose one preimage in \(S\) of each of them. This gives at least \(mn/3\) distinct unexposed pairs whose images cannot be edges. By~\eqref{equal} the conditional bound is \((n^2+1)\exp(-\Omega(pnm))\), as required since \(m\ge t/4\).
+
+If \(m\ge n/4\), join two vertices outside \(S\) when their images are adjacent. Any clique maps injectively to a clique of \(H[S]\), so by Turán's theorem there are at least \(m^2/(2w)-m/2=\Omega(n^2/w)\) nonedges. These give unexposed pairs to which~\eqref{equal} applies. Even after summing over all \(n^n\) maps, the bound is \(\exp(-\Omega(pn^2/w))\), since \(np/(wL_0)\to\infty\) for the corresponding choice of \(w\).
+
+\subsection{The remaining range}
+
+Suppose \(p\ge n^{-1/8}\), and put \(L=\max\{16,\lceil100L_0/(-\log q)\rceil\}\) and \(B=npq/L^2\). We have \(n/L\to\infty\), \(B/L_0\to\infty\), and \(B=\Omega(L_0^2)\) under the stronger hypothesis. Indeed, if \(q\le n^{-1/8}\), then \(L\le801\) and \(p\ge1/2\). Otherwise \(L\le102L_0/p\) for large \(n\), and \(B\ge np^3q/(102L_0)^2\ge n^{1/2}/(102L_0)^2\).
+
+If \(r\le n/L\), then~\eqref{fibers} gives \(K\ge n(L-1)/2\). As \(L(-\log q)\ge100L_0\), summing~\eqref{equal} over \(n^n\) maps gives \(\exp(-\Omega(nL_0))\). Hence assume \(r>n/L\). If \(t-m\ge t/(2L)\), the transversal gives \(M=\Omega(nt/L^2)\), and~\eqref{imply} gives \((n^2+1)\exp(-\Omega(tB))\). This is summable with the required bounds by the estimates on \(B\).
+
+It remains to consider \(t-m<t/(2L)\). We have \(u=r-(t-m)>n/(2L)\). Let \(b\) be the number of distinct images of moved points. For each such image choose one moved preimage \(x\). The \(b\) arcs \(x\to f(x)\) have in-degrees and out-degrees at most one, so we can choose at least \(b/6\) disjoint arcs. Retain at most \(\lfloor u/4\rfloor\) of them, keeping \(\Omega(\min\{b,u\})\) arcs. At least \(u/2\) fixed points \(w\) avoid their ends. All inequalities
+\[
+ X_{\{x,w\}}\le X_{\{f(x),w\}}
+\]
+obtained in this way involve disjoint sets of indicators, since the selected ends are distinct and disjoint from the chosen fixed points. If \(b\ge t/L\), their number is \(\Omega(nt/L^2)\), and we are done as before.
+
+Finally, if \(b<t/L\), then \(t>L\), and~\eqref{fibers} on the moved points gives \(K>t(L-1)/2\). Hence \(K-1\ge 2tL/5\) and~\eqref{equal} gives \((n^2+1)\exp(-40tL_0)\). At least one selected arc is available, so we also have \(M\ge u/2>n/(4L)\). By~\eqref{imply} we obtain the further bound \((n^2+1)\exp(-\Omega(B))\). Taking the geometric mean of the two bounds and summing over the at most \(n^{2t}\) maps for each \(t\) gives \(\exp(-\Omega(B))\). This proves both assertions.\qed
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} A. Bonato and P. Pra{\l}at, \emph{The good, the bad, and the great: Homomorphisms and cores of random graphs}, Discrete Math. \textbf{309} (2009), 5535--5539. \href{https://doi.org/10.1016/j.disc.2008.03.026}{doi:10.1016/j.disc.2008.03.026}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S0012365X0800201X}.
+\bibitem{ref3} \url{https://math.ryerson.ca/~abonato/papers/bp_final.pdf}.
+\bibitem{ref4} \href{https://arxiv.org/abs/2612.40602}{arXiv:2612.40602}.
+\bibitem{ref5} \href{https://arxiv.org/abs/2608.24520}{arXiv:2608.24520}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,235 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Complementary Bounds for Constrained Matching Numbers}{Complementary Bounds for Constrained Matching Numbers}
+\paperabstract{We determine the sharp bounds on the sum and product of the matching numbers of a graph and its complement for thirteen classes of matchings. For vertex-irredundant matchings we also characterize the pairs of sizes that can occur simultaneously.}{constrained matching, Nordhaus--Gaddum inequality}
+
+\section{Introduction}
+
+For a property \(P\) of matchings, write \(\beta_P(G)\) for the largest size of a matching in \(G\) with property \(P\). In Section 6 of their survey, Fenstermacher, Ganguly, Hedetniemi and Laskar~\cite{ref1} asked for sharp Nordhaus--Gaddum bounds on the sum and product of the matching numbers of a graph and its complement. We answer this question for the thirteen edge matching parameters defined in Sections 1, 3 and 4 of the survey. We also characterize the pairs of sizes of vertex-irredundant matchings that can occur simultaneously in a graph and its complement.
+
+Several of the parameters were studied by Goddard, S.~M. Hedetniemi, S.~T. Hedetniemi and Laskar in \emph{Generalized subgraph-restricted matchings in graphs}, Discrete Math. \textbf{293} (2005), 129--138. We follow the conventions of the survey. In particular, a single edge is allowed as a disconnected or isolate-free matching, and all thirteen numbers are zero in an edgeless graph.
+For \(n\ge5\), put \(m=\lfloor n/2\rfloor\) and \(q_e=\lfloor(n-1)/2\rfloor\). For each property \(P\), let \(S_P(n)\) and \(T_P(n)\) be the maximum of \(\beta_P(G)+\beta_P(\overline G)\) and \(\beta_P(G)\beta_P(\overline G)\), respectively, over all graphs \(G\) of order \(n\). We obtain the following bounds. The minimum product is always zero, as one of the two graphs can be edgeless.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.13}\begin{tabular}{@{}lccc@{}}
+\toprule
+Matching & Minimum sum & \(S_P(n)\) & \(T_P(n)\)\\
+\midrule
+Ordinary, connected or isolate-free & \(m\) & \(2m\) & \(m^2\)\\
+Induced & \(1\) & \(m+1\) & \(\lfloor (m+1)^2/4\rfloor\)\\
+Acyclic or bipartite & \(1\) & \(m+2\) & \(\lfloor (m+2)^2/4\rfloor\)\\
+Uniquely restricted or independent & \(1\) & \(2m\) & \(m^2\)\\
+Disconnected & \(1\) & \(2m-1\) & \(m(m-1)\)\\
+Closed- or open-neighborhood & \(1\) & \(2m\) & \(m^2\)\\
+Edge-irredundant & \(q_e\) & \(2q_e\) & \(q_e^2\)\\
+Vertex-irredundant & \(0\) & \(S_v(n)\) & \(T_v(n)\)\\
+\bottomrule
+\end{tabular}\end{center}
+
+The exact formulas for \(S_v(n)\) and \(T_v(n)\) follow from the characterization of feasible pairs in the last section.
+
+For \(n\le1\) all the parameters are zero. For \(n=2\) both sums are one except for the two irredundance parameters, for which both sums are zero. Every product is zero. For \(n=3\) the maximum sum and product are two and one, respectively, except for the two irredundance parameters, whose maximum sum and product are one and zero. The minimum sum is one except for vertex-irredundance, where it is zero. For \(n=4\) the table still applies, with the sole change that the minimum sum for open neighborhoods is two.
+
+\section{Complementary matchings}
+
+Color the edges of \(G\) red and those of \(\overline G\) blue. Let \(A\) and \(B\) be the endpoint sets of matchings of sizes \(a,b\) in red and blue, respectively. Thus \(|A|=2a\), \(|B|=2b\) and \(a,b\le m\). For ordinary matchings the minimum sum is \(m\), since the red and blue edges of any matching of size \(m\) in \(K_n\) form matchings of the two colors. The pair \(K_n,\overline{K_n}\) attains this bound.
+
+A single edge is an admissible matching for the induced, acyclic, uniquely restricted, disconnected, independent, bipartite and closed-neighborhood parameters. For each of these properties the complete graph has no admissible matching of size two. Thus the minimum sum is one for \(n\ge2\). For the open-neighborhood parameter the same argument applies for \(n\ge5\), since any two disjoint edges of \(K_n\) lie in the open neighborhood of a fifth vertex. For \(n=4\), no open neighborhood can contain the four endpoints of two disjoint edges. The complete graph gives a sum of two, and if both colors occur each contributes at least one.
+\section{Ordinary, connected and isolate-free matchings}
+
+By the theorem of Goddard et al. recalled in~\cite[Theorem 3.3]{ref1}, the ordinary, connected and isolate-free matching numbers of a connected graph coincide. Consequently the connected matching number \(\beta_c(G)\) is the largest ordinary matching number of a component of \(G\), and the isolate-free matching number is at least \(\beta_c(G)\).
+
+If both color graphs are connected, the lower bound on the ordinary sum applies. Otherwise assume that the red graph is disconnected. The blue graph is then connected. Let \(h\) be the largest order of a red component. If \(h\le n/2\), the blue graph contains a complete multipartite spanning graph with parts the red components. To find a matching of size \(m\), repeatedly pair vertices from two largest remaining parts. If there are \(N\) vertices and each part has size at most \(\lceil N/2\rceil\), every part of size \(\lceil N/2\rceil\) is reduced by one, so the same condition holds for \(N-2\). Thus at most one vertex remains unmatched.
+
+If \(h>n/2\), pair every vertex outside a largest red component with a distinct vertex in that component. All these edges are blue. Pair the remaining vertices inside the component arbitrarily, leaving at most one unmatched. The red edges obtained lie in a single red component, and the blue graph is connected. Thus \(\beta_c(G)+\beta_c(\overline G)\ge m\), which also proves the isolate-free bound. Both are sharp for \(K_n,\overline{K_n}\).
+
+For \(n\ge4\), both \(P_n\) and its complement are connected. Indeed, in the complement the two ends of the path are adjacent, and every other vertex is adjacent to at least one end. Each graph has a matching of size \(m\). In the complement use the pairs \(i,i+m\) for \(1\le i\le m\), numbering vertices along the path. This gives the maximum sum \(2m\) and product \(m^2\) for all three parameters. For \(n=3\), take \(P_3\) and its complement.
+\section{The intersection of the endpoint sets}
+
+If both selected matchings are induced, red and blue induced subgraphs on $A\cap B$ both have maximum degree $\le 1$. Their edges partition the complete graph on the intersection. On $t=|A\cap B|\ge 3$ this is impossible (three vertices require three total edges, while each color can have at most one). Thus $t\le 2$, and $n\ge 2a+2b-t$ gives $a+b\le m+1$. At $n\ge 4$ choose $a,\allowbreak b$ positive, as balanced as possible, with $a+b=m+1$. On $2m$ vertices choose sets $A,\allowbreak B$ of sizes $2a,\allowbreak 2b$ with $A\cap B=\{x,\allowbreak y\}$. Put a red perfect matching on A and no other red edges there; put a blue perfect matching on $B$ and no other blue edges there. To ensure consistency on xy, if $b\ge 2$ pair $x,\allowbreak y$ to one another in red and to distinct other vertices in blue; if $b=1$ reverse color roles $(a\ge 2)$. Complete unspecified edges arbitrarily. These induced matchings are genuine by construction. For odd $n$ add an unused vertex. The sum upper bound and the elementary product bound $\lfloor (m+1)^{2}/4\rfloor$ are both attained. For $n=3$ use any graph where both colors have an edge.
+
+For acyclic matchings both color graphs restricted to the intersection are forests. A complete graph on $t$ vertices cannot be the union of two edge-disjoint forests for $t\ge 5$ because $\binom{t}{2}>2(t-1)$; hence $t\le 4$, giving $a+b\le m+2$. The same $t\le 4$ bound holds for bipartite matchings: red induced intersection graph has a two-partition with each part independent, hence each part is a clique in the blue bipartite induced graph and contains at most two vertices. At $n\ge 4$ choose $a,\allowbreak b$ balanced with $a+b=m+2$ and each $\ge 2$. Choose $A,\allowbreak B$ with exactly four shared vertices, making red on this common set a $P_{4}$ and blue its complementary $P_{4}$. Both have a perfect matching, are forests and are bipartite. Make each remaining $A\setminus B$ vertex belong to a disjoint isolated red pair on that side, and each remaining $B\setminus A$ vertex belong to a disjoint isolated blue pair on that side, with no extra edges of the corresponding color within its prescribed endpoint set. Arbitrarily fill unspecified cross-pairs. Then both induced endpoint graphs are vertex-disjoint unions of $P_{4}$ and single edges, hence acyclic and bipartite and perfectly matchable. Again odd $n$ may include an unused vertex. This attains both maxima for both matching types, including $n=4$.
+
+\subsection{Uniquely Restricted Matchings}
+
+A matching is uniquely restricted if it is the unique perfect matching of the subgraph induced by its endpoints. For every even \(n\ge4\), there is a graph of order \(n\) in which both colors have unique perfect matchings. For \(n=4\) take \(P_4\), which is self-complementary. For \(n=6\), take the vertex set \(\{0,\ldots,5\}\) and red edge set
+\[
+ \{01,02,03,05,12,14,23\}.
+\]
+In red, the leaves \(4,5\) force \(14,05\), after which \(23\) is forced. In blue, \(0\) has only the neighbor \(4\). Removing these two vertices forces \(25\), followed by \(13\).
+
+To extend an example by four vertices, add a red path \(a b c d\). Join \(b,c\) to all old vertices in red and \(a,d\) to all old vertices in blue. In red the leaves \(a,d\) force \(ab,cd\), and in blue the leaves \(b,c\) force \(bd,ca\). The remaining matching in each color is the unique one on the old vertices. This proves the assertion by induction. For odd \(n\ge5\), add an unused vertex to the example of order \(n-1\). Neither induced endpoint graph changes. Thus the maximum sum and product are \(2m\) and \(m^2\), respectively.
+\subsection{Independent Matchings}
+
+An independent matching is a matching with an orientation choosing one endpoint of every edge so that all chosen endpoints form an independent set. Take two sets $X,\allowbreak Y$ of size $m\ge 2$. Let $X$ be independent in red, $Y$ complete in red, and include exactly the edges of a perfect matching between $X,\allowbreak Y$ in red. Red has an independent perfect matching using X. Blue has $Y$ independent and a complete bipartite graph minus the matching between $X,\allowbreak Y$; for $m\ge 2$ the latter has a perfect matching (cyclically shift the matching partners). Thus both maxima are $m$, also for odd $n$ by adjoining an unused vertex.
+
+\subsection{Closed and open neighborhoods}
+
+Two disjoint matching edges are neighborhood-conflicting if some vertex's closed, respectively open, neighborhood contains both edges and all their endpoints. In particular, if each matching edge is in no triangle, then no closed neighborhood contains two matching edges: a vertex in the matching can have its own edge within its closed neighborhood but cannot contain another full edge, and a vertex not completing any triangle cannot contain both endpoints of any such edge. The open condition is weaker.
+
+Let $X,\allowbreak Y$ be cliques of size $m\ge 2$ in red, adding exactly a perfect matching $M$ between these cliques. Each edge of $M$ is in no triangle; red therefore has a closed-neighborhood independent perfect matching. Blue is $K_{m,\allowbreak m}$ minus a perfect matching, which is triangle-free and has a perfect matching, also CN-independent. If $n$ is odd adjoin a vertex red-adjacent to every vertex of $X$ and none of $Y$; this creates no triangle containing a chosen red matching edge. The new vertex belongs to the $X$ shore in the blue bipartition, so blue remains triangle-free. Thus the same $m$ witnesses work for both closed and open versions for all $n\ge 4$.
+
+\section{Disconnected Matching Extrema}
+
+A single edge is regarded as disconnected per the source; for matching size at least two, its induced endpoint graph must have at least two connected components. Every such component has a perfect matching and therefore at least two vertices.
+
+For even $n=2m\ge 4$, both matching numbers cannot equal $m$: this would require both $G$ and its complement disconnected, impossible. For odd $n=2m+1\ge 5$, if $a=b=m$, the two endpoint sets $A,\allowbreak B$ each omit one vertex. If $A=B$ this is again impossible. Otherwise $C=A\cap B$ omits one vertex of each endpoint set. If $G[C]$ is connected, then disconnected $G[A]$ must have the single outside vertex isolated, contradicting the existence of a perfect matching on A. If $G[C]$ is disconnected, its complement on $C$ is connected, so the analogous single outside vertex in the blue endpoint graph on $B$ would be isolated. Again impossible. Therefore $a+b\le 2m-1$ and $ab\le m(m-1)$.
+
+For even $n\ge 6$ take $G$ as the disjoint union of a $K_{2}$ and a graph $H$ of order $n-2$ constructed as follows: $H$ is complete bipartite $K_{2,\allowbreak n-4}$, with a matching of size $(n-6)/2$ added within the larger part. It has a perfect matching by pairing the two shore-of-size-two vertices to the two vertices of the larger shore not used by that added matching. Its complement consists of a $K_{2}$ and a complete graph of even order $n-4$ with a matching of edges removed. That latter graph has a perfect matching too: if its order is two nothing was removed; if at least four, extend removed matching to a partition into pairs and use a cyclic shift of partners between two halves, avoiding all removed edges. Thus the full $G$ has a disconnected perfect matching, and its complement has a disconnected matching of size $m-1$ within the $H$ vertex set. At $n=4$ use $G=2K_{2}$ and the single-edge convention in its complement. For odd $n$ append an unused vertex to the even example. The bounds are sharp; small $n\le 3$ covered separately.
+
+\section{Edge-Irredundant Matching}
+
+A matching is edge-irredundant if each selected edge has an incident edge not incident to any other selected edge. Equivalently, every selected edge has at least one endpoint with a neighbor outside the saturated vertex set. To see equivalence the second edge cannot have both ends in the saturated set unless those ends belong to the same selected edge, impossible for a distinct simple edge. The converse is immediate by using the outside neighbor as witness. The same outside vertex may serve several matching edges.
+
+Every nonempty edge-irredundant matching leaves a vertex unsaturated, so its size is at most \(q_e=\lfloor(n-1)/2\rfloor\). For \(n\ge5\), take the two red cliques \(X,Y\) of order \(q_e\) joined by a red perfect matching as in the neighborhood construction. Add a vertex \(v\) joined in red to \(X\) and in blue to \(Y\). Each color has a perfect matching between \(X\) and \(Y\), with \(v\) witnessing every edge of that matching. For even \(n\), add one further unused vertex. At \(n=4\) use the self-complementary path \(P_4\), where an end edge has the middle edge as a witness. For \(n=3\) at most one color has two incident edges, and \(P_3\) attains the maximum sum of one.
+
+For the lower bound on the sum, fix a vertex \(v\). Form a graph \(H_v\) on the other \(N=n-1\) vertices by including \(xy\) when its color agrees with that of \(vx\) or \(vy\). Take a maximum matching \(M\) of \(H_v\). Its red and blue submatchings are edge-irredundant, both witnessed by \(v\). Let \(U\) be the set of unmatched vertices and let \(k=q_e-|M|\). We may assume \(k\ge1\).
+
+Every red neighbor of \(v\) forms an edge of \(H_v\) with every blue neighbor of \(v\). Since \(U\) is independent in \(H_v\), all vertices of \(U\) have the same color to \(v\), say red. Then \(U\) is a blue clique. If \(|U|=2k+1\), add \(k\) blue edges in \(U\), leaving one vertex there to witness all the new edges.
+
+Suppose \(|U|=2k\). If \(M\) contains no red edge, add a red edge \(vu\) with \(u\in U\), witnessed by any \(u_0\in U\setminus\{u\}\). Otherwise take a red edge \(xy\in M\). Some edge \(uw\) between \(U\) and \(\{x,y\}\) is blue, since otherwise two disjoint red edges between these sets could replace \(xy\) in \(H_v\), contradicting maximality of \(|M|\). Add \(uw\) to the blue matching. This is possible since \(w\) belongs to the red matching and is unused in blue. Take any \(u_0\in U\setminus\{u\}\) as a witness for \(uw\).
+
+In both cases pair the vertices of \(U\setminus\{u,u_0\}\) in blue. The \(k-1\) additional edges are witnessed by \(u_0\), and the old blue edges retain \(v\) as a witness. The red and blue matchings may share vertices, since their sizes are evaluated in different graphs. Thus their sizes sum to \(|M|+k=q_e\). Equality in the lower bound holds for \(K_n,\overline{K_n}\).
+\section{Vertex-irredundant matchings}
+
+A matching is vertex-irredundant if for each edge we can choose one endpoint and a vertex outside the full endpoint set adjacent to the chosen endpoint and to no other endpoint of the matching. These private neighbors are distinct, so a matching of size \(a\) requires at least \(3a\) vertices. Neither a complete nor an edgeless graph has such a nonempty matching. Hence the minimum sum is zero.
+
+\begin{theorem}
+Let \(a\ge b\ge0\) be integers. Some graph on \(n\) vertices and its complement have vertex-irredundant matchings of sizes \(a\) and \(b\), respectively, if and only if
+\[
+ n\ge
+ \begin{cases}
+ 3a,&b=0,\\
+ 4,&a=b=1,\\
+ \max\{3a,4a-2\},&a=b\ge2,\\
+ \max\{3a,a+3b\},&a>b\ge1.
+ \end{cases}
+\]
+\end{theorem}
+
+The sizes in the theorem need not be maximum. The necessity applies in particular to maximum matchings of the specified type, while the constructions give lower bounds on their sizes.
+
+\emph{Proof of necessity.} Write \(A,B\) for the endpoint sets and \(U,V\) for the chosen private neighbors in red and blue, respectively. Thus \(|A|=2a\), \(|U|=a\), \(|B|=2b\), \(|V|=b\) and \(A\cap U=B\cap V=\varnothing\). Write
+\[
+ t=|A\cap B|,\quad x=|U\cap B|,\quad y=|V\cap A|,\quad w=|U\cap V|.
+\]
+Counting the vertices in the union of the four sets gives
+\[
+ n\ge3(a+b)-t-x-y-w.\tag{1}
+\]
+Across $X=U\cap B$ and $Y=V\cap A$, red edges form a matching (each witness in $X$ has at most one red neighbor in A, and no two chosen red witnesses can have the same targeted A vertex because their edges differ). Blue edges also form a matching (symmetric). Thus if $x,\allowbreak y>0$ then $x,\allowbreak y\le 2$ (each vertex has at most one incident edge of each color within this complete cross graph).
+
+Across $W=U\cap V$ and $A\cap B$ the same argument applies: red and blue edges each form a matching. Hence if $t\ge 3$ then $w=0$, and if $t\ge 1$ then $w\le 2$. Also $x\le 2b-t,\allowbreak y\le 2a-t$.
+
+If $t\ge 3$ then $w=0$. When $x=0$ or $y=0,\allowbreak t+x+y\le 2a$ (as $a\ge b$); by (1), we obtain $n\ge a+3b$. When $x,\allowbreak y>0,\allowbreak t+x+y\le 2b+y\le 2b+2$, so $n\ge 3a+b-2$. For $a>b$, this is at least $a+3b$; for $a=b$ it is $4a-2$. All have $n\ge 3a$.
+
+If $t\le 2$, just the saturated sets give $n\ge 2(a+b)-2$. This provides $4a-2$ when $a=b$, and $a+3b$ when $a-b\ge 2$. If $a=b+1$ and $n<a+3b$ then the only possible value is $n=2(a+b)-2=4b$ (integrality). It forces $t=2$ and $A\cup B$ the whole vertex set, hence $x=a,\allowbreak y=b$, both positive and at most two. Thus $a=2,\allowbreak b=1$, but $n=4$ contradicts $n\ge 3a=6$. So $n\ge a+3b$ here too. Finally $a=b=1$ at $n=3$ is impossible: a matching edge and external private neighbor in red force $G$ to induce exactly a $P_{3}$, whose complement has only one edge and no such witness. This proves all necessary inequalities.
+
+\textbf{Sufficiency, unequal $a>b\ge 1$.} Use \(A\) of size $2a$ and choose $B\subset A$ of size $2b$. Put all \(a\) red witnesses $U$ outside A. Choose as many as possible of the $b$ blue witnesses $V$ in $A\setminus B$, and if this is not enough place the remaining $b-|A\setminus B|$ witnesses outside A disjoint from U. The union order required is
+
+\[ 3a+\max\{0,b-2(a-b)\}=\max\{3a,a+3b\}. \]
+
+Assign a red perfect matching on A and a blue perfect matching on B. If $b\ge 2$ these can be chosen disjoint on $B$ (take a red perfect matching within $B$ and another disjoint blue one, plus an independent red matching on $A\setminus B$). Each distinct blue witness gets exactly one prescribed blue neighbor in $B$, with these targets one endpoint per distinct blue matching edge; all its other edges to $B$ are red. These prescriptions do not conflict with red matching edges because in this construction red pairs stay wholly in $B$ or wholly outside it. If $b=1$ (hence $a\ge 2$), pair the two $B$ vertices in red to distinct vertices outside $B$ (available), pair the remaining A vertices in red, and give each of the two $B$ vertices' pair a distinct red witness. Choose the one blue witness $v\in A\setminus B$ and its unique blue target in $B$ different from $v$'s red matching partner, if that partner lies in $B$; this avoids conflict. Finally assign every red witness in $U$ exactly one red neighbor in A, one endpoint per distinct red matching edge, and make all other $U$–A edges blue. $V$ is disjoint from $U$ and $B\subset A$, so the red-witness constraints and blue-witness constraints do not overlap. All unspecified edges may be colored arbitrarily. The required matchings exist.
+
+\textbf{Sufficiency, equal $a=b=q\ge 2$.} Take $C$ of size $2q-2$ and disjoint $X,\allowbreak Y$ of size two each. Let $A=C\cup Y$ and $B=C\cup X$. Use the two $X$ vertices as red witnesses and the two $Y$ vertices as blue witnesses. Across $X,\allowbreak Y$ make the red edges one perfect matching (diagonal) and blue edges the other (off-diagonal). All $X$–$C$ edges are blue, all $Y$–$C$ edges red. Match each $Y$ vertex in red to a distinct $C$ vertex, and each $X$ vertex in blue to a distinct $C$ vertex, then complete the two matchings on the remaining $C$ vertices without sharing an edge. When $q=2$ there are no remaining $C$ vertices; when $q=3$ (four $C$ vertices), pair $Y$ to one $C$-pair and $X$ to the other so the remaining $C$ pairs are distinct; when $q\ge 4$ use the same two $C$ vertices for the two $Y/X$ attachments and use disjoint perfect matchings on the remaining even set of size at least four. The diagonal/off-diagonal witness edges correspond to distinct chosen matching edges as required. Add $q-2$ further red witnesses and $q-2$ further blue witnesses outside $A\cup B$, all distinct, assigning one witness to each remaining matching edge of its color. Give each such witness precisely one neighbor of that color in the corresponding endpoint set, chosen from its assigned edge. These outside witness constraints do not conflict because neither witness set lies in the other saturated set and the two added sets are disjoint. The total order is $(2q-2)+4+2(q-2)=4q-2$, at least $3q$ for $q\ge 2$. The construction works. For $a=b=1$ use $P_{4}$ (its complement also $P_{4}$) on four vertices. For $b=0$ use a disjoint union of \(a\) copies of $P_{3}$ and choose one edge of each. Unused extra vertices can always be appended, since witnesses' adjacencies to the specified saturated sets do not change and no witness is required of those unused extras. This proves feasibility.
+
+\subsection{The maximum sum and product}
+
+Put \(h=\lfloor n/3\rfloor\), \(b_0=\max\{0,\min\{h-1,\lfloor(n-h)/3\rfloor\}\}\) and \(b_1=b_0+1\). Set \(q=0\) for \(n<4\) and \(q=\lfloor(n+2)/4\rfloor\) otherwise. Define
+\[
+ R=\begin{cases}
+ b_1(n-3b_1),& b_1+1\le n-3b_1<h,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Then
+\[
+ S_v(n)=\max\{h+b_0,2q\},\qquad
+ T_v(n)=\max\{hb_0,q^2,R\}.
+\]
+
+Indeed \(q\) is the largest feasible common size. For unequal sizes with \(1\le a\le h\), the largest feasible \(b\) is \(\min\{a-1,\lfloor(n-a)/3\rfloor\}\). Increasing \(a\) by one decreases this maximum by at most one, so the largest sum in this case is \(h+b_0\). If \(b\le b_0\), the largest product is \(hb_0\), attained at \((h,b_0)\). If any larger \(b\) is feasible, then \(b_0=\lfloor(n-h)/3\rfloor\), and \(b>(n-h)/3\ge2n/9\). The largest possible \(a\) is \(n-3b<h\), provided it exceeds \(b\). The forward difference of \(b(n-3b)\) is \(n-6b-3<0\) in this range. Thus it suffices to test \(b=b_1\), giving exactly the term \(R\). The theorem supplies all the required constructions.
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/1805.03334}{arXiv:1805.03334}.
+\end{thebibliography}
+\end{document}

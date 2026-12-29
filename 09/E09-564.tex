@@ -1,0 +1,106 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Distance Cliques that Tile the Integers}{Distance Cliques that Tile the Integers}
+\paperabstract{When the chromatic and clique numbers of an integer distance graph agree, every maximum clique tiles the integers by translations.}{distance graph, integer tiling}
+
+\section{Introduction}
+
+Let \(D\) be a finite set of positive integers and let \(G\) be the graph on \(\mathbb Z\) in which \(i,j\) are adjacent if \(|i-j|\in D\). Put \(k=\omega(G)\) and \(M=\max(D\cup\{0\})\). Let \(\theta_n\) denote the least number of cliques covering \(n\) consecutive integers. Liu and Zhu~\cite{ref1} conjectured that \(\chi(G)=k\) implies \(S(D)=k\), where \(S(D)=\limsup_{n\to\infty}n/\theta_n\). We prove the stronger assertion that every maximum clique tiles the integers by translations.
+
+\section{A Translation Argument}
+
+Fix any maximum clique \(C\). It suffices to find an independent set \(A\) meeting each \(x+C\) in exactly one point. Indeed, each integer \(x\) then has a unique representation \(a-c\) with \(a\in A\) and \(c\in C\). Thus the sets \(a-C\) partition the integers, and reflecting this partition gives a tiling by translates of \(C\). Every tile has diameter at most \(M\), so each tile meeting a finite interval only partially contains a distinct point in one of the two boundary strips of width \(M\). Intersecting the tiling with the interval gives \(n/k\le\theta_n\le n/k+2M\), and hence \(n/\theta_n\to k\).
+
+When \(\chi(G)=k\), take any color class \(A\) of a \(k\)-coloring. Each \(x+C\) has \(k\) pairwise adjacent vertices, so every color occurs there exactly once. This proves the conjecture.
+
+\section{A Fractional Extension}
+
+Suppose only that the supremum of the fractional chromatic numbers of the finite induced subgraphs is \(k\). If \(D=\varnothing\), the assertion is immediate. Otherwise each interval of length \(n\) has an independent set of size at least \(n/k\), by averaging over a fractional coloring. Conversely, an independent set meets each translate of \(C\) at most once. Summing over translates contained in the interval counts each member outside the two boundary strips \(k\) times. Thus the maximum independent set size is \(n/k+O(M)\).
+
+Encode an independent set by a binary word, forbidding pairs of ones at distances in \(D\). Take the directed graph whose states are admissible words of length \(M\). Shift one place and append a bit whenever the entire block of length \(M+1\) is admissible, assigning the new bit as the weight of the transition. A long walk can be decomposed into cycles and a path of length less than \(2^M\). Thus its limiting upper average cannot exceed the largest cycle mean, and repeating a maximizing simple cycle attains that mean. By the preceding bounds the mean is \(1/k\). We obtain a periodic independent set \(A\) of density \(1/k\) and period at most \(2^M\). Averaging \(|A\cap(x+C)|\) over one period gives \(k/k=1\). Since each term is at most one, every term equals one. The same translation argument gives the required tiling.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.calstatela.edu/sites/default/files/asymptoticcliqueratioejc.pdf}.
+\end{thebibliography}
+\end{document}

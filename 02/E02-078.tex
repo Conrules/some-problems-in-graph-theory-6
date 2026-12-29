@@ -1,0 +1,442 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Path Correlations in Random Orientations with a Fixed Edge Count}{Path Correlations in Random Orientations with a Fixed Edge Count}
+\paperabstract{We disprove the conjecture of Alm, Janson and Linusson that the covariance of two directed path events changes sign only once as the number of edges varies. We also obtain asymptotics for the conditional covariances and determine the rate of convergence in the fixed-edge model.}{random orientation, correlation, reachability}
+
+\section{Introduction}
+
+Let \(a,s,b\) be three distinct vertices of \(G(n,p)\) or \(G(n,m)\). Independently orient each present edge in one of its two directions with probability \(1/2\) each. Let \(A\) denote the event of a directed path from \(a\) to \(s\), and \(B\) that of a directed path from \(s\) to \(b\). In particular, \(\operatorname{Cov}(1_A,1_B)=\operatorname{Cov}(1_{A^c},1_{B^c})\). We compare the covariance over both sources of randomness with the average conditional covariance \(\mathbb E_G\operatorname{Cov}(1_A,1_B\mid G)\). For the fixed-edge model put \(N=\binom n2\) and \(p=m/N\).
+
+Alm, Janson and Linusson~\cite{ref1,ref5} asked about the rate of convergence in the fixed-edge model in Problem 4.7~\cite{ref2}, the number of sign changes in Conjecture 7.2~\cite{ref3}, and the asymptotics of the conditional covariances in Problem 9.1~\cite{ref4}. We prove the following results.
+
+1. \textbf{Conjecture 7.2 is false for every sufficiently large $n$.} In the sparse fixed-size model $m/n\to \lambda ,\allowbreak 0<\lambda <1$,
+
+\[
+n^3\operatorname{Cov}_{\rm fixed}(A,B)\to\frac{\lambda^3[1-(2-\lambda)(1-\lambda)^3]}{(1-\lambda)^5}-\frac{\lambda}{(1-\lambda)^4}.
+\]
+
+This has a unique zero in (0,1), at $\lambda_*=0.630266000860\ldots$; it is negative below and positive above. In contrast the authors' existing dense Theorem 2.2 gives negative sign at $p=\frac{1}{2}$ and positive at $p=\frac{9}{10}$. Hence there are at least three sign alternations as $m$ increases, not one. The existing 2014 binomial sparse coefficient is credited and used as an input.
+
+2. \textbf{Problem 9.1 (quenched asymptotics).} For fixed positive density $0<p<1$, in the binomial model,
+
+\[
+\mathbb E_G\operatorname{Cov}_{\rm orient}(A,B\mid G)\sim-(1-3p/4)^{n-1}.
+\]
+
+In the fixed-size model with $p=p_{n}=m/N\to p_{\infty} \in (0,\allowbreak 1)$, the corresponding result is
+
+\[
+\mathbb E_G\operatorname{Cov}_{\rm orient}(A,B\mid G)\sim-(1-3p_n/4)^{n-1}\exp\left(-\frac{9p_n(1-p_n)}{(4-3p_n)^2}\right).
+\]
+
+Both are negative, including densities where the annealed covariance is positive. More generally, we derive an exponentially accurate finite-density cut formula uniformly for $p\ge \delta >0$, and find the high-density window $n(1-p)\to c\ge 0$ in both models:
+
+\[
+\frac{\mathbb E_G\operatorname{Cov}_{\rm orient}(A,B\mid G)}{(1-p/2)^{2n-3}}\to\frac{3-e^c}{2}.
+\]
+
+The threshold is \(c=\log3\); if \(c=\log3\) the leading coefficient vanishes and we do not assert a next-order sign. At $p=1$ the model is a tournament and the already established positive asymptotic is recovered. Finally, if the limiting directed mean degree is $\lambda \in (0,\allowbreak 1) (p\sim 2\lambda /n$ or $m\sim \lambda n$), we derive the sharp sparse quenched asymptotic in both models:
+
+\[
+n^2\mathbb E_G\operatorname{Cov}_{\rm orient}(A,B\mid G)\to-\frac{\lambda}{2-\lambda}\left((1-\lambda)^{-2}-1\right).
+\]
+
+The fixed-density context of the original Problem 9.1 is fully answered. The additional sparse branch does not cover the directed-critical window $\lambda \approx 1$ or supercritical linear-edge regime.
+
+3. \textbf{Problem 4.7 (sharp dense convergence rate).} The normalized covariance in Theorem 2.3 of the original paper converges at rate $O_{\delta }(1/n)$ uniformly for $m/N\ge \delta >0$. We give the explicit first-order coefficient for each density bounded away from 0 and 1. For the relative covariance
+
+\[
+r_n=\frac{\Pr(A^c\cap B^c)-\Pr(A^c)\Pr(B^c)}{\Pr(A^c\cap B^c)},
+\]
+
+the convergence error is strictly positive and asymptotic to an explicit positive coefficient times $1/n$ for each fixed $p\in (0,\allowbreak 1)$. Thus the rate is genuinely sharp, not just an upper estimate.
+
+\subsection{I.1 Existing Binomial Coefficient}
+
+Alm–Janson–Linusson, \emph{First critical probability for a problem on random orientations in $G(n,\allowbreak p)$}, Electron. J. Probab. 19 (2014), no. 69, DOI 10.1214/EJP.v19-2725,~\cite{ref6}. Their Theorem 1.1 proves for $p=2\lambda /n,\allowbreak 0<\lambda <1$, the binomial coefficient
+
+\[ C_{3}(\lambda )=\lambda ^{3}[1-(2-\lambda )(1-\lambda )^{3}]/(1-\lambda )^{5} \]
+
+with $O(n^{-4})$ covariance error, uniform on compact subsets of [0,1). We use this existing theorem; the new calculation is the pointwise fixed-$m$ comparison, not another binomial first-threshold result.
+
+\subsection{I.2 Diagram Bound}
+
+Here and throughout $I,\allowbreak m/n\to \lambda \in (0,\allowbreak 1)$; compare with the binomial model of exactly the same edge density $p=m/$N. Set $q=\frac{p}{2}$. Then nq$\to \lambda$. Fix $\lambda <\lambda '<1$ and let $L=\lceil B_{0} \log  n\rceil$ for sufficiently large constant $B_{0}$. For all feasible compatible oriented edge sets of size $r$, their probabilities are $q^{r}$ in the binomial model and $q_{r}=2^{-r}(m)_{r}/(N)_{r}$ in the fixed model, where $(x)_{r}$ is the falling factorial. Both are bounded by $(\lambda '/n)^{r}$ for large $n$. For $r\le 5L$,
+
+\[
+\frac{q_r}{q^r}=1-\frac{r(r-1)}{2m}+O(L^4/n^2).
+\]
+
+This is the Taylor expansion of $\sum _{j<r}[\log (1-j/m)-\log (1-j/N)]$. In particular the two probabilities differ by relative $O(L^{2}/n)$.
+
+A useful elementary witness bound: consider union diagrams of at most five marked simple directed paths of lengths at most $L$, with $r$ distinct fixed endpoint anchors. The orientations may be all in the same copy, or in several independent copies given the underlying graph. If the union is connected and has excess $\mu =e-v\ge 0$, then the number of abstract patterns for given $\mu$ is $\le$ (CL$)^{C(\mu +1)}$ for an absolute constant $C (r\le 4$ suffices in all applications). Indeed degree-one vertices must be anchors. The degree sum gives at most $2\mu +r$ vertices of degree $\ge 3$. Suppress all degree-two nonanchors to multiedges; the resulting skeleton has at most $2\mu +2r$ vertices and $3\mu +2r$ edges, each with length $\le 5$L. The abstract diagram is encoded by labeling skeleton vertices, choosing anchors, listing endpoints/lengths of skeleton edges and the $\le 5$ marked paths' ordered directed skeleton-edge sequences. Each marked path traverses each of its skeleton edges at most once and traverses every used degree-two chain completely. These choices give the stated polynomial-in-$L$-to-power-$O(\mu +1)$ bound; overcounting is harmless. Every actual pattern has at most $n^{v-r}$ labelings. With no orientation conflict within a copy, all $e$ unordered edges must be present, and every edge has at least one specified direction in some copy. Its probability is therefore at most $(\lambda '/n)^{e}\le n^{-e}$, including when two orientation copies are used. Conflicting demands within one copy give probability zero. Summing the resulting geometric series:
+
+\[
+\sum_{\mu\ge j}\mathbb E[\text{number of occurrences}]=O(n^{-r-j}\operatorname{polylog}(n)),\qquad j\in\{0,1\}.
+\]
+
+The same statement for products of marginal expectations follows by separately applying it to the connected pieces and multiplying.
+
+\subsection{I.3 Replacing Reachability by a Polynomial of Path Counts}
+
+Let $X$ count directed simple paths $a\to s$ of lengths $\le L$, and $Y$ count $s\to b$ paths of lengths $\le L$. Let $I=1_{X>0},\allowbreak J=1_{Y>0}$. A path of length $k$ between fixed endpoints has at most $n^{k-1}$ labelings and probability at most $(\lambda '/n)^{k}$, so existence of any path of length$>L$ has probability $\le n^{-1}\sum _{k>L}(\lambda ')^{k}=O(n^{-10})$ for $B_{0}$ sufficiently large. Hence replacing actual events by $I,\allowbreak J$ changes their covariance by $O(n^{-10})$ in either model, and in the expected quenched model (use the same estimate in each orientation copy).
+
+For a nonnegative integer $x$ put $B_{x}=\binom{x}{2}$. Then
+
+\[
+0\le\mathbf1_{\{x>0\}}-(x-B_x)\le\binom x3.
+\]
+
+Three distinct simple paths with the same ordered endpoints create a union graph with at least two independent cycles: a tree has only one such undirected simple path, and a unicyclic graph has at most two, even before imposing orientation. All diagrams with three distinct same-endpoint paths and any other path pair sharing the terminal $s$ thus have connected union with $\mu \ge 1$.
+
+Apply the witness bound at $r=3$ to the mixed expectation errors from approximating IJ by $(X-B_{X})(Y-B_{Y})$. The algebraic error is bounded in absolute value by $\binom{X}{3}Y + \binom{Y}{3}(X+B_{X})$. These involve four or five marked paths, and each union has $\mu \ge 1$, so their expectations are $O($polylog$(n)/n^{4}$). Similarly the marginal approximation errors involve three paths with $r=2,\allowbreak \mu \ge 1$, and have expectations $O($polylog$(n)/n^{3}$); multiplying by the $O(1/n)$ other marginal expectation is negligible. ($B_{X}$ itself has expectation $O($polylog$(n)/n^{2}$) by the same bound with $\mu \ge 0$ and two paths.) Therefore
+
+\[
+\operatorname{Cov}(I,J)=\operatorname{Cov}(X,Y)-\operatorname{Cov}(B_X,Y)-\operatorname{Cov}(X,B_Y)+\operatorname{Cov}(B_X,B_Y)+o(n^{-3})
+\]
+
+in both random graph models.
+
+Each nonlinear correction covariance has joint expectation a sum of connected cyclic diagrams on the three fixed anchors, since at least one pair of paths is distinct with identical endpoints and the other paths share terminal $s$. Such a sum is $O($polylog$(n)/n^{3}$). The compatible diagram probabilities in the two models differ by relative $O(L^{2}/n)$, while incompatibility is the same in both. Hence their joint expectations differ by $o(n^{-3})$. Each product of marginal expectations has the same property by the preceding marginal bounds and the relative probability comparison. This shows that \textbf{all nonlinear corrections cancel to leading order in the difference between the fixed and binomial covariances}. We need not separately assume their signs or extend the 2014 binomial error estimate to a different random model.
+
+\subsection{I.4 Difference of the Two Path-Count Covariances}
+
+For paths of lengths $k,\allowbreak l$ with no common unordered edge, the fixed-size covariance of their indicators is $q_{k+l}-q_{k} q_{l}$, while the binomial covariance is zero. Uniformly $k,\allowbreak l\le L$,
+
+\[
+q_{k+l}-q_kq_l=q^{k+l}\left(-\frac{kl}m+O(L^4/n^2)\right).
+\]
+
+Their number is $n^{k+l-2}(1+O(L^{2}/n))$, bounded below by paths vertex-disjoint outside the common endpoint $s$ and above by all pairs of paths. Thus their total difference times $n^{3}$ tends to
+
+\[
+-\frac1\lambda\left(\sum_{k\ge1}k\lambda^k\right)^2=-\frac{\lambda}{(1-\lambda)^4}.
+\]
+
+Dominated convergence is justified by $nq\le \lambda '<1$, and the uniform expansion/counting errors vanish after multiplying by $n^{3}$.
+
+The overlapping-edge pairs contribute $o(n^{-3})$ to the \textbf{difference} of models. To see this, compatible pairs cannot have a tree union if they share at least one edge: the common segment in a tree contains $s$, which one path approaches and the other leaves, so shared directions conflict. Compatible joint probabilities are therefore sums over connected cyclic diagrams with three anchors, $O($polylog$(n)/n^{3}$). Their relative probability changes are $O(L^{2}/n)$. For product probabilities, if the two paths share $i$ vertices and $h\ge 1$ unordered edges, then $i\ge 2$. The intersection consists of $c=i-h$ disjoint paths or singletons; at most $[2(L+1)^{5}]^{c}$ overlap patterns for each length pair, by choosing and matching intervals along the two words. Counting labels and the product $q^{k} q^{l}$ gives $O(n^{-1-i})$ per pattern. Sum over $h\ge 1,\allowbreak c\ge 1$ and lengths $\le L$ to get $O($polylog$(n)/n^{3}$) in total (use $i=c+h$); the relative change is again $O(L^{2}/n)$. This proves the claimed negligible difference. Combining I.3–I.4 with the credited binomial theorem proves the stated $C_{3}(\lambda )-\lambda /(1-\lambda )^{4}$ formula.
+
+\subsection{I.5 Three Sign Alternations}
+
+Factor the coefficient as
+
+\[
+\frac{\lambda}{(1-\lambda)^5}\left\{\lambda^2[1-(2-\lambda)(1-\lambda)^3]-(1-\lambda)\right\}.
+\]
+
+The bracket is negative up to the binomial root $\lambda _{1}\approx$.180827. Thereafter $\lambda ^{2}[1-(2-\lambda )(1-\lambda )^{3}]$ is nonnegative strictly increasing, whereas $1-\lambda$ decreases strictly. The bracket is positive at $\lambda =1$ (continuously extended), so there is exactly one root $\lambda *=$.$630266000860\ldots$, with negative sign below and positive above. In particular $\lambda =\frac{1}{2}$ is negative and $\lambda =\frac{4}{5}$ is positive, directly checked by substitution.
+
+The original 2011 Theorem 2.2 proves a second, dense critical proportion $p_{c}\approx$.799288: for any sequence $m/N\to p\in (0,\allowbreak p_{c})$ the covariance is eventually negative, and for $p\in (p_{c},\allowbreak 1]$ it is eventually positive. Thus along
+
+\[
+m=\left\lfloor\frac n2\right\rfloor,\quad\left\lfloor\frac{4n}5\right\rfloor,\quad\left\lfloor\frac N2\right\rfloor,\quad\left\lfloor\frac{9N}{10}\right\rfloor
+\]
+
+the covariance signs are $-,+,-,+$ for all sufficiently large $n$, and the four edge counts are strictly ordered. In the discrete sequence of signs (ignoring any intervening zeros), at least three sign changes are unavoidable. This disproves the exact original Conjecture 7.2 outright, not merely a modified version.
+
+\section{Sparse Quenched Asymptotics}
+
+Keep $0<\lambda <1$. For two prescribed path demands with disjoint unordered edges the orientation covariance given the graph is zero. For a common-edge count $h$ and union edge count $u$, its expected conditional covariance is $q_{u}(1-2^{-h})$ if compatible, and $-q_{u} 2^{-h}$ if conflicting (replace $q_{u}$ by $q^{u}$ in the binomial model). This is because both occurrences require all $u$ unordered edges present, and their conditional single-orientation marginal product is $2^{-k-l}=2^{-u-h}$.
+
+Connected cyclic union diagrams have $O($polylog$(n)/n^{3}$) total absolute contribution by I.2 with $r=3$ and are negligible compared to $n^{-2}$. A tree union with overlap segment length $h\ge 1$ contains the common terminal $s$ at its end; the first path approaches $s$ and the second leaves $s$, so every shared direction conflicts. There are two nonnegative remaining arm lengths $i,\allowbreak j$, not both zero (since a and $b$ are different). For $u=h+i+j$ its number of embeddings is exactly $(n-3)_{u-2}$, and the sum of joint covariance term after multiplying by $n^{2}$ tends to
+
+\[
+-\sum_{h\ge1}(\lambda/2)^h\sum_{\substack{i,j\ge0\\i+j>0}}\lambda^{i+j}=-\frac{\lambda}{2-\lambda}\left((1-\lambda)^{-2}-1\right).
+\]
+
+Dominated convergence follows from $nq\le \lambda '<1$ as before.
+
+Replacing the path counts by $I,\allowbreak J$ in this calculation incurs only $O($polylog$(n)/n^{3}$) error. For joint expectation differences use a distinct same-endpoint path witness whenever $X$ or $Y$ exceeds 1, together with a path for the other event, giving connected cyclic triple diagrams with three anchors. For products of conditional marginal means, use independent orientation copies on the same underlying graph: their product is represented exactly by the corresponding path demands in the two copies, and the witness bound I.2 expressly allows such copies. Truncation errors vanish by I.3. This proves the sparse expected quenched counterpart for both models.
+
+\section{Hypergeometric Expansion and the Convergence Rate (Problem 4.7)}
+
+For $p\ge \delta >0$ let $y=1-\frac{p}{2}$. Let $Q_{w}(l)$ be the expectation of $w^{J}$ when $J$ is the number of present edges in a specified set of $l$ unordered pairs. Here $w$ is either 1/2 or 1/4; the binomial model gives $(1-p+wp)^{l}$ exactly. We study the fixed-size model, with $M=m$ present and $B=N-m$ absent, and denote $d_{w}=p(1-p)(1-w)^{2}/(1-p+wp)^{2}$.
+
+\subsection{\texorpdfstring{III.1 Uniform first-order estimate, including $p\to 1$}{III.1 Uniform first-order estimate, including pto 1}}
+
+Write $y_{w}=1-p+wp,\allowbreak \rho =wp/y_{w}$, and let $Y\sim$Bin$(l,\allowbreak \rho ),\allowbreak K=l-$Y. Define $A_{T}(k)=(T)_{k}/T^{k}$, with $A_{0}(0)=1$ and $A_{0}(k>0)=0$. Direct substitution in the hypergeometric probability mass gives
+
+\[
+\frac{Q_w(l)}{y_w^l}=\frac{\mathbb E[A_m(Y)A_B(K)]}{A_N(l)}.
+\]
+
+For $l\le C n$, we prove uniformly over $p\ge \delta$ that
+
+\[
+Q_w(l)=y_w^l\left\{\exp(-(l/n)^2d_w)+O_{\delta,C,w}(1/n)\right\}.\tag{5}
+\]
+
+The following details handle even very small $B$.
+
+First suppose $B\ge n$. Both $m$ and $N$ have order $n^{2}$, so uniformly $j\le l$,
+
+\[ \log  A_{T}(j)=-j(j-1)/(2T)+O(j^{3}/T^{2})=-j(j-1)/(2T)+O(1/n) \]
+
+for $T=m$,N. For $T=B$ the first error bound holds when $j\le \frac{B}{2}$. Since $E K=l(1-p)/y_{w}=O(B/n)$, the binomial third moment satisfies $E K^{3}=O(B^{3}/n^{3}+B^{2}/n^{2}+B/n)$. The event $K>\frac{B}{2}$ has probability $O(1/n^{2})$ by the second falling-factorial moment bound. Replacing $A_{B}(K)$ by exp$[-K(K-1)/(2B)]$ thus incurs expected absolute error $O(E K^{3}/B^{2})+O(n^{-2})=O(1/n)$; on $K\le \frac{B}{2}$ this follows from the logarithm expansion and the Lipschitz bound for exponentials of nonpositive arguments. The denominator $A_{N}(l)$ stays uniformly bounded away from zero. Consequently the right side of the tilt identity equals $E \exp  F(K)+O(1/n)$, where
+
+\[
+F(K)=\frac{l(l-1)}{2N}-\frac{(l-K)(l-K-1)}{2m}-\frac{K(K-1)}{2B}.
+\]
+
+At $\mu =E K,\allowbreak F'(\mu )=O(1/n)$ and $F''=-1/m-1/$B. Let $D=K-\mu$. Then $F(K)-F(\mu )=F'(\mu )D+(F''/2)D^{2}$. Binomial moments give $E D=0,\allowbreak E D^{2}=O(B/n),\allowbreak E D^{4}=O(B^{2}/n^{2}+B/n)$. The change has expectation $O(1/n)$, second moment $O(1/n)$, and is bounded above by an absolute constant $(F(K)\le l(l-1)/(2N),\allowbreak F(\mu )=O(1))$. Taylor's formula $e^{z}=1+z+O(z^{2})$ for all $z$ bounded above therefore yields $E \exp  F(K)=\exp  F(\mu )+O(1/n)$. Substitution of $\mu =l(1-p)/y_{w}$ gives
+
+\[
+F(\mu)=-\frac{l^2d_w}{2N}+O(1/n)=-(l/n)^2d_w+O(1/n).
+\]
+
+Here the factor $d_{w}$ also equals $(\rho -p)^{2}/[p(1-p)]$, and the linear-in-$l$ terms are $O(1/n)$. This proves (5) when $B\ge n$.
+
+If $1\le B<n$, then $E K=O(B/n)$ and the elementary birthday bound $1-A_{B}(K)\le K(K-1)/(2B)$ gives mean error $O(B/n^{2})=O(1/n)$. For the remaining factors the logarithm estimate gives
+
+\[
+\log\frac{A_m(l-K)}{A_N(l)}=O(K/n+B/n^2+1/n).
+\]
+
+all ratios are bounded by an absolute constant and $E K=O(1)$, so the tilt ratio equals $1+O(1/n)$. Moreover $d_{w}=O(B/N)=O(1/n)$. When $B=0$ the tilt ratio is identically one, so (5) holds trivially. This completes the uniform estimate.
+
+\subsection{III.2 Explicit First-Order Coefficient for w=1/2 at Interior Densities}
+
+Now assume $p\in [\delta ,\allowbreak 1-\delta ]$ and $l=\alpha  n+\beta $ (fixed $\alpha ,\allowbreak \beta$). Let
+
+\[
+d=\frac{p(1-p)}{(2-p)^2},\qquad e=\frac{2p(1-p)(-4+7p-p^2)}{3(2-p)^4},\qquad K_{\alpha,\beta}=-\alpha(\alpha+2\beta-1)d+\alpha^3 e.
+\]
+
+We claim
+
+\[
+\frac{Q_{1/2}(l)}{y^l}=e^{-\alpha^2d}\left[1+\frac{K_{\alpha,\beta}}n+O(n^{-3/2})\right].\tag{6}
+\]
+
+Here all constants are uniform on interior compact density ranges. To verify, use
+
+\[ \log  A_{T}(j)=-j(j-1)/(2T)-j(j-1)(2j-1)/(12T^{2})+O(n^{-2}) \]
+
+uniformly $j\le l,\allowbreak T=m,\allowbreak B$,N. In terms of the tilted present variable $Y$ with mean $\nu =l\rho ,\allowbreak \rho =p/(2-p),\allowbreak \tau =1-\rho =2(1-p)/(2-p)$, the total log exponent is $F_{0}(Y)+G_{0}(Y)+O(n^{-2})$, where
+
+\[
+F_0(Y)=\frac1{2N}\left[l(l-1)-\frac{Y(Y-1)}p-\frac{(l-Y)(l-Y-1)}{1-p}\right],
+\]
+
+\[
+G_0(Y)=\frac1{12N^2}\left[l(l-1)(2l-1)-\frac{Y(Y-1)(2Y-1)}{p^2}-\frac{(l-Y)(l-Y-1)(2(l-Y)-1)}{(1-p)^2}\right].
+\]
+
+The second function is $O(1/n)$ and has derivative $O(n^{-2})$, so replacing it by $G_{0}(\nu )$ in the expectation costs $O(n^{(-\frac{3}{2})})$. Expanding $F_{0}$ about $\nu$, with Var $Y=l\rho \tau$, gives
+
+\[
+\mathbb E e^{F_0(Y)}=e^{F_0(\nu)}\left[1+\frac{F_0''+(F_0'(\nu))^2}2\operatorname{Var}(Y)+O(n^{-3/2})\right].
+\]
+
+Indeed the quadratic Taylor increment has centered linear part, a quadratic term of mean $O(1/n)$, and its third absolute moment is $O(n^{(-\frac{3}{2})})$, by the binomial centered moments up to six. Interior $p$ and $l=O(n)$ keep all exponents bounded. The needed expansions are
+
+\[
+F_0(\nu)=-\alpha^2 d+\frac1n\left[-(\alpha^2+2\alpha\beta)d+\frac{\alpha(1+p)}{2-p}\right]+O(n^{-2}),
+\]
+
+\[
+\frac12F_0''\operatorname{Var}(Y)=-\frac{2\alpha}{(2-p)^2n}+O(n^{-2}),
+\]
+
+\[
+\frac12(F_0'(\nu))^2\operatorname{Var}(Y)=\frac{4\alpha^3p(1-p)}{(2-p)^4n}+O(n^{-2}),
+\]
+
+\[
+G_0(\nu)=\frac{2\alpha^3}{3n}\left[1-\frac{8-7p}{(2-p)^3}\right]+O(n^{-2}).
+\]
+
+Adding these coefficients, the linear-in-$\alpha$ terms combine to $\alpha d$ and the cubic terms to $\alpha ^{3} e$. This proves (6).
+
+\subsection{III.3 Apply the Old Dense Cut Lemma}
+
+The authors' Lemmas 4.3 and 4.5 give
+
+\[
+u_n=\Pr(A^c)=\Pr(B^c)=2Q_{1/2}(n-1)+O(ny^{2n}),
+\]
+
+\[
+v_n=\Pr(A^c\cap B^c)=3Q_{1/2}(2n-3)+y^{2n-3}O(e^{-c_\delta n}).
+\]
+
+Their cut estimates are uniform for $p\ge \delta$: in Lemma 4.5 the cut terms with at least three small-shore vertices are $O(n^{2}y^{3n})$, and those requiring $n-3$ absent edges are $O(n^{2}(1-p)^{n-3})$. The ratios to $y^{2n-3}$ decay exponentially since $y\le 1-\delta /2$ and $y^{2}/(1-p)>1$ by a uniform margin. The main three cut events and their exact probability $Q_{\frac{1}{2}}(2n-3)$ are given in their paper.
+
+Using (5) in $v_{n}-u_{n}^{2}$ gives the rate
+
+\[
+\frac{v_n-u_n^2}{y^{2n-3}}=3e^{-4d}-4ye^{-2d}+O_\delta(1/n).
+\]
+
+This is the normalized covariance form of the source Theorem 2.3 with an explicit uniform convergence rate. Its relative covariance form converges to $1-(4y/3)e^{2d}$ at the same rate ($v_{n}/y^{2n-3}$ is bounded away from zero). In the interior, put $K_{1}=2d+e$ and $K_{2}=10d+8e$ using (6) for $l=n-1,\allowbreak 2n-3$. Then
+
+\[
+\frac{v_n-u_n^2}{y^{2n-3}}=3e^{-4d}-4ye^{-2d}+\frac{3e^{-4d}K_2-8ye^{-2d}K_1}{n}+O(n^{-3/2}),
+\]
+
+\[
+r_n=1-\frac{4y}3 e^{2d}+\frac{4y e^{2d}(K_2-2K_1)}{3n}+O(n^{-3/2}).
+\]
+
+Since $K_{2}-2K_{1}=6(d+e)$, and
+
+\[ d+e = d (p^{2}+2p+4)/(3(2-p)^{2})>0 \]
+
+for each fixed $0<p<1$, the normalized relative covariance's error is sharply $\Theta (1/n)$ and positive to leading order. At $p=1$ the hypergeometric correction disappears $(d=e=0)$ and the original exponential tournament convergence applies. This answers Problem 4.7 throughout the fixed positive density range; estimates are not asserted to be uniform down to $p\to 0$, where the source explicitly notes a change of regime.
+
+\subsection{IV.1 Product of Conditional Probabilities as Two Independent Orientations}
+
+For a fixed underlying graph, let orientation copies 1 and 2 be independent. Write \(A_i,B_i\) for the events in copy \(i\). Then the expected quenched covariance is
+
+\[
+\mathbb E_G\operatorname{Cov}_{\rm orient}(A,B\mid G)=\Pr(A_1^c\cap B_1^c)-\Pr(A_1^c\cap B_2^c).
+\]
+
+Write $Q(l)=Q_{\frac{1}{2}}(l),\allowbreak W(l)=Q_{\frac{1}{4}}(l),\allowbreak y=1-\frac{p}{2},\allowbreak z=1-3p/4$. In the binomial model $Q(l)=y^{l},\allowbreak W(l)=z^{l}$. The first of the two probabilities is $3Q(2n-3)$ with exponentially small relative error by the authors' cut lemma as in III.3.
+
+For nonreachability from $u$ to $v$, there is some directed cut separating $u$ from $v$: take the reachable out-set of $u$. Conversely absence of all outgoing arcs across such a cut prevents reachability. Each cut across $k(n-k)$ unordered pairs imposes exactly one directional constraint per pair. Singleton smaller shores for $A^{c}$ are no outgoing arc from a or no incoming arc to $s$, and for $B^{c}$ no outgoing arc from $s$ or no incoming arc to $b$.
+
+Consider a pair of cuts in independent orientation copies, of sizes $u,\allowbreak v$ unordered edges, sharing $w$ edges. Demand weight for a present underlying edge is 1/2 if constrained once, 1/4 if constrained in both independent copies. In the binomial model the joint probability is $y^{u+v-2w} z^{w}$. This is also an upper bound in the fixed-size model: write the weight factor at each edge as $w_{e}+(1-w_{e}) J_{e}$, where $J_{e}$ indicates absence, and expand in nonnegative coefficients. For each set of $r$ distinct edges, $E$ product $J_{e}=(N-m)_{r}/(N)_{r}\le (1-p)^{r}$. Hence the weighted expectation is bounded by the corresponding independent product. Since $y^{2}\le z$ for $p\in [0,\allowbreak 1]$, the joint bound is at most $z^{((u+v)/2)}$.
+
+Uniformly $p\ge \delta$, pairs in which one smaller shore has size at least two contribute exponentially little relative to $z^{n-1}$. Indeed for smaller shore size $k$ there are at most $2 \binom{n}{k}\le 2 n^{k}$ candidate cuts. The bound factorizes into $z^{(k(n-k)/2)}$ for each cut. For $k=1$ the sum is $O(n z^{((n-1)/2)})$; for $2\le k\le \frac{n}{2}$,
+
+\[
+\sum_{k=2}^{\lfloor n/2\rfloor}n^k z^{k(n-k)/2}=O(n^3z^{n-2}),
+\]
+
+by convexity in $k$ of $k \log  n+(k(n-k)/2)\log  z$, whose maximum on $[2,\allowbreak \frac{n}{2}]$ lies at one of the endpoints; the $\frac{n}{2}$ term is superexponentially small and $z\le 1-3\delta /4$. Their product is exponentially smaller than $z^{n-1}$. This also bounds all larger-larger pairs. Furthermore when two different singleton events occur in one copy and at least one singleton event in the other, the first involves at least $2n-3$ constrained unordered pairs and the other $n-1$. Applying the same weighted upper bound (ignore redundant directional constraints within one copy) controls all inclusion-exclusion overlap terms exponentially. Thus to leading exponential precision the cross-copy joint probability is the sum of exactly four singleton-pair terms.
+
+\subsection{IV.2 Evaluate the Four Main Terms}
+
+One pair is centered at $s$ in both copies (no incoming arc to $s$ in copy 1, no outgoing in copy 2). All $n-1$ star edges are constrained twice, so its exact probability is $W(n-1)$. The remaining three pairs have distinct centers, so there are $2n-4$ edges constrained once and exactly one (joining the centers) constrained twice. Each such probability equals
+
+\[
+R=\frac32Q(2n-3)-\frac12Q(2n-4).
+\]
+
+Indeed if $I_{e}$ indicates presence of the overlap edge, its factor is $1-(\frac{3}{4})I_{e}=(\frac{3}{2})(1-I_{e}/2)-\frac{1}{2}$. Taking expectations with the other factors gives the identity without an independence assumption on underlying edges. Adding the four pairs and subtracting from the source same-copy main term gives the uniform formula
+
+\[
+\mathbb E_G\operatorname{Cov}_{\rm orient}(A,B\mid G)=\frac32[Q(2n-4)-Q(2n-3)]-W(n-1)+E_n,\tag{7}
+\]
+
+\[ |E_{n}| \le  z^{n-1} \exp (-c_{\delta } n) \]
+
+for sufficiently large $n$, after absorbing polynomial factors into a smaller positive exponent. In the binomial case (7) becomes
+
+\[
+\frac{3p}{4}y^{2n-4}-z^{n-1}+E_n.
+\]
+
+For $p\to p_{\infty} \in (0,\allowbreak 1),\allowbreak y^{2}/z$ is uniformly below one while $W(n-1)/z^{n-1}$ is bounded away from zero by (5) for $w=\frac{1}{4}$. Hence $W$ dominates and (5) yields the announced negative equivalents, with $d_{\frac{1}{4}}=9p(1-p)/(4-3p)^{2}$. In the binomial case the correction factor is one.
+
+\subsection{IV.3 Tournament Boundary Window}
+
+For any $p=p_{n}\to 1$ with $n(1-p)\to c\in [0,\allowbreak \infty$),
+
+\[
+y=\frac{1+(1-p)}2,\qquad z=\frac{1+3(1-p)}4,
+\]
+
+\[
+\frac{W(n-1)}{y^{2n-3}}\to\frac12e^c,\qquad\frac{Q(2n-4)}{y^{2n-3}}\to2,\qquad\frac{Q(2n-3)}{y^{2n-3}}\to1.
+\]
+
+For the fixed-size model these follow from (5), where $d_{w}\to 0$; for the binomial model they are direct. Substitution in (7), whose error is negligible at this scale, gives
+
+\[
+\frac{\mathbb E_G\operatorname{Cov}_{\rm orient}(A,B\mid G)}{y^{2n-3}}\to\frac{3-e^c}{2}.
+\]
+
+If $n(1-p)\to \infty$ and $p\ge \delta$, then $z^{n-1}/y^{2n-3}\to \infty$: near one, $\log (z/y^{2})\sim 1-p$, and away from one it stays strictly positive. Formula (5) keeps $W/z^{n-1}$ bounded below, so (7) is asymptotically negative with $W$ dominating. This covers all uniform positive-density sequences, including the entire endpoint crossover at the original fixed-density problem's boundary. At \(c=\log3\) formula (7) remains valid but the normalized leading terms cancel, leaving the sign undetermined.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/0906.0720}{arXiv:0906.0720}.
+\bibitem{ref2} \url{https://www2.math.uu.se/~svantejs/papers/sj248.pdf#page=11}.
+\bibitem{ref3} \url{https://www2.math.uu.se/~svantejs/papers/sj248.pdf#page=15}.
+\bibitem{ref4} \url{https://www2.math.uu.se/~svantejs/papers/sj248.pdf#page=19}.
+\bibitem{ref5} \url{https://onlinelibrary.wiley.com/doi/abs/10.1002/rsa.20358}.
+\bibitem{ref6} \href{https://arxiv.org/pdf/1304.2016\#page=2}{arXiv:1304.2016}.
+\end{thebibliography}
+\end{document}

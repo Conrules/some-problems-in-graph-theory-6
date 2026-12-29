@@ -1,0 +1,128 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Recognizing Polar Line Graphs of Multigraphs}{Recognizing Polar Line Graphs of Multigraphs}
+\paperabstract{We give a quartic recognition algorithm for polarity on line graphs of multigraphs. The method extends to list restrictions and precoloring.}{line graph, polarity, recognition}
+
+\section{Introduction}
+
+A graph is polar if its vertex set can be partitioned into sets \(A,B\) such that \(G[A]\) is complete multipartite and \(G[B]\) is a disjoint union of cliques. If \(A\) is independent or a clique, the corresponding special cases are monopolarity and unipolarity, respectively.
+
+Churchley and Huang gave a linear-time algorithm for polar line graphs of simple graphs. Le and Nevries~\cite{ref1} listed the complexity of polarity on line graphs of multigraphs as unknown in their Figure 5. We give an \(O(n^4)\)-time algorithm on the input line graph itself. We also treat the version in which each vertex has a list of allowed sides, which includes the precolored extension problem.
+
+For any line graph of a multigraph (parallel edges allowed; ordinary simple line-graph adjacency means two different root edges share at least one endpoint), the graph is claw-free: among three root edges each incident to a fixed root edge, two must share an endpoint of it. Use the polynomial monopolar recognition algorithm for claw-free graphs in R. Churchley, J. Huang, "On the polarity and monopolarity of graphs", J. Graph Theory 76 (2014), 138–148, DOI 10.1002/jgt.21755; Le–Nevries' Fig.5 records its $O(n^{3})$ bound. General unipolar recognition is polynomial, e.g. "Recognition of Unipolar and Generalized Split Graphs", Algorithms 8 (2015), 46–59,~\cite{ref2}, $O(n^{2})$. We invoke these prior algorithms unchanged. The new part is polynomial recognition of a polar partition for which A is neither independent nor a clique.
+
+\section{Structural Reduction of the Nontrivial Branch}
+
+Let $G=L(M)$, where $M$ is any loopless multigraph; $G$ itself is a simple graph. The algorithm below never needs a root $M$. (If one allows root loops with the usual set-of-endpoints adjacency, the same structural argument applies.)
+
+Assume there is a polar partition with A neither independent nor a clique. Let A be partitioned into its maximal independent multipartite parts. Since A has an edge it has at least two such parts. Each independent part has size at most two: three pairwise disjoint root edges cannot all meet a single other root edge, which has only two endpoints. Equivalently, three vertices in one part and one in another would form a claw in G. Because A is not a clique there is a part with exactly two elements $x,\allowbreak y$, nonadjacent in $G$, corresponding to disjoint root edges ab and cd.
+
+Every other member of A lies in the common neighborhood $C=N(x)$ intersect $N(y)$, since it is in a different multipartite part. Any root edge corresponding to $C$ connects one of $\{a,\allowbreak b\}$ to one of $\{c,\allowbreak d\}$; hence there are at most four endpoint-pair types $(ac,\allowbreak ad,\allowbreak bc,\allowbreak bd)$. Parallel edges of one type induce adjacent true twins of the entire $G$, because incidence with every other root edge depends only on their shared endpoints. Consequently $C$ is a union of at most four equivalence classes of true twins of $G$ (defined by equality of closed neighborhoods). A true-twin class meeting $C$ is wholly contained in $C$: both adjacencies to $x$ and $y$ are identical for every member. Different endpoint types can merge into the same true-twin class, which only decreases the number. Neither $x$ nor $y$ belongs to $C$.
+
+\section{Canonical Candidates and Algorithm}
+
+Precompute the equivalence classes of equal closed neighborhoods in G. For every nonadjacent $x,\allowbreak y$, form $C$ and enumerate each nonempty subset $S$ of the at most four classes contained in C. For distinct true-twin classes adjacency is uniform, so they are either joined completely or anticomplete.
+
+For each chosen class $T$ in $S$:
+
+\entry{If $T$ is anticomplete to some other chosen class, include exactly one arbitrary vertex of $T$ in A.}
+
+\entry{Otherwise include all of $T$ in A.}
+
+Together with $x,\allowbreak y$ these selected vertices form the candidate A; let $B=V\setminus A$. Test whether complement of $G[A]$ is a cluster graph and $G[B]$ a cluster graph. Return YES if any test succeeds; otherwise return the result of the known monopolar and unipolar recognition branches.
+
+Completeness: consider the true-twin classes meeting any solution A of the nontrivial branch anchored by $x,\allowbreak y$ as above. If selected class $T$ is anticomplete to some selected class $U$, then $T$ must contribute exactly one vertex: two distinct $T$ vertices are adjacent to one another and both nonadjacent to a $U$ vertex, violating the equivalence of nonadjacency within a complete multipartite graph. True-twin symmetry permits choosing any one representative, simultaneously in all such classes. All other selected classes are completely joined to every chosen class (and $x,\allowbreak y$); adding their entire remaining copies to A preserves complete multipartite structure by adding singleton independent parts. Such additions only remove vertices from $B$, so the hereditary cluster condition remains true for B. Thus the canonical candidate for $S$ is also polar. Soundness is immediate from the two final tests. All polar partitions are covered by this branch or the monopolar/unipolar branches. Empty graphs and degenerate parts are covered by the latter branches.
+
+Running time: for $n=|V(G)|$, an adjacency matrix and comparison of $n$ closed-neighborhood rows takes $O(n^{3})$ deterministic time. Each of $O(n^{2})$ anchors takes $O(n^{2})$ time or less for common neighborhood and at most 16 subset candidates; checking that a graph or complement is a disjoint union of cliques takes $O(n^{2})$ by finding connected components and verifying each degree/component size. Thus $O(n^{4})$ total, including the cited simpler branches. No multigraph root reconstruction, nor optimization over root multiplicities, is necessary. The input is promised a line graph of a multigraph as in the original question (ordinary line-graph-of-multigraph recognition is a distinct known problem). For inputs promised claw-free with at most $c$ true-twin classes in any nonadjacent pair's common neighborhood, exactly the same proof yields $O(2^{c} n^{4})$.
+
+\section{List Polarity Supplementary Result}
+
+Let each vertex have a list of permissible classes chosen from $\{A,\allowbreak B\}$ (empty lists reject). This includes precolored extension. In the nontrivial branch require $x,\allowbreak y$ permitted in A. For every selected true-twin class meeting an anticomplete selected class, there must be exactly one representative in A: reject if two are forced A or if none permits A; otherwise choose the uniquely forced-A member if present or any A-permitted one. For all-compatible selected classes, include all members permitting A. Reject if any A-forbidden vertex included or forced-A vertex omitted. Check the same induced subgraph conditions. Completeness proof is the same since swaps occur only among optional members with both permissions (unless a unique member is forced, in which case no swap needed); adding A-permitted twins never violates a $B$-forcing constraint. The two other branches can be decided in polynomial time by known list monopolar partition on claw-free graphs (Churchley–Huang, "List monopolar partitions of claw-free graphs", Discrete Math. 312 (2012), 2545–2549, DOI 10.1016/j.disc.2011.08.022, $O(n^{2}m)$) and general unipolar extension (J. Stacho, doctoral thesis,~\cite{ref3}, Proposition on p.30 of PDF gives $O(n^{2}m)$ time for precoloring extension). Stating $O(n^{4})$ is valid because $m\le n^{2}$.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.researchgate.net/publication/260112969_Complexity_and_algorithms_for_recognizing_polar_and_monopolar_graphs}.
+\bibitem{ref2} \url{https://www.mdpi.com/1999-4893/8/1/46}.
+\bibitem{ref3} \url{https://www.cs.toronto.edu/~stacho/public/jstacho-phd-thesis.pdf}.
+\end{thebibliography}
+\end{document}

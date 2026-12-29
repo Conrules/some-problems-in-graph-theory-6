@@ -1,0 +1,224 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{How Many Maximal Edge-Coloring Profiles Can a Graph Have?}{How Many Maximal Edge-Coloring Profiles Can a Graph Have?}
+\paperabstract{We prove that the maximum number of maximal edge-coloring profiles of a tree with \(m\) edges is \(\exp(\Theta(\sqrt m))\). For trees of fixed maximum degree \(d\ge3\) the corresponding order is \(\Theta_d(m^{d-2})\). This answers two questions of de Werra, Hertz, Kobler and Mahadev.}{edge coloring, color profile}
+
+\section{Introduction}
+
+For a proper edge coloring of a graph, the profile is the nonincreasing list of its color-class sizes. De Werra, Hertz, Kobler and Mahadev~\cite{ref1,ref2} asked on p. 64 whether all profiles maximal under majorization could be listed in polynomial total time for trees. For fixed maximum degree their algorithm LIST does this by Property 3.1. On p. 71 they asked for bounds on the number of maximal profiles. De Werra~\cite{ref3} obtained an upper bound for maximum degree three and later bounded the number of positive entries in a maximal profile~\cite{ref4}. We determine the order of the number of maximal profiles both with and without a degree bound.
+
+Let $m=|E(G)|$. A color-feasible sequence $h$ is the nonincreasing list of the sizes of color classes in a proper edge coloring, padded with zeros to length $m$. For sequences $h,\allowbreak g$ write $h \succeq  g$ if for every $r$ their prefix sums satisfy $\sum _{i\le r}h_{i} \ge  \sum _{i\le r}g_{i}$ (total sums both $m$). A feasible sequence is maximal if no distinct feasible sequence dominates it. Denote the number of maximal sequences by $M(G)$; let $T(m)$ be the maximum of $M(G)$ over $m$-edge trees, and $T_{d}(m)$ over $m$-edge trees of maximum degree exactly $d$.
+
+\section{The Main Result}
+
+\begin{theorem}
+As \(m\to\infty\), the maximum number of maximal profiles of an \(m\)-edge tree satisfies \(T(m)=\exp(\Theta(\sqrt m))\). For fixed maximum degree \(d\ge3\), we have \(T_d(m)=\Theta_d(m^{d-2})\).
+\end{theorem}
+
+For $d=2$, the trees are paths and their maximal sequence is unique. Degree 1 gives only the one-edge tree (apart from trivial degree-zero case).
+
+These are sharp orders, not exact constants. In particular an explicit output of all maximal sequences in the unrestricted tree problem cannot have a polynomial total running time in the input number of vertices/edges. For fixed maximum degree the construction shows that the dependence of the number of output profiles on $d$ really grows as a polynomial of degree $d-2$; this complements the prior LIST algorithm. All lower bounds hold for every sufficiently large integer $m$ (not only a sparse subsequence) and are realized by connected simple trees. The mathematical proof uses only one constant-size table, whose entries are certified by two independent short recursions.
+
+\section{Preliminary Facts: Cost and Majorization}
+
+For a proper edge coloring with positive integer names, let its cost be $\sum _{e} c(e)$. With sorted profile $h$ the cost is $W(h)=\sum _{i} i h_{i}$. If $h\succeq g$, summation by parts gives
+
+$W(g)-W(h)=\sum _{r=1}^{m-1}(\sum _{i\le r}h_{i}-\sum _{i\le r}g_{i})$.
+
+Thus a distinct strict dominator has strictly smaller W. Consequently, a sorted feasible sequence attained by a globally minimum-cost edge coloring is maximal.
+
+For completeness, a standard bipartite recoloring argument shows both that a minimum-cost edge coloring uses only colors $1,\allowbreak \cdots ,\allowbreak \Delta$ and that every maximal sorted profile uses exactly $\Delta$ positive colors. (The latter is already Property 2.2 of the 2000 paper, credited there to Folkman–Fulkerson and de Werra.) Suppose $e=$uv has $j>\Delta$. Each end misses some color among $1,\allowbreak \cdots ,\allowbreak \Delta$. If both miss the same color, recolor $e$ immediately. Otherwise let $c$ be missing at $u$ and $d$ at $v$; wlog $c<d$ by reversing the ends if necessary. The $c,\allowbreak d$ alternating component containing $u$, missing $c$, is an isolated vertex or a path whose first edge is $d$. It cannot contain $v$ missing $d$: a nonempty path from $u$ to $v$ would start $d$ and end $c$, hence have even length, but the endpoints are in opposite bipartite shores. Interchange $c,\allowbreak d$ along that component. Either the counts are unchanged or one edge of larger color $d$ is transferred to smaller $c$. In either case cost does not increase, and both ends now miss $d$. Recolor $e$ from $j$ to $d$; cost decreases strictly. The changes also increase some indexed prefix sums and decrease none. Sorting the resulting sizes can only raise the indexed prefix sums further. So if initially the sizes were nonincreasing and any edge had color $>\Delta$, this produces a strict majorization improvement. Repeating cost-decreasing operations removes all colors $>\Delta$ without increasing cost. Every proper coloring needs at least $\Delta$ colors. This justifies minimization with a restricted palette $\Delta$ on each tree module even when it is part of a larger tree of bigger maximum degree.
+
+\section{The Graph in Figure 1 of De Werra Et Al}
+
+The base tree $U$ has 16 vertices and 15 edges. Its spine is 0,1,...,7 in order. At each internal spine vertex 1,2,3,4,5,6 attach a path of length respectively 1,1,2,2,1,1, all otherwise disjoint. This is one half of Fig. 1 on p. 64 of the original paper, not a new base example from scratch. The full figure's two halves had three maximal sequences (14,8,8),(13,10,7),(12,12,6). Our construction uses one half, lifts it to arbitrary palette positions and independently combines many shifted halves.
+
+Use the following fixed order of its edges:
+
+01,12,23,34,45,56,67,18,29,3-10,10-11,4-12,12-13,5-14,6-15.
+
+Here ij concatenation denotes the edge $i,\allowbreak j$ for single-digit labels, and a dash separates two-digit labels.
+
+Two profiles $A=(7,\allowbreak 4,\allowbreak 4)$ and $B=(6,\allowbreak 6,\allowbreak 3)$ have the same $W=27$. Each row of the following table gives an edge coloring in the specified edge order, together with the colors on the first and last spine edges.
+\[
+ \begin{array}{ccc@{\quad}*{15}{c}}
+ \hline
+ \text{Profile}&\text{First}&\text{Last}&\multicolumn{15}{c}{\text{Edge colors}}\\
+ \hline
+ A&1&2&1&2&3&1&2&3&2&3&1&2&1&3&1&1&1\\
+ B&1&2&1&3&1&3&1&3&2&2&2&2&1&2&1&2&1\\
+ A&2&2&2&3&2&1&2&3&2&1&1&3&1&3&1&1&1\\
+ B&2&2&2&3&1&3&1&3&2&1&2&2&1&2&1&2&1\\
+ \hline
+ \end{array}
+\]
+Checking the incident colors at the 16 vertices shows that each coloring is proper. We prove that both profiles remain optimal under every shift defined below.
+
+\section{\texorpdfstring{Shift lemma (all $r\ge 0$)}{Shift lemma (all rge 0)}}
+
+For integer $r\ge 0$ attach exactly $r$ new pendant leaves to each of the 16 old vertices of $U$, giving $U_{r}$. The maximum degree is $r+3$, and the edge count is $16r+15$. A coloring of $U_{r}$ is obtained by assigning, at each old vertex, its $r$ leaf edges colors $1,\allowbreak \cdots ,\allowbreak r$ bijectively, and shifting any base row's old-edge colors upward by $r$. Hence the sorted profiles
+
+$A_{r} = (16,\allowbreak \cdots ,\allowbreak 16,\allowbreak 7,\allowbreak 4,\allowbreak 4),\allowbreak B_{r} = (16,\allowbreak \cdots ,\allowbreak 16,\allowbreak 6,\allowbreak 6,\allowbreak 3)$,
+
+with $r$ initial copies of 16, both occur. Their common cost is
+
+$C_{r} = 16 r(r+1)/2 + 15r + 27$.
+
+We show this is a global minimum even if arbitrarily many colors are allowed.
+
+By the majorization argument above, it suffices to minimize using only $1,\allowbreak \cdots ,\allowbreak r+3$. Once the old-edge colors are fixed, the leaves at any old vertex can independently use the $r$ cheapest remaining distinct colors. Split each old-edge color $c$ into early $c\le r$ (shifted weight $w=c-r\le 0$) or high $c>r$ (shifted $w\in \{1,\allowbreak 2,\allowbreak 3\}$). At any old vertex $v$ let $e_{v}$ be the number of incident early old edges. Exactly $r-e_{v}$ of the early colors are available for leaf edges; fill the remaining $e_{v}$ leaf edges by the smallest $e_{v}$ high colors not used by the incident old edges. They exist because the base degree at $v$ is at most 3.
+
+Write $\rho _{v}$ for the sum of those $e_{v}$ smallest unused high weights. The leaf cost at $v$ is the all-early leaf baseline $r(r+1)/2$ minus $\sum _{early incident}w$ plus $\rho _{v}$. Accounting for each early old edge at both ends, the total cost minus the baseline $16r(r+1)/2+15r$ is exactly
+
+$\sum _{high old edges} w + \sum _{early old edges} (-w) + \sum _{v} \rho _{v}$.
+
+In particular it is at least the value of the following finite relaxation: label each edge of $U$ by one of $\{0,\allowbreak 1,\allowbreak 2,\allowbreak 3\}$, where 0 denotes any early color and may appear repeatedly at an old vertex, while the nonzero labels must be distinct at every vertex. For an incidence multiset $S$, define $\rho (S)$ as the sum of the smallest \#zero$(S)$ elements of $\{1,\allowbreak 2,\allowbreak 3\}$ not occurring among its nonzero labels. The cost is the sum of the labels over all old edges plus $\sum _{v} \rho (S_{v})$. The relaxation forgets early labels' identities and drops their nonnegative penalties $-w$, so every proper $U_{r}$ coloring has cost at least its baseline plus the relaxation minimum. This holds also $r=0$, when no zero labels actually occur.
+
+\subsection{Exact Constant-Size Table for the Relaxation}
+
+Root $U$ at vertex 0. For every other vertex $v$, with parent-edge label $p\in \{0,\allowbreak 1,\allowbreak 2,\allowbreak 3\}$, let $F_{v}(p)$ be the minimum relaxation cost below $v$, including $\rho$ at $v$ and all descendants, but \emph{not} the parent edge's label cost. For children $w_{1},\allowbreak \cdots ,\allowbreak w_{l}$ use
+
+$F_{v}(p)=$min $\sum _{j} (a_{j}+F_{w_{j}}(a_{j}))+\rho (\{p,\allowbreak a_{1},\allowbreak \cdots ,\allowbreak a_{l}\})$,
+
+with $a_{j}\in \{0,\allowbreak 1,\allowbreak 2,\allowbreak 3\}$ and nonzero entries distinct. At the root omit p. No term for an already counted parent edge is duplicated. Since there are at most two children at a nonroot, each row requires at most 16 candidate tuples for a fixed p. The recurrence gives the following values, listed from the leaves towards the root.
+\[
+ \begin{array}{c|rrrr}
+ \text{Vertex}&p=0&p=1&p=2&p=3\\
+ \hline
+ 7,8,9,11,13,14,15&1&0&0&0\\
+ 10,12&3&2&1&1\\
+ 6&6&5&4&3\\
+ 5&9&8&7&7\\
+ 4&14&13&13&12\\
+ 3&19&18&18&17\\
+ 2&23&22&21&21\\
+ 1&27&26&25&24\\
+ 0\ (\text{root})&\multicolumn{4}{c}{27}
+ \end{array}
+\]
+The root has no parent, so its value is independent of \(p\).
+
+The table is a finite exact calculation on this one constant graph; the supplied Python script reproduces it and independently minimizes over the $4^{7}$ possible spine words, solving the length-one and length-two arms by explicit local choices. Both give 27. Thus $W\ge C_{r}$ for all $r$. The upper rows attain $C_{r}$, proving the shift lemma. In particular, the numerical table is not an extrapolation in $r$: the relaxation is the same for every $r$ and covers every proper coloring.
+
+\section{Gluing Modules and Fixed-Degree Sharp Lower Bound}
+
+If vertex-disjoint trees are joined by identifying just one leaf of one tree with a leaf of another, the result is a tree and the edge sets remain disjoint. A coloring of each module remains proper on the glued graph provided the two incident leaf edges have different colors. A proper coloring of the glued graph always restricts to a proper coloring of each original module; thus its total cost is at least the sum of the individual optimum values. If each module uses a minimum-cost row and gluing is compatible, the sum is attained, proving global minimum cost of the entire construction. It does not matter that the allowed palette on the large graph is larger than that of some module, by the cost bound above.
+
+For $d=3$ take $s$ copies of $U_{0}$ and form a chain by identifying the ending spine leaf of each block with the starting spine leaf of the next. Use the rows with first edge 1 and last edge 2 for both A and B. Choose $j$ of the $s$ blocks to use A and the remainder B. All $s+1$ profiles
+
+$(6s+j,\allowbreak 6s-2j,\allowbreak 3s+j) (j=0,\allowbreak \cdots ,\allowbreak s)$
+
+are sorted, distinct, proper, and minimum cost. There are $m_{0}=15s$ edges. For any $m\ge m_{0}$ append a path of $m-m_{0}$ edges, identifying its first leaf with the last unused spine leaf of color 2. Color this path alternately 1,2 starting with 1; this is minimum cost, because one color class of a path of length $\ell$ has at most $\lceil \ell /2\rceil$ edges, and all others cost at least 2. Its own sorted size profile is $(\lceil \ell /2\rceil ,\allowbreak \lfloor \ell /2\rfloor )$, so appending the same profile preserves distinction and sortedness. Choosing $s=\lfloor \frac{m}{15}\rfloor$ yields $\Omega (m)$ for all large $m$; $\Delta$ remains 3 for $s\ge 1$.
+
+For $d\ge 4$ fix an integer $s\ge 1$. For each shift $r=1,\allowbreak \cdots ,\allowbreak d-3$, take $s$ copies of $U_{r}$. Arrange these $(d-3)s$ shifted modules along a chain with one $U_{0}$ connector before, between, and after them; there are $b=(d-3)s+1$ connectors. Each shifted module has two distinct added leaf edges of color 1 available at its old spine endpoints (the endpoints have their $r$ new leaves; $r\ge 1$). Choose these new leaves for gluing. Each $U_{0}$ connector uses either of the rows with \emph{both} terminal edges color 2. The two extremal rows are compatible with every neighboring shifted module. No old vertex is identified; each shared leaf has degree 2. Result is a connected simple tree of maximum degree exactly $d$, since $U_{d-3}$ has maximum degree $d$. No gluing creates cycles.
+
+Let $j_{r}\in \{0,\allowbreak \cdots ,\allowbreak s\}$ be the number of copies of shift $r$ using $A_{r}$ rather than $B_{r}$, for $r=1,\allowbreak \cdots ,\allowbreak d-3$; also let $j_{0}\in \{0,\allowbreak \cdots ,\allowbreak s\}$ of the $b$ base connectors use $A_{0} (b\ge s)$; the remaining copies use $B_{r}$. The sum of the individual sorted sequences is itself sorted. The corresponding global edge coloring is proper and cost-optimal by the gluing argument. The change vector $A_{r}-B_{r}$ equals $(1,-2,\allowbreak 1)$ at coordinates $r+1,\allowbreak r+2,\allowbreak r+3$, zero elsewhere. The $d-2$ vectors for $r=0,\allowbreak \cdots ,\allowbreak d-3$ are linearly independent: for a nonzero linear combination, the least $r$ with nonzero coefficient is detected at coordinate $r+1$. Hence all $(s+1)^{d-2}$ sums obtained by varying $j$ are distinct maximal sequences. They all have $d$ positive members.
+
+The unpadded chain has
+\[
+ m_0=15b+\sum_{r=1}^{d-3}s(16r+15)=15+s(d-3)[8(d-2)+30]
+\]
+edges.
+
+For any sufficiently large $m$, choose the largest $s$ with $m_{0}\le m$ and append an alternating 1,2 minimum-cost path as above at the final $U_{0}$ unused leaf (color 2). Maximum degree unchanged. Thus $T_{d}(m)\ge (s+1)^{d-2}=\Omega _{d}(m^{d-2})$.
+
+For the matching upper bound, the majorization argument shows that a maximal sequence has exactly $d$ positive entries. If two maximal sequences have identical first $d-2$ coordinates, then the one with larger $(d-1)$-st coordinate majorizes the other (totals fixed); equality there means equal sequences. At most one survives per first $d-2$ tuple. Each coordinate is an integer between 0 and $m$, giving $T_{d}(m)\le (m+1)^{d-2}$. This proves the stated sharp order. For $d=2$ the unique maximal sequence is the alternating path's profile; for $d=1$ only the trivial one-edge tree. The upper-bound idea agrees with the original 2000 LIST state's $d-2$ freely specified coordinates, and the de Werra 1971 result already establishes an upper bound on number of maximal profiles for bipartite graphs of degree 3.
+
+\section{Unrestricted Sharp Order, All m}
+
+Take $s=1$ and $d=\lfloor \sqrt{\frac{m}{16}}\rfloor$ for $m$ sufficiently large, so $d\ge 4$ and $m_{0}=15+(d-3)(8(d-2)+30)\le m$. After padding, the connected $m$-edge tree has at least $2^{d-2}$ distinct maximal profiles. Hence $T(m)\ge \exp (\Omega (\sqrt{m}))$. For the upper bound each profile is an integer partition of $m$ ignoring trailing zeros, so $T(m)\le p(m)$, the number of integer partitions. An elementary generating-function bound gives $p(m)\le \exp (O(\sqrt{m}))$: for $u>0$,
+
+$p(m)e^{-um} \le  \prod _{j\ge 1}(1-e^{-uj})^{-1}$,
+
+whose logarithm is $\sum _{k\ge 1} [k(e^{uk}-1)]^{-1}\le \pi ^{2}/(6u)$.
+
+Choose $u=1/\sqrt{m}$. This proves $T(m)=\exp (\Theta (\sqrt{m}))$. Thus an explicit list may have superpolynomial length in the input size, which rules out a polynomial bound on the total running time in terms of the input size alone.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/S0012-365X(00)00006-6}{doi:10.1016/S0012-365X(00)00006-6}.
+\bibitem{ref2} \url{https://www.gerad.ca/~alainh/Feasible.pdf}.
+\bibitem{ref3} \href{https://doi.org/10.1016/0012-365X(71)90022-7}{doi:10.1016/0012-365X(71)90022-7}.
+\bibitem{ref4} \href{https://doi.org/10.1002/net.3230080105}{doi:10.1002/net.3230080105}.
+\end{thebibliography}
+\end{document}

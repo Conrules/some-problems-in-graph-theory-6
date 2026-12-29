@@ -1,0 +1,355 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Bad Cores in Random Graphs and Kneser Graphs}{Bad Cores in Random Graphs and Kneser Graphs}
+\paperabstract{Bonato and Prałat asked for the probability that \(G(n,1/2)\) is a good core and whether every Kneser core is good. We characterize bad cores by intersecting a graph with a permuted copy. We prove that \(G(n,p)\) is a bad core with probability tending to one for every fixed \(0<p<1\), and that \(KG(n,k)\) is a bad core for \(k\ge2\) and \(n\ge48k^3\).}{graph homomorphism, random graph, graph core, Kneser graph}
+
+\section{Introduction}
+
+A finite simple graph \(H\) is a \emph{core} if every endomorphism of \(H\) is an automorphism. A graph \(J\) is \emph{weakly uniquely \(H\)-colorable} if it admits a homomorphism to \(H\), every such homomorphism is onto and any two of them differ by a permutation of \(V(H)\). For unique \(H\)-colorability we require this permutation to be an automorphism of \(H\). A core \(H\) is \emph{good} if weak uniqueness implies uniqueness for every \(J\). Otherwise it is \emph{bad}.
+
+Bonato and Prałat~\cite{ref1} asked for the probability that \(G(n,1/2)\) is a good core and whether Kneser graphs that are cores are good. We answer both questions.
+
+\begin{theorem}
+
+For every fixed \(p\in(0,1)\), the probability that \(G(n,p)\) is a bad core tends to one, uniformly for \(p\) in any compact subinterval of \((0,1)\). For \(k\ge2\) and \(n\ge48k^3\), the Kneser graph \(KG(n,k)\) is a bad core. For \(k=2\) the conclusion holds for every \(n\ge90\) and also for \(n=66\).
+
+\end{theorem}
+
+The two proofs use different permutations. For a random graph it suffices to interchange the ends of an edge. For a Kneser graph we choose a permutation of the \(k\)-subsets and determine the largest independent sets in the intersection.
+
+\section{A Permutation Criterion}
+
+For a permutation \(\sigma\) of \(V(H)\), let \(J_\sigma\) be the spanning subgraph of \(H\) with
+
+\[
+E(J_\sigma)=\{uv\in E(H):\sigma(u)\sigma(v)\in E(H)\}.
+\]
+
+\begin{lemma}
+
+A finite graph \(H\) is a bad core if and only if there is a permutation \(\sigma\notin\operatorname{Aut}(H)\) such that every homomorphism \(J_\sigma\to H\) is injective.
+
+\end{lemma}
+
+\begin{proof}
+
+Suppose first that \(H\) is a bad core. Take a weakly uniquely \(H\)-colorable graph \(X\) which is not uniquely \(H\)-colorable. There are homomorphisms \(f,g:X\to H\) with \(g=\sigma\circ f\) for a permutation \(\sigma\) which is not an automorphism. For each \(uv\in E(X)\) both \(f(u)f(v)\) and \(\sigma(f(u))\sigma(f(v))\) are edges of \(H\). Thus \(f\) maps \(X\) into \(J_\sigma\). If \(\varphi:J_\sigma\to H\) were not injective, its image would be a proper subset of \(V(H)\). Then \(\varphi\circ f\) would not be onto, a contradiction.
+
+Conversely, every endomorphism of \(H\) restricts to a homomorphism of \(J_\sigma\) to \(H\). Hence it is bijective and, since \(H\) is finite, an automorphism. All homomorphisms \(J_\sigma\to H\) are bijections, so any two differ by a permutation. The identity and \(\sigma\) are two such maps, and the only permutation taking the first to the second is \(\sigma\). It follows that \(J_\sigma\) is weakly uniquely \(H\)-colorable but not uniquely \(H\)-colorable.
+
+\end{proof}
+
+\section{The Random Graph}
+
+We first consider the binomial random graph \(H=G(n,p)\) with fixed \(p\). We shall use a transposition of the ends of an edge. This changes only the neighborhoods of the two ends, so the following properties suffice.
+
+Fix $0<p<1$. Put $d=p^{2}(1-p)>0$ and let $\theta = \frac{d}{10}$. All constants may depend on p. As $n\to \infty$, the following properties hold simultaneously with probability tending to one.
+
+$(P_{1})$ Every vertex of $H$ has degree at most $(p+\theta )n$. For every pair $x,\allowbreak y$ and every pair $u,\allowbreak v$ of distinct vertices with $\{x,\allowbreak y\}\ne \{u,\allowbreak v\}$, the following neighborhood union counts are at least $(p+8\theta )n$:
+
+\entry{if $x,\allowbreak y$ are both outside $\{u,\allowbreak v\}$, the number of $w$ outside $\{x,\allowbreak y,\allowbreak u,\allowbreak v\}$ adjacent in $H$ to $x$ or $y$;}
+
+\entry{if $x=u$ or $x=v$ and $y\notin \{u,\allowbreak v\}$, the number of $w$ outside $\{u,\allowbreak v,\allowbreak y\}$ such that $w$ is adjacent in $H$ to both $u,\allowbreak v$ or to $y$.}
+
+Indeed, in the first case this count is binomial with parameter $2p-p^{2}=p+p(1-p)\ge p+d$. In the second it is binomial with parameter $p^{2}+p-p^{3}=p+d$. The degree and all $O(n^{4})$ counts concentrate by the exponential Chernoff bound; losing at most four candidate vertices is absorbed by $\theta n$ for large $n$.
+
+Property \((P_2)\) asserts that \(\alpha(H)\le K\ln n\) for some constant \(K\). Indeed, the expected number of independent sets of size \(s\) is
+\[
+ \binom ns(1-p)^{\binom s2}.
+\]
+For \(s=\lceil K\ln n\rceil\) and \(K>2/(-\ln(1-p))\) this tends to zero. Consequently any graph \(J\) agreeing with \(H\) outside two vertices satisfies \(\alpha(J)\le K\ln n+2\).
+
+Property \((P_3)\) concerns \(k=\lfloor\sqrt n\rfloor\). Put \(q=1-(1-p)^4>p\) and \(\eta=(q-p)/3\). Every \(k\)-subset spans at most \((p+\eta)\binom k2\) edges. In every collection of \(k\) pairwise disjoint pairs of vertices, at least \((q-\eta)\binom k2\) pairs of these pairs are joined by an edge of \(H\). For a fixed \(k\)-subset the first count has distribution \(\operatorname{Bin}(\binom k2,p)\). For a fixed collection the second count has distribution \(\operatorname{Bin}(\binom k2,q)\), since the four potential edges between any two pairs are distinct from the edges tested for any other two pairs. The Chernoff bounds \(\exp(-ck^2)\) suffice for a union bound over at most \(n^k\) and \(n^{2k}\) choices, respectively, since \(k/\ln n\to\infty\). Observe that \(q-\eta>p+\eta\).
+
+Finally $H$ has an edge (probability of no edges exponentially small), and no pair of true twins: for each $u\ne v$, indistinguishability of their $H$-neighborhoods outside the pair has probability $(p^{2}+(1-p)^{2})^{n-2}$. A union bound over pairs tends to zero. These observations and $P_{1}$–$P_{3}$ are simultaneous and hold uniformly on compact $p$ ranges.
+
+\section{A Transposition of Adjacent Vertices}
+
+Choose \(uv\in E(H)\), and let \(\sigma\) interchange \(u\) and \(v\), fixing all other vertices. Then \(J=J_\sigma\) satisfies
+\[
+ E(J)=E(H)\cap\sigma(E(H)).
+\]
+The edge \(uv\) and all edges avoiding \(u,v\) remain. A vertex \(w\notin\{u,v\}\) is adjacent to either of \(u,v\) in \(J\) precisely when both \(uw\) and \(vw\) belong to \(E(H)\). Thus \(u,v\) are adjacent twins in \(J\). Since \(H\) has no such twins, \(\sigma\) is not an automorphism of \(H\). It remains to show that every homomorphism \(f:J\to H\) is injective.
+
+\subsection{Injectivity}
+
+Suppose $f(x)=f(y)=z$ for distinct vertices. The pair $\{x,\allowbreak y\}$ cannot be $\{u,\allowbreak v\}$, because $uv\in E(J)$ and $H$ has no loops. Put $A=N_{J}(x)\cup N_{J}(y)$. By $P_{1}, |A|\ge (p+8\theta )n$. Since $f$ preserves edges, $f(A)\subseteq N_{H}(z)$, which has size at most $(p+\theta )n$. Therefore
+
+\[
+ n-|f(V(J))|\ge |A|-|f(A)|\ge7\theta n. \tag{1}
+\]
+The first inequality holds since each vertex outside \(A\) can add at most one new image.
+
+Each fiber of $f$ is independent in J. By $P_{2}$ it has size at most $K \log  n+2$. From (1), the number of nonsingleton fibers is at least $7\theta n/(K \log  n+1)$, exceeding $k+2$ for all sufficiently large $n$. Delete the at most two fibers meeting $\{u,\allowbreak v\}$, and choose $k$ remaining distinct nonsingleton fibers. From each choose two different representatives $(a_{i},\allowbreak b_{i})$. All $2k$ representatives are distinct and outside $\{u,\allowbreak v\}$. Their $f$-images $z_{i}=f(a_{i})=f(b_{i})$ are distinct.
+
+Between any two blocks $i,\allowbreak j$, if at least one $H$-edge joins $a_{i},\allowbreak b_{i}$ to $a_{j},\allowbreak b_{j}$, then it is also a $J$-edge (all these vertices avoid $u,\allowbreak v$), and homomorphism forces edge $z_{i} z_{j}$ of H. Consequently the number of $H$-edges in the $k$ distinct images is at least the number of joined pair-blocks. By $P_{3}$ this is at least $(q-\eta )\binom{k}{2}$, but is at most $(p+\eta )\binom{k}{2}$. Contradiction.
+
+Hence every homomorphism from \(J\) to \(H\) is injective. The permutation criterion now proves the first assertion. The comparison between disjoint pairs and their distinct images follows the method of Bonato and Prałat~\cite{ref1}.
+
+\section{Bad Cores at Varying Densities}
+
+The same conclusion holds if $p=p(n)$ and
+
+\[ \frac{np^3(1-p)\min(p,1-p)}{(\ln n)^2}\longrightarrow\infty. \tag{2} \]
+
+Here all preceding probabilities and constants can be made uniform. Write $a=1-p,\allowbreak s=\min (p,\allowbreak a),\allowbreak d=p^{2}a$. Use degree and neighborhood count margins $d \frac{n}{10}$ in $P_{1}$. Each relevant Bernoulli variance is $O(s)$: degree variance $\le s$; ordinary union parameter $2p-p^{2}$ has variance $\le 2p$ and complement $a^{2}$; special union parameter $p+p^{2}a$ has variance $\le 2p$ and complement $a(1-p^{2})\le 2a^{2}$. Bernstein thus bounds the probability of a deviation of size $d \frac{n}{20}$ by $\exp (-c n d^{2}/(s+d))$. Since $d\le s$ and $n d^{2}/s\gg \log  n$ under (2) (for $p\le \frac{1}{2}$ the exponent is $\Omega (np^{3})$, and for $p\ge \frac{1}{2}$ it is $\Omega (na)$), the polynomial union bound still applies. The loss of a bounded number of vertices is negligible. With $\theta =\frac{d}{10}$ the rank deficiency (1) is at least $0.7 d n$.
+
+Take \(t=\lceil4\ln(n)/p\rceil\). By (2), \(t<n\) eventually. The expected number of independent \(t\)-sets is at most \(n^t\exp(-pt(t-1)/2)\), whose logarithm is negative of order \(t\ln n\). Thus every fiber has size at most \(4\ln(n)/p+3\) with high probability. By (1) there are at least \(cnp^3a/\ln n\) nonsingleton fibers for some absolute \(c>0\). In particular, for large \(n\) there are at least \(k+2\) such fibers when \(k=\lfloor np^3a/(100\ln n)\rfloor\).
+
+For \((P_3)\), let \(b=1-a^4\) be the probability that two disjoint pairs are joined by an edge, and put \(\eta=(b-p)/3\). We have \(b-p=a-a^4=ap(1+a+a^2)=\Theta(s)\). Both Bernoulli variances are \(O(s)\), so Bernstein's inequality gives a failure probability of at most \(\exp(-csk^2)\) for each fixed test. By (2), \(sk/\ln n\to\infty\), which permits a union bound over the at most \(n^{2k}\) choices. The probability of adjacent twins is at most \(n^2\exp(-2pa(n-2))=o(1)\), and \(H\) has an edge with high probability, again by (2). The rest of the injectivity argument is unchanged.
+
+This gives a sufficient sparse condition $np^{4}\gg (\log  n)^{2}$ and dense condition $n(1-p)^{2}\gg (\log  n)^{2}$.
+
+\section{Stronger Near-Complete Region via Complement Expansion}
+
+The conclusion also holds when \(p\to1\) and \(q=1-p\) satisfies \(qn/\ln n\to\infty\).
+
+For $q\ge n^{(-\frac{1}{8})}$, this follows from (2). We may therefore restrict to $q\le n^{(-\frac{1}{8})}$. Let $F$ be the complement of $H$; $F$ is $G(n,\allowbreak q)$. The following events hold simultaneously with probability tending to one.
+
+(i) The clique number of \(F\) is at most 17, since the expected number of copies of \(K_{18}\) is at most \(n^{18}q^{153}=o(1)\). Thus \(\alpha(H)\le17\) and \(\alpha(J)\le19\) whenever \(J\) is obtained by transposing two adjacent vertices as above. We use \(a_0=20\) as a common upper bound.
+
+(ii) Every vertex of \(F\) has degree \((1+o(1))qn\), uniformly since \(qn/\ln n\to\infty\). Every two vertices have at most \(2q^2n+20\ln n\) common neighbors. Indeed, if \(X\) counts their common neighbors, it has binomial distribution of mean at most \(q^2n\). Applying Markov's inequality to \(2^X\) gives
+\[
+ \Pr(X\ge2q^2n+20\ln n)\le\exp((1-2\ln2)q^2n-20(\ln2)\ln n)=o(n^{-2}).
+\]
+The maximum number of common neighbors is therefore \(o(qn)\) with high probability.
+
+(iii) For all disjoint nonempty sets \(B,D\) with \(m=|D|\le(1-1/a_0)n\) and \(|B|\ge m/(a_0-1)\), we have
+\[
+ e_F(B,D)\le\left(1-\frac1{2a_0}\right)qn|B|. \tag{3}
+\]
+For fixed \(B,D\), the expectation is \(q|B||D|\le(1-1/a_0)qn|B|\). The difference between the asserted bound and the expectation is at least \(qn|B|/(2a_0)\). Thus Bernstein's inequality bounds the failure probability by \(\exp(-cqn|B|)\) for an absolute \(c>0\). For fixed sizes there are at most \(n^{|B|+m}\le n^{a_0|B|}\) choices, with at most \(n^2\) choices of the sizes. Since \(qn/\ln n\to\infty\), the union bound tends to zero.
+
+Suppose a homomorphism $f\colon J\to H$ is not injective, choose $I=f(V),\allowbreak D=V\setminus I$ and let $B\subseteq I$ be the images of nonsingleton fibers. All fibers are independent in $J$, so each has size $\le a_{0}$. Consequently $m=n-|I|\le (1-1/a_{0})n$, and
+
+\[ |B|\ge m/(a_0-1)>0. \]
+
+Let $F'$ be the complement of J. Call $u,\allowbreak v$ the special adjacent true twins used in J. For distinct $x,\allowbreak y$ not both special, the number of common neighbors of $x,\allowbreak y$ in $F'$ is at most twice the maximum common-neighbor count of $F$ plus two. Indeed, for two ordinary vertices, outside $u,\allowbreak v$ their $F'$ neighborhoods equal their $F$ neighborhoods. If $x$ is one special vertex and $y$ ordinary, outside $u,\allowbreak v$ the $F$'-neighborhood of $x$ is the union of the two $F$-neighborhoods of $u,\allowbreak v$, so its intersection with the ordinary $F$-neighborhood of $y$ is bounded by the sum of two $F$-codegrees. Thus in either case this bound is $o(qn)$ by $(ii)$.
+
+For each $z\in B$ choose two distinct preimages $x,\allowbreak y$ of $z$. They cannot be the pair $u,\allowbreak v$ because these are adjacent in J. If $w\in N_{F}(z)\cap I$, choose any preimage $t$ of $w$; it is distinct from $x,\allowbreak y$. Both \(xt,yt\) must be nonedges of $J$ because \(zw\) is a nonedge of \(H\). Hence $t$ is one of the $o(qn)$ common neighbors in $F'$. Distinct $w$ give distinct preimages. This proves $|N_{F}(z)\cap I|=o(qn)$, uniformly for all such maps and $z$. By $(ii)$, every $z\in B$ then has \((1-o(1))qn\) neighbors in \(D\). Since $B,\allowbreak D$ disjoint, $e_{F}(B,\allowbreak D)\ge (1-o(1))$qn$|B|$, contrary to (3).
+
+All homomorphisms $J\to H$ are therefore injective. The permutation criterion applies because true twins of $H$ and absence of edges are excluded with high probability in this range as well. This proves the strengthened dense region.
+
+\section{Leaves in the Complement}
+
+This concerns the same goodness question near $p=1$ but does not imply that $H$ is a bad core: instead $H$ usually fails the core condition. If $F$ contains a leaf $y$ whose unique neighbor is $x,\allowbreak H$ has the nonedge \(xy\), and $N_{H}(x)\subseteq N_{H}(y)$. Mapping $x$ to $y$ and fixing every other vertex is a noninjective endomorphism of H. Thus a graph whose complement has a leaf cannot be a core.
+
+For $q\to 0$ write $Y$ for the number of leaves in $F=G(n,\allowbreak q)$. Its expectation is
+
+\[ \lambda=n(n-1)q(1-q)^{n-2}. \]
+
+For distinct $u,\allowbreak v$, let $J_{u},\allowbreak J_{v}$ be their leaf indicators. The joint event either uses the common edge \(uv\) (probability $q(1-q)^{2n-4}$), or omits \(uv\) and both vertices have exactly one neighbor among the other $n-2$ vertices (probability $(1-q)[(n-2)q(1-q)^{n-3}]^{2}$); these two independent degree counts use disjoint edge sets even when the neighbor chosen is the same. Thus
+
+\[
+ \frac{\mathbb E[J_uJ_v]}{(\mathbb E J_u)^2}
+ =\frac1{(n-1)^2q}+\left(\frac{n-2}{n-1}\right)^2\frac1{1-q}.
+\]
+If \(\lambda\to\infty\) and \(n^2q\to\infty\), this ratio tends to one, so \(\operatorname{Var}(Y)/\lambda^2\to0\). Thus a leaf exists with high probability, and the probability that \(H\) is a good core tends to zero. In particular this applies when \(n^2q\to\infty\) and \(nq\le\ln n+\ln\ln n-\omega(1)\). Indeed, \((1-q)^{n-2}=\exp(-nq+o(1))\) uniformly in this range. For \(nq\le1\) we have \(\lambda\sim n^2q\exp(-nq)\to\infty\). For \(1\le nq\le(\ln n)/2\) we have \(\lambda\ge(1+o(1))\sqrt n\). For \(nq\ge(\ln n)/2\) the given upper bound on \(nq\) again implies \(\lambda\to\infty\).
+
+Finally suppose \(n^2q\to c\in[0,\infty)\). The expected number of incident pairs of edges of \(F\) is \(O(n^3q^2)=o(1)\). Thus \(F\) is a matching with high probability. A nonempty matching has a leaf, whereas an empty \(F\) gives a complete graph \(H\), which is a good core since every permutation is an automorphism. Consequently
+\[
+ \Pr(H\text{ is a good core})=(1-q)^{\binom n2}+o(1)\longrightarrow e^{-c/2}.
+\]
+
+The preceding limits leave transitional regimes (e.g. nq of order $\log  n$ above the leaf threshold) open here. They are not asserted as a full varying-density classification.
+
+\section{Small Deterministic Illustration}
+
+On vertices $0,\allowbreak \ldots ,\allowbreak 6$ take the complementary adjacency masks of $J$ as
+
+\[ (98,5,26,100,100,25,25) \]
+
+(the independent-set blowup of $C_{5}$ with part sizes 1,1,1,2,2). Add edge 2–3 to $J$ to form $H$, so the complement masks of $H$ are
+
+\[ (98,5,18,96,100,25,25). \]
+
+The special twin pair is 3,4. The transposition (3 4) interchanges the new edge 2–3 with an absent edge 2–4, so $J=H\cap \sigma (H)$, and $\sigma$ is not an automorphism.
+
+Both complementary graphs are triangle-free; in particular $\alpha (J)\le 2$, giving $\chi (J)\ge 4$. The complement of $H$ is factor-critical: deleting any vertex leaves a perfect matching (explicit certificate in the supplementary material). Therefore every proper induced subgraph of $H$ is at most 3-colorable, by pairing nonadjacent $H$-vertices after one vertex deletion. Any noninjective $J\to H$ would give a $3$-coloring of $J,$ a contradiction. Thus this is a concrete small example of exactly the structural witness used above; no assumption on the order of a smallest example is needed.
+
+\section{Kneser Graphs}
+Let \(H=KG(n,k)\), with vertex set \(V=\binom{[n]}k\), where two vertices are adjacent if and only if they are disjoint. Put
+\[
+ N=\binom nk,\qquad a=\binom{n-1}{k-1},\qquad b=\binom{n-2}{k-2}.
+\]
+For a permutation \(\sigma\) of \(V\), put \(J=J_\sigma\). Thus \(A,B\) are adjacent in \(J\) if and only if \(A\cap B=\varnothing\) and \(\sigma(A)\cap\sigma(B)=\varnothing\). Both the identity and \(\sigma\) are homomorphisms from \(J\) to \(H\). For \(i,j\in[n]\), define
+\[
+ S_i=\{A\in V:i\in A\},\qquad T_j=\{A\in V:j\in\sigma(A)\}.
+\]
+Each of these stars is an independent set of size \(a\) in \(J\). Let \(M=\max_{i,j}|S_i\cap T_j|\).
+
+\begin{lemma}
+If \(M<a/(2k^2)-b\), then \(\alpha(J)=a\) and every independent set of size \(a\) in \(J\) is one of the \(2n\) stars \(S_i,T_j\).
+\end{lemma}
+
+\begin{proof}
+Let \(\mathcal F\) be an independent set of size at least \(a\) and fix \(A_0\in\mathcal F\). Every \(A\in\mathcal F\) meets \(A_0\) or satisfies \(\sigma(A)\cap\sigma(A_0)\ne\varnothing\). Hence the \(2k\) stars indexed by \(A_0\) and \(\sigma(A_0)\) cover \(\mathcal F\). Interchanging the two representations if necessary, assume that \(|\mathcal F\cap S_i|\ge|\mathcal F|/(2k)\) for some \(i\in A_0\).
+
+If \(\mathcal F\subseteq S_i\), then \(\mathcal F=S_i\). Otherwise choose \(B\in\mathcal F\) with \(i\notin B\). At most \(kb\) members of \(S_i\) meet \(B\), since for each \(j\in B\) exactly \(b\) members contain both \(i\) and \(j\). Thus at least \(|\mathcal F|/(2k)-kb\) members of \(\mathcal F\cap S_i\) have images meeting \(\sigma(B)\). Some \(j\in\sigma(B)\) satisfies
+\[
+ |S_i\cap T_j|\ge\frac{|\mathcal F|}{2k^2}-b\ge\frac{a}{2k^2}-b,
+\]
+a contradiction. This proves the lemma.
+\end{proof}
+
+The hypothesis also gives \(M<a\). Hence stars from different representations are distinct, as are the stars within each representation.
+
+\section{An Integer Covering Equation}
+Assume the hypothesis of the lemma and let \(f:J\to H\) be a homomorphism. For each \(i\in[n]\), the preimage \(f^{-1}(S_i)\) is independent in \(J\). Every \(A\in V\) belongs to exactly \(k\) of these \(n\) preimages. Their total size is \(kN=na\), and each has size at most \(a\). Thus each has size exactly \(a\) and is one of the \(2n\) stars above.
+
+Let \(x_i\) and \(y_j\) count the preimages equal to \(S_i\) and \(T_j\), respectively. Each star is nonempty and each vertex belongs to exactly \(k\) preimages, so \(0\le x_i,y_j\le k\). Counting the preimages containing a given vertex and then counting all the preimages gives
+\[
+ \sum_{i\in A}x_i+\sum_{j\in\sigma(A)}y_j=k\quad(A\in V),
+ \qquad \sum_{i=1}^n x_i+\sum_{j=1}^n y_j=n. \tag{K}
+\]
+Suppose the only nonnegative integer solutions of \(\mathrm{(K)}\) are \((x,y)=(\mathbf1,\mathbf0)\) and \((\mathbf0,\mathbf1)\). In the first case each \(S_i\) occurs exactly once among the preimages. Thus some permutation \(\pi\) of the ground set satisfies \(f(A)=\pi(A)\) for all \(A\). In the second case \(f(A)=\pi(\sigma(A))\) for some \(\pi\). In either case \(f\) is bijective.
+
+It remains to see that \(\sigma\) cannot be an automorphism of \(H\). Otherwise each \(T_j\) would be a pairwise intersecting family of \(a\) sets in \(H\). Fix a member of such a family. One of its \(k\) labels belongs to at least \(a/k\) members. Any member omitting this label would have to meet all these sets, but can meet at most \(kb\) of them by the preceding count. Since \(b<a/(2k^2)\), this is impossible. Thus the whole family is an original star \(S_i\), contrary to \(M<a\). The permutation criterion now applies.
+
+\section{Choosing the Permutation}
+Choose \(\sigma\) uniformly at random among the permutations of \(V\). Suppose \(k\ge2\) and \(n\ge48k^3\).
+
+\subsection{Intersections of Stars}
+Since \(b/a=(k-1)/(n-1)\le1/(4k^2)\), it suffices to have \(M<a/(4k^2)\). Put \(\ell=\lceil a/(4k^2)\rceil\). For fixed \(i,j\), the set \(T_j\) is a uniform \(a\)-subset of \(V\). The probability that it contains any specified \(\ell\) members of \(S_i\) is \((a)_\ell/(N)_\ell\le(a/N)^\ell=(k/n)^\ell\), where \((a)_\ell\) is the falling factorial. Taking a union bound over the choices of the \(\ell\) members gives
+\[
+ \Pr(|S_i\cap T_j|\ge\ell)
+ \le\binom a\ell\left(\frac kn\right)^\ell
+ \le\left(\frac{eak}{\ell n}\right)^\ell
+ \le\left(\frac{4ek^3}{n}\right)^\ell
+ \le4^{-\ell}.
+\]
+As \(a\ge n-1\) for \(2\le k\le n/2\), we obtain \(\Pr(M\ge\ell)\le n^2 4^{-(n-1)/(4k^2)}<1/4\). For the last inequality, the logarithmic derivative in \(n\) is \(2/n-(\ln4)/(4k^2)<0\). At \(n=48k^3\) the bound becomes \((48k^3)^2 4^{-12k+1/(4k^2)}\), which is less than \(1/4\) at \(k=2\) and decreases thereafter, since the ratio of successive terms is at most \((3/2)^6 4^{-12}<1\).
+
+\subsection{The Integer Covering Equation}
+There are at most \((k+1)^{2n}\) candidate pairs \(x,y\). Fix one with \(x_s\ne x_t\). For every \((k-1)\)-set \(B\subseteq[n]\setminus\{s,t\}\), the two vertices \(B\cup\{s\}\) and \(B\cup\{t\}\) have unequal sums of their \(x\)-coordinates. These \(m_0=\binom{n-2}{k-1}\) pairs are disjoint. Thus at most \(N-m_0\) vertices have any one sum.
+
+The largest class of vertices with equal sum has size \(z\ge N/(k^2+1)\), since the sums are integers between zero and \(k^2\). Moreover
+\[
+ \frac{m_0}N=\frac{k(n-k)}{n(n-1)}\le\frac{k}{n-1}\le\frac1{k^2+1}.
+\]
+Hence \(m_0\le z\le N-m_0\). If the sum on this class is \(v\), then \(\mathrm{(K)}\) requires \(\sigma\) to map the class onto the class with \(y\)-sum \(k-v\). The probability is zero if the sizes differ and otherwise equals \(1/\binom Nz\le1/\binom N{m_0}\). A union bound over all candidate pairs gives
+\[
+ \frac{(k+1)^{2n}}{\binom N{m_0}}
+ \le(k+1)^{2n}\left(\frac{k}{n-1}\right)^{m_0}
+ \le(k+1)^4\left(\frac{k(k+1)^2}{n-1}\right)^{n-2}
+ <\frac14. \tag{4}
+\]
+Indeed \(\binom N{m_0}\ge(N/m_0)^{m_0}\) and \(m_0\ge n-2\). Also \(k(k+1)^2/(n-1)\le2.25/47<1/20\), \((k+1)^4\le n^4\) and \(n\ge384\), so the last expression is at most \(n^4 20^{-(n-2)}<1/4\).
+
+If \(x\) is constant, then every \(k\)-set has the same \(y\)-sum by \(\mathrm{(K)}\), since \(\sigma\) permutes \(V\). Comparing two \(k\)-sets differing in just one label shows that \(y\) is constant as well. The two constant values are nonnegative integers with sum one, giving precisely the two required solutions.
+
+The two failure probabilities sum to less than \(1/2\). Thus some permutation satisfies the star bound and admits only the two stated solutions. By the permutation criterion \(KG(n,k)\) is a bad core whenever \(k\ge2\) and \(n\ge48k^3\).
+
+\section{The Case of Pairs}
+For \(k=2\) we have \(a=n-1\) and \(b=1\), so the star bound becomes \(M<(n-9)/8\). Put \(\ell=\lceil(n-9)/8\rceil\). If \(n\ge90\), then \(\ell\ge11\) and \(n\le9\ell\). Applying the same hypergeometric estimate and using \(\binom a\ell\le a^\ell/\ell!\), we obtain
+\[
+ \Pr(M\ge\ell)\le n^2\frac{2^\ell}{\ell!}
+ \le81\ell^2\frac{2^\ell}{\ell!}
+ \le81\cdot11^2\frac{2^{11}}{11!}<0.504.
+\]
+Indeed, the ratio of successive values of \(\ell^2 2^\ell/\ell!\) is \(2(\ell+1)/\ell^2<1\) for \(\ell\ge11\).
+
+We sharpen the estimate in (4). Identify \(V\) with \(E(K_n)\). If \(x_i=2\), then \(x_j=0\) for every \(j\ne i\) by applying \(\mathrm{(K)}\) to \(\{i,j\}\). Let \(E=\sigma(S_i)\). Each edge of \(E\) has \(y\)-sum zero and each edge outside \(E\) has \(y\)-sum two. If \(y_j=2\), no edge of \(E\) can meet \(j\), so every other \(y\)-coordinate must be zero, contrary to \(\sum_j y_j=n-2>2\). Otherwise \(y\) is a binary vector of weight \(n-2\), and all edges outside \(E\) have both ends in its support. This is impossible, since \(\binom{n-1}2>\binom{n-2}2\). By symmetry no coordinate of \(y\) can be two either.
+
+Let \(A,B\subseteq[n]\) be the supports of the binary vectors \(x,y\), respectively. Then \(|A|+|B|=n\). If \(0<|A|<n\), equation \(\mathrm{(K)}\) requires \(\sigma\) to map the edges of the cut determined by \(A\) onto the edges of the cut determined by \(B\). Both cuts have size \(h=|A|(n-|A|)\), with \(n-1\le h\le N-(n-1)\) for \(n\ge6\). Thus for fixed \(A,B\) the probability is \(1/\binom Nh\le1/\binom N{n-1}\). The union bound over at most \(4^n\) choices gives
+\[
+ \frac{4^n}{\binom N{n-1}}\le4\left(\frac8n\right)^{n-1}<0.001
+\]
+for \(n\ge90\). The sum of the two failure probabilities is less than one, which proves the assertion in this range.
+
+\section{A Certificate for the Case of 66 Labels}
+The file \texttt{witness66.json} specifies a permutation of the \(N=2145\) pairs of \(\{0,\ldots,65\}\), indexed from zero in lexicographic order. Its maximum intersection \(|S_i\cap T_j|\) is \(7<(66-9)/8\). Thus the star bound holds.
+
+Let \(A,B\) be the two \(N\times66\) incidence matrices whose columns are the indicator vectors of the stars \(S_i,T_j\), respectively. The first set of equations in \(\mathrm{(K)}\) is
+\[
+ [A\mid B]\begin{pmatrix}x\\y\end{pmatrix}=2\mathbf1.
+\]
+The kernel contains \((\mathbf1,-\mathbf1)\). The supplied certificate lists 131 row indices for which the square matrix obtained by selecting these rows and deleting the last column has rank 131 over \(\mathbb F_3\). Gaussian elimination modulo three therefore gives a minor whose integer determinant is nonzero. Hence the real rank is at least 131, and the kernel vector above gives the reverse inequality. The kernel is one-dimensional. Subtracting the solution \((\mathbf1,\mathbf0)\) from any real solution shows that both \(x\) and \(y\) are constant. Thus the only nonnegative integer solutions are the two required ones. The permutation criterion proves that \(KG(66,2)\) is a bad core.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} A. Bonato and P. Pra{\l}at, \emph{The good, the bad, and the great: Homomorphisms and cores of random graphs}, Discrete Math. \textbf{309} (2009), 5535--5539. \href{https://doi.org/10.1016/j.disc.2008.03.026}{doi:10.1016/j.disc.2008.03.026}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S0012365X0800201X}.
+\bibitem{ref3} \url{https://math.ryerson.ca/~abonato/papers/bp_final.pdf}.
+\end{thebibliography}
+\end{document}

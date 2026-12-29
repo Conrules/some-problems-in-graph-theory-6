@@ -1,0 +1,190 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Smooth Three-Tree of Degree Four Requiring Four Pages}{A Smooth Three-Tree of Degree Four Requiring Four Pages}
+\paperabstract{We construct a $3$-tree on 806 vertices with a smooth tree decomposition whose underlying tree has maximum degree four. We prove that its book thickness is four. This settles the remaining case of the conjecture of Dujmović and Wood.}{book embedding, three-tree}
+
+\section{Introduction}
+
+Vandenbussche, West and Yu~\cite{ref1} studied the relation between the book thickness of a \(k\)-tree and the maximum degree of the tree in a smooth decomposition. Dujmović and Wood~\cite{ref2} settled the case \(k\ge4\) and conjectured that \(m(3)=3\) as well. We prove their conjecture.
+
+\textbf{Theorem.} For every \(k\ge3\) there is a \(k\)-tree of book thickness \(k+1\) admitting a smooth width-\(k\) tree decomposition whose underlying tree has maximum degree four. For \(k=3\), a graph of order 806 suffices.
+
+A $k$-tree is obtained from $K_{k}$ by repeatedly adding a vertex whose neighborhood among the present vertices is a $k$-clique. A smooth tree decomposition of width $k$ has bags of order $k+1$, exactly $k$ vertices in common for adjacent bags, and connected occurrence sets for each vertex; every graph edge is contained in a bag. The host tree is the tree of bags, not the $k$-tree itself.
+
+A book embedding orders the vertices on a common spine and assigns edges to pages so edges on the same page do not have alternating endpoints. Equivalently vertices are circularly ordered; rotating or reversing the cyclic order preserves the crossing relation. Define bt$(G)$ as the least possible number of pages. The quantity $m(k)$ for $k\ge 3$ in \S 4 is the maximum $d$ such that every $k$-tree with some smooth degree-at-most-$d$ host-tree decomposition of width $k$ has $bt\le k$.
+
+Vandenbussche–West–Yu proved $m(k)\ge 3$ (Theorem 1.2 in their preprint), and constructed examples yielding $m(k)\le k+1$. Ganley–Heath proved every $k$-tree has $bt\le k+1 (2001)$.
+
+Vida Dujmović and David R. Wood, \emph{On the Book Thickness of $k$-Trees}, DMTCS 13:3 (2011), 39–44, doi:10.46298/dmtcs.550, \S 1 printed p.40,~\cite{ref2}; preprint arXiv:0911.4162 (2009). They prove $m(k)=3$ for $k\ge 4$, and leave exactly the case $m(3)\in \{3,\allowbreak 4\}$, explicitly conjecturing $m(3)=3$. Their lower witness for $k\ge 4$ uses a different three-family attachment scheme requiring four distinct vertices of the initial $k$-clique. Our construction below works when $k=3$ as well. Credit their general case and the earlier Vandenbussche–West–Yu twist framework.
+
+\subsection{A Concrete Graph and the Degree-Four Decomposition}
+
+For $k\ge 3$ put $n=k(k+1)+4k+1$ and $N=k(n-1)+1$. Create a central $k$-clique $X=\{x_{1},\allowbreak \cdots ,\allowbreak x_{k}\},\allowbreak N$ independent vertices $Y=\{y_{1},\allowbreak \cdots ,\allowbreak y_{N}\}$ each adjacent to every member of $X$, and $N$ additional independent vertices $D=\{d_{1},\allowbreak \cdots ,\allowbreak d_{N}\}$ also each adjacent precisely to $X$.
+
+Fix any three distinct members of $X$, say the original labels $x_{1},\allowbreak x_{2},\allowbreak x_{3}$. For each $y\in Y$ and each of these three labels $x$, add THREE distinct vertices of type $(y,\allowbreak x)$, each adjacent exactly to $(X-\{x\})$ union $\{y\}$. These added children are all pairwise nonadjacent. The graph is a $k$-tree: first add $Y$ and $D$ onto $X$, then add the nine children per $y$ onto their indicated $k$-cliques.
+
+Explicit smooth decomposition:
+
+\entry{Form a path of bags $X$ union $\{d_{i}\}$, for $i=1,\allowbreak \cdots ,\allowbreak N$.}
+
+\entry{Attach bag $X$ union $\{y_{i}\}$ to the $i$-th bag on that path as a leaf.}
+
+\entry{For each $y_{i}$ and each of its three types, attach a three-node path of bags $(X-\{x\})$ union $\{y_{i},\allowbreak z\}$, one for each child $z$ of that type, to the bag $X$ union $\{y_{i}\}$.}
+
+All bags have $k+1$ vertices. Adjacent ones overlap in exactly $k$. Every edge is in a bag. Every $x\in X$ is in all central/dummy bags and in entire child paths except the paths omitting it, so its occurrence set is connected; every $y_{i}$ occurs in its central bag and its three attached paths; each $d_{i}$ and child occurs in just one bag. Thus this is a smooth width-$k$ decomposition with maximum host degree FOUR: the $X+y_{i}$ bag has one neighbor toward a dummy bag and three toward children; the dummy path has degree at most three. The vertex count is $k+11N=k+11(k^{3}+5k^{2}+1)$. For $k=3$ this gives $N=73$ and order 806.
+
+\subsection{Twists and the Central Arc}
+
+Assume a $k$-page embedding. A twist of size $r$ is a set of edges $a_{1}b_{1},\allowbreak \cdots ,\allowbreak a{_{rb}}_{r}$ with all endpoints distinct and cyclically appearing $a_{1},\allowbreak \cdots ,\allowbreak a_{r},\allowbreak b_{1},\allowbreak \cdots ,\allowbreak b_{r}$. These edges pairwise cross; hence no $(k+1)$-twist exists.
+
+Delete $D$ temporarily from the drawing. The $k$ vertices of $X$ define $k$ open circular gaps. By the pigeonhole principle $(N=k(n-1)+1)$, one gap contains at least $n$ vertices of Y. Keep any $n$ of them and their children; delete all the others. Rotate/relabel the central clique so the kept vertices appear in cyclic order
+
+\[ x_{1},\allowbreak \cdots ,\allowbreak x_{k},\allowbreak y_{1},\allowbreak \cdots ,\allowbreak y_{n} \]
+
+where intervening children are ignored. The actual three missing-type labels remain three different elements of $X$; they need not be the first three after relabeling.
+
+Call the open circular arc from $y_{1}$ to $y_{n}$ containing no $X$ the main arc. Its complementary portion is divided into $k+1$ open gaps by the $x$'s, with consecutive boundaries $y_{n},\allowbreak x_{1},\allowbreak \cdots ,\allowbreak x_{k},\allowbreak y_{1}$ (in that direction). A parent is bad if any of its nine children lies outside the main arc.
+
+Each of these $k+1$ exterior gaps contains children of at most $k$ distinct parents. Indeed, suppose in the gap between $x_{j}$ and $x_{j+1}$ there are children of $k+1$ parents, writing $x_{0}=y_{n}$ and $x_{k+1}=y_{1}$. Order these parents $p_{1},\allowbreak \cdots ,\allowbreak p_{k+1}$ along the main arc. Select a child $z$ of $p_{j+1}$ in that gap. Cyclically the vertices
+
+\[
+p_1,\ldots,p_{k+1},x_1,\ldots,x_j,z,x_{j+1},\ldots,x_k
+\]
+
+appear in this order. Pair the parents with the listed second group by position. All resulting edges exist: exactly one is a parent-to-its-child edge, and all others are $Y$-to-$X$ edges. This is a forbidden $(k+1)$-twist. Hence there are at most $k(k+1)$ bad parents. This counting idea is the earlier paper's Lemma 2.5; the argument here uses any one child per parent and does not need $k$ child types or homogeneous child groups.
+
+There are $n-4k=k(k+1)+1$ parents $y_{i}$ with indices $2k+1\le i\le n-2k$. Consequently at least one such parent is not bad. Fix it, and write $y=y_{i}$.
+
+\subsection{Proximity: Every Child of y Lies Between the Two Anchor Blocks}
+
+If $z$ is a child of $y$ appearing before $y_{i-k}$ along the main arc, then the cyclic order
+
+\[
+y_i,x_1,\ldots,x_k,z,y_{i-k},\ldots,y_{i-1}
+\]
+
+exhibits a $(k+1)$-twist: $y_{i} z$ is its first edge, and $x_{j} y_{i-k+j-1}$ for $j=1,\allowbreak \cdots ,\allowbreak k$ are the other edges. All endpoints are distinct. Therefore no such $z$ exists.
+
+If $z$ is after $y_{i+k}$, the cyclic order
+
+\[
+x_1,\ldots,x_k,y_i,y_{i+1},\ldots,y_{i+k},z
+\]
+
+exhibits another $(k+1)$-twist using $x_{j} y_{i+j}$ and $y_{i} z$. Hence each child $z$ of $y$ lies strictly between $y_{i-k}$ and $y_{i+k}$. Since $i\ge 2k+1$ and $i\le n-2k$, all nine children lie strictly after $y_{k}$ and before $y_{n-k+1}$. The same also holds for $y$ itself.
+
+This proximity observation is the essential strengthening: it forces every selected child into the region where two universal anchor twists jointly fix all relevant $X$-edge pages.
+
+\subsection{Anchor Page Synchronization}
+
+For $j=1,\allowbreak \cdots ,\allowbreak k$ let $L_{j}=y_{j}$ and $R_{j}=y_{n-k+j}$. The edges $x_{j} L_{j}$ form a $k$-twist, and $x_{j} R_{j}$ form another. Label the page used by $x_{j} L_{j}$ as page $j$ (permuting page names). They are $k$ distinct pages.
+
+Fix $j$. The $k-1$ edges
+
+\[
+\{x_hL_h:h<j\}\cup\{x_hR_h:h>j\}
+\]
+
+form a twist, so use $k-1$ distinct pages. Both $x_{j} L_{j}$ and $x_{j} R_{j}$ cross every edge of this mixed twist: in the former case the second endpoints with index $h<j$ precede $L_{j}$, and those with $h>j$ follow it; in the latter case they likewise precede and follow $R_{j}$. Both edges must therefore use the unique page not used by the mixed twist. Thus $x_{j} R_{j}$ is also on page $j$.
+
+Now for every child $z$ of $y$ and every neighbor $x_{j}$ in $X$, edge $x_{j} z$ crosses each edge of that same mixed twist, because $z$ is after all $L$'s and before all $R$'s. Since the twist edges are now known to use all pages except $j$, the page of $x_{j} z$ is necessarily $j$. This holds irrespective of the missing-type label of $z$ and independently of the positions of the other children.
+
+\subsection{Three Types, Two Sides, Contradiction}
+
+For each of the three child types of $y$, at least two of its three copies lie on one side of $y$ along the main arc (strictly before or strictly after). By the pigeonhole principle on three types and two sides, two different types (missing labels $x_{r}$ and $x_{s},\allowbreak r\ne s$) have at least two children on the same side.
+
+First suppose this is the earlier side. Choose the first child $z_{r}$ of type $r$ on that side, and any later same-type child $w_{r}$ still preceding $y$. For every $h\ne r$, edge $y z_{r}$ crosses $x_{h} w_{r}$: the cyclic order is $x_{h},\allowbreak z_{r},\allowbreak w_{r},\allowbreak y$. The latter edges occupy all pages except $r$ by the preceding argument on the anchor pages. Thus $y z_{r}$ is forced onto page $r$. Likewise choose first child $z_{s}$ and later same-type $w_{s}$ before $y$; $y z_{s}$ is on page $s$.
+
+If $z_{r}$ precedes $z_{s}$, then $y z_{r}$ also crosses every edge $x_{h} w_{s}$ for $h\ne s$ (cyclic order $x_{h},\allowbreak z_{r},\allowbreak w_{s},\allowbreak y$). It is thus forced onto page $s$ as well, contradiction. If $z_{s}$ precedes $z_{r}$, the same argument with $r,\allowbreak s$ swapped gives a contradiction.
+
+For the later side, choose the last child $z_{r}$ of type $r$ and an earlier same-type $w_{r}$ still after $y$ (and similarly for type $s$). The cyclic order $x_{h},\allowbreak y,\allowbreak w_{r},\allowbreak z_{r}$ shows that $y z_{r}$ crosses $x_{h} w_{r}$ for $h\ne r$, forcing page $r$. The later of $z_{r},\allowbreak z_{s}$ crosses all edges to the earlier child's chosen preceding companion, so is again forced onto the other page. Contradiction.
+
+This exhausts all arrangements. The graph cannot have a $k$-page embedding. Ganley–Heath's universal upper bound $k+1$ shows that its book thickness is exactly $k+1$. The decomposition constructed above has maximum degree four; the established degree-three theorem gives $m(k)\ge 3$. Therefore $m(k)=3$ for every $k\ge 3$, including the outstanding $k=3$ case.
+
+Optional extension: this example can have any order at least $k+11$N. Add extra new vertices adjacent to $X$ as extra dummy path bags at one end. The graph remains a $k$-tree, host degree at most four, and contains the witness; book thickness stays $k+1$. This is not needed for the original conjecture.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dwest.web.illinois.edu/pubs/bktree.pdf}.
+\bibitem{ref2} \url{https://dmtcs.episciences.org/en/articles/550/download}.
+\end{thebibliography}
+\end{document}

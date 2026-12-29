@@ -1,0 +1,107 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Digraphs of Type D at Every Positive Multiple of Seven}{Digraphs of Type D at Every Positive Multiple of Seven}
+\paperabstract{We construct a connected oriented graph of type $D$ on \(7m\) vertices for every positive integer \(m\). Both the indegree and the outdegree are two at every vertex. The examples answer the type $D$ part of Problem 1 of Ádám and disprove the implication from $D$ to $K$ in Conjecture 1 of Hetyei.}{digraph, cycle length}
+
+\section{The Implication}
+
+In {Ádám's Problem 1}~\cite{ref1}, property $D$ requires every vertex and arc to lie together on a directed simple cycle. Property $K$ requires some arc to lie on a common cycle with each other arc having both a different head and a different tail. {Hetyei's Conjecture 1}~\cite{ref2} includes the assertion that $D$ implies K. Since property $D$ implies properties $C,\allowbreak G$ and $H$ in the hierarchy of Ádám, and both $E$ and $J$ imply $K,$ a digraph with $D$ but without $K$ has type D. We construct such a digraph at every positive multiple of seven.
+
+\section{The Classical Seven-Vertex Example}
+
+On \(\mathbb Z_7\) draw the arcs \(i\to i+1\) and \(i\to i+3\) for every \(i\). Each constant step gives a Hamilton cycle. Every arc thus lies on a Hamilton cycle. In any mixed simple cycle the step sum is 7 or 14, since 21 requires all seven steps to be threes. Sum 14 forces six steps, four threes and two ones. Among cyclic windows of three consecutive steps, some window contains exactly one step of size one. Indeed, each of the two unit steps belongs to three of the six windows, so the average is one, and consecutive counts differ by at most one. This gives a proper subwalk of sum seven, impossible. Thus a mixed cycle travels just once around the residues.
+
+The arcs \(0\to1\) and \(6\to2\) cannot occur together since the latter skips both 0 and 1. By rotating the incompatible pair, every arc has an incompatible partner with distinct head and tail. This proves failure of $K$.
+
+\section{Extension}
+
+Split a vertex of another copy of the example into source $s$ and sink $t$, retaining outgoing arcs at $s$ and incoming arcs at $t$. Its two Hamilton cycles become spanning $s$-to-$t$ paths covering all arcs. Replace a vertex of an existing example by this gadget, redirecting incoming arcs to $s$ and outgoing arcs from $t$. The operation adds seven vertices and preserves both degrees. Any old Hamilton cycle lifts along either spanning path. Thus every new or old arc lies on a Hamilton cycle.
+
+A cycle visiting both regions must cross the gadget once from $s$ to $t$, so contracting it gives a simple cycle on the old graph. Hence old incompatible pairs persist. Identifying $s$ with $t$ in the internal subpath gives a cycle on the seven-vertex example, as does any cycle entirely inside the gadget. New incompatible pairs persist as well. Induction gives all asserted orders.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://cyber.bibl.u-szeged.hu/index.php/actcybern/article/download/3506/3491#page=10}.
+\bibitem{ref2} \url{https://www.emis.de/journals/AMAPN/vol17_2/amapn17_9.pdf#page=13}.
+\end{thebibliography}
+\end{document}

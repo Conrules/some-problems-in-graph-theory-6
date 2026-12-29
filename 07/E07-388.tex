@@ -1,0 +1,112 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Realizing Connected Graphs as Minimum Separators in Bridged Graphs}{Realizing Connected Graphs as Minimum Separators in Bridged Graphs}
+\paperabstract{Every connected graph without induced cycles of lengths four and five occurs as a unique minimum separator of a bridged graph. We also determine when a convex realization exists.}{bridged graph, minimal separator}
+
+\section{Introduction}
+
+A bridged graph has no isometric cycle of length at least four. We answer the question of Jiang, Kim and West, {Isometric cycles, cutsets, and crowning of bridged graphs}~\cite{ref1}, \S 4. Every finite connected graph $H$ without an induced four- or five-cycle occurs as the subgraph induced by the unique minimum vertex cut of a bridged graph. Conversely, an induced cycle of length four or five has diameter two, so no path outside it can shorten a distance on it. Thus neither cycle can occur as an induced subgraph of a bridged graph. A convex realization exists precisely when $H$ itself is bridged.
+
+\section{An Elongated Crown}
+
+Start with a bridged graph $B$ and a connected subgraph $T$ with at least two vertices. For each edge $e=$uv of $T$ add a vertex \(a_e\) adjacent to $u$ and $v$ and two ports \(p_{u,e},p_{v,e}\), each adjacent to its named endpoint and to \(a_e\). Make all ports of a common endpoint a clique. There are no other new edges. For each \(e=uv\), the path \(p_{u,e}a_ep_{v,e}\) joins the two corresponding cliques of ports. Since \(T\) is connected, the new vertices induce a connected graph adjacent to every vertex of \(T\).
+
+Consider a chordless cycle of length at least four. If it avoids ports, it cannot use \(a_e\), whose two old neighbors are adjacent. If it contains \(p_{u,e}\), then $u$ cannot be its cycle neighbor because $u$ sees every other neighbor of that port. The cycle must therefore contain a segment
+
+\[  a_e,\ p_{u,e},\ p_{u,f},\ a_f .  \]
+
+The vertex $u$ lies outside the cycle and is the unique common neighbor of the two ends of this segment. These ends are nonadjacent and the opposite arc has length at least three. Going through $u$ thus shortens the distance. This proves bridgedness.
+
+The old graph is convex. Map each port to its named endpoint and each \(a_e\) to either endpoint, fixing B. This map never increases distance. Given a path leaving $B$ choose the images to collapse its first departing edge, which proves that such a path between old vertices cannot be shortest.
+
+\section{The Minimum Cut}
+
+Let \(n=|H|\ge2\). Add a universal vertex $w$ to H. Every induced cycle of length at least four avoids $w$ and has length at least six, so two vertices three steps apart have a shortcut via $w$. Apply the crown construction to a spanning tree of H. The two outside regions are the single vertex $w$ and the crown. Replace each outside vertex by a clique of $n$ true twins, using complete joins for old adjacencies. No chordless cycle of length at least four contains two such twins. Its projection has a shorter route which lifts, preserving bridgedness.
+
+Deletion of $H$ disconnects the two regions. A set of at most $n$ deletions exhausting a twin clique exhausts only that clique, leaving $H$ intact and every remaining outside vertex adjacent to H. Otherwise each region stays connected and any surviving vertex of $H$ joins both regions. Thus $H$ is the unique smallest cut. For convexity when $H$ is bridged start with $H$ itself and attach two separate crowns before duplication. Convexity persists by projection of shortest paths. Conversely an isometric cycle in a convex subgraph is isometric in the host. For order one use the middle vertex of a three-vertex path.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1002/jgt.10110}{doi:10.1002/jgt.10110}.
+\end{thebibliography}
+\end{document}

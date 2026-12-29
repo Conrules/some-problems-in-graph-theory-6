@@ -1,0 +1,120 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Strict Lower Bound in the Probabilistic Minimum Spanning Tree Problem}{A Strict Lower Bound in the Probabilistic Minimum Spanning Tree Problem}
+\paperabstract{A positive density of isolated cheap pairs forces a strict excess over the proposed limiting constant at every fixed appearance probability strictly between zero and one.}{probabilistic minimum spanning tree, lower bound}
+
+\section{Introduction}
+
+Let the edges of \(K_n\) have independent uniform costs on \([0,1]\). After seeing the costs choose a spanning tree \(T\), then retain each vertex independently with fixed probability \(0<p<1\). For the retained set \(W\), use the minimal subtree \(T_W\) spanning \(W\), allowing unretained vertices as connectors. Its cost is zero if fewer than two vertices remain. Write \(F_n(p)=\min_T\mathbb E_W w(T_W)\) conditional on the costs. Bertsimas~\cite{ref1} conjectured in Conjecture 18 convergence in probability to \(p\zeta(3)\). We show that for \(q=1-p\),
+
+\[   F_n(p)\ge p\zeta(3)+  \frac{b}{2e^2}\min\{p(1-b),pq\}-o_{\mathbb P}(1)  \]
+
+for every fixed \(0<b<1\). Taking \(b=p\), the two entries of the minimum coincide. The gap is then \(p^2(1-p)/(2e^2)>0\) for every \(0<p<1\), disproving the conjectured limit.
+
+\section{Isolated Cheap Pairs}
+
+Call \(xy\) special if its cost is at most \(b/n\) and every edge from either endpoint to the remaining vertices costs more than \(1/n\). Special pairs are disjoint. If \(M\) counts them, then
+
+\[   \mathbb E M=\binom n2(b/n)(1-1/n)^{2(n-2)},\qquad M/n\longrightarrow b/(2e^2)  \]
+
+in probability. Indeed overlapping pairs are mutually exclusive, and for disjoint pairs the joint probability divided by the product is \((1-1/n)^{-4}=1+O(1/n)\), since four external edges are counted twice. The sum of individual variances is at most \(\mathbb EM=O(n)\). Covariances from overlapping pairs are negative, and each of the \(O(n^4)\) disjoint pairs contributes \(O(n^{-3})\), so \(\operatorname{Var}M=O(n)\). The convergence now follows from Chebyshev’s inequality.
+
+Fix any \(T\) and let \(k\) special pair edges be missing and \(\ell=M-k\) present. Add each missing edge in turn and remove an edge leaving its pair on the resulting cycle. Such an edge costs more than \(1/n\) and no previously added edge can be removed. Hence
+
+\[   w(T)\ge w(\mathrm{MST})+k(1-b)/n.  \]
+
+Contract the \(\ell\) present pair edges in the original tree and mark the resulting vertices. For \(\ell\ge2\), in the minimal subtree spanning the marks at least \(\ell-1\) edges touch a marked vertex. Indeed if the induced forest of marks has \(t\) components, it has \(\ell-t\) edges, and if \(t>1\) each component also has an edge to an unmarked vertex. Each counted edge separates two sides each containing an entire present pair, and costs more than \(1/n\). The nonleaf edges of \(T\) therefore have total weight at least \((\ell-1)_+/n\).
+
+\section{Averaging over Terminal Sets}
+
+An edge with side sizes \(s,n-s\) is used with probability \(\phi_n(s)=(1-q^s)(1-q^{n-s})\), increasing up to the midpoint as follows by taking consecutive differences. Put \(\Delta_n=\phi_n(2)-\phi_n(1)=p(q-q^{n-2})\) for \(n\ge4\). The last two estimates give simultaneously for all trees
+
+\[   \mathbb E_W w(T_W)\ge \phi_n(1)w(\mathrm{MST})  +\frac{M}{n}\min\{\phi_n(1)(1-b),\Delta_n\}-\frac{\Delta_n}{n}.  \]
+
+Now minimize and use Frieze's random minimum spanning tree limit \(w(\mathrm{MST})\to\zeta(3)\) in probability together with \(\phi_n(1)\to p\) and \(\Delta_n\to pq\). This proves the bound. It concerns the independent edge-cost model only.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1002/net.3230200302}{doi:10.1002/net.3230200302}.
+\end{thebibliography}
+\end{document}

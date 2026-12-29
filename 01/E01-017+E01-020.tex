@@ -1,0 +1,264 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Acyclic Orientations with Degree and Connectivity Constraints}{Acyclic Orientations with Degree and Connectivity Constraints}
+\paperabstract{We give a linear-time algorithm for finding an acyclic orientation with prescribed lower bounds \(f,g\) on the indegrees and outdegrees when \(fg\le1\) at every vertex. The problem is NP-complete even for subcubic bipartite graphs with \(f\le2\) and \(g\le1\). We use the same ordering criterion to classify the two-terminal problem for every fixed pair of positive arc-connectivity requirements.}{acyclic orientation, degree constraint, computational complexity}
+
+\section{Introduction}
+
+Let \(G\) be a finite loopless multigraph, and let \(f,g\) be nonnegative integer-valued functions on \(V(G)\). We ask whether \(G\) has an acyclic orientation satisfying \(d^-(v)\ge f(v)\) and \(d^+(v)\ge g(v)\) for every \(v\), with parallel edges counted with multiplicity. In the two-terminal problem we prescribe distinct vertices \(s,t\) and positive integers \(k,\ell\). For every \(v\notin\{s,t\}\) we require \(k\) arc-disjoint directed paths from \(s\) to \(v\) and \(\ell\) arc-disjoint directed paths from \(v\) to \(t\). The disjointness requirement applies separately to each family.
+
+In 2018, Király and Pálvölgyi~\cite{ref1,ref2} gave a polynomial algorithm when \(fg=0\) everywhere and proved NP-completeness of the two-terminal problem for \(k=\ell=2\). Their four open problems concern the cases \((k,\ell)=(2,1)\), \(f+g\le2\), \(f+g\le3\) and \(fg\le1\), respectively. The hardness of the third case follows from Lemma 3 of Garvardt, Renken, Schestag and Weller~\cite{ref3}. Indeed, their allowed indegrees form intervals. A list \([a,b]\) is equivalent to \(f(v)=a,\ g(v)=d(v)-b\), and their graphs have maximum degree three. In that construction a vertex of degree three may be required to have indegree one and hence outdegree two. To treat the first problem we need an asymmetric restriction.
+
+\textbf{Theorem 1.} If \(f(v)g(v)\le1\) at each vertex, one can decide feasibility and construct an orientation in linear time for explicit edge lists, in addition to reading the bounds. In particular, this holds when \(f(v)+g(v)\le2\) at each vertex. The problem is NP-complete even for connected simple bipartite graphs of maximum degree three with \(f(v)\le2\) and \(g(v)\le1\).
+
+\textbf{Theorem 2.} For fixed positive \(k,\ell\), the two-terminal problem on connected multigraphs is in P if \(k=\ell=1\) and is NP-complete otherwise. For \((k,\ell)=(2,1)\), hardness holds when only edges incident with \(s\) may be doubled, all multiplicities are at most two, and the vertices other than \(s,t\) have degree at most six.
+
+\section{A Characterization by Vertex Orders}
+
+\textbf{Lemma.} An orientation meeting the degree bounds exists and is acyclic if and only if the vertices admit an order in which each \(v\) has at least \(f(v)\) incident edges to earlier vertices and at least \(g(v)\) incident edges to later vertices. For the two-terminal problem the same criterion holds with \(s\) first, \(t\) last and bounds \(k,\ell\) on every other vertex.
+
+\textit{Proof.} A topological order of an acyclic orientation gives the first condition. Conversely, orient every edge forwards. Even parallel edges have consistent directions, since an antiparallel pair would be a directed cycle. In the two-terminal problem each interior vertex must be reachable from \(s\) and must reach \(t\), so the required order and degree bounds are necessary. If there is no interior vertex the assertion is immediate. Conversely, for each interior vertex \(v\), take any set \(X\) containing \(v\) and avoiding \(s\). Its earliest vertex is an interior vertex, and all its incoming arcs enter \(X\). Thus every such cut has at least \(k\) incoming arcs. Applying the same argument to the last vertex of any set containing \(v\) and avoiding \(t\) gives at least \(\ell\) outgoing arcs. The directed edge version of Menger's theorem proves the assertion. \(\square\)
+
+We first prove the algorithmic part of Theorem 1. Components can be treated independently. We shall use the \(st\)-numbering theorem of Lempel, Even and Cederbaum and the linear-time algorithm of Even and Tarjan, \emph{Computing an st-numbering}, Theoret. Comput. Sci. 2 (1976), 339--344. We apply the algorithm to biconnected simple graphs with a specified edge \(st\).
+
+\section{Paths from Mixed Vertices to Their Terminals}
+
+Suppose \(f(v)g(v)\le1\) for every vertex. Thus
+
+\[
+A=\{v:f(v)=0<g(v)\},\; B=\{v:g(v)=0<f(v)\},\;
+Z=\{v:f(v)=g(v)=0\},\; M=\{v:f(v)=g(v)=1\}
+\]
+
+partition \(V(G)\). We call the vertices of \(M\) mixed and the remaining vertices pure.
+
+Let $C$ be a connected component of $G[M]$, and let $T(C)=N_{G}(C)\setminus C$ be its set of distinct terminal vertices, necessarily outside M. For each $v$ in $C$ consider property P$(v,\allowbreak C)$:
+
+\emph{There exists a simple path containing $v$ whose endpoints are two \emph{different} elements of $T(C)$ and whose other vertices lie in $C$.}
+
+In any valid acyclic orientation, each mixed vertex has an incoming and an outgoing edge. Repeatedly follow predecessors from $v$, stopping upon first leaving $C$; similarly follow successors until leaving C. The process must terminate because the orientation is acyclic, and all vertices in $C$ have the corresponding required edge. These two directed paths meet only in $v$; any other common vertex would produce a directed cycle. They end at distinct terminals for the same reason. Hence all P$(v,\allowbreak C)$ are necessary. Note that even many parallel edges to just one terminal cannot substitute for distinct terminals.
+
+For checking the property, construct $J_{C}^{*}$ with vertex set $C$ plus one copy of each distinct terminal in $T(C)$ plus a new root $r$. Retain all $C$–$C$ and $C$–terminal edges; add one edge from each terminal copy to $r$. Ignore edge multiplicity for connectivity. For $v$ in $C$, two internally vertex-disjoint $v$–$r$ paths exist if and only if P$(v,\allowbreak C)$. In the forward direction, truncate each such path at its first terminal copy; the terminal copies must be distinct since they are internal vertices of the disjoint $v$–$r$ paths. The reverse simply appends terminal–$r$ edges to the two portions of the path P. Since $v$ and $r$ are nonadjacent, Menger's theorem or the elementary block decomposition criterion shows this if and only if $v$ and $r$ belong to a common biconnected block. A block-cut DFS thus checks all P$(v,\allowbreak C)$ together in linear time in the size of $J_{C}^{*}$. If $T(C)$ is empty, reject. Summed over $C$, the temporary graphs contain $O(n+m)$ vertices and edges (terminal copies are charged to port incidences; original $C$ are disjoint).
+
+\section{Separating the Terminals into Two Sets}
+
+\textbf{Terminal partition lemma.} Suppose \(P(v,C)\) holds for every \(v\in C\). Partition \(T(C)\) arbitrarily into two nonempty sets \(I\) and \(O\). Then there is a linear order of $C$ such that, if every terminal in I is placed before all $C$ and every terminal in $O$ is placed after all $C$, every vertex of $C$ has at least one earlier and later neighbor.
+
+\emph{Proof.} For $v$ in $C$, property P gives internally-$C$ paths from $v$ to two distinct terminals $p,\allowbreak q$, meeting only at $v$. If $p,\allowbreak q$ have opposite membership, we are done for this $v$. Otherwise take any terminal $w$ of the opposite membership, available by nontriviality of the partition. Since $C$ is connected and $w$ has some neighbor in $C$, there is a $v$–$w$ path with all internal vertices in C. Let $x$ be its last intersection with the union of the two $p,\allowbreak q$ paths. The suffix from $x$ to $w$ avoids both paths except $x$. If $x\ne v$, replace the suffix of the unique $p$- or $q$-path passing through $x$ with this suffix. The other original path still meets the new path only at $v$. If $x=v$, use the new $v$–$w$ path and either old path. This gives a simple path through $v$ from an I-terminal to an $O$-terminal, internally $C$.
+
+Identify all I-terminal copies with a single new $s$ and all $O$-terminal copies with $t$ in the graph of $C$ and its port edges; discard duplicate edges, then add edge st. Call this graph $J_{C}$. Every vertex of $C$ lies on a simple $s$–$t$ path in $J_{C}$ (not using the added st). Graph $J_{C}$ is biconnected: deleting $s$ leaves every vertex connected to $t$ by the suffix of its $s$–$t$ path, deleting $t$ is symmetric; deleting any vertex $x$ of $C$ leaves edge st, and each other vertex can reach at least one of $s,\allowbreak t$ using a portion of its simple $s$–$t$ path avoiding $x$. There are at least three vertices. Apply the st-numbering theorem to $J_{C}$ with edge st. Delete $s,\allowbreak t$ from the resulting order. All remaining vertices have predecessor and successor in $J_{C}$, so when restoring all I-terminal copies before and $O$-terminal copies after, the same witness edges (or their originals) work.
+
+The lemma is independent of port multiplicity and whether many terminals attach to one original mixed vertex.
+
+\section{Ordering the Remaining Vertices}
+
+We will use a global order of pure vertices of the form $A,\allowbreak Z,\allowbreak B$ (each group with some internal order), inserting mixed components as contiguous blocks in gaps of that order. Different mixed components have no edges joining them, so they may share a gap in any order.
+
+For $C$ with terminal set $T(C)$:
+
+1. If $T(C)$ subset A, put the whole component just before its last terminal in the A-order (all other terminals precede $C$). Only that last terminal has its $C$-incident edges directed inward; every other A terminal receives all its $C$ edges as outgoing.
+
+2. If $T(C)$ subset $B$, put it just after its first terminal in the $B$-order. Only that first terminal loses its $C$-incident edges as incoming.
+
+3. If $T(C)$ subset $Z$, put it just after its first terminal in the $Z$-order. No pure demands touched.
+
+4. In all other cases, if $C$ has an A terminal, put the block immediately after A and before $Z$ and B. If it has no A terminal, then it must have both $Z$ and $B$ terminals; put it after $Z$ but before $B$.
+
+Every split is nontrivial, because P implies at least two distinct terminals, and in the mixed cases specified above both sides are nonempty. Rule 4 always gives all A incident edges outgoing and all $B$ incident edges incoming. For each block use the terminal partition lemma to construct its local order satisfying all $M$ constraints.
+
+We claim these normal forms lose no feasible solution. Assume a valid order exists, and preserve its relative order on A and on $B$, but rearrange $Z$ arbitrarily and use the specified normal form:
+
+\entry{Any pure A vertex can only benefit (for its outgoing bound) from moving all outside-A pure vertices later, since direct A–A edge contributions stay unchanged. In a component not entirely bounded by A, it receives every incident $C$ edge as outgoing.}
+
+\entry{In an all-A-terminal component $C$, the last terminal a in the preserved A-order could not have had any outgoing edge toward $C$ in the original valid acyclic orientation. If it had an edge $a\to u$ into $C$, follow successors inside $C$ until first leaving $C$, yielding a directed path to a strictly later terminal of C. This contradicts that a is last. Thus giving the last terminal no outgoing edges toward $C$ cannot reduce its previous count, and all other terminals receive every such edge as outgoing, which cannot reduce their count either.}
+
+\entry{The dual argument preserves all $B$ incoming bounds.}
+
+\entry{$Z$ has no bound; all $M$ bounds follow from the lemma.}
+
+This proves the claim. In particular, no unproved comparison between orders of a terminal and its own subdivided ports is required.
+
+For a vertex \(v\) and a set \(U\) write \(m_G(v,U)\) for the number of edges from \(v\) to \(U\), counted with multiplicity. For each mixed component \(C\), put \(c_C(v)=m_G(v,C)\). For \(v\in A\) define
+
+\[
+\operatorname{base}_A(v)=m_G(v,Z\cup B)+\sum_{C:T(C)\not\subseteq A}c_C(v).
+\]
+
+This is a constant independent of the A-order. In its normal form, if $L$ is exactly the set of A vertices later than $v$, its total outgoing degree is
+
+\[
+S_A(v,L)=\operatorname{base}_A(v)+m_G(v,L)+\sum_{C:T(C)\subseteq A,\, T(C)\cap L\ne\varnothing}c_C(v).
+\]
+
+All terms are monotone in L. In the last sum, $c_{C}(v)=0$ if $v$ is not a terminal. The formula follows from rules 1 and 4. The dual $S_{B}(v,\allowbreak L)$ uses earlier $B$ vertices $L$ and incoming multiplicity, with base from $A\cup Z$ and not-all-$B$ components.
+
+\section{A Linear-Time Algorithm}
+
+Build A from right to left. Start $L$ empty; pick any unplaced $v$ in A with $S_{A}(v,\allowbreak L)\ge g(v)$, append it to the reverse order, and add $v$ to L. If no such vertex exists, reject. Build $B$ from left to right with $S_{B}(v,\allowbreak L)\ge f(v)$. No backtracking is needed. To see why either greedy can never reject a feasible instance: fix the $A/B$ relative order of any valid orientation, use the preceding normal form, and at each step choose the rightmost remaining A vertex $w$ in that comparison order. Every vertex later than $w$ in the comparison lies already in L. Its original valid score is therefore $\le$ current $S_{A}(w,\allowbreak L)$. So at least one eligible point exists whatever earlier greedy choices were made. The $B$ argument uses the leftmost remaining $B$ point. Conversely, passing both greedy tests yields orders whose actual scores equal the verified values, hence the inserted-block construction gives a complete valid orientation. Empty $A,\allowbreak B$ or $Z$ causes no exception. If all vertices are $M$, no component of \(G[M]\) can have two distinct terminals; isolated pure vertices pass exactly when their bound is zero.
+
+Linear-time implementation: use adjacency lists (explicit multigraph edges) and terminal-component incidence records (multiplicity counts). The local tests $J_{C}^{*}$ are linear by Tarjan block decomposition. Initial scores are obtained by scanning each edge and incidence once. To implement the A greedy, maintain a queue of eligible unplaced vertices. When $v$ is added to $L$, scan its direct same-group adjacency to increment scores of unplaced neighbors. Each all-A mixed $C$ becomes active only the first time one of its terminals is added to $L$; at that event scan its incidence list once, adding $c_{C}(u)$ to each still-unplaced terminal $u$. Maintain the activated bit; skip later activations. Every score increases monotonically, and each vertex enters the eligible queue at most once. The $B$ greedy is symmetric. The total work is $O(n+m)$ plus reading the bound encodings; immediately reject any bound greater than its original degree. The mixed-component split/gap indices can be computed by scanning terminal lists once after the positions of $A,\allowbreak Z,\allowbreak B$ are known. Build the collapsed local $J_{C}$ in linear time (parallel-edge simplification can use timestamped adjacency marking, processing each adjacency list once); compute st-numbering in linear time and bucket the lists of local blocks by gaps. Summed size is $O(n+m)$. Scanning the resulting total order and orienting all original edges takes $O(n+m)$. All memory $O(n+m)$.
+
+This proves the algorithmic assertion of Theorem 1. If multiplicities and bounds are binary-compressed rather than explicit adjacency, arithmetic is performed on binary integers of input-polynomial bitlength, still giving polynomial time; no strongly polynomial claim in a bit model without counting arithmetic is intended.
+
+\section{Forcing Two Vertices to Occur in a Prescribed Order}
+
+For distinct existing vertices $a,\allowbreak b$, add four private vertices $u,\allowbreak w,\allowbreak p,\allowbreak q$ with bounds
+
+$u=(1,\allowbreak 1),\allowbreak w=(2,\allowbreak 1),\allowbreak p=q=(1,\allowbreak 1)$,
+
+and edges
+
+$a-u,\allowbreak u-p,\allowbreak u-q,\allowbreak p-w,\allowbreak q-w,\allowbreak w-b$.
+
+Both $p,\allowbreak q$ have degree 2 and hence must lie between $u$ and $w$ in any valid total order. If $w<u,\allowbreak w$ would have at least two later neighbors $p,\allowbreak q$ and only one possible earlier neighbor $b$, contradicting $f(w)=2$. Therefore $u<p,\allowbreak q<w$. Vertex $u$ needs an earlier neighbor; only a is possible. Vertex $w$ needs a later neighbor; only $b$ is possible. Thus every feasible order satisfies
+
+$a < u < p,\allowbreak q < w < b$.
+
+Conversely, for any base order with $a<b$, insert $u,\allowbreak p,\allowbreak q,\allowbreak w$ between $a,\allowbreak b$, with either order of $p,\allowbreak q$; all private constraints hold. The comparator consumes exactly one incident edge at each endpoint, always outgoing from a and incoming toward $b$. All internal vertices have graph degree at most $3,\allowbreak f\le 2$ and $g\le 1$.
+
+The underlying graph is bipartite, with $a,\allowbreak b$ in the same shore (two internally disjoint paths of length 2 from $u$ to $w$ plus the two terminal edges, total attachment-to-attachment length 4). If opposite shores are needed, subdivide $a-u$ by one private vertex $r=(1,\allowbreak 1)$. It must lie between a and $u$ and preserves the preceding proof $(a<r<u)$; parity switches to odd and degree stays subcubic. We call either version a comparison $a<b$ with the specified parity. All private vertices of different comparisons are distinct.
+
+More generally, subdividing any single edge xy by a private degree-2 vertex with bounds (1,1) preserves its orientation effect on the endpoints in every feasible order: the private vertex is between $x,\allowbreak y$, and replacing it by the edge xy gives the same earlier/later contribution (one edge) at each endpoint. This observation will be used for a clause port.
+
+\section{Bounded-Occurrence SAT Source}
+
+Start from 3SAT with nonempty clauses and at least one variable; these natural restrictions leave NP-completeness unchanged (empty clause or empty formula can be mapped to an explicit fixed NO or YES instance if necessary). For each variable $x$ with $r\ge 1$ occurrences introduce $x_{1},\allowbreak \cdots ,\allowbreak x_{r}$, each representing one original occurrence with its sign. If $r\ge 2$, add cyclic implication clauses
+
+\[
+(\neg x_1\lor x_2),\ldots,(\neg x_r\lor x_1).
+\]
+
+These force all copies equal. If $r=1$ no additions; zero-occurrence variables can be retained or removed. Any original assignment extends consistently and any satisfying copy assignment restricts to one original assignment. Every variable-copy now occurs at most twice positively and twice negatively (one implication of each sign and one original occurrence). Every transformed clause has length at most 3, and is nonempty. This elementary polynomial reduction yields an NP-complete SAT class with exactly the per-sign occurrence bound needed below. No bounded-occurrence complexity theorem is assumed.
+
+Use such a formula $F$ with $n$ variable-copies and $m$ clauses. It is harmless if the same literal appears twice in a clause: its duplicate can be removed. In the transformed source used here original occurrences are split, so no repeats are needed.
+
+\section{Graph Construction}
+
+\textbf{Literals and variable tests.} For each variable $x_{i}$ create literal vertices $x_{i}+,\allowbreak x_{i}$- with bounds (0,0). Create one test vertex $q_{i}$ with bounds (0,1), adjacent to BOTH literal vertices. Unlike the preliminary degree 4 construction, we need only ensure at most one of the two literals is true; variables with neither early literal can be assigned arbitrarily later. This saves one graph edge at each literal.
+
+\textbf{Clause tests.} For a clause with 1 or 2 literals create a vertex $c=(1,\allowbreak 0)$ adjacent to its literal vertices. This is its positive test vertex. For a clause with three literals, named $L_{1},\allowbreak L_{2},\allowbreak L_{3}$ in any order, create two vertices $a_{c}=(1,\allowbreak 1)$ and $c=(1,\allowbreak 0)$. Add edges $a_{c}$–$L_{1},\allowbreak a_{c}$–$L_{2},\allowbreak a_{c}$–$c$. Add a path $c$–$r_{c}$–$L_{3}$ where $r_{c}=(1,\allowbreak 1)$ is private of degree 2. The subdivision preserves the effect of the edge $c$–$L_{3}$ but is needed for bipartiteness. The positive test vertex for this clause is $c$.
+
+\textbf{Anchor order and comparisons.} Create one private unconstrained primary anchor for each positive test vertex $c$ and one for each negative test vertex $q_{i}$. List the primary anchors $h_{1},\allowbreak \cdots ,\allowbreak h_{m+n}$ with all positive anchors first (any fixed order), then all negative anchors. Enforce $h_{j}<h_{j+1}$ for each consecutive pair by the even-length comparator described above. For each clause positive test $c$ enforce $c<$its own positive anchor. For each variable test $q_{i}$ enforce its negative anchor$<q_{i}$. These comparisons use the parity needed below. All comparison private vertices fresh and disjoint. If $m=0$ the formula is trivially satisfiable and the construction simply has only negative anchors; no exception to the graph algorithm is necessary.
+
+\section{Necessity of Satisfiability}
+
+Assume a feasible acyclic orientation and take any topological order. Every comparator enforces its stated inequality. Choose a cut between the last positive primary anchor and first negative primary anchor (or just before the first negative anchor if no positive one). The ordering of auxiliary comparator vertices is irrelevant to this cut; only inequalities of primary anchors matter.
+
+For each variable, $q_{i}$ lies after its negative anchor and therefore after the cut. Its comparator edge is incoming at $q_{i}$. The lower bound $g(q_{i})=1$ can be satisfied only by one of the two literal edges directed outward from $q_{i}$; that literal lies after $q_{i}$, hence after the cut. Thus at most one literal of a given variable lies before the cut. Assign the variable so that its before-cut literal (if any) is true; if neither is before the cut, assign it arbitrarily. No contradiction is possible, and EVERY literal before the cut is true under this assignment.
+
+Each positive clause test $c$ is before its own anchor and therefore before the cut. The comparator edge at $c$ is outgoing, so it does not help satisfy $f(c)=1$.
+
+\entry{For size 1 or size $2,\allowbreak c$ must have an earlier original literal neighbor, which lies before the cut.}
+
+\entry{For size 3, either the earlier neighbor is $r_{c}$ (the subdivided third-literal port), in which case $L_{3}<r_{c}<c$ and $L_{3}$ lies before the cut, or the earlier neighbor is $a_{c}$. In the latter case $a_{c}<c$; since $a_{c}$ has $f=1$ and its only other neighbors are $L_{1},\allowbreak L_{2}$, one of them precedes $a_{c}$, thus lies before the cut.}
+
+Accordingly every clause contains a true literal in the assignment just defined, so $F$ is satisfiable.
+
+\section{Sufficiency of Satisfiability}
+
+Given a satisfying assignment, place all true literal vertices first. For every clause, place its positive test $c$ next (before any anchor). In a $3$-literal clause, if one of $L_{1},\allowbreak L_{2}$ is true, place $a_{c}$ immediately before $c$ (and after the true literal block); then it has an earlier literal and later neighbor $c$, and $c$ has predecessor $a_{c}$. If both $L_{1},\allowbreak L_{2}$ are false, $L_{3}$ must be true; place $c$ in the early clause-test block and defer $a_{c}$ to a late block after all primary anchors but before all false literals. The deferred $a_{c}$ has earlier neighbor $c$ and later neighbor $L_{1}$ or $L_{2}$; $c$ has earlier neighbor $L_{3}$ via its subdivided edge. A clause of size 1 or 2 has an earlier true literal by satisfiability.
+
+After this early clause-test block, place the primary anchors in their given order, then the deferred $a_{c}$ vertices (if any) and all $q_{i}$, then the false literals. Each $q_{i}$ has a later false literal, as required. Every prescribed comparison between existing endpoints holds in this base order. Insert the appropriate private comparator vertices strictly between its two endpoints as in the comparison construction (one may insert each block directly after the earlier endpoint, preserving previous order). Insert each subdivision $r_{c}$ between $c$ and $L_{3}$, whichever endpoint comes first. The private vertices have no other neighbors, so these insertions do not alter the inequalities used by the original witnesses. All constraints hold, and the whole order defines an acyclic orientation.
+
+\section{Exact Graph Restriction}
+
+Each literal vertex has one edge to its own $q_{i}$, and at most two clause occurrences of its given sign (subdivided or not), so degree $\le 3$. Each $q_{i}$ has two literal edges and one comparator edge, degree 3. A size $\le 2$ clause test $c$ has at most two literal edges and one comparator edge, degree $\le 3$. For a size 3 clause, $a_{c}$ has its two literal edges and edge to $c$, degree 3; $c$ has one edge to $a_{c}$, one to $r_{c}$ and one comparator edge, degree 3; $r_{c}$ degree 2. Each primary anchor has at most two chain comparator port edges and exactly one test comparison edge, degree $\le 3$. Every comparator internal vertex has degree $\le 3$. All prescribed $f\le 2,\allowbreak g\le 1$, and all bound sums $\le 3$.
+
+To see bipartiteness, put all literal vertices and all primary anchors in shore X. Every $q_{i}$ and each short-clause $c$ belongs to shore Y. For each long clause $a_{c}$ belongs to $Y,\allowbreak c$ belongs to $X$, and $r_{c}$ to $Y$; all the listed local edges cross. For the anchor chain use comparators with same-shore endpoints (even path parity); for $q_{i}$ and the short-clause positive tests use comparators with opposite-shore endpoints (odd parity); for a long-clause positive test use even parity. Both parities are available by the comparison construction. Each comparator can be colored independently while respecting its already assigned endpoint colors, because private graphs are disjoint. Construction is simple: no loops or repeated literal-test edges after duplicate simplification, and no private gadget vertex is reused. The anchor chain connects all anchors, all tests link to their anchors, every literal vertex is linked to its $q_{i}$, and all long-clause internal vertices are linked to $c$. Thus $G$ is connected. Size is linear in the transformed formula size.
+
+This completes the reduction. A vertex order certifies feasibility by the lemma, so the problem belongs to NP. On graphs of maximum degree at most two, we can reject any instance with \(f(v)+g(v)>d(v)\) at some vertex. All remaining instances satisfy \(f+g\le2\) and can be solved in linear time. This proves Theorem 1.
+
+\section{Proof of Theorem 2}
+
+For \(k\ge2\) and \(\ell\ge1\), apply the construction in Theorem 3.4 of Király and Pálvölgyi~\cite{ref1} to the instance of Theorem 1. Add vertices \(s,t\) and, for every original vertex \(v\), add \(k-f(v)\) edges from \(s\) to \(v\) and \(\ell-g(v)\) edges from \(v\) to \(t\). Both multiplicities are nonnegative. The original graph is connected and contains vertices with no demands, so the resulting graph is connected. For \((k,\ell)=(2,1)\) only edges at \(s\) can be doubled, and each original vertex has degree at most \(3+2+1=6\).
+
+Prepending \(s\) and appending \(t\) to an order adds exactly \(k-f(v)\) earlier edges and \(\ell-g(v)\) later edges at \(v\). Hence the two conditions in the lemma are equivalent for these two instances. This proves NP-hardness. The same lemma gives a polynomial certificate. For \(k=1,\ell\ge2\), reverse all arcs and interchange the two terminals. For \(k=\ell=1\), the existence of an \(st\)-numbering can be tested in polynomial time, as recalled in Theorem 3.5 of Király and Pálvölgyi~\cite{ref1}. This proves Theorem 2.
+
+If the graph is simple and has an interior vertex, the second vertex of an order starting with \(s\) has at most one earlier edge. Similarly, the penultimate vertex has at most one later edge. Thus the multigraph hypothesis in the hardness assertion is essential.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://egres.elte.hu/tr/egres-18-07.pdf}.
+\bibitem{ref2} \href{https://arxiv.org/abs/1806.03426}{arXiv:1806.03426}.
+\bibitem{ref3} \url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol285-ipec2023/LIPIcs.IPEC.2023.19/LIPIcs.IPEC.2023.19.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,186 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Sharp Approximation Ratio for a Maximal Outerplanar Subgraph Algorithm}{The Sharp Approximation Ratio for a Maximal Outerplanar Subgraph Algorithm}
+\paperabstract{We prove that the worst-case approximation ratio of the algorithm CA1 for the maximum outerplanar subgraph problem is \(5/8\), disproving the value \(2/3\) conjectured by Poranen. Our upper bound is attained in the limit by a family of graphs of bounded degree.}{outerplanar subgraph, approximation ratio}
+
+\section{Introduction}
+
+In Conjecture 5.12 of his dissertation, Poranen~\cite{ref1} proposed approximation ratios for Algorithm 5.3, denoted by CA1, on the maximum planar and maximum outerplanar subgraph problems. Fernandes and Călinescu obtained the ratio \(7/18\) for the planar problem in 2007, disproving the proposed lower bound \(4/9\). The planar conjecture was restated by Poranen~\cite{ref2}, and the counterexample was also discussed by Chimani, Hedtke and Wiedera~\cite{ref3}. Other algorithms use triangular cacti with an additional augmentation phase~\cite{ref4} or local optimization~\cite{ref5}. We settle the remaining outerplanar question for CA1.
+
+\begin{theorem}
+The worst-case approximation ratio of CA1 for the maximum outerplanar subgraph problem is \(5/8\).
+\end{theorem}
+
+Poranen conjectured the value \(2/3\). We prove the lower bound for every legal choice in the algorithm and give bounded-degree examples approaching \(5/8\). The same argument applies to the unweighted algorithm CA.
+
+For a graph $G$, the objective is maximum cardinality of the edge set of a spanning planar/outerplanar subgraph. The approximation ratio is infimum over input graphs with nonzero optimum and legal decisions of the ratio output/optimum. This is the standard worst-case guarantee, not expected performance of randomized tie breaks or an algorithm with adaptive optimal tie selection. The thesis \S 6.1 explicitly reports random edge/start-vertex choices in implementations and \S 5.2 notes order dependence; its formal Algorithm 5.3 itself leaves the eligible triangle unspecified. Our examples are permitted runs of that algorithm. No claim on expected approximation of a separately specified random implementation. The stopping line in Algorithms 5.3/5.4 appears to omit a negation: interpreted consistently with the repeat-until-maximal procedure in the prose and proof of Lemma 5.8 (and our result below), continue until there is no eligible triangle. Literal early stopping after the first successful iteration would be a different, weaker strategy.
+
+\section{The Algorithms and Bookkeeping}
+
+Start with empty spanning edge set. A type-I move adds the three edges of a triangle whose vertices belong to three distinct current components. A type-II move adds the other two edges of a triangle when its base edge is already selected and its third vertex is in a different component. CA1 additionally requires that the base edge is currently in exactly one triangle; CA2 has no such restriction. Basic CA allows only type I. Afterwards add edges joining distinct components until each input component has become a connected component. This is phase 2, not the separate greedy augmentation versions GCA1/GCA2.
+
+Each triangle move increases the edge count minus the vertex count plus the number of components (cyclomatic number) by exactly one: type I adds 3 edges and merges 3 components; type II adds 2 and merges 2. Moreover each type-I move produces a new triangle and each type-II move produces a new triangle, with no additional triangles: all new edges connect distinct prior components, so a new 3-cycle involving a new edge must be exactly the chosen triangle. Thus the invariant about a selected edge lying in exactly one triangle is literal.
+
+Let $p$ be the total triangle moves, and for each nontrivial final phase-1 component $C$ let $p_{C}$ count the contributing moves. Its size $s_{C}$ satisfies $s_{C}-1 \le  2p_{C}$, since the decrease of component count is 2 or 1 per move. Every such component has $\ge 3$ vertices. In connected input $n$ the final edge count is $n-1+$p. Every triangle of $G$ has $\ge 2$ vertices in some phase-1 component because otherwise a type-I move is still available. All claims may be proved for connected input with an edge; algorithm and optimum decompose additively over input components, and the overall ratio is a weighted average.
+
+\section{The Planar Lower Bound}
+
+Let $H$ be a maximum planar spanning subgraph. It can be assumed connected when $G$ is connected: if multiple components remain, choose any input edge across two components and embed them so endpoints face a common region, contradicting maximality. For $n\ge 3$ let $m(H)=3n-6-t,\allowbreak t\ge 0$. In its plane embedding every face has boundary length at least $3 (a$ length-two facial walk in a loopless simple connected graph could consist only of traversing one bridge twice, requiring that graph to be a single edge). Euler plus the sum of face lengths gives at least $2n-4-2t$ triangular faces, treating both faces of a triangle as separate when $n=3$.
+
+For every triangular face choose one of its three edges whose endpoints belong to a common phase-1 component. Such an edge exists by the terminal invariant. It can account for at most two triangular faces, one on either side (a non-bridge). For phase-1 component $C$, the $H$-induced graph has at most $3s_{C}-6$ edges. Consequently the triangle faces are at most $\sum _{C} 2(3s_{C}-6) \le  12p$, since $s_{C}-1\le 2p_{C}$. Combining yields $p\ge (n-2-t)/6$. Therefore output/optimum $\ge  (7n-8-t)/(18n-36-6t) \ge \frac{7}{18}$, whenever $H$ has nonzero size. For $n=2$ the ratio is 1. This applies to CA1 and CA2 and matches the old lower bound.
+
+\section{Stronger Outerplanar Guarantee}
+
+Let $H$ be an optimum outerplanar spanning subgraph of connected $G$, thus connected (same component-merging argument along the common outer faces), and fix an outerplane embedding. For $n\ge 3$ put $m(H)=2n-3-t$. Outer boundary length is at least $n$ because every vertex is incident to that face, and bounded faces have length $\ge 3$. If $q$ is number of triangular bounded faces, then the other $m-n+1-q$ bounded faces have length $\ge 4$; hence
+
+$3q+4(m-n+1-q) \le  2m-n$,
+
+giving $q\ge 2m-3n+4=n-2-2t$.
+
+As before assign each such face to a phase-1 component $C$ containing at least two of its vertices. Here \textbf{edge-side capacity can be improved}. Consider the outerplane induced subgraph $H[C]$ and one connected component $J$ thereof with $a\ge 2$ vertices, $b$ edges and $f=b-a+1$ bounded faces. Among triangular faces of $H$ assigned to $C$ whose two or three $C$ vertices lie in $J$:
+
+\entry{A face with all three vertices in $C$ is a bounded face of J. Its three boundary edges remain in $J$, and the open interior of that bounded triangular face is empty in H. It contributes to at most $f$ such faces.}
+
+\entry{A face with exactly two vertices in $C$ uses their common edge, necessarily in J. Its edge-side facing the triangle is incident with the unbounded face of $J$: otherwise its third vertex lies in a bounded region of $J$ and thus cannot be incident with the outer face of $H,$ a contradiction. More explicitly an $H$ vertex not in $J$ is not on any edge of $J$ in the plane embedding; any point in a bounded face of $J$ remains enclosed from infinity by $J$, which is a subgraph of H. Distinct triangular faces consume distinct edge-side occurrences on the outer boundary walk of $J$.}
+
+Writing $L$ for length of that outer boundary walk, including both occurrences of bridges, there are at most $f+L$ assigned faces. Since all bounded faces have boundary length $\ge 3,\allowbreak L\le 2b-3f$; hence $f+L\le 2b-2f=2a-2$. This also holds for $J$ consisting of a single edge, with outer walk of length 2, and isolated vertex contributes zero. For disconnected $H[C]$, apply the argument to each component separately. Both possible types of triangular face are counted by the component containing its chosen intra-$C$ edge. The sum over $J$ is at most $2(s_{C}-1)$.
+
+It follows that $q\le \sum _{C} 2(s_{C}-1)\le 4$p. Therefore $p\ge (n-2-2t)/4$ and
+
+(output)/(optimum$) \ge  (5n-6-2t)/(8n-12-4t) \ge  \frac{5}{8}$,
+
+where comparison after multiplication gives surplus $12+4t\ge 0$. This proof uses only the terminal invariant and applies to the basic CA and CA1 (both outerplanar by their respective construction). It is an unweighted result and does not assert improvement of earlier \emph{weighted} MOPS algorithms.
+
+\section{Explicit Sharp Families and Legal Tie-Breaking}
+
+Let $r\ge 4,\allowbreak p=5r,\allowbreak N=2p+1=10r+1$. On core vertices $0,\allowbreak \cdots ,\allowbreak N-1$ let $C$ be the chain of $p$ triangles with vertex sets $(2i,\allowbreak 2i+1,\allowbreak 2i+2),\allowbreak i=0,\allowbreak \cdots ,\allowbreak p-1$. It is a triangular cactus with maximum degree 4 and has no other triangles. Its graph square has edges only at absolute index difference $\le 4$.
+
+On another initially indexed copy of the $N$ core vertices construct $H_{0}$ in either of two ways.
+
+\entry{Planar: take the third power of the $N$-vertex path (all edges at positive index difference $\le 3$). This is a stacked spherical triangulation: start $K_{4}$, and add point $j$ in face $(j-3,\allowbreak j-2,\allowbreak j-1)$, joining its three corners. The indicated face is always present, by induction. Thus $H_{0}$ has $3N-6$ edges, $2N-4$ triangular faces, and maximum degree $\le 6$.}
+
+\entry{Outerplanar: take the second power of the $N$-vertex path. This is a maximal outerplane graph: start a triangle, and add $j$ outside along the then-boundary edge $(j-2,\allowbreak j-1)$, turning it into an internal diagonal. The next edge is again on the boundary. Its boundary cycle contains all $N$ vertices; it has $2N-3$ edges and maximum degree $\le 4$.}
+
+Now identify $H_{0}$ point $j$ with core index $5j$ mod N. This is a permutation since $\gcd (5,\allowbreak N)=1$. Every edge in the pre-permutation square of $H_{0}$ has index difference $\le 6$, so after permutation its \emph{cyclic} separation is at least 5: the displacement is $5d$ modulo $N$ with $1\le d\le 6,\allowbreak 5\le 5d\le 30$ and $N\ge 41$. Thus its absolute index difference is also $\ge 5$. Hence the graph squares $C^{2}$ and $H_{0}^{2}$ have disjoint edge sets. In particular $C$ and $H_{0}$ are edge-disjoint and no triangle of their union uses edges from both. Indeed a mixed triangle with one $C$ edge and two $H_{0}$ edges would place that $C$ edge in $H_{0}^{2}$; a mixed triangle of the other type similarly places an $H_{0}$ edge in $C^{2}$.
+
+Form a spanning subgraph $H$ by adding a \emph{different new vertex} for each:
+
+\entry{triangular face of planar $H_{0}$, adjacent to all three corners (including the external face, interpreted on the sphere); or}
+
+\entry{outer boundary edge of outerplane $H_{0}$, adjacent to both endpoints, embedded as an external ear. The boundary edges can all be expanded simultaneously, or sequentially without eliminating any other original boundary edge.}
+
+Then $H$ is maximal planar or maximal outerplanar, respectively. Let the input $G$ be $H$ union the cactus edges C. The new vertices are pairwise nonadjacent. Every triangle containing one of them contains two old vertices joined by an edge of $H_{0}$ (because the neighbors of each added vertex form a clique of $H_{0}$, disjoint from the cactus edges). That triangle therefore has only $H$ edges. Combined with square disjointness, every triangle of $G$ is either entirely a cactus triangle or entirely a triangle of H. In particular \textbf{no triangle shares a cactus edge except the cactus triangle itself}. Also every triangle of $H$ contains $\ge 2$ core vertices.
+
+Run CA1 (or CA2 or CA) by selecting cactus triangles consecutively in increasing $i$. At each step the type-II stage has no legal move: a triangle containing an already selected edge is exactly its previously selected cactus triangle and all its vertices are in the same component. The next cactus triangle has its vertices in distinct components, including its one possible shared vertex with the preceding triangle, so the type-I choice is allowed. After all $p$ cactus triangles have been selected, all core vertices lie in the same component, while each new vertex is isolated. There are still no type-II moves; no triangle has vertices in three different components, because every triangle includes two core vertices. Hence phase 1 stops exactly there. Phase 2 adds just enough edges to connect the graph. The outcome is independent of phase-2 choices in edge count.
+
+For the planar family:
+
+$n = N+2N-4 = 6p-1$,
+
+output $= n-1+p = 7p-2$,
+
+optimum $= 3n-6 = 18p-9 (H$ witnesses equality).
+
+As $r\to \infty$ the ratio tends to 7/18. Already $r=4$ gives $n=119$, output138, opt351, ratio smaller than 4/9. Input maximum degree $\le 16$: core $H_{0}$ degree $\le 6$, one new neighbor per incident face (exactly its $H_{0}$ degree in a triangulation), cactus degree $\le 4$; new point degree 3.
+
+For the outerplanar family:
+
+$n = N+N = 4p+2$,
+
+output $= 5p+1$,
+
+optimum $= 2n-3 = 8p+1 (H$ witnesses equality).
+
+As $r\to \infty$ ratio tends to 5/8, and already $r=4$ yields $n82$, output101, opt161, ratio smaller than 2/3. Input maximum degree $\le 10$: $H_{0}$ core degree $\le 4$, exactly two new ear neighbors plus cactus degree $\le 4$; new point degree 2.
+
+Thus the two ratios are sharp even on graphs of bounded degree. The examples use legal choices at ties, so they determine the worst-case ratios. The corresponding expected ratios for random choices of ties require a separate analysis.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://trepo.tuni.fi/bitstream/10024/67422/1/951-44-6128-2.pdf}.
+\bibitem{ref2} \url{https://cyber.bibl.u-szeged.hu/index.php/actcybern/article/view/3735}.
+\bibitem{ref3} \url{https://tcs.uos.de/_media/pubs/iwoca16_preprint_limitsgreedyapxmps.pdf}.
+\bibitem{ref4} \url{https://www.sciencedirect.com/science/article/pii/S0166218X23003116}.
+\bibitem{ref5} \href{https://doi.org/10.4230/LIPIcs.ESA.2024.38}{doi:10.4230/LIPIcs.ESA.2024.38}.
+\end{thebibliography}
+\end{document}

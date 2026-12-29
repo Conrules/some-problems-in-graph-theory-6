@@ -1,0 +1,140 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{The Packing Chromatic Number of the Infinite Ladder for Successive Radii Starting at Two}{The Packing Chromatic Number of the Infinite Ladder for Successive Radii Starting at Two}
+\paperabstract{A periodic coloring of length 78 and a finite-state exclusion of smaller palettes give the exact value twelve.}{packing coloring, infinite ladder}
+
+\section{Introduction}
+
+Let \(L\) be the infinite ladder with vertex set \(\mathbb Z\times\{0,1\}\), horizontal edges between consecutive columns in each row and a rung in every column. For \(S=(2,3,4,\ldots)\), an \(S\)-packing coloring assigns colors \(1,\ldots,k\) so that two distinct vertices of color \(c\) have distance greater than \(c+1\). Write \(\chi_S(L)\) for the least such \(k\).
+
+Goddard and Xu~\cite{ref1,ref2} proved that \(10\le\chi_S(L)\le14\) and asked for the exact value in Question 2. See also the survey of Brešar, Ferme, Klavžar and Rall~\cite{ref3} for related questions.
+
+\begin{theorem}
+The \(S\)-packing chromatic number of the infinite ladder is twelve. The same holds for the one-way infinite ladder.
+\end{theorem}
+
+A coloring of period 78 gives the upper bound. For the lower bound we rule out every infinite continuation of an eleven-color sequence by a finite-state argument, without assuming periodicity.
+
+\section{Explicit Upper Bound}
+
+The two entries of each array in period.json are the colors of the upper and lower vertices of one column. Repeat these 78 columns periodically in both directions. For colors 1 through 12, the minimum distance between equal-color occurrences across the cyclic period is exactly 3,4,...,14. A vertex and its translated copy in the next period are at distance 78 and cause no issue. The distance on the infinite ladder is $|t-u|+|r-s|$. The minimum over different residue cells is the cyclic column distance plus the row difference. Thus the pattern is valid. \texttt{verify\_period.py} independently compares every pair of same-color residues in three neighboring periods, including identical residues in distinct periods. verify.js independently checks cyclic minimum distances. No heuristic finding procedure is needed to verify it.
+
+\section{Exact Lower-Bound Reduction}
+
+Use one-based color numbers $c$. Look at a boundary just before coloring the next full column. If the last occurrence of color $c$ was a columns earlier, take its countdown
+
+$r_{c}=\max (0,\allowbreak c+2-a)$.
+
+For unseen color, use $r_{c}=0$. If $r_{c}>0$, retain the row $s_{c}$ in $\{0,\allowbreak 1\}$ of its most recent occurrence; otherwise the old row is irrelevant. Both rows are permitted if $r_{c}=0$; only row $1-s_{c}$ is permitted if $r_{c}=1$; neither row if $r_{c}\ge 2$. These conditions express distance strictly greater than $c+1$: if the rows differ, $a\ge c+1$ is sufficient, while for equal rows $a\ge c+2$ is necessary. No earlier occurrence needs separate checking: once a more recent occurrence has happened, every earlier occurrence is at least $c+1$ columns farther back, hence lies farther than $c+1$ from the new column. This holds also for colors whose last occurrence is in the prior initial column.
+
+Two different legal colors $i,\allowbreak j$ must be chosen for the upper and lower cells because the rung distance is one. To advance the state, each unchosen countdown decreases by one, floored at zero. For selected color $c$ set its countdown to $c+1$ and set its last row to the chosen row. This records age one at the new boundary. Enumerate all ordered pairs of colors permitted in their respective rows, with distinct colors. This is precisely the successor relation, not a heuristic subset. The finite state space has (at most) product over $c=1$..$k$ of $(1+2(c+1))$ states. The last-row bits of colors with countdown zero are ignored.
+
+\subsection{Safe Symmetry and Safe Pruning}
+
+A global exchange of upper and lower rows complements every retained row bit and preserves all legal transitions. Canonicalize each state by making the least color with positive countdown have last row zero. There is one canonical key for each row-exchange orbit. The quotient is finite and any infinite legitimate succession gives an infinite directed walk in this quotient. In a finite graph this requires a reachable directed cycle. For our proof it suffices to exclude every reachable cycle. A DFS with an active recursion stack detects cycles; a state whose all successors have been examined without reaching any cycle is marked finished and never needs re-examination. A state with no successor is terminal.
+
+For acceleration, consider any integer horizon $h$. Color $c$ can first appear in a future column no earlier than $e_{c}=\max (0,\allowbreak r_{c}-1)$, counting the current column as zero. Consecutive occurrences of $c$ require column gap at least $c+1$ even if their rows differ. Therefore among the next $h$ columns its total number of occurrences is at most
+
+$U_{c}(h)=0$ if $e_{c}\ge h$; otherwise $1+\lfloor (h-1-e_{c})/(c+1)\rfloor$.
+
+If $\sum _{c} U_{c}(h)<2h$, the state admits no infinite continuation and it is safe to delete it before following successors. It is immaterial that only finitely many horizons are tested: the purpose is to find sufficient obstructions, not to characterize all obstructions. Every state not pruned has all legal successor pairs examined. Both supplied checkers test horizons 2 through 100 (the JS checker safely omits some horizons altogether, which cannot invalidate a negative result). No assumption of periodicity, bound on period length, or assumed frequency/saturation of colors enters the lower proof.
+
+\subsection{Two Exact Exclusions}
+
+First use $k=10$ and the initial zero-countdown state. This is the state at the beginning of a one-sided ladder segment with no preceding restrictions. If any ladder coloring by ten or fewer colors existed, its restriction to any one-way tail would give an infinite continuation of this state. The exact search excludes any reachable directed cycle.
+
+Now assume there is an eleven-color ladder coloring. If color 11 is nowhere used, the ten-color exclusion already applies. Otherwise choose a column containing color 11, take the suffix beginning there, and if necessary exchange the two entire rows. Its top cell is 11; its lower cell is some $j$ from 1 through 10, because the rung endpoints cannot share any color. Forget every column before this one. At the boundary immediately following the chosen column, the remaining restrictions from that column are $r_{11}=12,\allowbreak s_{11}=0$ and $r_{j}=j+1,\allowbreak s_{j}=1$, with all other countdowns zero. Ignoring the earlier columns \emph{relaxes} constraints, so the given infinite suffix must be a continuation of one of these ten explicit initial states. The exact searches establish that none has any reachable cycle. Contradiction. This proves $\chi _{S}(L)\ge 12$ in arbitrary length and applies equally to the one-way and two-way versions. The argument does not require color 11 to occur infinitely often, just once.
+
+\section{Independent Exact Implementations}
+
+verify.cpp $(C++17)$ represents a state in a $64$-bit integer with 5 bits per color, four for countdown and one for row. It uses a map with active DFS depth and finished marker, caches all visited states including pruned/terminal ones, and sorts successor pairs by sum of color indices merely as exploration order. The 5-bit fields are sufficient for $k=10,\allowbreak 11$, where countdowns are at most 12; all shifts are less than 64. For $k=11$ it starts exclusively from the ten anchored states just proved sufficient. $C++11$ anchored run: 3,688,945 unique states entered, 2,405,821 first-time capacity prunes, no cycle. Its reported depth is maximal encountered DFS depth, not asserted to be the longest path of the state DAG.
+
+verify.js independently uses exact mixed-radix Number representation, with maximum representable key less than $2^{53}$ for each tested $k$, arrays of individual countdowns, canonical row bit, distinct active/finished sets, different horizon order, and caches only nonterminal/non-pruned completed states. The independent hosted 11-color calculation examined 4,497,244 states (including revisits of uncached terminal/pruned states), 3,181,550 capacity prunes (including revisits), 1,108,137 finished nonterminal capacity-feasible unique states, and all ten anchors ended without cycle. Different counts from the $C++$ program are expected because caching, successor order, and horizon tests differ. The script reports exact counters in each case. \texttt{verify\_period.py} is a separate literal upper witness verifier.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.dam.2013.09.016}{doi:10.1016/j.dam.2013.09.016}.
+\bibitem{ref2} \url{https://people.computing.clemson.edu/~goddard/papers/latticeColorings/latticesFinal.pdf}.
+\bibitem{ref3} \url{https://users.fmf.uni-lj.si/klavzar/preprints/DMGT-2320.pdf}.
+\end{thebibliography}
+\end{document}

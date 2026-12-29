@@ -1,0 +1,175 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{Balanced Extensions and the Excess of the Balanced Core}{Balanced Extensions and the Excess of the Balanced Core}
+\paperabstract{We give two bounds on the minimum order of a balanced induced extension. The first is linear when the maximum subgraph density is bounded away from one. For fixed excess \(k\ge1\) of the balanced core, we prove that the largest minimum order over graphs of order \(n\) is \(n^2/(4(k+1))+O_k(n)\). We use fractional orientations to obtain both bounds.}{induced subgraph, balanced extension, balanced graph, excess, graph core}
+
+\section{Introduction}
+
+For a nonempty graph \(G\), put \(m(G)=\max_{H\subseteq G,\,|V(H)|>0}|E(H)|/|V(H)|\). We say that \(G\) is balanced if it attains this maximum. A balanced extension of \(G\) is a balanced graph \(F\) containing \(G\) with \(m(F)=m(G)\). Let \(b(G)\) be the minimum order of such an extension. All graphs in this paper are finite and simple.
+
+Let \(G\) have order \(n\) and let \(m=m(G)>1\). Write \(C\) for the union of all subgraphs attaining the maximum. The intersection of two such subgraphs has at most \(m\) times as many edges as vertices. Hence inclusion-exclusion gives at least \(m\) times as many edges as vertices in their union, and equality follows by the definition of \(m\). In particular, \(C\) is balanced. Put \(n_0=|V(C)|\) and \(k=|E(C)|-n_0\), so \(m=1+k/n_0\).
+
+Ruciński and Vince~\cite{ref1} studied the order of a smallest balanced extension. We consider the intermediate densities on p. 419 and the dependence on the excess \(k\) on p. 422 of their paper. We prove the following result.
+
+\begin{theorem}
+Write \(m-1=a/b\) in lowest terms, and let \(N\) be the least integer with \(N\ge\max\{n+3,\lceil n/(m-1)\rceil\}\) and \(b\mid n+N\). Then
+\[
+b(G)\le\min\left\{n+N,\frac{n^2}{4(k+1)}+7n\right\}.
+\]
+\end{theorem}
+
+Both bounds hold even if \(G\) is required to be induced in the extension. For each fixed \(k\ge1\), the maximum of \(b(G)\) over all graphs of order \(n\) with this excess is \(\frac{n^2}{4(k+1)}+O_k(n)\).
+
+Since \(b\le n_0\le n\), the first bound is linear in \(n\) whenever \(m\) is bounded away from one. Near one, we reduce the number of new vertices by grouping the components of a forest determined by a fractional orientation.
+
+\section{Two Lemmas on Fractional Orientations}
+
+Split the unit weight of each edge between its endpoints and call the total received by a vertex its load. There is a splitting in which each load is at most \(m\). Indeed, assign \(b\) units to each edge, giving each vertex capacity \(a+b\). For a collection of edges with endpoint set \(X\), the number of units is at most \(b|E(G[X])|\le(a+b)|X|\). Hall's theorem applied to copies of the edges and vertices gives an assignment. Divide all assigned weights by \(b\). Conversely, if all loads are \(m\), summation over any vertex set shows that the graph is balanced with density \(m\).
+
+\textbf{Lemma 1.} The splitting can be chosen so that the edges giving positive weight to both ends form a forest. Each component of this forest, including an isolated vertex, has at most one vertex of load less than \(m\), and the sum of its loads is an integer.
+
+\textit{Proof.} Take an extreme point of the nonempty compact polytope of feasible splittings. On a cycle of strictly fractional edges we could transfer a sufficiently small amount around the cycle in either direction without changing any load. Similarly, on a path of such edges joining two vertices of load less than \(m\), we could transfer weight in either direction while changing only the two endpoint loads. Either operation expresses the chosen point as the midpoint of two distinct feasible points. The integrality assertion follows since all edges leaving a component give it either zero or one unit. \(\square\)
+
+All vertices of \(C\) receive their full loads from its internal edges, since these edges alone supply \(mn_0\) units. Thus every component containing a vertex of load less than \(m\) lies outside \(C\).
+
+\textbf{Lemma 2.} Let \(c_1,\ldots,c_t\) be nonnegative prescribed loads. They can be realized by a simple graph on the \(t\) vertices under either of the following conditions.
+
+\entry{The sum is \(t-1\). In this case a tree suffices.}
+
+\entry{\(t>2(\lfloor m\rfloor+1)\), each \(c_j\in(m-1,m]\), and the sum is an integer at least \(t\).}
+
+\textit{Proof.} In the first case there is nothing to prove for \(t=1\). Otherwise take a load \(x<1\). Some other load is at least \(1-x\), since the sum of the other loads is \(t-1-x\ge(t-1)(1-x)\). Reduce that load by \(1-x\), apply induction and attach the removed vertex as a leaf giving it weight \(x\).
+
+In the second case write \(c_j=k_j+z_j\), initially taking integer and fractional parts. In increasing order of \(z_j\), replace \((k_j,z_j)\) by \((k_j-1,z_j+1)\) until \(\sum_j z_j=t\). This requires an integral number of changes. If \(m\ge2\), all integer parts are positive. If \(1<m<2\), every positive integer part equals one and its fractional part is at most \(m-1\), whereas every load below one is greater than \(m-1\). Thus all permissible changes come first and suffice since \(\sum_j c_j\ge t\). If \(u\) is the last fractional part increased, all resulting \(z_j\) lie in \([u,u+1]\).
+
+Reorder the vertices so that the partial sums \(S_i=\sum_{j\le i}(z_j-1)\) lie in \([u-1,u]\). For a positive partial sum take a negative remaining term, and for a negative partial sum take a positive one. Such a term always exists since the total is zero. At zero either sign is possible. Put \(S_0=S_t=0\). On the cycle in this order give vertex \(i\) the share \(S_i-\min_j S_j\) of the edge from \(i\) to its successor, and give the remainder to that successor. Thus vertex \(i\) receives \(1+S_i-S_{i-1}=z_i\). Add forward chords of lengths \(2,\ldots,k_i+1\) at vertex \(i\), assigning their entire weights to \(i\). The bound on \(t\) ensures that no two chords coincide and none is a cycle edge. \(\square\)
+
+\section{Proof of the Upper Bounds}
+
+Call the difference between \(m\) and a vertex load its deficit. To obtain the first bound, take \(N\) new vertices. For each old deficit \(d+f\), with \(d\) an integer and \(0\le f<1\), supply the integer part by \(d\) edges carrying their entire weights at the old end. If \(f>0\), add one more edge giving weight \(f\) to its old end. Choose distinct new endpoints for these fractional edges. The remaining neighbors of each old vertex may then be chosen independently since \(m\le(n-1)/2\) and \(N\ge n+3\).
+
+Each new vertex now needs a load in \((m-1,m]\). Their total demand is integral because \(m(n+N)\) is integral and the edges already present each have unit weight. It is at least \(mN-n\ge N\). Lemma 2 applies since \(N>2(\lfloor m\rfloor+1)\), and the completed graph has all loads equal to \(m\).
+
+For the second bound put \(\epsilon=m-1\). If \(b<2(a+1)\), then \(\epsilon>1/4\), and the first bound gives \(n+N\le6n\). Suppose \(b\ge2(a+1)\), and put \(h=\lfloor b/(2(a+1))\rfloor\). Use Lemma 1. In each component of order \(s\le h\) with a positive deficit, its unique deficient vertex has fractional deficit \(\epsilon s\), since the total load is integral and \(0<\epsilon s<1\).
+
+Group these components in sets of \(a+1\), leaving at most \(a\) over. For a group with orders \(s_1,\ldots,s_{a+1}\), introduce \(t=b-\sum_i s_i\ge b/2\ge a+1\) vertices. Join the deficient vertices to distinct new vertices, giving weight \(\epsilon s_i\) to the old end of the \(i\)th edge. The new demands are nonnegative and have sum
+
+\[
+mt-\sum_i(1-\epsilon s_i)=t+\epsilon b-(a+1)=t-1.
+\]
+
+The tree in Lemma 2 supplies these demands. Since the components used are disjoint from \(C\), the total number \(U\) of vertices added satisfies
+
+\[
+U\le\frac{b(n-n_0)}{a+1}
+=\frac{a n_0(n-n_0)}{k(a+1)}
+\le\frac{n^2}{4(k+1)}.
+\]
+
+Here \(a\le k\) and \(n_0(n-n_0)\le n^2/4\).
+
+There are fewer than \(2(a+1)n/b\) components of order greater than \(h\), and at most \(a\) small ones remain. Meet all outstanding deficits by edges to a final set of new vertices as in the first construction. The total weight \(R\) received at their new ends depends only on the fractional parts of the outstanding deficits. Thus
+
+\[
+R/\epsilon<2(a+1)n/a+b\le4n+b.
+\]
+
+Choose the size of this set to be the least \(N'\ge\max\{n+3,\lceil R/\epsilon\rceil\}\) such that \(b\mid n+U+N'\). Then \(N'\le 6n\) since \(b\le n\). The total remaining demand \(mN'-R\) is integral and at least \(N'\). Apply Lemma 2 again. This proves the second bound, without adding any edge between old vertices.
+
+\section{Sharpness of the Leading Term}
+
+We use the construction of Ruciński and Vince~\cite{ref1}. For fixed \(k\), choose \(n_0=n/2+O_k(1)\) coprime to \(k\) and put \(m=1+k/n_0\). For sufficiently large \(n\), the second part of Lemma 2 supplies a graph on \(n_0\) vertices with every load \(m\). Append \(n-n_0\) leaves to one vertex. The original graph is precisely the balanced core \(C\), since adding any positive number of leaves increases the number of edges by at most the number of added vertices.
+
+In any balanced extension of density \(m\), split the edges with all loads \(m\). Every edge leaving \(C\) gives its entire weight to its endpoint outside \(C\). A component of order \(t\) outside \(C\), with \(e\) internal edges and \(s\) edges to \(C\), therefore satisfies \(e+s=mt\). Thus \(n_0\mid t\), and the number of original leaves in it is at most
+
+\[
+s=mt-e\le \frac{kt}{n_0}+1\le\frac{(k+1)t}{n_0}.
+\]
+
+Summing over all components gives at least \(n_0(n-n_0)/(k+1)\) vertices outside \(C\). This proves the assertion.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://people.clas.ufl.edu/avince/files/BalancedExtensions.pdf}.
+\end{thebibliography}
+\end{document}

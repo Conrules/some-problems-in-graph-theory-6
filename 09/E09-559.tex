@@ -1,0 +1,184 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\endgroup}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\paperheading{A Threshold Dichotomy for Weighted Degree Contractibility}{A Threshold Dichotomy for Weighted Degree Contractibility}
+\paperabstract{The optimization problem is polynomial for thresholds at most four. The decision problem is strongly NP-complete for each larger fixed threshold even on connected bipartite graphs with unit weights.}{edge contraction, weighted degree}
+
+\section{Introduction}
+
+In a simple graph with positive integral edge weights, the weighted degree of a vertex is the sum of the weights on its incident edges. Contracting \(uv\) identifies the endpoints, discards the contracted edge and adds the weights of the two edges to each common neighbor. Weighted Degree Contractibility asks whether at most \(k\) contractions can make every remaining weighted degree at least \(d\).
+
+Golovach, Kamiński, Paulusma and Thilikos~\cite{ref1,ref2,ref3} gave a fixed-parameter algorithm with parameter \(k\). Their first question in Section 5 concerns the complexity with \(d\) alone as parameter, so the contraction budget remains part of the input.
+
+\textbf{Theorem.} For each fixed integer \(0\le d\le4\), the minimum number of contractions can be computed in polynomial time, even with positive integer weights encoded in binary. For every fixed \(d\ge5\), the decision problem is NP-complete on connected bipartite graphs in which every edge initially has weight one.
+
+The hard instances show strong NP-hardness and give para-NP-completeness with parameter \(d\). In particular, the problem does not belong to XP unless \(\mathrm P=\mathrm{NP}\). Even in an instance with unit initial weights, contractions may produce weights greater than one.
+
+\section{Witness Bags}
+
+A sequence of contractions specifies a vertex partition into nonempty connected bags. Conversely every such partition can be obtained by contracting a spanning tree within each bag, using exactly $|V|-$\#bags contractions. For each resulting vertex representing bag $X$, its weighted degree equals the original total boundary weight
+
+\[ c(X)=\sum_{\substack{uv\in E(G)\\u\in X,\ v\notin X}}w(uv). \]
+
+Indeed every original crossing weight is accumulated once, while all original internal edges disappear. This follows by induction on contractions. Thus a solution is precisely a partition into connected bags of boundary weight at least $d$ with at least $|V|-k$ bags. This gives immediate NP membership, even with binary weights and inputs $d,\allowbreak k$: a certificate lists the bag assignment; connectedness, number of bags and all crossing sums are polynomially checkable.
+
+An isolated vertex of weighted degree 0 cannot join another bag by contracting edges, so if $d>0$ any isolate makes the instance infeasible. For $d=0$ no contractions are needed. For the weighted graph with no vertices, one may use the usual vacuous degree constraint; no issue affects the statements for nonempty graphs.
+
+\section{\texorpdfstring{Exact polynomial algorithm for $d\le 4$}{Exact polynomial algorithm for dle 4}}
+
+Call a vertex \textbf{low} if its current weighted degree is less than $d$. Repeatedly perform the following safe reductions, adding one to the optimum contraction count for each reduction, or report infeasibility if a low isolated vertex appears. All reductions are on the current weighted graph, and contractions correctly accumulate common-neighbor weights. If no low vertex remains, stop with the accumulated count.
+
+1. If a low vertex $v$ has exactly one support neighbor $u$, the edge uv must be contracted in any feasible solution (otherwise the bag containing $v$ cannot have any other vertex, and $v$ is low). Contract uv.
+
+2. If a low vertex $v$ has exactly two support neighbors $u,\allowbreak z$, both incident edges of weight one, contract either incident edge. Every feasible solution has $v$ in a nonsingleton bag, hence includes either $u$ or $z$ in that bag. Contracting vu or vz results in the same weighted graph on the surviving vertices (after identifying the merged vertex with the chosen neighbor): both replace the two unit edges by an additional unit edge uz, accumulating on an existing uz if present. Thus either is safe.
+
+3. If a low vertex $v$ has exactly two support neighbors $u,\allowbreak z$, with weights $w(vu)=1$ and $w(vz)=2$, contract vu (the weight-one edge). A feasible bag containing $v$ contains at least one neighbor. If it contains $u$, this contraction is consistent. Otherwise it contains $z$ and not $u$. Modify the feasible partition by moving $v$ from its $z$-bag to the $u$-bag. Removing $v$ leaves its old bag connected since $v$ has just the one neighbor $z$ within that bag. Adding $v$ to the $u$-bag preserves connectedness. Both bags are nonempty. The weight-two edge vz changes from internal to crossing, and weight-one vu from crossing to internal; each of the two affected boundary weights increases by one, all other boundary weights unchanged. Hence the modified partition is also feasible, with exactly the same number of bags. It now permits vu to be contracted first.
+
+For each reduction, any solution of the contracted graph lifts by adding the chosen contraction, and the existence of an optimum consistent with that contraction proves equality of optima (take infinity for infeasibility). The above rules exhaust all positive-integer weighted degree $<d$ possibilities for $d\le 3$, thus for $d\le 3$ the procedure stops with no low vertices or infeasibility.
+
+For $d=4$ there is one additional remaining case: each remaining low vertex has precisely three distinct support neighbors, every incident edge has weight one, and its weighted degree is 3. All other vertices are high, of weighted degree at least 4.
+
+Let $U$ be the set of remaining low vertices, $r=|U|$. Compute a maximum-cardinality matching $M$ in the induced graph on $U$ (ordinary support edges). Every matched pair gives a connected bag of weighted boundary degree $3+3-2=4$. Initially take these matched pairs and all high vertices as singleton bags. The remaining unmatched lows are independent, since otherwise $M$ would not be maximal. Each unmatched low has three distinct neighbors, all among the initial bags (there is no other unmatched neighbor). As each initial bag contains at most two vertices, at least one such bag contains exactly one neighbor: the three neighbors are distributed as $1+1+1$ or $2+1$. Add this low vertex to any such bag. This maintains connectivity; its weighted degree is 3 and there is exactly one internal edge of weight one to its original chosen bag, so the boundary degree increases by $3-2=1$. Other previously appended low vertices are independent of it, so earlier assignments do not alter its neighbor count into that bag. Repeat for all unmatched lows. Every resulting bag meets the degree threshold. The number of contractions is
+
+\[ |M|+(r-2|M|)=r-|M|. \]
+
+Optimality: any feasible bag containing $t$ low and $h\ge 1$ high vertices costs $t+h-1\ge t$ contractions. Any feasible bag containing only low vertices contains at least two (a singleton is low) and is connected, therefore contains some support edge between low vertices. Choose one such edge from each all-low bag. These edges form a matching, since bags are disjoint. Thus the number $q$ of all-low bags is at most $|M|$. A bag with $t$ low and no high costs $t-1$ contractions, so summing every bag gives total contractions at least $r-q\ge r-|M|$. This matches the construction. It also covers $r=0$, all vertices low, multiple components, and any number of high vertices. If every vertex is low, the preliminary matching and independent append procedure still succeeds because every remaining low has three distinct neighbors; there is at least one matching edge in each nonempty component.
+
+Hence the exact optimum is the reduction count plus $r-|M|$ (or infeasible). Standard polynomial general-graph maximum matching suffices. Straightforward weighted matrix maintenance costs $O(n^{3})$ arithmetic operations for the reductions (at most $n-1$ contractions) and polynomial bit lengths, since no edge weight ever exceeds the sum of original weights. Matching is polynomial, e.g. $O(n^{3})$ with a standard dense blossom implementation. A constructive contraction list follows from each reduction and any spanning tree within each final bag. This is a strongly polynomial number of integer additions/comparisons and matching operations; no weight-value iteration.
+
+\section{\texorpdfstring{Hardness for every fixed $d\ge 5$ on connected bipartite unit-weight graphs}{Hardness for every fixed dge 5 on connected bipartite unit-weight graphs}}
+
+The source problem is $P_{3}$-PARTITION: partition a graph's vertices into disjoint triples each inducing a path on three vertices. Monnot–Toulouse, \emph{The path partition problem and related problems in bipartite graphs}, Operations Research Letters 35 (2007), 677–684, DOI 10.1016/j.orl.2006.12.004, Theorem 3.3, proves NP-completeness even on planar bipartite graphs of maximum degree three. In bipartite graphs a connected triple necessarily induces $P_{3}$, so the wording induced or non-induced is equivalent here. Primary paper:~\cite{ref4}; accessible author manuscript indexed at~\cite{ref5}... . We may assume the source number of vertices is divisible by three, as otherwise it is an immediate NO.
+
+We first ensure that each source component contains at least one vertex of degree less than three. For a component which is cubic, replace any one edge uv by a path $u-p1-p2-p3-p4-p5-p6-v$ with six private internal vertices. This preserves bipartiteness (replacement length seven is odd), maximum degree three, and the number of vertices mod three. Noncubic components are left alone. The following argument proves preservation of $P_{3}$-partition.
+
+\entry{If a partition of the old graph does not use uv inside a triple, choose $p1,\allowbreak p2,\allowbreak p3$ and $p4,\allowbreak p5,\allowbreak p6$ as two extra triples.}
+
+\entry{If uv is used, $w$.$l$.$o$.$g$. the old triple is $x,\allowbreak u,\allowbreak v$. Replace it by triples $x,\allowbreak u,\allowbreak p1$; $p2,\allowbreak p3,\allowbreak p4$; $p5,\allowbreak p6,\allowbreak v$. The reverse orientation is symmetric.}
+
+\entry{At either end, if such a triple exists it uses either one internal vertex and two old vertices, or two internal and the endpoint. At most one mixed triple per end is possible. Any other triples meeting internal vertices lie completely inside the six-vertex path. Hence the number of internals in mixed triples is divisible by three, and at most four. It is either zero or three. If zero, discard both pure internal triples and retain the old triples. If three, the two ends use respectively one and two internal vertices; the one-internal mixed triple has an additional old neighbor $x$. Replace these two mixed triples on their old vertices by the original triple $x,\allowbreak u,\allowbreak v$ (or $u,\allowbreak v,\allowbreak x$ on the other end), using the restored edge uv. Discard all purely internal triples. All other old triples persist.}
+
+There is only one such replacement edge per original cubic component, so no mixed triple can involve an internal vertex of another replacement. This proves both directions for the simultaneous preprocessing. Every processed connected component has a vertex of degree $<3$ (trivially for a noncubic one, and among the new internals for a cubic one). Let the resulting source graph be $H=(A,\allowbreak B$;$E_{H}),\allowbreak n=|A|+|B|,\allowbreak n$ divisible by three.
+
+Fix $d\ge 5$. Set target original degrees $a=3$ on $A,\allowbreak b=d-2$ on B. Both $a,\allowbreak b\ge 3$, so original support degrees never exceed the target. Both are $<d$. Build a connected simple bipartite graph $D$ as follows.
+
+\entry{Preserve every vertex and edge of $H$.}
+
+\entry{Add a private anchor complete bipartite graph $K_{d,\allowbreak d}$, with sides $A0,\allowbreak B_{0}$ of $d$ new vertices each.}
+
+\entry{For each $u\in A$ add $a-\operatorname{deg}_{H}(u)$ edges to distinct arbitrary vertices of $B_{0}$; for each $v\in B$ add $b-\operatorname{deg}_{H}(v)$ edges to distinct arbitrary vertices of $A0$. The deficits are nonnegative and $\le d$, including for isolated input vertices.}
+
+\entry{All edge weights in $D$ are one.}
+
+The anchors each have original degree at least $d$. Every original in A now has weighted degree $a=3$, and every original in $B$ weighted degree $b=d-2$. Because every component of $H$ contains a vertex of degree$<3$, each component receives at least one anchor edge. The anchor biclique is connected, so $D$ is connected. The graph is simple and bipartite with sides $A\cup A0$ and $B\cup B_{0}$. The construction is linear in the source order for each fixed $d$.
+
+Set contraction budget $k=2n/3$. There are $n+2d$ vertices in D. Any original-only bag of size one has boundary weight a or $b$, both $<d$. Any connected original-only bag of size two must consist of opposite-shore original neighbors, and its boundary weight is precisely
+
+\[ a+b-2=d-1<d. \]
+
+Therefore every original-only feasible bag contains at least three vertices. A feasible solution using at most $k$ contractions must have at least $2d+\frac{n}{3}$ bags. If $r$ originals lie in anchor-containing bags, then there are at most $2d$ such bags, and at most $\lfloor (n-r)/3\rfloor$ original-only bags. The total bound forces $r=0$, all $2d$ anchors as distinct singletons, and exactly $\frac{n}{3}$ original bags of size three. A connected triple of originals necessarily induces a $P_{3}$ in the bipartite source H. Hence a feasible solution gives a $P_{3}$ partition of $H$, and by preprocessing a partition of the original source.
+
+Conversely given a $P_{3}$ partition of $H$, choose those triples as bags and every anchor as a singleton. An $A-B-A$ triple has boundary weight
+
+\[ 2a+b-4=d, \]
+
+and a $B-A-B$ triple has boundary weight
+
+\[ a+2b-4=2d-5\ge d. \]
+
+There are exactly two internal unit edges in each triple (bipartiteness prohibits the third), and the formula subtracts each twice. All anchor singletons have boundary degree at least $d$. Every bag is connected, and contractions required are exactly $2n/3$. This yields a valid solution of Weighted Degree Contractibility.
+
+This is a valid polynomial many-one reduction for every fixed $d\ge 5$, on connected simple bipartite unit-weight graphs. Together with NP membership it proves the claimed sharp dichotomy.
+
+\section{Other Question in the 2011 Paper}
+
+The second open question in \S 5 concerns Any Degree Contractibility without a contraction bound and without weighted accumulation. We do not claim a new solution of that separate question. Bodlaender–Wolle–Koster, \emph{Contraction and Treewidth Lower Bounds}, JGAA 10(1) (2006), 5–49, DOI 10.7155/jgaa.00117, already identifies maximum minimum degree of a minor as contraction degeneracy and explicitly notes that for connected input, this equals maximum minimum degree over contractions; proves NP-completeness for variable threshold and polynomial-time decidability at each fixed threshold. Thus the separate unweighted unconstrained question is closely covered by that earlier result. This report's new contribution is the exact bounded weighted dichotomy requested by the first question.
+
+\Needspace{13\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://citeseerx.ist.psu.edu/document?doi=9a75d13441333455ef4ee935b61242b31267a841&repid=rep1&type=pdf#page=11}.
+\bibitem{ref2} \href{https://doi.org/10.1016/j.tcs.2013.02.030}{doi:10.1016/j.tcs.2013.02.030}.
+\bibitem{ref3} \url{https://durham-repository.worktribe.com/output/1465337}.
+\bibitem{ref4} \href{https://doi.org/10.1016/j.orl.2006.12.004}{doi:10.1016/j.orl.2006.12.004}.
+\bibitem{ref5} \url{https://doczz.net/doc/7676033/the-path-partition-problem-and-related-problems-in-bipart}.
+\end{thebibliography}
+\end{document}
